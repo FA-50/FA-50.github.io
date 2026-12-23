@@ -47,13 +47,15 @@ image:
 >>>- **`XHR객체.onload`** : 
   。`XHR`의 tansaction이 성공적으로 마무리된 후 `load` 이벤트 발생시 작용하는 callback함수를 해당 property에 정의.
   。`load`이벤트는 `readyState=4`일때 작용한다.
->>>```javascript
+
+```javascript
 xhr.onload = function(){
   if (this.status=200){
     console.log(this.responseText);
   }
 }
->>>```
+```
+
   。`XHR객체.open()`과 `XHR객체.send()`를 통해 server와 transaction하여 `XHR객체`에 성공적으로 Data가 `GET`된 경우 `load` event가 발생하면서 해당 callback함수가 작동.
   <br>
   >>>- **`XHR객체.status`** : 
@@ -72,13 +74,15 @@ xhr.onload = function(){
     >>><br>
      >>>- **`XHR객체.onreadystatechange`** : 
   。`XHR객체.readyState`에 변화가 발생하여 `readystatechange` 이벤트 발생 시 작동하는 callback 함수를 해당 property에 정의.
-  >>>```javascript
+
+```javascript
 xhr.onreadystatechange = function(){
     if(this.readyState==4 && this.status==200){
   		console.log(this.responseText);
   }
 }
-  >>>```
+```
+
 ▶ `readyState` 상태가 변화하여 callback 함수 작동 시 해당 `XHR객체`의 `HttpStatuscode=200`, `readyState=4`를 만족하면 data를 string으로 console에 표현.
  >>>- **`XHR객체.readyState`** : 
   。Request Status를 지시하는 숫자를 반환하는 property.
@@ -88,7 +92,8 @@ xhr.onreadystatechange = function(){
   。`2` : received request
   。`3` : processing request
   。`4` : response is ready
-  >>>>```javascript
+
+```javascript
   var xhr = new XMLHttpRequest()
   console.log('before sending req` readyState : ' + xhr.readyState) // 0
   xhr.open('GET','./sample.txt',true)
@@ -100,7 +105,8 @@ xhr.onreadystatechange = function(){
     }
   }
   xhr.send()
-  >>>>```
+```
+
 ![](/assets/images/velog/680be69ef9a266b0b1df54df9961c5df298478b7bdc913af34c229ae9c592722.png)
   ▶ `xhr.send()` 이후 `2,3,4`는 각각 `readyState`에 변화가 발생하면서 `readystatechange` 이벤트를 도출하면서 callback 함수 작동.
  >>>- <br>
@@ -129,7 +135,8 @@ xhr.onreadystatechange = function(){
   ![](/assets/images/velog/a2a23fa802f444443e603c9800a92a44bd66df99a44b473547a6af84f840a803.png)
   。해당 `XHR` 객체 내에 다음 이벤트들이 정의되있음을 확인 가능. [XMLHttpRequest](https://developer.mozilla.org/ko/docs/Web/API/XMLHttpRequest)
 >>- **XHR객체를 통해 Request를 생성 후 Server에 전송 및 `XHR객체.onload`를 통한 callback함수로 Data를 지시**
->>```javascript
+
+```javascript
 var xhr = new XMLHttpRequest()
 xhr.open('GET','./sample.txt',true) // Request 생성
 xhr.onload = function(){
@@ -139,7 +146,8 @@ xhr.onload = function(){
   }
 }
 xhr.send()
->>```
+```
+
   。`XHR객체.open()`를 통해 외부 Data( resource url )을 `GET`하여 `XHR객체`에 response를 얻는 Request를 정의.
   。`XHR객체.onload`를 통해 `XHR객체`에 성공적으로 Data가 `GET`된 경우 `load` 이벤트를 통해 작동할 `callback함수`를 정의.
   。`XHR객체.send()`를 통해 해당 `XHR객체.open()`으로 생성된 request를 server에 전달.
@@ -148,7 +156,8 @@ xhr.send()
   ![](/assets/images/velog/7e3ae55eb8bc9e51bde7e552e56a609e987860a0ceee911c1f58665c5dda5f7f.png)
     <br>
 >>- **XHR객체를 통해 Request를 생성 후 Server에 전송 및 `XHR객체.onreadystatechange`를 통한 callback함수로 Data를 지시**
->>```javascript
+
+```javascript
 var xhr = new XMLHttpRequest()
   xhr.open('GET','./sample.txt',true)
   xhr.onreadystatechange = function(){
@@ -157,7 +166,8 @@ var xhr = new XMLHttpRequest()
     }
   }
   xhr.send()
->>```
+```
+
  >>- `XHR객체.onreadystatechange` : readyState 상태가 변화하여 `readystatechange` 이벤트 발생 시 작동할 `callback함수`를 정의.
     <span>
 ▶ `readyState` 상태가 변화하여 `readystatechange` 이벤트를 통해 callback 함수 작동 시 해당 XHR객체의 HttpStatuscode=200, readyState=4를 만족하면 `this.responseText`를 통해 response로 얻어온 data를 string으로 HTML element에 전달.
@@ -165,7 +175,8 @@ var xhr = new XMLHttpRequest()
     。`button`의 `onclick="js함수()"` 속성 이용.
     <span>
 html
->>>```html
+
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -181,9 +192,11 @@ html
   <script src="./index.js"></script>
 </body>
 </html>
->>>```
+```
+
  js
-    >>>```javascript
+
+```javascript
 function click1(){
   var xhr = new XMLHttpRequest()
   xhr.open('GET','./sample.txt',true)
@@ -205,7 +218,8 @@ function click2(){
   }
   xhr.send()
 }
-    >>>```
+```
+
 ![](/assets/images/velog/6c4a9eb6a5cb58cb0d1975c1725309d550ded513bc6f22ac4005fe88212d346c.png)
 。버튼 클릭 시 이벤트가 작용하면서 발생하는 `onload` 또는 `onreadystatechange`를 통해 정의된 callback함수를 통해 해당 text를 받아올 수 있다.
   >>- <br>
@@ -216,7 +230,8 @@ function click2(){
       <SPAN>
      。`JSON.parse(JSONformat문자열)` : JSON format 문자열을 JSON 객체로 변환.
       ▶ `XHR객체.responseText`를 JSON으로 변환하여 사용.
- >>```javascript
+
+```javascript
   var xhr = new XMLHttpRequest()
   xhr.open('GET','./sample.json',true)
   xhr.onload = function(){
@@ -226,13 +241,15 @@ function click2(){
     }
   }
   xhr.send()
- >>```
+```
+
   ![](/assets/images/velog/0ea01574d1b36e9eaee57a4d76a4c4f026c6aeca37cc67b20ba1e36303e36ad8.png)
 ▶ `XHR` Transaction이 완료된 후 resource로 JSON data를 받아온 후 `onload`를 통해 `XHR.responseText`를 JSON Format으로 변환.
         <span>
   >>>- **`<ul>` , `<li>`로 표현하기.**
     。**HTML**
-  >>>```html
+
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -245,10 +262,12 @@ function click2(){
   <script src="./index.js"></script>
 </body>
 </html>
-  >>>```
+```
+
   。**Javascript**
           `Object.keys(JSON객체)` : JSON의 key를 배열로 return
-  >>>```javascript
+
+```javascript
   var xhr = new XMLHttpRequest()
   xhr.open('GET','./sample.json',true)
   xhr.onload = function(){
@@ -263,7 +282,8 @@ function click2(){
     }
   }
   xhr.send()
-  >>>```
+```
+
   ![](/assets/images/velog/6fec315abc55678fb2179d242074da0fae4c2da773ccb608831a8d570d876bba.png)
           
 >- **AJAX ( Asynchronous Javascript And XML : 비동기식 JS와 XML )** [Sonny.log](https://velog.io/@surim014/AJAX%EB%9E%80-%EB%AC%B4%EC%97%87%EC%9D%B8%EA%B0%80)
@@ -316,7 +336,8 @@ function click2(){
     。사전에 `XAMPP`의 `php.ini`에서 `pgsql`관련 extension을 주석에서 해제해야한다.
     >>- **`.php`파일 생성 후 `Postgres DB`와 연결 정의하기.**
       。`PHP`내부에서 변수 선언 시 변수 앞에 `$`를 붙여야한다.
-      >>```php
+
+```php
 <?php
 $server = 'localhost';
 $username = 'postgres';
@@ -324,7 +345,8 @@ $password = 'wjd747';
 $db_name = 'WebProgramming';
 $dbconnection = pg_connect("host=$server port=5432 dbname=$db_name user=$username password=$password")
 ?>
-      >>```
+```
+
    ▶ password를 해당 코드에 적어도 front-end쪽에서 해당 코드와 변수를 조회할 수 없으므로, 보안상 문제는 없다.
         <br>
  >>- **DB `connection`객체를 활용하여 공간데이터 가져오기.**
@@ -335,14 +357,16 @@ $dbconnection = pg_connect("host=$server port=5432 dbname=$db_name user=$usernam
       。`json_encode()` : PHP의 Array 또는 String을 JSON format 문자열로 묶어서 반환하는 `PHP`함수.
       <span>
       。`ol.Feature` 객체의 Properties의 key는 DB에서 Table의 Field와 동일.
-      >>```php
+
+```php
 <?php
 include 'db.php';
 $query = 'select name,st_asgeojson(geom) from allcities';
 $resultArr = pg_fetch_all(pg_query($dbconnection,$query));
 echo json_encode($resultArr);
 ?>
-      >>```
+```
+
       >>- 。 `PHP`를 통해 `postgres DB`에서 sql을 통해 얻은 data를 JSON 객체의 data로 형변환하여 가져와서 `$resultArr` 변수에 인가 후 `echo json_encode`를 통해 JSON format으로 출력.
       ▶ `.js`에서 `JSON Format`으로 데이터를 받는다.
        >>>**`pgsql` extension 관련 Method**
@@ -364,11 +388,12 @@ echo json_encode($resultArr);
       ▶ jQuery CDN : `<script
   src="https://code.jquery.com/jquery-3.7.1.js"
   integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4="
-  crossorigin="anonymous"></script>`
+  crossorigin="anonymous">&lt;/script&gt;`
       <span>
       。다음 구문을 js파일 내에 기입하기.
       。`JSON.parse(JSONformat문자열)` : JSON format 문자열을 JSON 객체로 변환.
-        >>```javascript
+
+```javascript
 $.ajax({
   url:'./cities.php',
   type:'GET',
@@ -377,7 +402,8 @@ $.ajax({
     console.log(resultArr)
   }
 })
-        >>```
+```
+
    。`cities.php`에서 출력한 JSON format의 문자열 데이터를 `success` property에서 정의한 `callback함수`의 매개변수로 전달.
         ▶ 이후 문자열을 JSON 객체로 형변환하여 console에 출력시 다음처럼 정상적으로 DB에서 SQL로 얻은 각 행의 데이터를 `PHP`를 통해 JS에 JSON format으로 전달되었음을 확인 가능.
  >> ![](/assets/images/velog/42bb6e22c7bb08298d8584b9b7ab5c44885f4734a8e0855c4ddf664d81ed4071.png)
@@ -386,7 +412,8 @@ $.ajax({
         `배열.forEach(callback함수(매개변수))` : 배열의 요소를 `callback함수`의 매개변수로 전달.
         `GeoJSONFormat객체.readFeature(GeoJSON 데이터,opt_options)` : 
 。GeoJSON 객체를 전달 받아 GeoJSON format으로 Feature 객체를 생성.
-        >>```javascript
+
+```javascript
 var vectorSource = new ol.source.Vector()
 var vectorLayer = new ol.layer.Vector({
   zIndex:2,
@@ -406,17 +433,20 @@ $.ajax({
     })
   }
 })
-        >>```
+```
+
   。 `resultArr.forEach(function(JsonFeature){코드})` 를 통해 `resultArr`로 전달된 JSON Array의 JSON 객체를 하나씩 조회하여 Map상에 표현.
  ![](/assets/images/velog/8191eba6a214c69c51cb01535035b377407feadecc783ce47d428161b854c5ba.png)
 ▶ 다음처럼 Map상에 VectorLayer로서 표기됨.
         <br>
        >>- **`ol.Feature` 객체에 Property 추가.**  
         。다음 메소드를 통해 생성된 feature 객체에 대하여 Property를 추가하여 metadata를 정의할 수 있다.
-       >>```javascript
+
+```javascript
        feature1.setProperties({'name':JsonFeature['name']})
        console.log(feature1.getProperties())
-       >>```
+```
+
    ![](/assets/images/velog/0fa589d5803badee41bef4acc5f42ef3c54af81ccf435ad6b88494755c54f09c.png)
 >>-  `ol.Feature`의 `Properties` 속성에 `{'name':JsonFeature['name']}`의 property가 input.
         >>>- **`feature객체.setProperties({key : value})`** :
@@ -456,19 +486,22 @@ $.ajax({
        >>>- **`map`상에 Feature를 click 시 Feature를 return 하는 코드 작성**
         **`map객체.forEachFeatureAtPixel( pixel객체, callback함수, options )`** : 
               。`map`의 `Viewport`에서 특정 pixel과 교차하는 feature를 발견 후 `callback함수`의 매개변수로 전달.
-        >>>```javascript
+
+```javascript
 map1.on('click', function(evt){
   var clickedFeature = map1.forEachFeatureAtPixel(evt.pixel,function(feature){
     return feature
   })
   console.log(clickedFeature)
 })
-        >>>```
+```
+
    ![](/assets/images/velog/760a914c5ce4a4a595bd5755ec4ad5f9ecf937b72a3a02036dd2e183d941667d.png)
           <br>
          >>>- **`Bootstrap Modal` 사용하기**
           。`Modal` : 화면 위 하나의 작은 화면을 더 생성하여 부가적인 일을 처리할 수 있게 만드는 기능.
-          >>>```html
+
+```html
   <div class="modal" tabindex="-1" role="dialog" id="featureInfo">
     <div class="modal-dialog" role="document">
       <div class="modal-content">
@@ -487,9 +520,11 @@ map1.on('click', function(evt){
       </div>
     </div>
   </div>
-          >>>```
+```
+
   ▶ modal 전체(최상단 `<div>`) 내 `id="featureInfo"` 속성 정의 및 `<div class="modal-body">` 내부에 클릭된 feature을 지시할 `<div>`를 생성.
-          >>>```javascript
+
+```javascript
 function featinfo(evt){
   var clickedFeature = map1.forEachFeatureAtPixel(evt.pixel,function(feature){
     return feature
@@ -500,7 +535,8 @@ function featinfo(evt){
   }
 }
 map1.on('click', featinfo)
-          >>>```
+```
+
  。`feature객체.get('key이름')` : feature의 property에서 key이름에 해당하는 value를 return.
           ▶ `callback함수`를 따로 구분 및 정의하여 차후 `map객체.un('click',callback함수)`로 기능을 끄기 좋게 정의.
           ![](/assets/images/velog/f72dbb314e319d18fe907a4acd3935d6e97025f585a8579125a2cb0e2fdd7147.png)
@@ -517,16 +553,19 @@ map1.on('click', featinfo)
 >>- **Map 상에서 Feature를 생성하여 DB에 저장하기.**
     >>>- **Feature 생성 Button 추가**
     。`JS`의 함수를 작동할 Button을 정의.
-    >>>```html
+
+```html
 <button onclick="addFeat()">Feature 추가</button>    
-    >>>```
+```
+
     >>>- **Feature를 생성하여 추가하는 함수 구현**
     >>>>- **아무 좌표 click 시 pixel 좌표를 return하는 기능 구현**
     **`map객체.un('fire옵션',callback 함수)`** : 
     。map 객체에서 특정 callback함수, fire와 함께 정의된 interaction을 종료하는 역할을 수행.
  **`evt.target.getCoordinateFromPixel(evt.pixel)`** :  
     。`map객체.on('click')` 이벤트 발생 시 `viewport`의 pixel 기준 x,y 좌표를 return.
-    >>>>```javascript
+
+```javascript
 function createFeat(evt){
   var coord = evt.target.getCoordinateFromPixel(evt.pixel)
   console.log(coord)
@@ -535,13 +574,15 @@ function addFeat(){
   map1.un('click',featinfo) // featinfo 함수 기능 종료
   map1.on('click',createFeat)
 }
-    >>>>```
+```
+
 ▶ 기존에 map interaction으로서 작용중인 `fearinfo` callback 함수를 종료 후 `createFeat` 함수를 동작.
 ▶ `createFeat` 함수는 map viewport 상 click한 지점의 좌표를 return.
 ![](/assets/images/velog/f4e62c073ca7232ea64a3b6e7a5cfee5d3dcdd5619885bfbd20ad926bdb8841b.png)
     <br>
 >>>>- **HTML Page에 Modal 기능 생성**
->>>>```html
+
+```html
 <div class="modal" tabindex="-1" role="dialog" id="addFeatID">
     <div class="modal-dialog" role="document">
       <div class="modal-content">
@@ -562,12 +603,14 @@ function addFeat(){
       </div>
     </div>
   </div>
->>>>```
+```
+
   。 modal 전체(최상단 `<div>`) 내 `id="addFeatID"` 속성 정의 
   。 `<div class="modal-body">` : 내부에 생성할 feature의 이름을 지정할 `<input>`을 정의.
   。`<button type="button" class="btn btn-primary" onclick="saveData()">Save changes</button>` : `<input>`을 정의 후 작성한 데이터를 DB로 보내는 `JS`의 함수를 작동할 Button을 생성.
     <br>
-    >>>>```javascript
+
+```javascript
 var coord
 function createFeat(evt){
   coord = evt.target.getCoordinateFromPixel(evt.pixel)
@@ -578,7 +621,8 @@ function addFeat(){
   map1.un('click',featinfo) // featinfo 함수 기능 종료
   map1.on('click',createFeat)
 }
-    >>>>```
+```
+
  。 `var coord`는 전역적 변수로 설정하여 나중에 함수 `saveData()`를 통해 좌표정보를 `DB`에 전달 시 활용.
   ▶ JS `createFeat()`함수에 `$('#addFeatID').modal('show')`를 추가하여 modal창이 지시되도록함.
 ![](/assets/images/velog/a69628ba72283dd19ac22007c221f67870c5a544e12139c322c97d379cb002a9.png)
@@ -586,7 +630,8 @@ function addFeat(){
     <br>
     >>- **`<input>`을 통해 입력된 데이터를 DB로 전달하는 기능 구현**
     >>>- **저장 목적의 `.php`파일 생성**
-    >>>```php
+
+```php
 <?php
 include 'db.php'; # DB Connection 코드 쓰기
  # JS에서 전달한 데이터를 담을 변수
@@ -604,7 +649,8 @@ if($DB_query){
   echo json_encode(array("statusCode"=> 201));
 }
 ?>
->>>```
+```
+
  。`php`로 Insert Query문 작성 시 전달값으로 변수 설정시 `'$변수명'`으로 설정.
  。`geom`을 `st_makepoint()`로 생성 시 `st_setsrid()`를 통해 좌표계를 정의해야함.
  。DB로 전송 성공 시 `echo json_encode(array("statusCode"=> 200));`를 통해 배열을 `{"statusCode" : 200 }` JSON format의 문자열로 출력하여 js파일에 전달.
@@ -615,7 +661,8 @@ if($DB_query){
  。이때, 매개변수는 `POST`를 통해 전달되는 변수의 명칭과 동일.
     >>>> **`$_POST`** 활용사례
     。html => php
-    >>>>```html
+
+```html
     <body>
       <form method="POST" action="call.php">
         <input type="text" name="testText"/>
@@ -623,17 +670,20 @@ if($DB_query){
         <input type="submit" value="전송">
       </form>
     </body>
-    >>>>```
->>>>```php
+```
+
+```php
 <?php
 $v_Text = $_POST["testText"];
 $v_Number = $_[POST["testNumber"];
 ?>
->>>>```
+```
+
  >>>- <BR>
     <BR>
  >>>- **저장 목적의 JS함수 생성**
- >>>```javascript
+
+```javascript
 function saveData(){
   var cityName = document.getElementById('cityname').value
   if (cityName){
@@ -656,7 +706,8 @@ function saveData(){
     })
   }
 }
- >>>```
+```
+
   。`createFeat()`함수를 통해 좌표가 전달된 전역적 변수 `coord`를 이용해 좌표값을 전달.
 。이후 전달 성공 시 `success` 속성의 callback함수를 통해 `save_city.php`를 통해 전달된 문자열 JSON Format를 통해 성공여부를 확인가능.
       ![](/assets/images/velog/ab767c1fd0aebd7254cdfa6f5f63a4f65da4bfd823fb80cc07c6b94537841248.png)

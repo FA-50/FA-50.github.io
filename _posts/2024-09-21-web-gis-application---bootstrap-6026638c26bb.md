@@ -27,15 +27,20 @@ image:
 。```<body>```태그 하단에 ```<script>```를 통해 js파일을 HTML에 불러와서 사용.
 。단점 : bootstrap에서 해당 css, js파일을 업데이트 시 일일이 갱신해야한다.
   => bootstrap 사이트에서 다운로드후 서버파일에 각각의 js, css 폴더에 저장을 권장.
- >>>```html
+
+```html
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
- >>>```
+```
+
   。```<link>```는 Bootstrap의 css파일로 연결.
- >>>```html
+
+```html
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
- >>>```
+```
+
   。```<script>```는 Bootstrap의 js파일로 연결.
-  >>>```html
+
+```html
 <head>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
   <title>Bootstrap</title>
@@ -43,7 +48,7 @@ image:
 <body>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
 </body>
-  >>>```
+```
   
 >> **bootstrap 색상 종류**
 。 **`primary`** : 파랑 
@@ -87,7 +92,8 @@ image:
   <br>
 >>- **```<table class="table">```**
   。```class="table"```선언 시 다음 디자인을 제공.
-  >>```html
+
+```html
   <head>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
   <title>Bootstrap</title>
@@ -138,7 +144,8 @@ image:
   </div>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
 </body>
-  >>```
+```
+
 ![](/assets/images/velog/9366017ae4c045c96130c96c8765d7bb1b7f257ab2fe628befebba5d4c5ddcd6.png)
 >>>ex. 생성 예시
   [navbar의 경우](https://getbootstrap.com/docs/5.3/components/navbar/)
@@ -148,7 +155,8 @@ image:
   > **Bootstrap의 Navigation bar 관련**
  。`Navbar` : 웹사이트의 메뉴, 탐색링크를 표시하는데 사용.
   。[navbar 관련 bootstrap 사이트](https://getbootstrap.com/docs/5.3/components/navbar/)
-  >```html
+
+```html
 <nav class="navbar navbar-expand-md navbar-dark bg-light mb-3 p-1">
     <a class="navbar-brand m-1" href="https://velog.io/@wjdtn747/posts">wjdtn747</a>
     <div class="collapse navbar-collapse">
@@ -161,7 +169,8 @@ image:
         <li class="nav-item"><a class="nav-link" href="/logout">Logout</a></li>
     </ul>
 </nav>
-  >```
+```
+
 >-  **`navbar`관련 CSS class**
 >>- **`class="nav"`**
  。`<ul>` , `<ol>` , `<div>` 등의 다양한 요소를 사용하여 일반적인 Navigation menu를 구축 시 선언. 
@@ -172,7 +181,8 @@ image:
   。 **`flex-column` class를 추가 정의할 경우 세로정렬**
     ▶ `class="nav flex-column"`
   <br>
- >>```html
+
+```html
 <div className="container">
         <nav className="navbar navbar-expand-md bg-dark navbar-dark">
           <ul className="navbar-nav ">
@@ -185,7 +195,8 @@ image:
           </ul>
         </nav>
       </div>
->>```
+```
+
 ![](/assets/images/velog/e0c98bee93bdf0b3383cf4f8a1966a2fc392dc7a26b79356867f51da2e0b79ee.png)
 ![](/assets/images/velog/109ece4c35e667db2358c056d84e3437995a38fc157a55f4299c42203224e4eb.png)
 ▶ `<nav>`의 `navbar-expand-반응사이즈` 에 의해 가로, 세로 정렬 지정.
@@ -256,9 +267,11 @@ image:
   。```bg-color``` , ```navbar-color```를 임의 색상으로 지정한 후 ```<nav>```태그 내에 ```style``` 속성으로 CSS코드를 지정하여 다음처럼 ```style="background-color:해쉬태그 !important;"```를 정의하여 색상을 지정.
   。```!important``` : 다른 css class의 속성을 overwrite할때 선언하여 사용.
 。ex) 
-  >>>>```html
+
+```html
 <nav class="navbar navbar-light" style="background-color: #e3f2fd !important;">
-  >>>>```
+```
+
   。 설정을 영구적으로 적용해야할 경우, `CSS` 파일의 class의 css코드 자체를 수정.
   ▶ 보통 동일 Class명의 CSS를 작성하여 Overwrite하는 방식으로 사용.
   >>>- <br>
@@ -321,12 +334,14 @@ image:
   
 >- **```<div role="alert">```** : 경고창
   。[alert 관련 bootsrap 사이트](https://getbootstrap.kr/docs/5.0/components/alerts/)
-  >>>```html
+
+```html
   <div class="alert alert-warning alert-dismissible fade show" role="alert">
   <strong>Holy guacamole!</strong> You should check in on some of those fields below.
   <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
 </div>
-  >>>```
+```
+
 ![](/assets/images/velog/a1570758369c4bf5f2189107e7563d9f4735b75978ef5d098f71357985071dd1.png)
 。```<div class="container">``` 내부에 배치한 경우. ```width```가 자동으로 맞춰짐.
   >>>- **```alert-primary```** : 
@@ -343,7 +358,8 @@ image:
   >>- 1개 row에서 4개의 column을 같은 width를 가지는 grid system으로 설정 시 $\frac{최대\ 그리드\ column\ 갯수}{설정할\ column의\ 갯수}$로 지정.
   => 12 / 4 = 3이므로. ```<div class='col-3'>```으로 설정.
   。두 칸을 사용하고 싶은 경우, ```<class='col-6'>```로 설정. 
-  >>```html
+
+```html
  <div class="container">
     <div class="row">
       <div class="col-3">
@@ -356,7 +372,8 @@ image:
       <div class="col-6">4/4열</div>
     </div>
   </div>
-  >>```
+```
+
 ![](/assets/images/velog/6b0a247fc560a67c52fd09bba3794d76bad73e7205a2c46d1f066624e8ffbd0d.png)
   。1,2열의 경우 container의 width 에서 분할될 12개 column을 4로 나눈 공간 3만큼 할당!
   。1열의 경우 태그 내부에 ```<div class="row">```를 하나 더 생성하여 해당 column width 기준으로 12 column으로 분할이 가능하며 1열에 2개의 열로 분할 할 경우 12 / 2 = 6으로 ```class="col-6"```으로 설정.
@@ -365,10 +382,12 @@ image:
 >>- ```offset-숫자``` 속성 이용 시 , 정의한 숫자 만큼 빈 공간을 제공.
  。 column간 구분을 할때 사용됨.
   ex) 2개 열을 구분할 공간 생성 시
-  >>```html
+
+```html
   <div class="col-5.5">1열의 1열</div>
   <div class="col-5.5 offset-1">1열의 2열</div>
-  >>```
+```
+
   。grid의 총 12개 열 중 11열은 ```col```에게 , 1열은 ```offset```으로 할당.
 >>- 하지만, Page의 크기를 축소할 경우, row column이 재배치되는것이 아닌 계속 column간 width를 유지를 한다. => **반응형 중단점( Grid Option )** 사용.
   >- **반응형 중단점** ( Grid Option ): ```xs``` , ```sm``` , ```md``` , ```lg``` , ```xl``` , ```xxl```
@@ -391,7 +410,8 @@ image:
      ▶ `import { Container, Row, Col } from 'react-bootstrap';`를 통해 `react-bootstrap`에서 `<Container>`, `<Row>` , `<Col>`을 import한 후 해당 속성내에 정의하여 활용한다.
       <span>
     。1개 Row당 12개 Column을 분할.
->>```jsx
+
+```jsx
 return (
     <Container>
       <Row>
@@ -403,7 +423,8 @@ return (
       </Row>
     </Container>
   );
->>```
+```
+
 **`xs={Column숫자}`** : 모바일 설정용도
     **`md={Column숫자}`** : 태블릿 설정용도
    **`lg={Column숫자}`** : 데스크탑 설정용도
@@ -411,7 +432,8 @@ return (
   ![](/assets/images/velog/44734410958df3c5f3fabc720d9b98cddc53419ffa382538bcb55ed58518d703.png)
 >>**활용 례**  
   >>>- 활용례 1
-  >>>```html
+
+```html
   <div class="row">
     <div class="col-lg-6 col-sm-12 col-md-12">
       <p>내용1</p>
@@ -420,14 +442,16 @@ return (
       <p>내용2</p>
     </div>
   </div>
-  >>>```
+```
+
   。`lg`(`lg` $\ge$ 992px) 까지는 $\frac{12}{2}=6$으로 인해 2개 열을 유지
   。`sm, md` (`sm`$\ge$ 576px , `md` $\ge$ 768px )까지는 $\frac{12}{1}=12$를 통해 1개 column 유지.
 ![](/assets/images/velog/e85f451d30479f02515600948803e4e5c7afedccca8b9a748e4b2d1661cca2f3.png)
 ![](/assets/images/velog/a71df44055f3fd52fa8fe15529f6677ab753def0284d525bc44faed0e1b7cf8e.png)
   <br>
   >>>- 활용례 2
->>>```html
+
+```html
  <div class="container">
     <div class="row">
       <div class="col-sm-12 col-md-3 col-lg-3">1/4열</div>
@@ -435,7 +459,8 @@ return (
       <div class="col-sm-12 col-md-6 col-lg-6">4/4열</div>
     </div>
   </div>
- >>>```
+```
+
   ![](/assets/images/velog/b5dade1c2504553c7fcc2a1dd1d784812f2b62fcf64c6fff8665f03cb89dcf7f.png)
   。페이지의 크기를 조정 시 3개의 column 요소들이 **중단점(```md의 경우 : 768px```)**까지 동일한 width를 유지하면서 축소하다가 column 요소들이 재배열됨.
   >- <br>
@@ -444,7 +469,8 @@ return (
   ```form-row``` , ```form-group```
   。```<div class="row">``` 지정 시 요소를 inline 형식으로 width가 여유가 있을 경우, 자식요소를 한 row로 배치가 가능하지만, ```<div class="form-row">```로 지정 시 요소를 block 형식으로 width가 여유가 있어도 다음 행으로 이동.
   >>- **text 실습 1.** 
-  >>```html
+
+```html
 <div class="container">
     <div class="row">
       <div class="col-4">
@@ -470,7 +496,8 @@ return (
       </div>
     </div>
   </div>
-  >>```
+```
+
 ![](/assets/images/velog/91d59e4bd09964bf363d377d7a633dc07cc146c0d47cce468ac2c93237bfcd7b.png)
   。일반적으로 ```<form>``` 태그 내부에 ```<div class="form-row">``` 태그 생성후 ```form-row``` 내부에 ```<div class="form-group">```을 선언하여 해당 태그 내에 ```input``` 요소들을 선언.
   。이때 ```form-row```는 ```row```와 동일한 역할을 수행하므로, 자식요소의 ```<div class="form-group col-숫자 offset-숫자">```을 통해 부모요소의 width를 12분할하여 사용이 가능.
@@ -504,7 +531,8 @@ return (
   >- **drop down, radio 실습**
   。```form-control```
   >>- **drop-down**
-  >>```html
+
+```html
   <div class="form-row">
             <div class="form-group col-6">
               <label for="shopping">선택하세용</label>
@@ -527,12 +555,14 @@ return (
               </select>
             </div>
           </div>
-  >>```
+```
+
   ![](/assets/images/velog/8ffc7a31ae6ccf14105fc013526818f66274ff71b09cf579b70a20b93c971fc8.png)
 。```<select>```에 ```class="form-control"```을 지정.
   >>- **radio**
   。라디오는 따로 정의된 class 존재 X
-  >>```html
+
+```html
   <div class="form-row">
             <div class="form-group col-12">
               <p>라디오선택</p>
@@ -556,23 +586,28 @@ return (
               </div>
             </div>
           </div>
-  >>```
+```
+
   >- **floating text field , button 실습**
   。```class="form-floating"```를 사용하여 ```<label>```태그의 내용을 입력필드 위에 표현.
   。**```style="margin-top:20px"```** : 
   요소의 상단의 여백의 정도를 설정.
   ```margin-left``` , ```margin-right``` , ```margin-bottom``` 등으로 조정이 가능.
   ex) 
-  ```html
+
+```html
     <div class="container" style="margin-top:10px">
-  ```
+```
+
   。**```class="mb-숫자"```** : 
   요소의 하단의 여백의 정도를 설정 (1, 2, 3, 4)
       ex)
-      >```html
+
+```html
       <div class="container mb-3">
-      >```
-  >>```html
+```
+
+```html
 <div class="row">
       <div class="col-md-6">
         <form>
@@ -592,7 +627,8 @@ return (
         </form>
       </div>
     </div>
-  >>```
+```
+
 ![](/assets/images/velog/083ddbf7ceef16f7cc5c88d4a3f00afeb12550d6b5646bab6fd88a923889f5aa.png)
 。```class="form-row"```이므로, inline처럼 옆으로 나란히 배치되지 않고 block 형식으로 배치됨.
   => 나란히 배치할 경우 ```class="row"``` 설정.
@@ -614,11 +650,13 @@ return (
 。 **```btn-light```** : 흰색
 。 **```btn-dark```** : 검정
   >- **form의 테두리 생성하기**.
-  >```html
+
+```html
         <div style="border: 3px solid black;border-radius: 5px;padding:10px">
         form요소
         </div>
-  >```
+```
+
    ![](/assets/images/velog/1dd6d94c21cc5864d66d8d600db20fb4f4de6713c00416a81e55262b96cb2cf8.png)
         
 >- **점보트론(Jumbotron)** : 
@@ -628,7 +666,8 @@ return (
         <span>
   **`class="jumbotron-fluid"`** :
         。jumbotron이 해당 `container`의 width로 제한되지 않고, 화면 전체 너비에 걸쳐 늘어나도록 설정
-  >```html
+
+```html
   <div class="jumbotron">
   <h1 class="display-4">Hello, world!</h1>
   <p class="lead">This is a simple hero unit, a simple jumbotron-style component for calling extra attention to featured content or information.</p>
@@ -638,7 +677,8 @@ return (
     <a class="btn btn-primary btn-lg" href="#" role="button">Learn more</a>
   </p>
 </div>
- >```
+```
+
  ![](/assets/images/velog/362853fddc8b45032382b98b45274db075f5bf8dfd0625676b5e0ea15b3635b5.png)
 
        
@@ -646,7 +686,8 @@ return (
         [ 부트스트랩-모달](https://getbootstrap.com/docs/4.0/components/modal/)
         。웹페이지상에서 form을 수정 및 저장 등의 기능을 수행하여 정상적으로 반영될 경우 사용자에게 지시되는 메세지창
         。modal 코드는 container 등의 요소에 포함되지 않고, 반드시 독립적으로 사용되어야함.
-        >```html
+
+```html
 <!-- Button trigger modal -->
 <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModal">
   Launch demo modal
@@ -671,12 +712,14 @@ return (
     </div>
   </div>
 </div>
->```
+```
+
 >> **modal 띄우는 방법**
         。```<a>```, ```<button>``` , 다른 element 등에 ```data-toggle=""```, ```data-target="#modal id"``` 속성을 설정하여 modal을 띄우거나, JS로 띄움.
          。```<Button>``` 태그 요소에 **```data-toggle="modal"```** , ```data-target="#<div class="modal">의id"``` 속성을 설정.
-        >>```html
+
+```html
 <button type="button" class="btn btn-dark btn-block" type="submit"  data-toggle="modal" data-target="#exampleModal" style="margin-top:10px;margin-left:-10px;">Submit</button>
-        >>```
+```
 
           

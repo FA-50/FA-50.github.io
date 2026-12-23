@@ -79,11 +79,13 @@ image:
         。`vagrant`로 `VM 환경` 구성
         ▶ `VM Port : 80`
      。`docker`를 통해 `Redis 컨테이너` 설치
- >```
+
+```
 docker pull redis:latest
 docker run -d -p 80:6379 --name redis-container redis:latest
 docker exec -it redis-container redis-cli
- >```
+```
+
  **▶ `Redis 컨테이너` 내에서 `redis-cli` 명령을 실행하여 `Redis DB`로 접속**
         ![](/assets/images/velog/44e0ceb8f6ce92ef5a2fa2292dc3f133f2762b8a72cf5cb131a819318105e018.png)
 

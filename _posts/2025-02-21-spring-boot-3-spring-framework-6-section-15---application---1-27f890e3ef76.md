@@ -61,7 +61,8 @@ ex) To-do Web Application에서 To-do를 하나 추가할 경우, 전체 페이�
   。`bootstrap` 라이브러리 install 후 `index.js`에서 `import 'bootstrap/dist/css/bootstrap.min.css'`를 통해 import.
   <span>
     。`import { Container, Row, Col } from 'react-bootstrap';`를 통해 `react-bootstrap`에서 `<Container>`, `<Row>` , `<Col>`을 import하여 사용.
->```jsx
+
+```jsx
 return (
     <Container>
       <Row>
@@ -73,7 +74,8 @@ return (
       </Row>
     </Container>
   );
->```
+```
+
  >-
     >> **`<Container>`, `<Row>` , `<Col>`의 반응형 중단점 속성**
     。1개 Row당 12개 Column을 분할.
@@ -88,7 +90,8 @@ return (
     `npm install react-icons` 적용 후
     。`import { 버튼이름 } from 'react-icons/fa'`
    ex)
- >```jsx
+
+```jsx
 import { FaHome } from 'react-icons/fa';
 // ....
 <li key={1}>
@@ -97,7 +100,7 @@ import { FaHome } from 'react-icons/fa';
                   {"home"}
                 </a>
 </li>
- >```
+```
    
    
           
@@ -122,7 +125,8 @@ Container Component
 。`src/components/Todo/` 디렉토리 생성 후 `TodoApp.jsx` 생성.
   。Container 역할의 `TodoApp()` Component `jsx`구문 내부에 `TodoApp` 구현을 위한 모든 Component( `Login` , `Welcome`, `Error`, ... )의 `jsx`구문을 추가.
   ▶ 최종적으로 `TodoApp.jsx`를 `App.js`의 `App()` Component에 export하여 `jsx`구문으로서 반영하기.
->```jsx
+
+```jsx
  // Todo.jsx
 // Todo App의 모든 Component를 포함하는 Container 역할의 Component
 export default function TodoApp(){
@@ -149,7 +153,8 @@ function WelcomeComponent(){
     </div>
   )
 }
->```
+```
+
   ▶ 이후 `TodoApp()` Component를 export하여 `App.js`의 `App()` Component에 추가.
 
    
@@ -163,7 +168,8 @@ LoginComponent
   <span>
   。**`React Component` instance는 고유의 `State`를 가지며 여러개의 `State`를 가질 수 있다.**
   ▶ `ID`와 `PW` 용도의 State를 함께 선언.
->```jsx
+
+```jsx
 import './TodoApp.css'
 import {useState} from 'react'
 export default function LoginComponent(){
@@ -202,7 +208,8 @@ export default function LoginComponent(){
     </div>
   )
 }
->```
+```
+
 。`ID`와 `PW` Form element와 Binding을 수행할 `State`를 각각 생성.
 。`changeUsername(evt)` : `<input>`에서 발생하는 `onChange` 이벤트를 매개변수로 받아서 `State변경함수`로 `현재State값`을 `evt.target.value`로 설정하는 함수. 
 。Form Element `<input>`에는 `value={현재State값}` , `onChange={함수}`를 정의하여 `State`와 Binding을 수행한다.
@@ -228,7 +235,8 @@ export default function LoginComponent(){
     。**`const [ 현재State값, State변경함수 ] = useState(초기값)`**을 선언하여 `JSX`의 입력 Form element **`<input value={현재State값}>`**을 설정하여 Binding.
     。**`<input onChange={함수}>`를 설정**하여 해당 `onChange event`를 매개변수로 받는 함수를 구현 및 내부에 `State변경함수`를 활용해 `event객체.target.value`를 설정하여 `현재State값`이 변경되도록 설정.
     `event객체.target` : `onChange` 이벤트를 수행한 `<input>`의 JS객체를 지시.
-  >>>```jsx
+
+```jsx
 // Contorlled Component로 설정하기위해 State를 선언 및 Form element와 Binding을 수행.
 // [현재State값, State변경함수] = useState(초기값)
 const [ username, setUsername ] = useState("wjdtn");
@@ -243,7 +251,8 @@ return (
     {/*  State와 Form Element를 Binding 하기위해 Form element의 value와 onChange 이벤트를 State와 관련된 기능으로 구현.  */}
     <input type="text" value={username} onChange={changeUsername} />
 )
-  >>>```
+```
+
    ![](/assets/images/velog/e955eaac82c5a0e47c8322c38577fb9d7f9dadbce5da08dbceb999ca7284a403.png)
 ▶ `onChange` 이벤트를 통해 입력 field의 값을 변경할때마다 `State`도 동기화되어 즉각 Update가 수행됨.
 >- <br>
@@ -253,7 +262,8 @@ return (
       。`Controlled Component`를 통한 ID와 PW 입력 field 변경시마다 즉시 Update되는 Binding된 `State`를 활용.
       。`Log-in` 상태를 지시하는 `showSuccess` `State`를 생성하여 Log-in Message를 전달하는 Component( = `showLogInMessage` )에 `property`로 전달하여 Message 표시여부 결정.
       。`<button>`에 `onClick={Authentication함수}` 구현하여 Log-in Logic 구현하기.
->```jsx
+
+```jsx
 import './TodoApp.css'
 import {useState} from 'react'
 export default function LoginComponent(){
@@ -307,12 +317,15 @@ export function ShowLogInMessage({showSuccess}){
     )
   }
 }
->```
+```
+
 ![](/assets/images/velog/62823412feeccfac2cc54e61406d3651269187b012c1ba7587c0969b82340d03.png)
 。입력field에 ID와 PW를 입력 후 button을 누를 경우 다음처럼 상단에 `ShowLogInMessage()` Component에서 구현된 Message를 return.
->```jsx
+
+```jsx
 {showSuccess && <div>Successfuly Log-in</div>}
->```
+```
+
  >- `<ShowLogInMessage showSuccess={showSuccess}/>`와 `ShowLogInMessage()` Component를 삭제 후 다음 구문을 넣어도 잘 동작한다.
       >> **`{ boolean && JSX코드 }`**
       。`Component`의 `return ()`에서 해당 `boolean`이 `true` 인 경우, JSX코드를 반환하는 구문.
@@ -334,7 +347,8 @@ export function ShowLogInMessage({showSuccess}){
    >>- **Container Component에서 필요한 기능 import한 후 Component Routing 설정**
       。`Todo.jsx`에 `BrowserRouter`, `Routes` , `Route`를 import.
       ▶ `import { BrowserRouter, Routes , Route } from 'react-router-dom';` 를 정의.
-   >>```jsx
+
+```jsx
         // TodoApp.jsx
 import LoginComponent from './LoginComponent'
 import WelcomeComponent from './WelcomeComponent';
@@ -354,13 +368,15 @@ export default function TodoApp(){
     </div>
   );
 }
-   >>```
+```
+
  。`<Route>` $\in$   `<Routes>` $\in$` <BrowserRouter>`
  。`<Route>`의 `path` 속성으로 routing할 URL 지정 및 `element` 속성으로 URL 접속 시 표현할 Component 설정.
       <span>
  。`LoginComponent.jsx`에서 `useNavigate`를 import.
   `import { useNavigate } from 'react-router-dom';`
->>```jsx
+
+```jsx
         // LoginComponent().jsx
 import './TodoApp.css'
 import {useState} from 'react'
@@ -404,7 +420,8 @@ export default function LoginComponent(){
     </div>
   )
 }
->>```
+```
+
  。`const navigate = useNavigate()` 로 Hook 객체 생성
  。`useNavigate Hook`객체를 통해 버튼을 누를경우 `onClick` event를 통해 실행되는 `logInStatus()`에서 특정 URL로 Routing을 구현.
         ▶ `localhost:3000/welcome`으로 접속
@@ -413,7 +430,8 @@ export default function LoginComponent(){
     <br>
     >>-  **`<Route>`로 구현되지 않은 URL 접속 시 도출될 Error Component 구현**
    。`<Route path="*" element={<ErrorComponent/>}>` 설정.
-    >>```jsx
+
+```jsx
     // TodoApp.jsx
 import LoginComponent from './LoginComponent'
 import WelcomeComponent from './WelcomeComponent';
@@ -434,7 +452,8 @@ export default function TodoApp(){
     </div>
   );
 }
-    >>```
+```
+
   ▶ 상단 `<Route>`의 `path` 속성으로 구현된 URL ( `/login` , `/welcome` ) 이 아닌 경우의 모든 URL은 `path="*"`를 통해 접근되어 `<ErrorComponent/>`을 표현.
   >>> **React `react-router-dom`에서 제공하는 요소**
         `import { 요소 } from 'react-router-dom';`
@@ -473,7 +492,8 @@ export default function TodoApp(){
               ▶ 연결할URL에 추가적으로 `URL Parameter`을 작성 및 리디렉션 시 다른 Component에 `useParams()`를 이용하여 변숫값을 전달하는 방법으로 사용할 수 있다.
               ```navigate객체(`/URL/${변수}`)``` ▶ `템플릿 리터럴`로 문자열에 변수를 포함해 표현
             ex)
-            >>>```jsx
+
+```jsx
               import {useNavigate} from 'react-router-dom'
               const navigate = useNavigate()
               const gotoLogin = () => {
@@ -482,7 +502,8 @@ export default function TodoApp(){
               return (
               	<button onClick={gotoLogin}/>
               )
-            >>>```
+```
+
    >>>- **`useParams()`**
               。`<Route>`에서 `element`로 정의된 Component가 `path="URL"`의 `URL Parameter`에 접근하는 `Hook`
 ▶ 연결되기전의 `Component`에서 `useNavigate`를 통해 Path Variable을 포함한 URL로 변경하여 **`<Route>`의 `path="/URL/:사용할변수명"`를 통해 element로 정의된 Component에 연결 및 변수가 동적으로 전달되도록 설정**
@@ -493,21 +514,26 @@ export default function TodoApp(){
  **`Object Literal`** : 여러가지 변수를 포함한 객체를 중괄호 `{ }` 를 통해 표현하는 방식.
      >>>>- **`useNavigate`, `useParams` 를 활용해 `<Route>`를 중계하여 URL에 `Path Variable`에 변수값을 포함하여 Component로 동적으로 전달하기**
               。변수값을 전송하는 Component에서 `useNavigate()`를 선언 후 현재 URL에서 변수값을 포함한 해당 URL로 변경. 
-              >>>>```jsx
+
+```jsx
               import { useNavigate } from 'react-router-dom'
               const navigate = useNavigate()
               navigate(`/URL/${전달할변수}`)   
-              >>>>```
+```
+
    。Component의 `Routing`을 담당하는 Container Component에서 `<Route>`의 **`path="/URL/:사용할변수명"`**을 설정하여 `element`의 Component로 Routing 및 변수 전달.
        ▶ `Navigate객체("URL")` 또는 사용자가 직접 브라우저에 `URL Parameter`를 포함한 URL을 전송 시 해당 `URL Parameter`를 `:사용할변수명`으로 전달.
                 <span>
    。`템플릿 리터럴` : `JavaScript` ES6 버전 이후 ```console.log(`${변수}`);``` 으로 백틱(``` ` ```)을 이용해 감싸면 변수를 문자열 내에 호출해서 사용이 가능.
-         >>>>```jsx
+
+```jsx
          <Route path="/URL/:사용할변수명" element={<특정Component/>}/>
-         >>>>```
+```
+
    。`URL Parameter`이 포함된 URL를 전송 시 `<Route>`의 `element` 속성으로 Routing된 Component에서 `useParams()`를 선언하여 `URL Parameter`를 받아오기.
                 ▶ 이때 `const params = useParams()` 선언 시 `params`는 `{ 사용할변수명 : 전달할변수 }`의 `Object객체` 
-   >>>>```jsx
+
+```jsx
 import {useParams} from 'react-router-dom'
   const { 사용할변수명 } = useParams()
   return(
@@ -516,7 +542,8 @@ import {useParams} from 'react-router-dom'
     </div>
   )
 }
-   >>>>```
+```
+
  ▶ `useNavigate` 뿐만 아닌, 사용자가 직접 브라우저에 `localhost:3000/URL/변수`를 전달해도 `useParams()`를 통해 Component에 표현됨.
                 ![](/assets/images/velog/4d875b3a419d4a3fbb190d7e53fe428d383561eaf9507f14d57c3598910accb6.png)
                   >>>- <br>
@@ -528,7 +555,8 @@ import {useParams} from 'react-router-dom'
                   <br>
 >>>- **`<Navigate to="/URL">`**
       。Browser를 특정 `URL경로`로 Redirect하여 페이지 이동 시 사용.
->>>```jsx
+
+```jsx
 import { Navigate } from "react-router-dom";
 const Home = () => {
   return <Navigate to="/URL" />;
@@ -590,11 +618,13 @@ export default function LoginComponent(){
     </div>
   )
 }
- >```
+```
+
    。`<button>`의 경우 `Bootstrap`을 적용하기위해 `className="btn-secondary"`로 설정.
 >- **`Container Component`에서 `<Route>`의 `path`속성에 `URL Parameter`를 받을 수 있도록 `Welcome Component`에서 활용될 변수명을 추가 정의**
   。Component의 `Routing`을 담당하는 Container Component에서 `<Route>`의 **`path="/URL/:사용할변수명"`**을 설정하여 `element`의 Component로 Routing 및 변수 전달.
- >```jsx
+
+```jsx
                   // TodoApp.jsx
  import LoginComponent from './LoginComponent'
 import WelcomeComponent from './WelcomeComponent';
@@ -615,11 +645,13 @@ export default function TodoApp(){
     </div>
   );
 }
- >```
+```
+
 >- **`WelcomeComponent`에서 `useParams()`를 통해 `<Route>`를 통해 연결된 URL의 `URL Paramter`받아오기**
   。`useParams()`로 값을 가져오는 경우 `{ 사용할변수명:URL Parameter }`의 `Object객체`로 참조됨.
      ▶ 구조분해를 통해 `const { 사용할변수명 } = useParams()`로 직접 참조 가능
->```jsx
+
+```jsx
 import {useParams,Link} from 'react-router-dom'
 export default function WelcomeComponent(){
   const {username} = useParams()
@@ -633,7 +665,8 @@ export default function WelcomeComponent(){
     </div>
   )
 }
->```
+```
+
  。 ```Navigate객체(`/welcome/${username}`)``` 뿐만 아닌, 사용자가 직접 브라우저에 `localhost:3000/welcome/wjdtn`를 전달해도 `useParams()`를 통해 Component에 표현됨.
    。 `React`의 `<Link>` 태그를 이용한 `ListTodosComponent`로 연결하는 `hyperlink` 정의
                   ▶ `react-router-dom`에서 Import하여 사용.
@@ -653,11 +686,14 @@ ListTodosComponent
    <br>
  - [Javascript-Date](/posts/web-gis-application---javascript-adbbfb7p-bca81735869b/)
 >- **`Container Component`에서 해당 Component의 Routing 구현**
->```jsx
+
+```jsx
 <Route path="/todos" element={<ListTodosComponent/>} />
->```
+```
+
  >- **React Component에서 `<table>`에 배열객체의 데이터를 표현하기**
->```jsx
+
+```jsx
 export default function ListTodosComponent(){
   // 현재 시점의 Date 객체 생성
   const today = new Date()
@@ -696,7 +732,8 @@ export default function ListTodosComponent(){
     </div>
   )
 }
->```
+```
+
  。기존에 하드코딩으로 데이터를 ``Object객체``로 저장한 데이터를 `<table>`로 표현하기 위해 `<tbody>` 내부에 중괄호 `{ }`를 표현 후 데이터를 `배열.map( Callback함수 )`로 참조 및 포함하여 JSX코드로 Return하는 `JavaScript` 코드 작성.
       ▶ `<th>`로 표현 시 `<td>`보다 강조되어 표현됨
  。`new Date()`에 생성자에 특정 시점을 설정하여 특정 시점의 `Date`객체 생성.
@@ -715,7 +752,8 @@ Header , Footer Component
 。연락처정보, 저작권안내, 관련페이지 link , 소셜미디어 link, 작성자 정보 등
       <br>
 >- **`Header, Footer Component` 기본구조 생성**
- >```jsx
+
+```jsx
 export function HeaderComponent(){
   return(
     <div>
@@ -730,13 +768,15 @@ export function FooterComponent(){
     </div>
   )
 }
- >```
+```
+
 。`<hr>`을 통해 가로선을 설정.
       <br>
 >- **React에 등록된 모든 Component에 표현되도록 `Container Component`에서 `Header, Footer Component`를 배치**
       。`<Route>`가 구현된 `<Routes>` 요소 밖에 배치하여 브라우저를 통해 임의의 URL로 전송하여 `<Route>`를 통해 특정 Component에 연결하더라도 `Header, Footer Component`가 상시 도출되도록 배치.
       ▶ 각 `Component`는 `react-router-dom`의 **`<Link>`를 사용하는 요소가 존재하므로, 반드시 `<BrowserRouter>` 안에 선언.**
- >```jsx
+
+```jsx
 import { BrowserRouter, Routes , Route } from 'react-router-dom';
 export default function TodoApp(){
   return (
@@ -757,12 +797,14 @@ export default function TodoApp(){
     </div>
   );
 }
->```
+```
+
 ![](/assets/images/velog/02a51240854438d1cfd5ff26529b99c598b6bc16295da3b8903864ad483332fb.png)
       <br>
 >- **`Bootstrap`을 활용해 `Footer Component` 디자인**
   。`<footer>` 태그를 최상단 `wrapper` 요소로 사용 및 `className="footer"`를 정의하여 Bootstrap CSS 사용.
- >```jsx
+
+```jsx
 export function FooterComponent(){
   return(
     <footer className="footer">
@@ -772,10 +814,12 @@ export function FooterComponent(){
     </footer>
   ) 
 }
- >```
+```
+
  。`CSS`를 활용해 해당 `FooterComponent`가 Page의 최하단에 위치하도록 설정.
       ▶ Styling을 수행하는 Class는 Bootstrap의 Class를 overwrite 하는 방식.
- >```css
+
+```css
  /* TodoApp.css */
  .footer{
   bottom:0;
@@ -783,13 +827,15 @@ export function FooterComponent(){
   width:90%;
   height:40px;
 }
- >```
+```
+
 >- **`Bootstrap`을 활용해 `Header Component` 디자인** [Bootstrap Class 관련](/posts/web-gis-application---bootstrap-6026638c26bb/)
       。`<header>`태그를 최상단 wrapper 요소로 사용 및 `className="header"`를 정의하여 Bootstrap CSS 사용.
       。`Navigation bar`의 item `wjdtn747`의 경우 외부 URL로 연결되므로 `<a href="URL">` 선언.
       ▶ `Home`의 경우 React Application 내부 React Component로 연결되므로 `<Link to="URL">` 선언.
       ▶ `react-router-dom`의 `<Link>`를 사용하므로, `Container Component`에서는 `Header Component`를 `<BrowserRouter>` 요소안에 선언해야한다.
->```jsx
+
+```jsx
 import {Link} from 'react-router-dom'
 export function HeaderComponent(){
   return(
@@ -814,7 +860,8 @@ export function HeaderComponent(){
         </header>
   )
 }
->```
+```
+
 ![](/assets/images/velog/8c85d93f36a13f363bdc23c8bf78a8b5db52b6e7e482003bd13bdf74c4742b6f.png)
 。`wjdtn747`를 누를경우 `<a>`를 통해 외부 네트워크로 연결되므로 delay 발생.
   ▶ 반면, `Home` 등을 누를경우 `<Link>`를 통해 내부 Component로 연결되므로 delay가 거의 존재 X    
@@ -833,7 +880,8 @@ export function HeaderComponent(){
       <span>
       。 **`<Context객체.Provider>`를 통해 자식 Component에게 `Context`를 전달하는 `Functional Component`를 구현** 및 Component 내부에 `Global State` 역할의 `State` 생성
         ▶ `<Context객체.Provider>`의 `value={{ 전달할변수 }}` 속성을 통해 다른 Component에게 Context로서 변수를 전달.
-   >>```jsx
+
+```jsx
         // AuthContext.js
 import { createContext, useState } from 'react'
 // Global State 공유 목적의 export를 선언한 Context 객체 생성.
@@ -855,7 +903,8 @@ export default function AuthProvider({ children }){
     </AuthContext.Provider>
   )
 }
- >>```    
+```
+
  。  `Functional Component`의 매개변수 `{ children }`은 `Container Component`에서 wrapping된 자식 Component를 `props`를 통해 구조분해하여 전달됨.
          [props 참고](/posts/spring-boot-3-spring-framework-6-section-14-react-a5a5896386fd/)
         <span>
@@ -866,7 +915,8 @@ export default function AuthProvider({ children }){
 >>- **자식 Component에게 `Context`를 전달하는 `Component`를 `Container Component`에 존재하는 Component에 대하여 전부 wrapping**
       。 Wrapping 되어 자식이 된 모든 Component에 일괄적으로 `Context`를 통한 `State` 제공.
   ▶ 해당 `State`는 `Local State`가 아닌, `Global State`가 된다.
- >>```jsx
+
+```jsx
         // TodoApp.jsx
 import AuthProvider from './security/AuthContext';
 export default function TodoApp(){
@@ -890,13 +940,15 @@ export default function TodoApp(){
     </div>
   );
 }
- >>```
+```
+
   ▶ 모든 Component가 `AuthContex.js`의 `AuthProvider` Component의 자식 Component로 설정.
           <br>
  >>- **`Authentication Context`가 구현된 `JS파일`에서 Context전달Component( = `<AuthProvider>` )로부터 자식 Component로 전달된 Context를 받아서 활용** 
    。`createContext()`를 통해 생성되어 export된 `Context객체`를 `useContext(전달된Context객체)`를 통해 새로운 `Context객체` 생성.
      ▶ 새로 생성된 `Context객체`는 `<AuthContext.Provider value={AuthState}>`를 통해 전달된 `State`값을 `Object객체`로 포함. ( `{ AuthState : 0 }` )
- >>```jsx
+
+```jsx
 // react로부터 useContext를 import.
 import {useContext} from 'react'
 // Context를 포함하는 JS파일에서 Context를 Import.
@@ -914,7 +966,8 @@ export function FooterComponent(){
     </footer>
   ) 
 }
->>```
+```
+
 ![](/assets/images/velog/8a258334f75a71a79e1f9a2be1b21a073aea4ce347633e9780f31b7c0d41826b.png)
    。 **`Container Component`에서 `<AuthProvider>`가 포함하는 모든 자식Component에서 해당 `useContext(전달된Context객체)`를 선언함으로써 `Context`로부터 `State`를 동적으로 전역참조할 수 있다.**  
           <span>
@@ -922,15 +975,17 @@ export function FooterComponent(){
    <br>
  >>- **축약 : `AuthContext.js`에서 `useContext()`를 사용하여 새로운 `Context객체`를 생성하는 람다식으로 선언하여 전달**
             。`Context객체`를 전달받는 모든 자식Component에서 새로운 `Context객체`를 생성하는 단계를 중복하여 코드를 사용할 필요가 없다.
- >>```jsx
+
+```jsx
      // AuthContext.js
 import { createContext, useState , useContext} from 'react'
 // Global State 공유 목적의 export를 선언한 Context 객체 생성.
 export const AuthContext = createContext();
 // 기존 생성된 Context 객체를 전달하여 useContext()를 통해 Global State를 포함하는 Context를 생성하여 export
 export const ExportContext = () => useContext(AuthContext)
- >>```
->>```jsx
+```
+
+```jsx
 // Context를 포함하는 JS파일에서 정의된 Context를 생성하는 함수를 Import.
 // import된 ExportContext()는 AuthContext.js에서 useContext()를 통해 전처리되어 State 변수를 포함하는 Context객체를 생성하여 return하는 함수
  import {ExportContext} from './security/AuthContext'
@@ -944,7 +999,8 @@ export function FooterComponent(){
     </footer>
   ) 
 }
- >>```
+```
+
 >>- import된 `ExportContext()`는 `AuthContext.js`에서 `useContext()`를 통해 전처리되어 `State 변수`를 포함하는 `Context객체`를 생성하여 return하는 함수
   ▶ `Context`를 전달받는 쪽에서 **`useContext()`를 사용할 필요 없이** 전달하는쪽에서 처리하여 `State`값을 포함한 Context를 직접 전달이 가능하다.
  >>> **`Context`** :
@@ -987,7 +1043,8 @@ export function FooterComponent(){
                 <br>
      >>- **`Context`를 포함하는 `JS`파일에서 Component에 로그인 상태정보를 저장하는 State( `AuthState` ) 활용**
      。자식 Component `LoginComponent`에서 해당 인증여부의 State값을 변경해야하므로 `State변경함수`를 `<Context객체.Provider value={{State변경함수}}>`로 참조 되게끔 설정.
-     >>```jsx
+
+```jsx
             // AuthUsed.js
 import { createContext, useState , useContext} from 'react'
 export const AuthContext = createContext();
@@ -1004,10 +1061,12 @@ export default function AuthProvider({ children }){
     </AuthContext.Provider>
   )
 }
-     >>```
+```
+
   。`useContext()`를 통해 `Global State`를 포함하여 생성된 `Context객체`를 모든 자식Component에 export하여 전달. 
   ▶ `State`와 `State변경함수`를 포함한 `Context객체`를 생성하여 `Object`로서 자식 Component에 전달.
-     >>```jsx
+
+```jsx
              // LoginComponent.jsx
 import { ExportContext } from './security/AuthContext'
 export default function LoginComponent(){
@@ -1039,7 +1098,8 @@ export default function LoginComponent(){
   return (jsx코드)
   }
 }
-     >>```
+```
+
   。`AuthContext.js`의 Context생성함수 ( = `ExportContext()` )를 통해 `State`가 포함된 `Context객체` 생성 후 로그인 시 `Context객체`의 `State변경함수`를 통해 `State`를 `true`로 설정.
     ▶ 로그아웃 시에는 `false`로 설정.
                 <span>
@@ -1053,13 +1113,16 @@ export default function LoginComponent(){
      。`{ boolean && JSX코드 }`를 활용하여 JSX 태그요소를 동적으로 숨기거나 표현할 수 있다.       
                     <span>
     。Logout을 수행하는 함수를 `HeaderComponent` 내부에 구현 후 `<Link>`에 `onClick={함수명}`을 정의.
-      >>```jsx
+
+```jsx
  function Logoutfunction(){
     AuthContext.setAuthState(false);
   }
-     >>```
+```
+
  ▶ Logout 함수는 `Context객체`로 전달되는 `State변경함수`를 이용하여 Logout기능 구현.
->>```jsx
+
+```jsx
               // HeaderComponent.jsx
 import {Link} from 'react-router-dom'
 import {ExportContext} from './security/AuthContext'
@@ -1094,7 +1157,8 @@ export function HeaderComponent(){
         </header>
   )
 }
->>```
+```
+
 ![](/assets/images/velog/19d02edcf88c939e9dc9c20a6fb4a2c2183ccc8235b37776123e1cf2a6684894.png)
 。`AuthContext.js` 의 `AuthProvider` Component의 `State` = (`AuthState`) 가 `false`일때 다음 화면 도출.
 ![](/assets/images/velog/5baeb5d23684a2c584074704640418bfa6abfa6c344cc44aa0e13acb5788a6af.png)
@@ -1113,7 +1177,8 @@ export function HeaderComponent(){
        <span>
    。모든 인증관련 기능을 `AuthContext.js`에 집중하여 **다른 Component에 `State변경함수`를 전달하지 않고 로그인, 로그아웃 관련 기능 구현**.
     ▶ `<Context객체.Provider>`로 다른 Component에 Context로서 전달할 변수는 `{AuthState , logIn , Logoutfunction}`
->>```jsx
+
+```jsx
   // AuthContext.js
 import { createContext, useState , useContext} from 'react'
 export const AuthContext = createContext();
@@ -1140,8 +1205,9 @@ export default function AuthProvider({ children }){
     </AuthContext.Provider>
   )
 }
->>```
->>```jsx
+```
+
+```jsx
        // LoginComponent.jsx
 import './TodoApp.css'
 import {useState} from 'react'
@@ -1186,17 +1252,21 @@ export default function LoginComponent(){
     </div>
   )
 }
->>```
+```
+
  。기존 `LoginComponent`의 `logInStatus()`의 인증 기능은 `AuthContext.js`로 이전하여 Component 관련 Logic만 수행.
          <br>
 >>- **`Container Component`에서 `<Route>`의 `element` 속성의 Component를 `자식Component`로 wrapping하여 인증보호를 수행하는 Component ( = `AuthenticatedRoute` ) 생성**
-  >>```jsx
+
+```jsx
   <Route path="/welcome/:username" element={<AuthenticatedRoute>
               <WelcomeComponent/>
               </AuthenticatedRoute>}/>
-  >>```
+```
+
 。해당 Component는 `<Route>`의 `element`속성으로 설정된 Component를 Wrapping하여 `자식 Component`로 설정.
- >>```jsx
+
+```jsx
  function AuthenticatedRoute({children}){
   const AuthContext = ExportContext()
   if (AuthContext.AuthState){
@@ -1205,10 +1275,12 @@ export default function LoginComponent(){
     return ( <Navigate to="/login"/> )
   }
 }
- >>```
+```
+
 。 해당 Component의 매개변수를 `{ 자식Component }`로 설정하여 로그인된 `State`일 경우 `return( 자식Component )`로 `<Route>`의 `element`로 지시되도록 설정.
          ▶ 로그아웃 `State`인 경우, `<Navigate to="/login" />`으로 `LoginComponent`로 Routing을 수행.
->>```jsx
+
+```jsx
 import LoginComponent from './LoginComponent'
 import WelcomeComponent from './WelcomeComponent';
 import ErrorComponent from './ErrorComponent';
@@ -1256,5 +1328,6 @@ export default function TodoApp(){
     </div>
   );
 }
->>```
+```
+
   ▶ 이후 URL로 `localhost:3000/todos`를 입력하더라도 `<Route>`의 `element`의 보호목적으로 생성한 `<AuthenticatedRoute>`에 의해 보호되어 `AuthContext.js`의 `Global State`가 `true`가 아니면, `Login Component`로 연결됨.

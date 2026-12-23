@@ -64,7 +64,8 @@ last_modified_at: 2026-12-20 00:56:11 +0900
   ![](/assets/images/velog/8e02ec6cab19047ed2b93e23303066794bc09a109f42446dbf1d4c9b669c568d.png)
   。`Firebase SDK`를 html `<body>`에 첨부하여 사용.
   ▶ 해당 코드들을 다음처럼 편집하여 첨부
->>```html
+
+```html
 <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js"
     const firebaseConfig = {
@@ -78,7 +79,8 @@ last_modified_at: 2026-12-20 00:56:11 +0900
     // Initialize Firebase
     const app = initializeApp(firebaseConfig);
   </script>
->>```
+```
+
   。`Firebase`에 관한 Javascript 코드를 CDN으로 불러오기.ㅁ
   ▶ `<script>`에 `type="module"`를 정의해야한다.
   <span>
@@ -88,26 +90,32 @@ last_modified_at: 2026-12-20 00:56:11 +0900
   <br>
   >>- **`OpenLayers` `js`,`css` 추가**
   。파일을 다운받아서 `<script>` , `<link>`로 import.
->>```html
+
+```html
 <link rel="stylesheet" href="../openlayers/v10.3.1-package/ol.css">
 <script src="../openlayers/v10.3.1-package/dist/ol.js"></script>
->>```
+```
+
   .
   >>- **`Bootstrap` `js`, `css` 추가**
-  >>```html
+
+```html
 <link rel="stylesheet" href="./bootstrap-5.3.3-dist/bootstrap-5.3.3-dist/css/bootstrap.css">
 <script src="./bootstrap-5.3.3-dist/bootstrap-5.3.3-dist/js/bootstrap.bundle.min.js"></script>
-  >>```
+```
+
   。`bootstrap.bundle.min.js`는 `<nav>`의 popper 역할을 수행.
     ▶ `bootstrap.js` 와 중복 사용 시 오류가 발생하므로 하나의 js파일만 사용.
   >>- **`jQuery` 추가**
   。jQuery cdn
-  >>```html
+
+```html
 <script
   src="https://code.jquery.com/jquery-3.7.1.js"
   integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4="
   crossorigin="anonymous"></script>
-  >>```
+```
+
   >- <br>
   <br>
   >- **2. build UI**
@@ -115,7 +123,8 @@ last_modified_at: 2026-12-20 00:56:11 +0900
   >>- **Bootstrap : navbar 활용** 
   [Bootstrap/nav](https://getbootstrap.kr/docs/5.0/components/navbar/)
   [Bootstrap 정리](https://velog.io/@wjdtn747/Web-GIS-Application-%EA%B5%AC%EC%B6%95-JavaScript)
-  >>```html
+
+```html
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
         <a class="navbar-brand" style="padding-left:10px" href="#">PhotoBucket</a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
@@ -146,12 +155,14 @@ last_modified_at: 2026-12-20 00:56:11 +0900
       </ul>
     </div>
   </nav>
-  >>```
+```
+
   .
   <br>
   >>- **Bootstrap : Jumbotron 활용**
   [Bootstrap/Jumbotron](https://getbootstrap.com/docs/4.0/components/jumbotron/)
-  >>```html
+
+```html
 <!-- Jumbotron : start -->
     <div class="jumbotron jumbotron-fluid bg-body-secondary">
       <h1 class="display-4">Photo-Bucket</h1>
@@ -163,14 +174,16 @@ last_modified_at: 2026-12-20 00:56:11 +0900
       </p>
     </div>
   <!-- Jumbotron : end -->
-  >>```
+```
+
   ![](/assets/images/velog/47d9e867e23f163083fe9cdc50fca98abaa0b6c86dd365ccc15017a29008e97b.png)
  。`bg-body-secondary`를 통해 배경색상 grey로 설정됨.
   <br>
   >>- **Bootstrap : Form, Grid System 활용** 
   [Grid System](https://velog.io/@wjdtn747/Web-GIS-Application-%EA%B5%AC%EC%B6%95-JavaScript)
    [Bootstrap / Form](https://getbootstrap.com/docs/4.0/components/forms/)
-  >>```html
+
+```html
 <div class="container">
     <div class="row">
           <div class="col-lg-6 col-sm-12 col-md-12 mb-3">
@@ -213,7 +226,8 @@ last_modified_at: 2026-12-20 00:56:11 +0900
           </div>
         </div>
     </div>
-  >>```
+```
+
 。추후 `email` , `pw`로 로그인할 예정이므로 , `<input type="email">` 설정.
 。각 `<form>`에 id 속성 지정.
 ![](/assets/images/velog/b4d1fe1cdcc0ddf69674ebbf35eb8677104eaa87ae0449b8b82ce01967c94e10.png)
@@ -224,7 +238,8 @@ last_modified_at: 2026-12-20 00:56:11 +0900
   **`Form`**
   。`Form` 양식은 `Bootstrap`에서 참고.
   。`Form Styling`은 다음처럼 설정.
-  >>```css
+
+```css
 .style_form {
   border:2px solid; 
   border-radius:5px;
@@ -233,7 +248,8 @@ last_modified_at: 2026-12-20 00:56:11 +0900
 .form-group {
   padding-bottom : 10px;
 }
-  >>```
+```
+
   。css에 style을 지정하여 정의 후 `Grid System`을 정의한 `<div>` 내부에 `<div class="style_form">`으로 정의하여 추가.
   。`form-group` 의 경우 기존 class에서 추가적으로 styling을 지정.
  ![](/assets/images/velog/ae90382832aa128b727ec15def210b14e6cbdc1a45455caea3c51b9b10b1870d.png)
@@ -257,7 +273,8 @@ last_modified_at: 2026-12-20 00:56:11 +0900
     。로그인 과정에서 `점보트론`, `Log in form`이 지시되도록 하고, 로그인 후 `Map element`가 지시되도록 설정. 
     <span>
     。`<nav>`를 제외한 나머지 요소의 경우 로그인 시 지시가 안되도록 `<div id="unlogged">`로 감싸서 설정.
- >>```html
+
+```html
   <!-- unlogged -->
   <div id="unlogged" class="mb-4">
     <div class="container-fluid">
@@ -318,15 +335,18 @@ last_modified_at: 2026-12-20 00:56:11 +0900
       <!-- loggin form end -->
     </div>
   </div>
- >>```
-    >>```html
+```
+
+```html
 <!-- Logged -->
   <div id="logged" style="display:none">
     <div id="map"></div>
   </div>
-    >>```
+```
+
  。로그인 후 지시될 `<div id="map">`의 map 요소의 경우 `style="display:none"`을 통해 로그인 과정에서 지시가 안되도록 설정.
-  >>```javascript
+
+```javascript
  # javascript
 var view1 = new ol.View({
   center : [127.0524234,37.5837901],
@@ -344,13 +364,15 @@ var map1 = new ol.Map({
   layers : [baseOSMlayer],
   target : 'map'
 })
-  >>```
->>```css
+```
+
+```css
 #map {
   width : 100%;
   height : 90vh;
 }
->>```
+```
+
 。`map`을 정의할 `Javascript`와 `CSS`
    <BR>
    >>- **`Firebase : authentication` 활용**
@@ -380,35 +402,41 @@ var map1 = new ol.Map({
     。PW와 ConfirmPW가 일치하지 않을때, 틀린 정보로 로그인 시 발생하는 오류를 표현하는 역할 수행.
     。**`div`**(element의 ID), **`type`**:( `success, warning` ), **`msg`**( message )를 매개변수로 input을 받는다.  	
     ▶ 이후 error 발생 시 해당 매개변수를 기반으로 `<div>`를 `document.getElementById(ID)`를 통해 참조 및 해당 태그요소 내부를 `innerHTML`을 통해 다음 `Bootstrap alert`구문을 정의하여 browser에 지시되도록 한다.
-    >>>```javascript
+
+```javascript
 function showAlert(div,type,msg){
   document.getElementById(div).style.display="block"
   var putInDiv = document.getElementById(div)
   putInDiv.innerHTML = '<div class="alert alert-'+ type +' alert-dismissible fade show" role="alert"><strong>Holy guacamole!</strong>'+ msg +' <button type="button" onclick="disableAlert()" class="close" data-dismiss="alert"aria-label="Close"><span aria-hidden="true">&times;</span></button></div>'
 }
-    >>>```
+```
+
   。`alert`를 표현하기 위해 html문서상에 `<div id="sign_up_alert"></div>` 입력.
  。`type`을 통해 `"alert-success", "alert-error", "alert-warning"`등이 정의 가능.
  。`msg`를 통해 `alert`에 지시될 message를 설정.
       。`<button>` 내부에 `onclick="disableAlert()"`를 설정하여 close하는 함수 정의하기.
-     >>>```javascript
+
+```javascript
 <script>function disableAlert(){
     document.querySelector("#sign_up_alert").style.display="none"
 }</script>
-      >>>```
+```
+
       >>>- 이후 `<body>` 태그 하부에 다음 `<script>`를 정의.
       <br>
     >>>>- **Bootstrap : Alert** [Bootstrap/alert](https://getbootstrap.com/docs/4.0/components/alerts/)
       。`alert` message를 전달 시 활용.
   ![](/assets/images/velog/f22b47b223fb4fcaa46c488276292f4c508ae97e562b6609eeefaeed9025b686.png)
-   >>>>```javascript
+
+```javascript
 <div class="alert alert-warning alert-dismissible fade show" role="alert">
   <strong>Holy guacamole!</strong> You should check in on some of those fields below.
   <button type="button" class="close" data-dismiss="alert" aria-label="Close">
     <span aria-hidden="true">&times;</span>
   </button>
 </div>     
-   >>>>```
+```
+
       .
   >>>>-   **```태그요소.innerHTML = "text or tag"```** : 
 。HTML 문서 상의 특정 태그요소의 내부내용에 **텍스트 또는 tag**를 지정.
@@ -418,7 +446,8 @@ function showAlert(div,type,msg){
      。`<form>`내에 정의된 `<button type="submit">`를 클릭 시 `document`를 통해 `html element`의 id를 참조하여 email, pw , confirmpw를 가져옴.
      ▶ `document.querySelector(#id명).value`
      。비밀번호를 오기입 시 위에서 정의한 `alert function`을 작동하는 기능 추가.
-     >>>```javascript
+
+```javascript
 import { getAuth, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-auth.js"
 $('#sign_up_form').submit(function(evt){
   evt.preventDefault()
@@ -445,7 +474,8 @@ $('#sign_up_form').submit(function(evt){
     showAlert("sign_up_alert","warning","password is incorrect.")
   }
 })
-     >>>```   
+```
+
  。`userCredential` 객체가 `createUserWithEmailAndPassword`에 의해 성공적으로 생성 시 `Promise`에 의해  Firebase 상에 해당 user account가 생성 및 `showAlert("sign_up_alert","success","account created.")`에 의해 alert 표시.
 ![](/assets/images/velog/4239603ce5e4051ac2abac11cfa799c3b47d97e70efbc563fdc012acf4a9cb8a.png)
 ![](/assets/images/velog/d68d0a6a1f0939c8aa7cfb05b571d5fdd3207a9ab2f722930b529b7087625c6a.png)![](/assets/images/velog/de21c7756a55e2272341ce0331f1ff08bf5e2d573bdfadc71084b36ddbce5beb.png)
@@ -453,7 +483,8 @@ $('#sign_up_form').submit(function(evt){
 >>>- 계정이 성공적으로 생성됨.
       <br>
  >>>>- **Firebase 회원가입 js 코드**
-  >>>>```javascript
+
+```javascript
 import { getAuth, createUserWithEmailAndPassword } from "firebase/auth";
 const auth = getAuth();
 createUserWithEmailAndPassword(auth, email, password)
@@ -467,7 +498,8 @@ createUserWithEmailAndPassword(auth, email, password)
     const errorMessage = error.message;
     // ..
   });
-  >>>>```
+```
+
  >>>>- **`getAuth()`** :
       。Firebase의 `authentication service`객체의 instance를 return하는 method
       ▶ 동일한 application 내 `getAuth()` 호출 시 동일한 `authentication` instance가 반환.
@@ -559,21 +591,25 @@ createUserWithEmailAndPassword(auth, email, password)
   <span>
 **Logout 버튼 생성**
     。`<nav>` 태그 내 `<ul>`태그 내에 정의.
-    >>>```html
+
+```html
 <li class="nav-item" id="logoutBtn" style="display:none">
               <button href="#" id="logoutBtn1" class="nav-link">Logout</button>
 </li>
-    >>>```
+```
+
 **Logout 기능 구현**
       。`onclick="logoutUser()"`를 통해 js에서 logoutUser()을 수행하는 함수 구현하기.
     。**`signOut(auth객체)`** : auth 객체를 이용해 logout.
- >>>```javascript
+
+```javascript
 import { getAuth, signOut } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-auth.js"
 function logoutUser(){
   var auth = getAuth()
   signOut(auth)
 }
- >>>```
+```
+
   。이후 , `onAuthStateChanged`의 callback 함수 내부에 다음 구문을 정의
     `document.getElementById("logoutBtn1").onclick = logoutUser`
     ▶ `js` 파일은 `type=module`로서 import 되었으므로, html 문서 내부에서 `<button onclick="logoutUser()">`으로 js의 method를 참조가 불가능하므로, 다음처럼 js파일 내부에서 `html요소.onclick=메소드`로 임의로 선언하여 활용.
@@ -583,7 +619,8 @@ function logoutUser(){
  。`authentication state` 변경을 `firebase`가 해당 상태를 catch하여 만약 `signIn` 상태로 `authentication state`가 변경된다면, 특정 `form`을 숨기고 `map`을 보이는 기능 구현하기.
 。`signIn` 상태일때, 로그아웃 버튼을 생성
 ▶ 해당 버튼으로 `signOut` 상태로 변경 시 `map`을 숨기고 `form`을 지시하기.
-    >>>```javascript
+
+```javascript
 const auth = getAuth();
 // 로그인, 로그아웃에 의해 
 // authentication status가 변경 시 자동으로 실행
@@ -610,14 +647,16 @@ onAuthStateChanged(auth, (user) => {
     document.getElementById("unlogged").style.display='block'
   }
 });
-    >>>```
+```
+
 。 로그인된 상태인 경우, `authentication` 객체의 로그인한 user 정보를 포함한 user객체를 retun하면서 조건문의 `if` 구문이 return.
     <span>
  。로그아웃된 상태인 경우 로그인한 user 정보가 존재하지 않으므로, user객체는 none으로 설정되면서 조건문의 `else`구문이 return.
 ![](/assets/images/velog/74146181809e2bca77c535a3694c97d1fe900c491f4f4a3d4c81b06e98ed43ca.png)
 >>>- 계정 생성시 다음처럼 `Mapelement객체.style.display="block"`에 의해 `map`객체가 표현됨.
  >>>>- **Firebase `Authentication state observer` 설정 및 user data를 가져오는 코드**
-      >>>>```javascript
+
+```javascript
 import { getAuth, onAuthStateChanged } from "firebase/auth";
 const auth = getAuth();
 onAuthStateChanged(auth, function(user){
@@ -637,7 +676,8 @@ onAuthStateChanged(auth, function(user){
     // ...
   }
 });
-      >>>>```
+```
+
  >>>>- **`onAuthStateChanged(auth객체, function(user){코드})`** : 
      。`authentication state` 변경사항이 발생 시 자동으로 trigger되는 method.
      ▶ 로그인, 로그아웃, 사용자 세션 초기화 후 검색 시 trigger.
@@ -658,7 +698,8 @@ onAuthStateChanged(auth, function(user){
  >>>- <br>
      <br>
  >>>- **4. `jQuery : submit` 로그인 코드 작성**
- >>>```javascript
+
+```javascript
 $('#sign_in_form').submit((evt)=>{
   evt.preventDefault()
   var email = document.querySelector("#InputEmail1").value
@@ -672,12 +713,14 @@ $('#sign_in_form').submit((evt)=>{
     showAlert("sign_up_alert","warning",errorMessage)
   })
 })
->>>```
+```
+
 。`userCredential` 객체가 `signInWithEmailAndPassword`에 의해 Firebase 상에 해당 user account를 조회하여 성공적으로 생성 시 `Promise`에 의해 application에 로그인됨. 
 ![](/assets/images/velog/b6544ad305910199d74f0f76d7d0309b6c119a951547ad736fa30b5f864d1cee.png)
 ![](/assets/images/velog/ca8cc8a2ac233f8f9e5d2b1078349e36c2741dff0e972bba6db6f5f9fe09f8af.png)
  >>>>- **Firebase 로그인 js 코드**
-  >>>>```javascript
+
+```javascript
 import { getAuth, signInWithEmailAndPassword } from "firebase/auth";
 const auth = getAuth();
 signInWithEmailAndPassword(auth, email, password)
@@ -690,7 +733,8 @@ signInWithEmailAndPassword(auth, email, password)
     const errorCode = error.code;
     const errorMessage = error.message;
   });
-  >>>>```
+```
+
  >>>>- **`signInWithEmailAndPassword(auth객체, email문자열, password문자열)`** :
    。사용자가 `email`과 `password`를 활용하여 `Firebase`를 통해 application에 로그인하는 method.
  。기존의 `user` 계정을 조회하여 userCredential 객체를 생성시 사용하는 method.

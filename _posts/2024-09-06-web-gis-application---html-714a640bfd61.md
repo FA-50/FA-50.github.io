@@ -130,18 +130,22 @@ image:
      <br>
 >- **```<mark>```** :   
   。인용문 중 하이라이트 부분 or 사용자 행동과 연관된 곳을 표시하는 태그
-  >```
+
+```
   <mark>인용문</mark>
-  >```
+```
+
   => <mark>인용문</mark>
     <br>
 >- **```<abbr>```**
   。준말 / 머릿글자 표시
    ```title = ""```
   。내부요소텍스트에 커서를 댈 경우 나오는 문장 
-  >```
+
+```
   <abbr title="Hypertext Markup Language">HTML</abbr>
-  >```
+```
+
  =>  <abbr title="Hypertext Markup Language">HTML</abbr>
     
     
@@ -197,12 +201,14 @@ image:
       <span>
   。```<dl>``` 밖에서 독립적으로 사용이 불가능.
   >사용 례
-  >```
+
+```
   <dl>
     <dt>용어</dt>
     <dd>정의</dd>
   </dl>
-  >```
+```
+
   <dl>
     <dt>용어</dt>
     <dd>정의</dd>
@@ -253,7 +259,8 @@ image:
   。테이블의 푸터 부분
        <br>
 >예시
->```html
+
+```html
   <head>
   <link rel="stylesheet" href="https://showcases.yalco.kr/html-css/01-06/table.css">
   <title>Document</title>
@@ -294,7 +301,8 @@ image:
       </tfoot>
   </table>
 </body>
->```
+```
+
 ![](/assets/images/velog/4833c2b8e0a45c6438498a31c07142336a036803d7874868cb0480a55ed6ecd1.png)
 
        
@@ -385,7 +393,8 @@ image:
   <BR>
 > **bootstrap의 ```class=""```** 관련
 。해당 class들의 경우, bootstrap에서 사전에 정의된 JS , CSS class
-  >```html
+
+```html
 <nav class="navbar navbar-expand-md navbar-light bg-light mb-3 p-1">
     <a class="navbar-brand m-1" href="https://velog.io/@wjdtn747/posts">wjdtn747</a>
     <div class="collapse navbar-collapse">
@@ -398,7 +407,8 @@ image:
         <li class="nav-item"><a class="nav-link" href="/logout">Logout</a></li>
     </ul>
 </nav>
-  >```
+```
+
 >- **```navbar-color```** : navbar 내부 글자색 설정 ( light, dark, ... etc )
 <BR>
   >- **```bg-color```** : navbar 배경 색상 설정 ( light, dark, ... etc )
@@ -408,9 +418,11 @@ image:
   。```!important``` : 다른 `css class`의 속성을 `overwrite`할때 선언하여 사용.
   <SPAN>
 ex) 
-  >```html
+
+```html
 <nav class="navbar navbar-light" style="background-color: #e3f2fd !important;">
-  >```
+```
+
   ▶ 설정을 영구적으로 적용해야할 경우, `css파일`의 `css코드` 자체를 수정.
   <BR>
 >- **```mb-3```** : 하단의 `여백`의 정도를 설정 (1, 2, 3, 4)
@@ -456,9 +468,11 @@ ex)
   <br>
  >- **`height = "픽셀단위정수"`**
   。`이미지 높이`
-  >```
+
+```
   <img src="https://velog.velcdn.com/images/wjdtn747/post/9c5cae95-d4a4-44a4-aefd-0bda07e3ff9f/image.png" alt = "이미지 설명" title="이미지" width=300 height=300>
-  >```
+```
+
   <img src="https://velog.velcdn.com/images/wjdtn747/post/9c5cae95-d4a4-44a4-aefd-0bda07e3ff9f/image.png" alt = "이미지 설명" title="이미지" width=300 height=300>
   >- 다른 곳으로 이동하는 링크
   
@@ -491,7 +505,8 @@ ex)
   。```<iframe>```사용 시 `최상위 프레임`으로 연결
   <br>
   >- **하나의 페이지에서 다른 페이지로 연결하는 경우.**
-  >```
+
+```
   <body>
   <!-- a[href target] + tab -->
   <a href="https://www.naver.com/" target="_self">
@@ -502,7 +517,8 @@ ex)
     <img src="https://mml.pstatic.net/www/mobile/edit/20240320_1095/upload_17109012439022q3Q5.gif" alt="네이버(새탭)">
   </a>
 </body>
- >```
+```
+
   <body>
   <!-- a[href target] + tab -->
   <a href="https://www.naver.com/" target="_self">
@@ -517,7 +533,8 @@ ex)
   >- **동일 페이지에서 다른 ID가 부여된 태그로 이동하는 경우**
   。**```<a> 속성```**에 **`href = "#ID값"`** 정의
   ▶ `태그 요소 ID`는 반드시 고유
-  >```
+
+```
   <body>
   <a href="#ID_5">
     <em>기울임&요소로 이동.</em>
@@ -533,7 +550,8 @@ ex)
   <p id="ID_9">id : 9</p>
   <p id="ID_10">id : 10</p>
 </body>
- >```
+```
+
   <body>
   <a href="#ID_5">
     <em>기울임&요소로 이동.</em>
@@ -558,9 +576,11 @@ ex)
      ▶ `외부 웹사이트, 동영상, 지도, 문서`등을 포함 가능.
      <span>
      。`보안상위험 / 사용성저하 / 검색최적화제한 / 브라우저 과부하` 때문에 잘 사용하지않음
->```html
+
+```html
 <iframe src="https://www.google.com/maps/embed?pb=..." width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
->```
+```
+
 ▶ 구글 지도 포함 시 사용하는 경우.
 <br>
 >- **`src="호출할 웹사이트 주소"`**
@@ -568,11 +588,12 @@ ex)
 >- **`width="픽셀단위"`** : ```<iframe>``` 테두리 너비
 <br>
 >- **`height="픽셀단위"`** : ```<iframe>``` 테두리 높이
->```
+
+```
  <iframe src="https://www.naver.com/" frameborder="0" width="560" height="315"
     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
     allowfullscreen></iframe>
->```
+```
 
 
 > **`<video>`**
@@ -604,7 +625,8 @@ ex)
   <span>
   **```href="tel:전화번호"```, ```href="mailto:이메일주소"```** : 
  。`a태그`의 **`href`** 속성에 ```tel:전화번호```, ```mailto:이메일주소```를 입력하여 `링크` 정의.
->```
+
+```
 <body>
   <h1>Contacts</h1>
   <address>
@@ -614,7 +636,8 @@ ex)
     이메일 : <a href="mailto:wjdtn747@naver.com">wjdtn747@naver.com</a>
   </address>
 </body>
->```
+```
+
   <body>
   <h1>Contacts</h1>
   <address>
@@ -641,13 +664,15 @@ ex)
 `태그요소` 하단에 여백 생성
   <span>
  。 `disabled` : 명시된 `태그요소`의 기능을 비활성화.
->```
+
+```
   <fieldset class="mb-3"> <!--class 속성의 mb-3은 fieldset간 여백 생성.-->
                     <form:label path="description">Description</form:label>
                     <form:input type="text" path="description" required="required"/>
                     <form:errors path="description" cssClass="text-warning"/>
                 </fieldset>
->```
+```
+
 >- **```<legend>```**
   。```<fieldset>```요소의 제목 or 설명. 
  
@@ -663,9 +688,11 @@ ex)
 <span>
 ex) ```<form>```에 두 ```<input>``` 태그요소가 존재하고 이들을 각각 입력 후 ```<button type="submit">```을 누를 경우, 다음처럼 url에 ```Query parameter```형식으로 `HTTP 요청`으로서 전달됨.
 ▶ ```<input>``` 요소가 각각 ```type="date"``` , ```type="checkbox"```(복수 체크)일때,
->```
+
+```
 http://127.0.0.1:5500/WebGIS.html?date=2024-09-04&checkboxseries=check1&checkboxseries=check2
->```
+```
+
   >- **```action="URL"```**
   。`form data`를 전송할 `URL`을 설정
   ▶ `상대경로, 절대경로` 사용 가능
@@ -690,12 +717,14 @@ http://127.0.0.1:5500/WebGIS.html?date=2024-09-04&checkboxseries=check1&checkbox
   <span>
   **`for = "<input>의 ID"`**
   。```<input>```과 `<label>`을 `바인딩` 및 클릭 영역 확장.
-  >```
+
+```
   <form autocomplete="on">
     <label for="ID1">text</label>
     <input type="text" id="ID1" placeholder="5자 이하" maxlength="5">
   </form>
-  >```
+```
+
 <form autocomplete="on">
     <label for="ID1">text</label>
     <input type="text" id="ID1" placeholder="5자 이하" maxlength="5">
@@ -708,10 +737,12 @@ http://127.0.0.1:5500/WebGIS.html?date=2024-09-04&checkboxseries=check1&checkbox
   。**```button```** : 기본 동작 없음.
   。**```submit```** : 제출
   。**```reset```** : 초기화
->```
+
+```
   <button type="submit">submit</button>
   <button type="reset">reset</button>
->```
+```
+
   <button type="submit">submit</button>
   <button type="reset">reset</button>
 >![](/assets/images/velog/e1b7e8a714e39f467b2c5c3d3c34fcec087c208af6509751dee43662107df5c5.png)
@@ -726,14 +757,16 @@ http://127.0.0.1:5500/WebGIS.html?date=2024-09-04&checkboxseries=check1&checkbox
    ▶ `event객체.target`를 통해 이벤트를 수행한 `HTML 태그요소`를 `JS 객체`로서 가져올 수 있다.
    <SPAN>
   ex) 클릭하면 console에 메세지를 출력하는 버튼 생성하는 경우
- >```html
+
+```html
   <button onclick="click1()">클릭</button>
   <script>
     function click1(){
       console.log("you clicked me.")
     }
   </script>
->```
+```
+
   。생성된 버튼을 클릭하면 `브라우저 콘솔`에서 정의된 `메세지`가 `출력`
   
   
@@ -805,66 +838,84 @@ http://127.0.0.1:5500/WebGIS.html?date=2024-09-04&checkboxseries=check1&checkbox
 >> <label for="ID2">text</label>
   한줄의 일반 텍스트 입력.
   <input id="ID2" type="text">
->>```html
+
+```html
   <input id="ID2" type="text">
->>```
+```
+
 >> <label for="ID3">textarea</label>
   여러 줄의 일반 텍스트 입력
   ```cols = "글자수 단위 너비"``` : default 20
   ```rows = "표시되는 줄 수"```
   <textarea id="ID3" cols="40" rows="10"></textarea>
->>```html
+
+```html
   <textarea id="ID3" cols="40" rows="10"></textarea>
->>```
+```
+
 >> <label for="ID4">search</label>
   기존 ```text```에서 입력 시 `오른쪽 삭제버튼` 추가.
   <input id="ID4" type="search">
->>```html
+
+```html
   <input id="ID4" type="search">
->>```
+```
+
 >> <label for="ID6">tel</label>
   PC에서는 text와 동일하나, 휴대폰에서 전화번호 입력시의 숫자패드 소환.
   <input type="tel" id="ID6">
- >>```html
+
+```html
 <input type="tel" id="ID6">
- >>```
+```
+
 >> <label for="ID5">password</label>
   비밀번호 입력
   textbox안의 입력된 데이터가 *로 표시됨. 
   <input type="password" id="ID5" placeholder="4자이상" minlength="4">
- >>```html
+
+```html
 <input type="password" id="ID5" placeholder="4자이상" minlength="4">
- >>```
+```
+
 >> <label for="ID16">email</label>
   이메일 형식이 아니면 submit이 거부됨.
   <input type="email" id="ID16">
- >>```html
+
+```html
  <input type="email" id="ID16">
- >>```
+```
+
 >>- **숫자 관련 입력** :
   。```min=""``` / ```max=""``` 속성 : **`number , range , date`**의 `최대, 최소 설정`.
 <span>
   <label for="ID8">number</label>
   。```text```에 숫자조절버튼을 추가.
   <input id="ID8" type="number" min="1" max="8">
-  >>```
+
+```
   <label for="ID8">number</label>
   <input id="ID8" type="number" min="1" max="8">
->>```
+```
+
   <label for="ID7">range</label>
   <input type="range" id="ID7" min="1" max="8">
   。`step`을 통해 `단계`를 값 1씩 조절.
->>```
+
+```
   <label for="ID7">range</label>
   <input type="range" id="ID7" min="1" max="8">
->>```
+```
+
   <label for="ID21">date</label>
   。```min``` , ```max``` 설정 시 ```"yyyy-mm-dd"``` 양식으로 설정.
   <input type="date" id="ID21" min="1998-03-04" max="2024-09-12">
->>```
+
+```
   <label for="ID21">date</label>
   <input type="date" id="ID21" min="1998-03-04" max="2024-09-12">
->>```
+```
+
   ▶ ```name="date"```로 설정하여 제출버튼을 생성 후 누를 경우 `url` 상 `path parameter`의 경우 ```date=2024-09-10```로 전달됨.
   <br>
 >>- **`체크 관련 입력`** : ```radio```, ```checkbox```
@@ -878,24 +929,28 @@ http://127.0.0.1:5500/WebGIS.html?date=2024-09-04&checkboxseries=check1&checkbox
   <input type="radio" id="ID10" name = "radio1">
   <label for="ID10">radio2</label>
   。여러 라디오버튼에서 하나만 선택가능
->>```html
+
+```html
   <input type="radio" id="ID9" name = "radio1" checked>
   <label for="ID9">radio1</label>
   <input type="radio" id="ID10" name = "radio1">
   <label for="ID10">radio2</label>
->>```
+```
+
 .
   <input type="checkbox" id="ID11" name = "check1" checked>
   <label for="ID11">check1</label>
   <input type="checkbox" id="ID12" name = "check1">
   <label for="ID12">check2</label>
   。여러 `체크박스`에서 `복수`를 선택가능
->>```html
+
+```html
   <input type="checkbox" id="ID11" name = "check1" checked>
   <label for="ID11">check1</label>
   <input type="checkbox" id="ID12" name = "check1">
   <label for="ID12">check2</label>
->>```
+```
+
  。checkbox 2개를 ```name="checkboxseries"```로 지정 후 각각 ```value="check1"``` , ```value="check2"``` 설정 후 ```submit``` 버튼을 누를경우 `URL`에 `path parameter`로 다음처럼 전달
 ▶ `?checkboxseries=check1&checkboxseries=check2`
 <br>
@@ -913,18 +968,22 @@ http://127.0.0.1:5500/WebGIS.html?date=2024-09-04&checkboxseries=check1&checkbox
   <span>
   <label for="ID13">file</label>
    <input type="file" id="ID13" accept="image/png, image/jpeg" multiple>
->>```
+
+```
   <label for="ID13">file</label>
     <input type="file" id="ID13" accept="image/png, image/jpeg" multiple>
->>```
+```
+
 >> **```hidden```**
   。`클라이언트`에게 노출되면 안되는 정보를 숨기는 역할
 <label for="ID14">hidden</label>
 <input type="hidden" id="ID14">
->>```
+
+```
     <label for="ID14">hidden</label>
     <input type="hidden" id="ID14" >
->>```
+```
+
 >>- **```value```**
   。**수정이 가능한 `default 값`을 `텍스트` 내부에 지시**
   <span>
@@ -933,10 +992,11 @@ http://127.0.0.1:5500/WebGIS.html?date=2024-09-04&checkboxseries=check1&checkbox
   。```autofocus``` 속성을 통해 페이지 진입 시 제일 처음으로 선택될 text를 설정.
   <label for="ID15">value</label>
   <input type="value" value="기본값지정" id="ID15"  required>
->>```
+
+```
   <label for="ID15">value</label>
   <input type="value" value="기본값지정" id="ID15" autofocus required>
->>```
+```
 
 
 
@@ -958,7 +1018,8 @@ http://127.0.0.1:5500/WebGIS.html?date=2024-09-04&checkboxseries=check1&checkbox
 **```value= ""```**  : 서버에 실제 전달할 값
 **```selected```** : `드롭다운리스트`에서 default로 선택되는 `옵션`를 지정
 >> 。활용 례
->>```
+
+```
 <label for="shopping">select</label>
     <select id="shopping" multiple>
       <optgroup label="1~3">
@@ -977,7 +1038,8 @@ http://127.0.0.1:5500/WebGIS.html?date=2024-09-04&checkboxseries=check1&checkbox
         <option value="9">9</option>
       </optgroup>
   </select>
->>```
+```
+
 。Drop down list
 ![](/assets/images/velog/d27a5d9f5672ad0531102cffd578ff01bd853f35333487ea09cd2efe4619ffed.png)
 。Combo Box
@@ -989,9 +1051,11 @@ http://127.0.0.1:5500/WebGIS.html?date=2024-09-04&checkboxseries=check1&checkbox
 > **```<link>```** : 
   。현재 `html 문서`와 `외부 resource` 간 관계 명시.
   ex ) `html`에서 `css` 활용 시 ```<head>```에 ```<link>```를 사용해 연결.
-  ```
+
+```
   <link href="webjars/bootstrap/5.1.3/css/bootstrap.min.css" rel="stylesheet">
-  ```
+```
+
   >- **```rel = "참조파일역할"```** : relation
   。특정 파일 연결 시 현재 파일과 참조할 파일 간 관계 정의.
   ex) ```rel = "stylesheet"```는 bootstrap.min.css가 css 역할을 수행함을 의미.
@@ -1007,9 +1071,11 @@ http://127.0.0.1:5500/WebGIS.html?date=2024-09-04&checkboxseries=check1&checkbox
     。`HTML 문서`내 ```js```를 활용 시 ```<body>``` 태그 최하단 위치.
 <SPAN>    
   。```js```파일을 ```html```에 활용 시 ```js```파일에 `특정 library`가 필요한 경우, `html`의 ```<head>```부분에 ```<script>```을 이용하여 import.
->```html
+
+```html
    <script src="webjars/jquery/3.6.0/jquery.min.js"></script>
->```
+```
+
 >- **```src = "script파일명포함경로"```** : source
   。`외부 Script 파일`을 불러오는 역할.
   <BR>

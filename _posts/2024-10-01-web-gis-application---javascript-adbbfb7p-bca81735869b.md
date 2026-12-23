@@ -42,11 +42,13 @@ image:
   <BR>
 >- **`내부 스크립트` : `HTML문서`의 ```<script>``` 태그 내부에 `JavaScript` 코드를 정의**
 <span>
- >```html
+
+```html
  <script>
     alert("JavaScript is loading.")
  </script>
- >```
+```
+
  ![](/assets/images/velog/4ce90d051a3936a1b5e5c2280b38b8876a7f6289674c505ff0459f54688de18e.png)
 。해당 구문을 입력 시 JS코드의 ```alert()```함수가 실행되면서 웹페이지 진입 시 표시됨
   <BR>
@@ -54,13 +56,17 @@ image:
  。```.js```파일 생성 후 ```<script src="js파일경로">```를 지정
     <SPAN>
   。.js 파일
-  >```javascript
+
+```javascript
   alert("JavaScript is loading")
-  >```
+```
+
   。html 문서
- >```html
+
+```html
     <script src="/practice.js"></script>
-  >```
+```
+
   ![](/assets/images/velog/8810da9b1d28a8857f436ff7dec793ddb87ea37b014f68505ad1fc6b3661856b.png)
       
       
@@ -89,7 +95,8 @@ image:
             <span>
   。```호이스팅```이 가능.
   ▶ ```var```은 `변수 선언` 이전에서 참조는 가능하지만, `값`은 설정되지 않음.
-  >```javascript
+
+```javascript
 console.log(name1);
 var name1="이정수"
  // name1은 호이스팅에 의해 변수선언 이전에서 사용이 가능하지만 할당단계를 거치지 않았으므로 undefined 도출.
@@ -98,7 +105,8 @@ var name1;
 console.log(name1);
 name1="이정수"
   // 이정수 도출!
-  >```
+```
+
 ▶ ```호이스팅```을 ```let``` , ```const```에 적용 시 오류가 발생.
 
   
@@ -115,10 +123,12 @@ name1="이정수"
   >- **```const```** : 
   。선언단계, 초기화단계, 할당단계가 동시에 진행됨.
   。값을 할당하지 않으면 오류가 발생하므로 값까지 할당해야한다.
-  >>```javascript
+
+```javascript
   const age3; // 오류 발생
   const age3 = 27; // 동작
-  >>```
+```
+
   >>- **```var```** :
   선언단계와 초기화 단계를 동시에 진행된 후 할당단계를 가진다.
   => 할당 단계 전에 호출 시 undefined 도출.
@@ -129,7 +139,8 @@ name1="이정수"
   >>- **블록 스코프** : ```let``` , ```const```
   。해당 형식은 코드블록 내부에서 선언 시 밖에서 사용이 불가능.
   ex) 함수, for문, if문, while문, try/catch문
-  >>```javascript
+
+```javascript
   const age=30;
 if (age>19){
   var txt='성인';
@@ -142,7 +153,7 @@ if (age>19){
 }
 console.log(txt); 
   // let과 const로 선언 시 txt를 참조 불가능!
-  >>```
+```
   
   
   > **명시적 형변환**
@@ -160,7 +171,8 @@ console.log(txt);
   >- **```===```** : 일치연산자
   。변수의 값과 type을 모두 비교.
   >>- **연산자 실습**
-  >>```javascript
+
+```javascript
   <html lang="ko">
 <head>
   <title>연산자예제</title>
@@ -176,7 +188,8 @@ console.log(txt);
   </script>
 </body>
 </html>
-  >>```
+```
+
   。```prompt```를 통해 5 입력 시, 25가 page상에서 출력.
   ![](/assets/images/velog/bef8f179e908bdd99cf6f414dfab3d4cbb4a4582dba76dd028127158f9210ab8.png)
 
@@ -203,37 +216,44 @@ console.log(txt);
   >- **함수선언문**
   。함수는 한번에 한 작업에 집중하는게 좋다.
   ```function 함수명(매개변수){내용}```
-  ```javascript
+
+```javascript
 function sayHello(name='이정수'){ // name에 값이 없으면 "이정수"가 할당.
 let k = "반갑습니다." // 지역변수
 alert('안녕하세요.' + name + k);
 }
 sayHello();
-  ```
+```
+
    ![](/assets/images/velog/0459db2cd4bdf6f028f7bc4f7d9f1656d313659445860cb57317ba279bc43bbd.png)
 >>- **함수 네이밍** : 
   。 읽기 쉽고, 어떤 동작인지 알 수 있게 명명하는것이 좋음.
   。ex) ```showError``` , ```getName``` , ```createUserData```.. etc
 >>- **함수선언문** :
   。함수가 뒤에 있어도 사용이 가능.
-  >>```javascript
+
+```javascript
   sayHello();
 function sayHello(){
     console.log("Hello.");
 };
-  >>```
+```
+
   >>- **함수표현식** : 
   。**함수선언문**과 기능적으로 동일하나 함수가 우선 선언된 이후 사용이 가능.
->>```javascript
+
+```javascript
   let sayHello = function(){
     console.log("hello.");
 };
   sayHello();
-  >>```
+```
+
 >- **생성자 함수**
   。객체틀( 붕어빵틀 )을 설정하여 여러 객체( 붕어빵 )를 생성 시 유용하게 사용됨.
   。생성자 함수의 함수명 첫글자는 대문자로 선언.
->```javascript
+
+```javascript
 function User(name,age){
   this.name=name;
   this.age=age;
@@ -243,14 +263,16 @@ function User(name,age){
 }
 let user1 = new User("이정수",27);
 user1.sayName();
-  >```
+```
+
   。값으로 이정수가 도출!
 
  >- **객체 ( `Object` )** : 
  。`JavaScript`에서 중괄호 ( ` { } ` )로 감싸진 하나 이상의 `key : value` 쌍등의 변수를 포함하는 배열 형식.
  ▶ `JSON`과 유사
  **`Object Literal`** : 여러가지 변수를 포함한 객체를 중괄호 `{ }` 를 통해 표현하는 방식.
-  >```javascript
+
+```javascript
 let user2 = {
   name : "이정수",
   age : 27,
@@ -259,23 +281,27 @@ let user2 = {
   },
 }
 user2.sayName()
-  >```
+```
+
   。값으로 이정수가 도출!
   >>**Computed property** :
   。```let a = "age";```, ```[a] : 30```일때  대괄호를 묶어서 선언하는 경우, ```a : 30```으로 적용되는게 아닌, 변수 a의 할당된 값이 들어간 ```age : 30```이 적용됨.
-  >>```javascript
+
+```javascript
 let a = "age";
 const user = {
   name : "이정수",
   [a] : 30,
 }
 console.log(user.age);
-  >>```
+```
+
   。값으로 30이 도출.
 >>**객체메소드** :
 >>- **```Object.assign({ 초기값 }, 객체 )```** : 객체 복제 
   。```const user1 = user;```처럼 user를 참조하는게 아닌, 객체를 복제하는 역할을 수행.
-  >>```javascript
+
+```javascript
 const user = {
   a:1,
 }
@@ -284,19 +310,22 @@ const user2 = Object.assign(
   console.log("안녕하세요.")
 }},user);
 user2.b();
-  >>```
+```
+
   。초기값 b:function에 객체 user이 복제되면서 "안녕하세요"를 출력.
   。key가 동일하면 override됨.
   >>- **```Object.keys(객체)```** : 객체의 키를 배열로 반환.
   >>- **```Object.values(객체)```** : 객체의 값을 배열로 반환
   >>- **```Object.entries(객체)```** : 객체를  키, 값을 배열로 반환
   >>- **```Object.fromEntries(배열)```** : 키,값 배열을 객체로 반환
-  >>```javascript
+
+```javascript
 const user1 = Object.fromEntries([["a" , 1] ,["b" , function(){
   console.log("안녕하세요.");
 }]]);
 user1.b();
-  >>```
+```
+
   。"안녕하세요" 출력.
   
   >- **심볼** : ```Symbol("문자열")```
@@ -305,13 +334,15 @@ user1.b();
   ```Property key``` : property 값에 접근 시 사용하는 key
   。 Symbol 함수 사용 시 매번 고유한 Symbol이 생성됨.
   。동일한 값으로 심볼 생성 후 동등,일치연산자로 비교해도 전부 false가 도출. 
->```javascript
+
+```javascript
 const a = Symbol("id");
 const b = Symbol("id");
 console.log(a==b);
 console.log(a===b);
 // 일치,동등연산자가 모두 false를 지시.
->```
+```
+
   >>**심볼을 사용하는 이유?**
   。객체의 propery key를 고유하게 설정하여 property key의 충돌을 방지.
   。특정 객체에 원본데이터를 수정하지 않고도 속성을 추가할 수 있다.
@@ -325,7 +356,8 @@ console.log(a===b);
   
   >- **```property key``` (심볼형)** :
   。객체 생성 시 key를 심볼로 생성할 경우, ```Object.keys(객체)```를 통해 key 조회 시 해당 심볼형 key의 출력을 건너뛴다.
->```javascript
+
+```javascript
 const id1 = Symbol("id");
 const user = {
   name1 : "이정수",
@@ -336,7 +368,8 @@ console.log(Object.getOwnPropertySymbols(user));
 for(let i=0;i<2;i++){
   console.log(Reflect.ownKeys(user)[i])
 }
->```
+```
+
  ![](/assets/images/velog/02af293f1738e5c08643d152f619e67cd29dd17c5f216c3f5a1ef070894284ed.png)
   >> **숨겨진 Property Key를 지시하는 함수**
   >>- **```Object.getOwnPropertySymbols(객체)```** :
@@ -399,35 +432,41 @@ for(let i=0;i<2;i++){
   배열안에 요소가 있는지 확인 후 True / False 반환
 - ```배열.find(function)``` : 
   。해당 요소 존재 여부 판단 후 존재할 경우 첫번째 해당 요소를 반환.
-  >```javascript
+
+```javascript
   let arr = [1,2,3,4,5];
 const result1 = arr.find((a)=>{
   return a%2 ==0;
 })
 console.log(result1)
-  >```
+```
+
   。2를 반환.
 - ```배열.findindex(function)``` : 
   。해당 요소의 index 반환
   。```indexOf```와 유사하지만, 복잡한 연산을 수행하기 위해 매개변수로 function을 받는다.
  。조건을 만족하는 첫번째 요소의 index를 반환하며 요소가 없는 경우 undefined를 반환.
-  >```javascript
+
+```javascript
 let arr = [1,2,3,4,5];
 const result1 = arr.findIndex((a)=>{
   return a%2 ==0;
 })
 console.log(result1)
-  >```
+```
+
   。1을 반환. => arr[1] = 2
 - ```배열.filter(function)``` : 
   함수 조건에 맞는 요소값들을 배열로 return
-  >```javascript
+
+```javascript
 let arr = [1,2,3,4,5,6];
 const result = arr.filter((item)=>{
   return item %2 ==0;
 })
 console.log(result); // [2,4,6] 출력.
-  >```
+```
+
 - ```배열.reverse()``` : 
   배열을 역순으로 재정렬.
   <br>
@@ -435,21 +474,24 @@ console.log(result); // [2,4,6] 출력.
   。배열의 각 요소에 대하여 순회하면서 콜백함수에 구현된 기능을 수행
   。`배열.map(람다식)`과 유사한 기능을 제공. 
   ▶ `map`과 달리 반환값은 존재하지 않는다.
-  >```javascript
+
+```javascript
 let arr1 = [27,8,5,13];
 let sum=0;
 arr1.forEach((num)=>{
   sum += num;
 })
 console.log(sum);
-  >```
+```
+
  - **```배열.map(Callback함수)```** : 
  。배열요소를 람다식으로 전달하면서 순회하는 중간연산( `Intermediate Operation` )
   。람다식의 매개변수를 배열의 요소로 받은 후 순회하면서 콜백함수에서 구현된 기능을 수행. 
   ▶ 실무에서 자주사용.
   <span>
  。Callback함수의 반환값은 **새로운 배열의 요소로 포함**되어 반환됨.
->```javascript
+
+```javascript
 const kv = {
   const todos = [
     { id : 1 , description : "Learn AWS" },
@@ -463,7 +505,8 @@ const kv = {
   }
 }
 kv.func()
->```
+```
+
 >- **`배열.forEach(Callback함수)` , `배열.map(Callback함수)` 의 차이?**
   。`forEach()`와 `map()`은 둘다 배열의 요소에 대하여 매개변수에 구현된 Callback함수를 처리하는 Method.
   ▶ `forEach()`의 경우 반환값이 존재하지 않으므로, 배열요소에 대한 Console 출력, DOM 조작을 위해 사용.
@@ -477,7 +520,8 @@ kv.func()
   。배열 오름차순 정렬. 
   。인수는 정렬로직을 담은 함수를 받는다. 
   。정렬 logic은 [Lodash library](https://lodash.com/)에서 공부.
-  >```javascript
+
+```javascript
 let arr1 = [27,8,5,13];
 function fn(a,b){
   return a-b; 
@@ -485,7 +529,8 @@ function fn(a,b){
 }
 arr1.sort(fn);
 console.log(arr1);
-  >```
+```
+
   。```return b-a``` 설정 시 역순 정렬. 
 - ```배열.reduce(함수,초기값)``` : 
   。초기값을 설정하여 누적된 배열 또는 누적값을 구할때 주로 사용.
@@ -493,16 +538,19 @@ console.log(arr1);
   => 누적계산값 = 초기값에서 현재값이 누적된 값
   。함수 : 
   ```(누적계산값 , 현재값) => {return 계산값};```
-  >```javascript
+
+```javascript
 let arr = [1,2,3,4,5,6,7,8];
 // 배열.reduce(함수,초기값)
 const result = arr.reduce((cumulv,curv)=>{ // (누적계산값,현재값)
   return cumulv+curv;
 },100);
 console.log(result);
-  >```
+```
+
   >> **배열 실습**
-  >>```javascript
+
+```javascript
 let userList = [
   new User("Mike",30),
   new User("Tom",10),
@@ -534,7 +582,8 @@ function User(name,age){
   this.name = name;
   this.age = age;
 };
-  >>```
+```
+
   결과 : 
   ![](/assets/images/velog/c5c29fccb46c1870e791d298cfdfa0bcb38f6bf5cbd204fdcc0a18c24e2dc62c.png)
 
@@ -542,7 +591,8 @@ function User(name,age){
   。배열 또는 객체를 분해한 값을 변수에 담을 수 있게하는 표현식.
   >- **배열구조분해**
   。배열 => 변수
-  >```javascript
+
+```javascript
 let pr1 = ['안','녕','하'];
 let [x,y,z]=pr1;
 console.log(x,y,z);
@@ -551,47 +601,55 @@ let str = "Mike-Tom-Jane";
 console.log(x,y,z);
 [x=3,y=3,z=3]=[1,2]
 console.log(x,y,z);
-  >```
+```
+
   ![](/assets/images/velog/b7da1a7d0ac754ff8a2f2115b5835643e65bbb62ec3d8f5d750e02fa30e09f39.png)
 >- **객체구조분해**
   。객체 => 변수
-  >```javascript
+
+```javascript
 let user = {
   name:"이정수",
   age:30,
 };
 let {name,age,gender="남자"}=user;
 console.log(name,age,gender);
-  >```
+```
+
   결과 : 이정수 30 남자
  
   >- **arguments**
   。함수에 input된 모든 매개변수를 갖고 함수내에서만 사용가능한 Array 형태의 지역변수.
   。```arguments.length``` 또는 ```arguments[index]```로 사용이 가능.
   。 함수는 input되는 매개변수의 갯수제한이 없음.
- >```javascript
+
+```javascript
 function practice(num){
   console.log(arguments.length);
   console.log(arguments[0]);
 };
 practice(1,2,3);
- >```
+```
+
   결과 : 3 1
   >- **나머지 매개변수( Rest Parameter )** ```...변수명``` : ```function 함수명(...매개변수명){}```
   。정해지지 않은 갯수의 매개변수를 배열로 표현.
   => 인수를 몇개를 넣든 제약이 없고 매개변수명으로 배열로 반환됨.
   。인수 중 맨 마지막에 위치.
-  >```javascript
+
+```javascript
 function practice(...num){
   console.log(num.length);
   console.log(num[0]);
 };
 practice(1,2,3);
-  >```
+```
+
   결과 : 3 1
 >> 실습 :
 >>- **함수에 전달된 모든 수를 모두 더할 경우**
-  >>```javascript
+
+```javascript
 function sum(...num){
   let sumNum = num.reduce((cumulv,curv)=>{
     cumulv+=curv;
@@ -600,11 +658,13 @@ function sum(...num){
   return sumNum; 
 };
 console.log(sum(1,2,3,4,5,6,7,8,9));
-  >>```
+```
+
   결과 : 45
 >>- **생성자 함수 적용 시**
   。변수에 나머지 매개변수로 복수 입력이 될 경우 해당 변수는 배열로 값이 입력됨.
-  >>```javascript
+
+```javascript
 const user1 = new User('Mike',30,'html','css');
 console.log(user1);
 function User(name,age,...skill){
@@ -612,19 +672,23 @@ function User(name,age,...skill){
   this.age=age;
   this.skill=skill;
 };
-  >>```
+```
+
   ![](/assets/images/velog/0aa40ad6cb88124b8ef618dbc15c1b6048ee1298ad5b959d385e99587b7ed5f3.png)
 。나머지 매개변수 skill은 배열로 return됨.
 
   > **전개구문 (Spread syntax)**
   >- 전개구문 : 배열
-  >```javascript
+
+```javascript
 let arr1 = [1,2,3];
 let arr2 = [4,5,6];
 let arr3 = [0,...arr1,...arr2,7,8,9];
-  >```
+```
+
   >- 전개구문 : 객체
-  >```javascript
+
+```javascript
 let user1 = {
   name:"lee",
   age:27,
@@ -634,21 +698,25 @@ let user2 = {
 }
 user2.name="kim";
 console.log(user1.name,user2.name);
-  >```
+```
+
   。 lee kim 도출.
   >- 전개구문 : forEach
-  >```javascript
+
+```javascript
 let arr1=[1,2,3];
 let arr2=[4,5,6];
 arr2.reverse().forEach((num)=>{
   arr1.unshift(num)
 })
 console.log(arr1);
-  >```
+```
+
   。[ 4,5,6,1,2,3 ] 도출.
  >> 실습
   >>- 객체 입력 작업 시
-  >>```javascript
+
+```javascript
 let user = {name:'mike'};
 let info = {age:30};
 let fe = ["JS","React"];
@@ -665,9 +733,11 @@ lang.forEach((i)=>{
   user.skills.push(i);
 });
 console.log(user);
-  >>```
+```
+
  >>- 전개 구문 사용 시 
-  >>```javascript
+
+```javascript
 let user = {name:'mike'};
 let info = {age:30};
 let fe = ["JS","React"];
@@ -681,13 +751,15 @@ user = {
   ]
 };
 console.log(user);
-  >>```
+```
+
   。전개구문이 훨씬 더 간단하다!
   
  > **클로저 ( Closure )** : 
   。function과 ```lexical evironment```의 조합
   。내부함수가 상위함수의 변수를 참조.
-  >```javascript
+
+```javascript
 const add = makeAdder(3);
 console.log(add(2));
 function makeAdder(x){
@@ -698,7 +770,8 @@ function makeAdder(x){
 }
 // makeAdder Lexical 환경 : x=3
 // 익명함수 Lexical 환경 : y=2
-  >```
+```
+
   >>- **어휘적환경 : ```lexical evironment```** :
   。실행 scope 범위 내 변수와 function을 property로 저장하는 객체.
   。코드 block, function , script를 실행하기 앞서 생성.
@@ -708,7 +781,8 @@ function makeAdder(x){
   。시간 : 3000인 경우 3초를 의미.
 >- **```clearTimeout(setTimeout개체명)```** : 
   。함수의 예정된 작업을 없애는 역할.
->```javascript
+
+```javascript
 // setTimeout
 function st(name){
   console.log(name);
@@ -718,11 +792,13 @@ const tid = setTimeout(st,3000,"이정수");
 // clearTimeout
 clearTimeout(tid);
 // 이정수 출력을 cancel.
->```
+```
+
 >- **```setInterval(함수, 시간, 함수의 인수)```** : 
   。설정 시간 간격으로 함수를 반복
   。취소시에는 ```clearInterval()``` 활용.
->```javascript
+
+```javascript
 // setInterval
 let num=0;
 const tid = setInterval((name)=>{
@@ -731,7 +807,8 @@ const tid = setInterval((name)=>{
     clearInterval(tid);
   }
 },1000,"이정수");
->```
+```
+
   ![](/assets/images/velog/ed62dba97a78ad25d691e34fd4d426cc4ff8fa64235a88302dac2ba5dc3de1c7.png)
 
 > **```call, apply , bind```** :
@@ -740,7 +817,8 @@ const tid = setInterval((name)=>{
 >- **```함수.call(this로 사용할 객체, 함수매개변수1, 함수매개변수2..)```**
 。모든 함수에서 call을 사용이 가능.
 。this를 특정 값으로 지정이 가능.
->```javascript
+
+```javascript
 // 함수.call(객체, 함수 매개변수1,함수 매개변수2)
 const user1 = {
   name : "이정수",
@@ -752,12 +830,14 @@ function update(name,age){
 }
 update.call(user1,"김정수",28);
 console.log(user1);
->```
+```
+
 。{ name: '김정수', age: 28 }
 - **```함수.apply(this로 사용할 객체, [힘수 매개변수])```**
 。모든 함수에서 apply를 사용이 가능.
 。```call```과 다른점은 매개변수를 배열로 전달 받음.
->```javascript
+
+```javascript
 // 함수.apply(객체, [함수 매개변수 배열])
 const user1 = {
   name : "이정수",
@@ -769,10 +849,12 @@ function update(name,age){
 }
 update.apply(user1,["김정수",28]);
 console.log(user1);
->```
+```
+
 - **```함수.bind(this로 사용할 객체)```**
 。전달받은 객체를 항상 this로 받는 함수 변수가 생성됨.
->```javascript
+
+```javascript
 // 함수.bind(객체)
 const user1 = {
   name : "이정수",
@@ -786,14 +868,15 @@ function update(name,age){
 const userUpdate = update.bind(user1); 
 userUpdate("김정수",28);
 console.log(user1);
->```
+```
 
 > **상속** : 
 。JS의 모든 객체는 최소 하나 이상의 다른 객체로부터 상속을 받는다.
 。동일한 이름의 key를 상속 시 자식객체의 key의 값을 적용.
 >- **```__proto__```를 활용한 상속**
 ```자식객체.__proto__ = 부모객체```
->```javascript
+
+```javascript
 const parent = {
   wheels : 4,
   sound : ()=>{
@@ -808,13 +891,15 @@ const child = {
 child.__proto__ = parent;
 child.sound();
 console.log(child.color);
->```
+```
+
 。출력 : 부릉부릉 red
 >- **생성자 함수를 활용한 상속**
 ```생성자함수.prototype.key=value```
 。```자식객체.contructor``` : 생성자함수로 생성한 객체는 constructor property가 존재하며, 이는 생성자함수를 의미.
 。prototype에 key,value를 정의하는 것 이므로, ```객체.hasOwnProperty('key')```로 검사하면 전부 true로 도출.
->```javascript
+
+```javascript
 //함수표현식
 const car = function(color){
   this.color = color;
@@ -834,7 +919,8 @@ for(i in car1){
 console.log(car1 instanceof car);
 // 객체.constructor
 console.log(car1.constructor === car);
->```
+```
+
 ![](/assets/images/velog/731421051e44825761280c11516ed8514cdd30e152ba381c775a09c68c7c07ab.png)
 >>- **prototype** : **```__proto__```**
 。객체 생성자 함수에 의해 생성된 객체들이 공유하는 속성 및 메소드를 저장하는 객체.
@@ -845,7 +931,8 @@ console.log(car1.constructor === car);
 。객체에 해당 키를 가지는 property가 존재하는지 확인하는 메소드
 。객체 내에 ```hasOwnProperty```라는 key를 가지는 함수 생성 시 해당 함수를 먼저 실행.
 => 해당 key를 가지는 함수가 없는 경우, ```__proto__```( prototype )에서 hasOwnProperty()를 호출
->>```javascript
+
+```javascript
 // 객체.hasOwnProperty('key');
 const user1 = {
   name : "이정수",
@@ -858,10 +945,12 @@ const user2 = {
   },
 };
 user2.hasOwnProperty('name')
->>```
+```
+
 。true , name 도출.
 >>> 상속된 객체의 고유 property와 부모 객체로부터 상속받은 ```__proto__```를 구분하는 역할로도 활용 가능.
->>>```javascript
+
+```javascript
 const parent = {
   wheels : 4,
   sound : ()=>{
@@ -881,7 +970,8 @@ for(i in child){
     console.log(`x ${child[i]}`);
   }
 }
->>>```
+```
+
 ![](/assets/images/velog/573a3330d57989115042d501d36b76b9fbbb15985124e0e85d6efefc81d21b23.png)
 。자식객체의 고유 property는 color만 존재하므로. ```객체.hasOwnProperty('key')```를 통해 true를 반환.
 
@@ -889,7 +979,8 @@ for(i in child){
 。 class 내부에서 정의된 생성자 메소드(```constructor(매개변수)```)로 객체를 생성하는 방식은 기존의 생성자 함수와 동일
 => 생성자 함수의 정의된 메소드는 객체 내부에 지정되지만 **Class 내에서 정의된 각 메소드는 객체 생성 시 해당 객체의 prototype에 속함.**
 。생성자 함수로 객체 생성 시 for문을 이용하여 인덱싱하면 prototype에 존재하는 property를 도출하지만 class로 객체 생성 시 도출하지 않는다.
->```javascript
+
+```javascript
 // 생성자함수로 객체 생성
 const User1 = function (name,age){
   this.name = name;
@@ -912,7 +1003,8 @@ const mike = new User1('Mike',20);
 const tom = new User2("Tom",19);
 // mike는 객체 내부에 showName 메소드 존재
 // tom은 객체 prototype에 showName 메소드 존재.
->```
+```
+
 >- **Class의 상속**
 。**```extends``` : **```class 자식클래스 extends 부모클래스 {}``` 
 class 상속 시 이용하는 keyword
@@ -922,7 +1014,8 @@ class 상속 시 이용하는 keyword
 。**메소드 오버라이딩( Method Overriding )** : 
 상속받는 자식객체에 부모객체와 동일한 이름의 메소드 존재 시 부모객체의 메소드에 자식객체의 메소드가 overriding.
 => 부모객체의 메소드를 사용할 경우 ```super.메소드()```로 사용.
->```javascript
+
+```javascript
 class car {
   constructor(color){
     this.color=color;
@@ -949,7 +1042,7 @@ class BWM extends car{
 }
 // class의 method는 prototype에 저장되므로, prototype.stop()
 BWM.prototype.stop();
->```
+```
 
 >**Promise** :
 >- 서버에서 데이터를 요청하거나 파일을 읽는 비동기 작업의 결과( 성공 or 실패 )를 지시하는 객체.
@@ -965,7 +1058,8 @@ BWM.prototype.stop();
 >>- Promise의 매개변수 ```resolve```( 성공한 경우 )에 값이 input된 경우, **```state => fulfilled``` , ```result => resolve설정값```** 상태가 된다.
 >>- Promise의 매개변수 ```reject``` ( 실패한 경우 )에 error가 발생한 경우, **```state => rejected``` , ```result => reject설정값```** 상태가 된다.
 ex 1) resolve 인 경우
->>```javascript
+
+```javascript
 const pr = new Promise((resolve,reject)=>{ 
 // resolve : 성공한 경우 , reject : 실패한 경우
 setTimeout((name)=>{
@@ -973,10 +1067,12 @@ setTimeout((name)=>{
   resolve("OK");
 },3000,"이정수")
 })
->>```
+```
+
 。해당 Promise 객체는 ```state : pending```(대기) , ```result : undefined``` 상태에서 3초 후 ```state : fulfilled``` , ```result : "OK"``` 상태가 됨.
 ex 2)
->>```javascript
+
+```javascript
 const pr = new Promise((resolve,reject)=>{
   setTimeout((message)=>{
     console.log(message);
@@ -986,7 +1082,8 @@ const pr = new Promise((resolve,reject)=>{
 pr.catch(error=>{
   console.error(`promise에서 reject되어 ${error.message} 발생`)
 })
->>```
+```
+
 ![](/assets/images/velog/5a3e7e242a35ac38d92aa1a60322a337830e04b3c3eae32ed3e3b386e8712232.png)
 。해당 Promise 객체는 3초 후 3초 후 ```state : rejected``` , ```result : "error1234"``` 상태가 됨.
 。```reject```를 통해 생성된 Error 객체의 경우 ```catch```를 통해 처리한다.
@@ -1004,7 +1101,8 @@ pr.catch(error=>{
   <span>
 。```resolve``` 혹은 ```reject```에 따른 결과가 도출될 경우 대응하는 역할을 수행한다.
 。`Promise`에서 `error`가 발생한 경우 `.catch(콜백함수)`로 전달.
->>```javascript
+
+```javascript
 const pr = new Promise((resolve,reject)=>{
   setTimeout((name)=>{
     reject(new Error(name))
@@ -1018,7 +1116,8 @@ pr.then(
     console.log('실패했습니다.');
   }
 )
->>```
+```
+
 。```Promise```의 ```reject()```를 통해 Error 객체를 생성하게 되고, ```pr.then()```의 ```function(error)```을 통해 해당 Promise의 결과를 처리하게된다.
 。```Promise```의 ```resolve()```이 선언이 될 경우, ```pr.then()```의 ```function(result)```을 통해 해당 Promise 결과를 처리하게된다. 
 >>- **```Promise객체.catch(콜백함수)```** : 
@@ -1028,7 +1127,8 @@ pr.then(
   <BR>
 >>- **```Promise객체.finally(콜백함수)```**
 。결과에 관련없이 결과가 완료된 경우 마지막에 실행됨.
->>```javascript
+
+```javascript
 const pr = new Promise((resolve,reject)=>{
   setTimeout((name)=>{
     reject(new Error(name))
@@ -1047,14 +1147,16 @@ pr.then(
       console.log("모든 작업 끝.")
     }
   )
->>```
+```
+
 >>- **callback 함수** : 
 。다른 함수의 매개변수로써 이용되는 함수
 。어떤 이벤트를 통해 호출이 되는 함수
 。함수의 매개변수에 함수를 정의하면서 밖에서 안으로 차례로 실행됨.
 。해당 함수보다는 **Promise**를 사용하는것을 권장한다.
 。```callback hell``` : callback 함수를 사용하면서 깊이가 깊어지는것.
->>```javascript
+
+```javascript
 const function1 = function(){
   setTimeout(()=>{
     console.log("실행 시작")
@@ -1079,12 +1181,14 @@ function1(
   )
 )
 // 차례대로 함수의 매개변수로 함수로 실행됨.
->>```
+```
+
 >>- ![](/assets/images/velog/b4a685de965240eb2c070889eb0bef8da83a97c7064dcfebfbbcc9f967bdb32d.png)
 >>> **Promise로 대체한 경우.**
 。```console.time("문자열") ~ console.timeEnd("문자열")``` : 시간을 재는 역할.
 。**프로미스 체이닝( Promise Chaining )** : Promise가 연결된 것
->>>```javascript
+
+```javascript
 // Promise 를 사용하는 경우.
 const f1 = ()=>{
   return new Promise((res,rej)=>{
@@ -1119,25 +1223,30 @@ f1()
 .finally(()=>{
   console.timeEnd('시작'); // console.time() ~ console.timeEnd() : 시간을 재는 역할.
 })
->>>```
+```
+
 >>>- **```Promise.all([Promise 배열])```** : 
 。Promise를 동시에 사용하는 경우로서 모든 메세지를 배열로 받는다.
 。Promise에서 하나라도 ```reject()```가 존재하는 경우, error를 도출.
->>>```javascript
+
+```javascript
 Promise.all([f1(),f2(),f3()]).then(res => { 
 // f1,f2,f3의 작업이 모두 완료되어야 then 작업이 실행됨!
   console.log(res);                         
   // 각 메세지가 가장 delay가 긴 3초후에 배열로 전달됨!
 })
->>>```
+```
+
 ![](/assets/images/velog/80530c0eb59011602612e2dd44ded083e81c9a45d93eab59344c0ca2c16eee48.png)
 >>>- **```Promise.race([Promise 배열])```** : 
 。동시에 Promise를 사용하는 경우 가장 빠른 한 메세지를 받는다.
->>>```javascript
+
+```javascript
 Promise.race([f1(),f2(),f3()]).then(res => {
   console.log(res);                        
 })
->>>```
+```
+
 ![](/assets/images/velog/209cf8317e011b9ed7d2e579ecd024cfd9c76676855f028ea0293bdfa5ad0bd1.png)
 >>- <br>
 <br>
@@ -1160,18 +1269,21 @@ Promise.race([f1(),f2(),f3()]).then(res => {
 。```then```에서 ```catch, finally```를 사용한다면, ```async, await```은 ```try ~ catch```문을 사용.
 >- **async** : 항상 promise를 반환하는 함수.
 。return 값이 Promise이므로, then을 사용이 가능.
->```javascript
+
+```javascript
 async function getName(){
   return Promise.resolve("이정수");
 }
 getName().then((result)=>{
   console.log(result);
 })
->```
+```
+
 >- **await** : async 함수 내부에서 사용이 가능한 함수
 。```변수 = await Promise```인 경우, promise가 resolve되었을 때 값이 변수에 저장됨.
 。```변수 await 값``` 인 경우, 그 값이 변수에 저장됨.
->```javascript
+
+```javascript
 async function getName(name){
   return new Promise((resolve,reject)=>{
     setTimeout((name)=>{
@@ -1186,12 +1298,14 @@ async function showName(){
 }
 console.log("시작");
 showName();
->```
+```
+
 。Promise를 return하는 ```async```인 getName함수를 통해 Promise의 resolve("값")의 값을 result에 전달.
 >- **for await( i of [promise배열] ){} **
 。Promise의 resolve("값")의 값이 변수에 담겨나온다.
 。await을 사용하므로, ```async``` 함수 내에서 시행.
->```javascript
+
+```javascript
 const pr1 = Promise.resolve("성공1");
 const pr2 = Promise.resolve("성공2");
 const func = async()=>{
@@ -1200,10 +1314,12 @@ const func = async()=>{
   }
 };
 func();
->```
+```
+
 ![](/assets/images/velog/a84217cbc304ddf2c30462a841c9a96809dcc56b51769cdaae8dcd0b96601c7c.png)
 >>- **Promise.all([Promise 배열]),try~catch문 활용한 예제**
->>```javascript
+
+```javascript
 const f1 = async function(){
   return new Promise((res,rej)=>{
     setTimeout(()=>{
@@ -1237,7 +1353,8 @@ async function order(){
   console.log("끝");
 }
 order();
->>```
+```
+
 ![](/assets/images/velog/591440f2871d68cfd1827b6273801746f93b3cde876b65422d1b950a10d3b0d6.png)
 
  >**Generator** : 
@@ -1249,7 +1366,8 @@ order();
  ```{ value: 1, done: false }```
  ```const num1 = yield``` ,  ```객체.next(2)```를 적용 할 경우 num1값에 2가 적용된다.
 。 **```generator객체.return()```** : 해당 메소드 사용 시 ```{ value: undefined, done: true }```이 return되면서, 이후 ```next()```를 통해 generator을 호출해도 동일하게 ```{ value: undefined, done: true }```를 반환.
- >>```javascript
+
+```javascript
  function* generator(){
   try{
     console.log("0");
@@ -1275,11 +1393,13 @@ let k4 = gen1.next();
 console.log(k4);
 let k5 = gen1.next();
 console.log(k5);
- >>```
+```
+
  ![](/assets/images/velog/b00c0d487a6c3fcd26f156e6f079d95985610cd22240ba2f7504fac9e3f2f9a2.png)
 。value는 해당 ```yield```의 value값으로 설정됨.
 。함수 실행이 모두 완료된 경우, value는 return값으로 설정되고, ```done:true```로 설정됨.
->>```javascript
+
+```javascript
 const gen1 = generator();
 let k1 = gen1.next();
 console.log(k1);
@@ -1287,11 +1407,13 @@ let k2 = gen1.return();
 console.log(k2);
 let k3 = gen1.next();
 console.log(k3);
->>```
+```
+
 ![](/assets/images/velog/729007f2ea1e828c08d3e57656fb4b3c4f03795d37cc1ead50ea9f7c9e630bb4.png)
 。```return()``` 이후로 항상 동일하게 ```{ value: undefined, done: true }``` 값을 반환한다.
 >>- **ex : ```next()```를 통해 generator에 인수를 전달하는 경우**
->>```javascript
+
+```javascript
 function* fn(){
   const num1 = yield " 첫째 숫자 입력. ";
   console.log(num1);
@@ -1303,10 +1425,12 @@ const a = fn();
 console.log(a.next());
 console.log(a.next(2));
 console.log(a.next(4)); // 최종적으로 value에는 2와 4를 더합 값이 도출.
->>```
+```
+
 ![](/assets/images/velog/f9622e9064622b3d9f955798311784854df40e4a45f369b372222cd38ba619f0.png)
 >>- **ex : 다른 generator에서 호출**
->>```javascript
+
+```javascript
 function* gen1(){
   yield "W";
   yield "o";
@@ -1320,11 +1444,13 @@ function* gen2(){
   yield "!";
 }
 console.log(...gen2())
->>```
+```
+
 ![](/assets/images/velog/ab10816642f4f01970b61370153b623bb0ffcb7a70940fdefeb468c61f519314.png)
 >>- **ex. 필요한 순간에 값을 생성하는 generator 생성**
 。generator은 값을 미리 생성하지 않으며, 필요한 순간에 값 생성을 지정이 가능.
->>```javascript
+
+```javascript
 function* gen(){
   let index = 0;
   while(true){
@@ -1338,14 +1464,16 @@ let k2 = gen1.next();
 console.log(k2);
 let k3 = gen1.next();
 console.log(k3);
->>```
+```
+
 ![](/assets/images/velog/c79b70e8ee89ffad596907547f4611936660084aae5f0d6e34c5ca368e3955bc.png)
 。```next()```을 무한정 지시하여 값 생성이 가능.
 - **```Iterator```**이면서, **```iterable```(반복)** 속성이 존재.
 。```iterable``` 속성 활용 시 조건 : ```iterator```을 반환하는 **```Symbol.iterator```** 메소드가 존재해야한다.
 ex) 배열은 ```Symbol.iterator``` 메소드가 존재 및 해당 메소드는 ```iterator```를 반환하므로. **배열은 iterable하다.**
 。```iterator```은 ```iterator객체.next()``를 사용 가능.
->>```javascript
+
+```javascript
 // 배열은 iterable한 특징이 존재!
 const arr = [1,2,3,4,5];
 const iterator1 = arr[Symbol.iterator](); 
@@ -1356,7 +1484,8 @@ console.log(iterator1.next());
 console.log(iterator1.next());
 console.log(iterator1.next());
 console.log(iterator1.next());
->>```
+```
+
 ![](/assets/images/velog/a5f3f5435bf9a9130911d264b6d6e85f693c1ccb48f013c7cdc81be2b80037f0.png)
 
 >window 객체 : 브라우저 전체 담당
@@ -1385,7 +1514,8 @@ console.log(iterator1.next());
 <span>
 。`window.atob("Base64")` :
   。`Base64 format`의 데이터를 문자열로 변환.
->>```javascript
+
+```javascript
 <body>
   <div class="container-fluid" style="width:500px;border:1px black solid"></div>
   <script>
@@ -1398,7 +1528,8 @@ console.log(iterator1.next());
   </script>
 </body>
 </html>
->>```
+```
+
 ![](/assets/images/velog/290deee18328f3899c7932437ba8613bcb30a71521e56be8cf990a6adcdcc4f6.png)
 。브라우저창이 500px 이하이면 "smaller than 500px"출력.
 => 브라우저창의 ```window.innerWidth```, ```window.innerHeight```등을 이용하여 접속하는 기종의 viewport에 맞게 조정 후 표시할 contents들을 설정하여 반응형 web application 구축 시 중요하게 사용됨.
@@ -1418,7 +1549,8 @@ console.log(iterator1.next());
 <span>
 **```태그요소객체.className = "문자열"```** : 
 。HTML 문서 상의 HTML 요소 객체의 class 이름 지정.
->```javascript
+
+```javascript
 <body>
   <p id="domP">ID의 경우</p>
   <script>
@@ -1426,7 +1558,8 @@ console.log(iterator1.next());
     htmlElement1.innerHTML = "안녕하세요?";
   </script>
 </body>
->```
+```
+
 >> **DOM 관련 실습**
 >>- **JS를 통해 태그요소 참조하기.**
 **```document```** : 
@@ -1454,7 +1587,8 @@ console.log(iterator1.next());
 **```document.getElementsByTagName("태그이름")```**
    。해당 메소드를 통해서 해당 태그요소들에 접근이 가능.
 。복수의 태그요소를 가져오는 경우, ```HTMLCollection```으로 반환받는다.
->>>```javascript
+
+```javascript
 <body>
   <p id="domP">ID의 경우</p>
   <p class="domPP">Class의 첫번째 경우</p>
@@ -1470,7 +1604,8 @@ console.log(iterator1.next());
     console.log(document.getElementsByTagName("h3"))
   </script>
 </body>
->>>```
+```
+
 ![](/assets/images/velog/2b051d7e07ae4691cec175cf265a807611acdd1286dcb26d3764de2e0b6a37e6.png)
 。개발자도구의 콘솔을 확인 시 **id**를 통해 가져온 태그요소와 **class**를 통해 가져온 3개의 태그요소의 array로 구성된 ```HTMLCollection```과 **태그이름**을 통해 가져온 태그요소가 존재.
    <br>
@@ -1479,7 +1614,8 @@ console.log(iterator1.next());
 。**css선택자**를 활용했던것과 동일하게 ```#id명``` , ```.class명``` , ```태그이름```으로 가져올 수 있다.
 。동일 class를 가지는 복수의 태그 존재 시, ```<body>```태그 위에서 해당 class를 가지는 첫번째 태그를 return.
 。return되는 요소가 복수인 경우, **```태그요소.querySelectorAll("css선택자")```**를 통해 ```NodeList```로서 가져오기.
->>>```javascript
+
+```javascript
 <body>
   <p id="domP">ID의 경우</p>
   <p class="domPP">Class의 첫번째 경우</p>
@@ -1493,7 +1629,8 @@ console.log(iterator1.next());
     console.log(document.querySelector("h3"));
   </script>
 </body>
->>>```
+```
+
 ![](/assets/images/velog/4e4bbb50c3ce96d1de75cf35727f1ab3dbd7316891c22c9c412b292bb7c6470d.png)
 。위 과정과 동일하나, **```태그요소.querySelectorAll("css선택자")```**를 통해 복수의 태그요소를 가져온 경우, **NodeList**로 반환됨!
 >>- <br>
@@ -1504,7 +1641,8 @@ console.log(iterator1.next());
 。해당 태그요소의 CSS 정보를 가져온다.
 >>>- **단일 html 태그요소의 스타일링 추가하기**
 。JS코드를 통해 HTML Page의 태그요소를 가져온 후 **```태그요소.style = "css코드"```**를 작성 시 HTML 태그요소의 스타일링 정보를 수정 가능.
->>>```javascript
+
+```javascript
 <body>
   <p id="domP">ID의 경우</p>
   <p class="domPP">Class의 첫번째 경우</p>
@@ -1516,11 +1654,13 @@ console.log(iterator1.next());
     document.getElementById("domP").style = "color:red";
   </script>
 </body>
->>>```
+```
+
 ![](/assets/images/velog/b4e30f63f6500e8e23c1e7f7fe2652a32505a7da8205c997b264ddf78c3df14a.png)
 >>>- **복수의 html 태그요소의 스타일링 추가하기**
 。JS코드를 통해 HTML Page의 태그요소를 가져온 후 반복문을 통해서 **```태그요소[i].style = "css코드"```**를 작성하여 ```HTMLCollection```의 인덱스의 태그요소 스타일링 정보를 수정. 
->>>```javascript
+
+```javascript
 <body>
   <p id="domP">ID의 경우</p>
   <p class="domPP">Class의 첫번째 경우</p>
@@ -1535,10 +1675,12 @@ console.log(iterator1.next());
     }
   </script>
 </body>
->>>```
+```
+
   ![](/assets/images/velog/4e1b332c5a2cb2d87f3ff6776f28be5e9820bcd5f6af49c2f3e304c90a8fdc66.png)
   。동일한 class를 가지는 태그요소에 스타일링 정보가 전부 반영됨.
-  >>>```javascript
+
+```javascript
   <body>
   <p id="domP">ID의 경우</p>
   <p class="domPP">Class의 첫번째 경우</p>
@@ -1553,7 +1695,8 @@ console.log(iterator1.next());
     })
   </script>
 </body>
-  >>>```
+```
+
   >>>- ```querySelectorAll(".클래스명")``` 을 통해 태그요소들을 NodeList로 반환 받아서 ```forEach```로도 변경이 가능!
   >>>>**CSS 코드**
   。[CSS코드 공부한거](https://velog.io/@wjdtn747/Web-GIS-Application-%EA%B5%AC%EC%B6%95-CSS)
@@ -1572,7 +1715,8 @@ console.log(iterator1.next());
 。HTML 문서 상의 특정 태그요소의 내부 내용에 **텍스트**를 지정.
   **```태그요소.innerHTML = "text or tag"```** : 
 。HTML 문서 상의 태그요소의 내부 내용에 **텍스트 또는 tag**를 지정.
->>>```javascript
+
+```javascript
 <body>
   <h3>입력하기</h3>
   <p id="domp"></p>
@@ -1596,7 +1740,8 @@ console.log(iterator1.next());
     }
   </script>
 </body>
->>>```
+```
+
 ![](/assets/images/velog/b8a38b0c5a730314f66248c9d53be4e4960e9b42dd08d5e129f8d0c917b32e2b.png)
 。콘솔창에 다음처럼 입력시 html 문서 내 특정 태그요소의 내부 내용에 ```태그요소.innerHTML```을 통해 ```<hr><b>남자입니다.</b>```가 입력되면서, tag와 text가 반영.
   ![](/assets/images/velog/aef264426d43b20e87cbed4fa0fa45c53511e64a3e88d9b94327ba8249b4a514.png)
@@ -1610,7 +1755,8 @@ console.log(iterator1.next());
   => 보통 JS의 함수를 정의하여 많이 사용.
   。```<button onclick="JSFunction()">버튼</button>```
 >>>- **```<input>```태그에 값을 입력 시 버튼을 눌러 html 문서의 태그요소에 해당 값을 반영하기.**
-  >>>```javascript
+
+```javascript
 <body>
   <div class="container" style="margin-top:20px">
     <h3>JS를 통해 값 가져오기.</h3>
@@ -1648,11 +1794,13 @@ console.log(iterator1.next());
     };
   </script>
 </body>
->>>```
+```
+
 ![](/assets/images/velog/c74d0229d8326eb11845114a34a301fedcc80f7136c73328adad1ab2f1ff619a.png)
 。다음처럼 ```<input>``` 태그에 값을 입력 후 버튼을 누를 경우, ```<button>```의 ```onclick```속성을 통해 JS의 함수 ```getValueAndTest()```가 실행되며, 해당 함수에서는 ```input태그요소.value```를 통해 input에 입력된 값을 가져오고, 이를 함수 ```checkStudentGender()```에 매개변수로 전달하여 실행되고 , ```태그요소.innerHTML```을 통해 text와 태그가 문자열로서 전달되어 HTML페이지에 정의된다.
   >>> **ex) 계산기 기능 만들어보기.**
-  >>>```javascript
+
+```javascript
 <body>
   <h3>사칙연산 계산기 2024/10/10</h3><br>
   <hr>
@@ -1704,7 +1852,8 @@ console.log(iterator1.next());
     }
   </script>
 </body>
-  >>>```
+```
+
 ![](/assets/images/velog/99478142e13e224ed58209668f06e7bfff24d95caefb914516bf51e308d41289.png)
   。동일한 ```class```를 가지는 ```<input>``` 태그요소를 text로 2개 생성 및 연산자를 ```<option>```을 통해 선택하는 ```<select>```를 생성.
   。이후 복수의 ```<input>```의 값은 ```document.querySelectorAll(".class명")```을 통해 ```NodeList```로 가져온 후 인덱싱하여 정수로 캐스팅을 통해 값을 할당.
@@ -1736,22 +1885,26 @@ Use tables to give it more boxy feel, use bootstrap and javascript to make it re
                  <span>
   。```DOM요소.className = "문자열"``` : HTML 문서 상의 HTML 요소 객체의 class 이름 지정.
  <span>
-  >```javascript
+
+```javascript
 handleRotateNorth() {
     this.getMap().getView().setRotation(0);
   }
 }
- >```
+```
+
  。해당 ```Map``` 객체에서 View 객체를 가져온 후 rotation을 0으로 설정(=진북으로 설정)하는 함수
  <span>
  。```element.appendChild(button)``` : DOM tree 상에서 DOM요소인 element의 하위요소로 DOM요소 button을 추가
  <span>
->```javascript
+
+```javascript
 super({
       element: element,
       target: options.target,
     });
->```
+```
+
 。```super()``` : Javascript에서 부모 class( ```ol.control.Control``` )의 생성자를 호출하여 인수를 전달.
 。해당 super는 부모 class 생성자에 DOM요소를 인수로 전달.
    <br>
@@ -1768,12 +1921,14 @@ super({
 >**`jQuery`** :
 。HTML의 요소들을 Javascript를 이용해 쉽게 조작하고 편리하게 사용할 수 있게 만든 Library로서로 js를 미리 정의하여 활용.
   jQuery cdn 
-  >```html
+
+```html
 <script
   src="https://code.jquery.com/jquery-3.7.1.js"
   integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4="
   crossorigin="anonymous"></script>
-  >```
+```
+
  >- **jQuery를 활용하여 사용하는 방법**
    。`$('#elementID')` : HTML Page 내 특정 ID의 element를 객체로서 참조.
           >>- **Bootstrap Modal** [Bootstrap-modal](https://getbootstrap.kr/docs/5.0/components/modal/)
@@ -1804,12 +1959,14 @@ super({
                 。현재 User Device의 위치를 검색.
                 >>>>>- **Success Callback**의 매개변수 : `position` 
                 。위도, 경도에 대한 좌표정보를 제공.
-                >>>>>```javascript
+
+```javascript
                 (position)=>{
                 	position.coords.latitude // 위도
                     position.coords.longitude  // 경도
                 }
-                >>>>>```
+```
+
                 >>>>>- **Error Callback**의 매개변수 : `error`
                 。`error.PERMISSION_DENIED` : User가 지리적 위치 요청을 거부
                 <span>
@@ -1824,7 +1981,8 @@ super({
                 。`navigator.geolocation.ClearWatch(watchPosition객체)` : 
                 주어진 watchPosition객체의 위치 관측을 중단.
                   ex)
-               >>>>```javascript
+
+```javascript
 const watchId = navigator.geolocation.watchPosition(
   (position) => {
     console.log('Updated Latitude:', position.coords.latitude);
@@ -1835,7 +1993,8 @@ const watchId = navigator.geolocation.watchPosition(
   }
 );
 navigator.geolocation.clearWatch(watchId);
-               >>>>```
+```
+
     >>>- <br>
      <br>
 >>- <br>
@@ -2077,13 +2236,15 @@ ex) 반원 : `ctx.arc(100, 100, 50, 0, Math.PI, false);`
 >>>>- **`2DContext객체.drawImage(Image객체, dx , dy , width , height)`**
 。이미지를 캔버스에 표현.
 。활용 례
->>>>```javascript
+
+```javascript
 const img = new Image();
 img.src = "image.jpg";
 img.onload = () => {
     ctx.drawImage(img, 0, 0, 100, 100);
 };
->>>>```
+```
+
 .
 >>>>- **`2DContext객체.createImageData(width,height)`**
 。빈 `ImageData` 객체를 생성

@@ -84,11 +84,13 @@ image:
       >>>>- **`style`** :  
       。GeoJSON 데이터 추가 시 `GeoJSON` format의 line, Polygon 객체를 styling하는 목적으로 callback 함수가 사용됨.
       ex : 
-      >>>>```javascript
+
+```javascript
 style: function (feature) {
         return {color: feature.properties.color};
     }
-      >>>>```
+```
+
   。`GeoJSON` data의 Feature이 callback 함수의 매개변수로 input되고 해당 feature의 style로 map상에서 정의됨.
       <br>
     >>- <br>
@@ -167,11 +169,13 @@ style: function (feature) {
       >>>- **Marker 관련 Event**
       。**`Marker객체.on('fire',callback함수)`** 를 통해 `Openlayers`의 Fire 처럼 설정.
       ▶ Marker 생성자의 option에서 `draggable:true`가 설정되어야한다.
-      >>>```javascript
+
+```javascript
       Marker객체.on('dragstart',function(evt){
       	console.log(evt)
       })
-      >>>```
+```
+
       >>>> **fire**
       >>>>- **`dragstart`** : 
       。marker의 dragging을 시작할 경우 이벤트 발생
@@ -252,12 +256,14 @@ style: function (feature) {
    ▶ 원본(`leaflet.css`)의 `.leaflet-popup-content-wrapper` css 코드
    <span>
   。추가적으로 다음 css코드를 추가하여 기존의 `leaflet.css`에서 정의된 코드를 수정.
-            >>>```css
+
+```css
 .leaflet-popup-content-wrapper{
       color:blue;
       background-color : coral;
     }
-            >>>```
+```
+
    ![](/assets/images/velog/ccad1e80e0a329007b2a5a79a7667bfb83881f172b3d1aa3b203d0064eb2c823.png)
    。다음처럼 디자인이 수정됨. 
      <br>
@@ -283,7 +289,8 @@ style: function (feature) {
   。다운로드 후 html 파일에 import.
   <br>
   >>- **html 설정**
-  >>```html
+
+```html
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -304,11 +311,13 @@ style: function (feature) {
   <script src="index.js"></script>
 </body>
 </html>
-  >>```
+```
+
   。leaflet의 `js` , `css` 파일을 HTML의 header로 포함.
   <br>
 >>- **JS 설정**
-  >>```javascript
+
+```javascript
 var map = leaflet.map('map').setView([37, 127], 10);
 leaflet.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
@@ -318,7 +327,8 @@ var dragMarker = leaflet.marker([37, 127],{
   draggable : true,
 })
 dragMarker.addTo(map).bindPopup('A pretty CSS popup.<br> Easily customizable.').openPopup()
-  >>```
+```
+
 ![](/assets/images/velog/479b41aced8ac597b93f11fe20bbdc945f01de08d27d87c3a5fdf5a89265452b.png)
 ▶ `js`의 간단한 코드로도 다음처럼 `Map`과 `Pop up marker`를 불러올 수 있다.
   >- <br>
@@ -326,40 +336,47 @@ dragMarker.addTo(map).bindPopup('A pretty CSS popup.<br> Easily customizable.').
   >- **Geometry 추가하기**
   。`leaflet`의 `Map`상에 polygon을 overlay하는 역할을 수행
   >>- **Polygon 추가** : [Polygon](https://leafletjs.com/reference.html#polygon)
-  >>```javascript
+
+```javascript
 var latlngs = [[37, -109.05],[41, -109.03],[41, -102.05],[37, -102.04]];
 var polygon = leaflet.polygon(latlngs, {color: 'red',fillColor:'yellow'}).addTo(map);
 map.fitBounds(polygon.getBounds());
-  >>```
+```
+
 ![](/assets/images/velog/f82bb4389867c286dbdd9ab622db5b916e823c2b5a4b59e3850a97641af73fcd.png)
 >- <br>
           <br>
 >- **Marker 추가하기**
           >>- **Custom Icon 객체 정의**
->>```javascript
+
+```javascript
 var custIcon = leaflet.icon({
   iconUrl: './kuh.png',
   iconSize: [38, 95],
   iconAnchor: [22, 94],
   popupAnchor: [-3, -76]
 });
->>```
+```
+
 ▶ 해당 Icon 객체는 Marker객체의 생성자옵션 `icon`에 설정.
           <br>
           >>- **Marker 객체 생성 및 Map에 추가**
-          >>```javascript
+
+```javascript
 var dragMarker = leaflet.marker([37, 127],{
   title:"this is marker",
   draggable : true,
   icon : custIcon,
 })
 dragMarker.addTo(map).bindPopup('텍스트').openPopup()
-          >>```
+```
+
 。dragging이 되는 marker 객체를 생성 및 pop up 표시가 가능
 ![](/assets/images/velog/18cb74b0ac5e9ab3a5351eecf0c7fc15810814b9f3414c8a128fa225d30cb5d8.png)
           <br>
           >>- **Marker event 추가**
-          >>```javascript
+
+```javascript
 dragMarker.on('dragstart',function(evt){
   console.log('drag start')
   console.log(evt)
@@ -368,7 +385,8 @@ dragMarker.on('dragend',function(evt){
   console.log('drag end')
   console.log(evt)
 })
-          >>```
+```
+
    。사전에 Marker의 생성자 option에서 `draggable:true`가 설정되어야한다.
 ![](/assets/images/velog/dae45382884bdde4bbdcf05fde9685265fef4050da8fb48db18e46d663655100.png)
 ▶ `dragend` fire의 event에서는 시작지점으로부터의 거리 정보를 포함.
@@ -383,7 +401,8 @@ dragMarker.on('dragend',function(evt){
 ![](/assets/images/velog/04ff33c160f64914ed298ddf08415b309ff5946c2251f2e7e36bc1a7ce5e818d.png)
 。 다음처럼 `GeoJSON` 객체 내 `properties`에 다음 property를 정의 가능.
 ▶ `name` property만 가지는 3개의 GeoJSON Feature를 생성
-          >>```javascript
+
+```javascript
 var geoJSONdata = {
   "type": "FeatureCollection",
   "features": [
@@ -429,12 +448,15 @@ var geoJSONdata = {
     }
   ]
 }
->>```
+```
+
  .
 >>- **geoJSON 데이터를 Layer로서 추가하기**
->>```javascript
+
+```javascript
 leaflet.geoJSON(geoJSONdata,{}).addTo(map)
->>```
+```
+
 ![](/assets/images/velog/d119ad8c390f2ebcc5e6e00328e797f8090f6801bf4905d82276f4bfb86a9658.png)
  ▶ `geoJson` 객체를 배열로 전달해도 인식하여 layer로 생성이 가능.
 

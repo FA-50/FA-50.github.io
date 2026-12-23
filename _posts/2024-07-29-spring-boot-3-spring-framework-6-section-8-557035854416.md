@@ -22,9 +22,11 @@ image:
 >>-  **Description을 추가하는 JSP page 생성**
 >>。 ```<a>```로 특정 url로 연결하는 버튼 생성해보기
 ▶ **`class=""`** 속성을 이용해 bootstrap 정의.
->>```html
+
+```html
  <a href="add-todo" class="btn btn-secondary">Add Todo</a>
->>```
+```
+
 ![](/assets/images/velog/4fcf3719c74cbf7873a6abbe5001827046c2fb74685649c5452be0b7c3878f22.png)
 >>-  다음처럼 클릭 시 add-todo의 url로 연결되는 버튼이 생성됨.
 >>> **bootstrap 버튼 색상 종류**
@@ -40,7 +42,8 @@ image:
   <br>
 >>- **다음 구문으로 연결되는 `"addTodo"`의 JSP Page( `addTodo.jsp` ) 생성하기**
  。Textfield에 값을 입력 후 버튼을 누를경우 name=`description` 변수로 `<form>`의 data로서 `POST`로 전달됨.
- >>```html
+
+```html
   <!-- addTodo.jsp -->
   <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
 <!doctype html>
@@ -62,19 +65,22 @@ image:
 <script src="webjars/jquery/3.6.0/jquery.min.js"></script>
 </body>
 </html>
- >>```
+```
+
 ![](/assets/images/velog/2bc12f42d27b2bd50e23f85a36a385ac48837056f0814b74e205403d323d748e.png)
 >>- 다음 같은 결과 도출.
 <br>
 >>- **최초 진입 시 JSP 페이지를 지시하는 HTTP 메소드(GET)과 값 입력 후 제출 시 다른 페이지로 값을 전달하면서 지시하는 HTTP 메소드(POST)로 구분하기.**
   。 **`"redirect:url"`** 처리 기능 사용
     ▶ 동일한 jsp page를 다시 구현 하려면 List의 자료를 표현해야하는 등 많은 logic이 중복되서 구현해야하는 단점이 존재하므로, 해당 JSP Page가 return되는 `Controller Method`의 Mapping된 `url`을 호출하는 형식.
->>```java
+
+```java
 @RequestMapping(value = "add-todo", method = RequestMethod.POST)
     public String addTodo(){
         return "redirect:list-todo";
 }
->>```
+```
+
 >>- `ListAllTodos()` Controller Method에 Mapping된 URL을 호출하여 해당 `Controller Method`를 통해 `listTodos.jsp`를 호출. 
 >>>**Spring에서의 `redirect:` 처리 방법**  
 。Spring Framework 사용 시 `Controller Method`에서 return type을 `String`으로 설정 후 return되는 문자열을 기존처럼 VIEW ( =`jsp` ) 파일명 이름이 아닌, **`"redirect:해당 JSP의 Controller Method로 Mapping된 url"`**로 문자열 반환 시 해당 url를 통해 Mapping된 `Controller Method`의 jsp를 return.
@@ -84,7 +90,8 @@ image:
   >>>- **생성한 `Todo` instance를 Static list에 추가하는 `addTodo()` Method를 `TodoService.java`에 따로 구현하기.**
     。`todosCount` : primary key 역할.
     。`static` 변수는 `static block`을 통해 초기화 수행. 
-  >>>```java
+
+```java
     // TodoService.java
 import org.springframework.stereotype.Service;
 import java.time.LocalDate;
@@ -106,7 +113,8 @@ public class TodoService {
         todos.add(new Todo(todosCount++,username,description,targetDate,completed));
     }
 }
-  >>>```
+```
+
 ▶ `TodoController`에서 `TodoService` class의 `addTodo()` method를 통해 `todos`에 추가하기위한 `Todo` Class의 instance를 생성하기위해 매개변수로 `String username, String description, LocalDate targetDate, boolean completed` 요구.
 <br>
   >>>- **`Controller Method`에 `description`과 `username` 변수 가져오기**
@@ -114,7 +122,8 @@ public class TodoService {
     <span>
     **`ModelMap객체.get("JSP변수명")`**
     。로그인하여 JSP에 표현된 `username`을 `Model`과 `Session`을 통해 가져오기.
-  ```java
+
+```java
     // TodoController.java
 	@RequestMapping(value = "add-todo", method = RequestMethod.GET)
     public String addTodo(){
@@ -125,7 +134,8 @@ public class TodoService {
         TodoService.addTodo((String)model.get("name"),description, LocalDate.now(),false);
         return "redirect:list-todo";
     }
-  ```
+```
+
  。`add-todo` url은 `GET`, `POST`를 사용하므로 `@RequestMapping`의 `method=""` 속성으로 각각의 Controller Method를 구분하여 구현. 
       <span>
     **`(String)model.get("name")`**
@@ -139,10 +149,12 @@ public class TodoService {
     <br>
  >>>- **JSP에 Validation을 구현하여 Description을 Todo list로 추가 시 입력값에 `Null`을 입력하지 못하게 하기**
     。다음 구문을 JSP의 text를 담당하는 input에 required 속성 추가하여 검증기능을 구현.
->>>```html
+
+```html
 <label for="textId">Description : </label>
 <input type="text" id="textId" name="description" required="required">
->>>```
+```
+
  。`addTodo.jsp`에 `<input>` 요소에 다음  `required="required"` 속성을 추가 시  `null`값을 제출하지 못하도록 설정됨.
     ![](/assets/images/velog/6a42f1e8c2d1e614770f1dc88abb3b45573dec12327104f8a631f0391a6ff5e2.png)
 
@@ -180,12 +192,14 @@ public class TodoService {
     >- **Spring Boot를 활용한 검증기능 구현**
     >>- **Validation과 관련된 Spring Boot Starter의 dependency를 정의**
     。`spring-boot-starter-validation`를 `pom.xml`에 추가.
-    >>```xml
+
+```xml
     <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-validation</artifactId>
      </dependency>
-    >>```
+```
+
           .
     >>- **`Form Backing Object`를 활용해서 `<form>`의 `<input>`과 `Controller Method`를 통해 Spring Bean을 Binding.**
     。`todo.jsp`와 `TodoController.java` 간의 **양방향(2-way) Binding**을 제공.
@@ -195,14 +209,16 @@ public class TodoService {
     ▶ `Form Backing Object` 를 통해 `Todo class` ( = Spring Bean )에 직접 Binding하기.
           <span>
   。`Form Backing Object` 활용 시 `Controller method`의 첫번째 매개변수는 `Model`로 설정 및 **두번째 매개변수는 직접 Binding될 Spring Bean을 `Model` 객체로서 설정.**
- >>>```java
+
+```java
             // TodoController.java
 @RequestMapping(value = "add-todo", method = RequestMethod.POST)
 public String addTodo( ModelMap model, Todo todo ){
         TodoService.addTodo((String)model.get("name"),todo.getDescription(), LocalDate.now(),false);
         return "redirect:list-todo";
     }
- >>>```
+```
+
 。`addTodo()`의 첫번째 매개변수는 `model` , 두번째 매개변수에 Binding될 Spring Bean으로 설정.
      ▶ **`Spring MVC`에 의해 `<form>`과 Controller Method의 매개변수 `todo` Spring Bean instance를 `Model` 객체로서 Data Binding.**
 <span>
@@ -213,7 +229,8 @@ public String addTodo( ModelMap model, Todo todo ){
 >>>- **`GET`의 `Controller Method` 구현**
  。 최초 `add-todo`로 url 연결 시 `addTodo.jsp`로 연결하는 `GET`의 `Controller method`에도 `JSP`가 `spring form taglib`의 `modelAttribute="Model객체명"`속성을 통해 binding할 `Model` 객체( = `todo` )이 필요하므로, 초기화된 `Model` 객체를 `JSP`에 전달.
 。초기화된 `Model` 객체는 하드코딩으로 정의.
->>>```java
+
+```java
   @RequestMapping(value = "add-todo", method= RequestMethod.GET)
     public String ShowNewTodoPage(ModelMap model){
         // 하드코딩으로 초기화된 todo를 생성하여 model 객체로 사용.
@@ -221,31 +238,39 @@ public String addTodo( ModelMap model, Todo todo ){
         model.put("todo",todo);
         return "Todo";
     }
->>>```
+```
+
 >>- <br>
   <br>
     >>- **`JSP`에서 `Form Backing Object` 기능 활용하기.**
     >>>- **`form tag library`를 사용하여 Data Binding을 수행.**
    [참조](https://docs.spring.io/spring-framework/docs/3.2.x/spring-framework-reference/html/view.html)
   。JSP 문서 상단에 다음 taglib 추가하여 `Spring form tag library`를 import.
->>>```html
+
+```html
     <%@ taglib prefix="form" uri="http://www.springframework.org/tags/form" %>
->>>```
+```
+
    。이를 추가할 경우, 접두사로 `form`을 사용하면서 ```<form:>```이라는 접두사를 사용 가능.
   。JSP의 ```<form>``` 태그를 ```<form:form>```로 수정 후 `<form>`을 `Todo` Class와 mapping하기 위해 **`modelAttribute="model객체이름"`** 속성을 추가하여 정의.
->>>```html
+
+```html
 <form:form method="post" modelAttribute="todo">
->>>```
+```
+
  ▶ 이때 반드시 `modelAttribute`의 값은 Mapping할 `Controller method`의 매개변수 `Model` 객체의 이름과 동일해야됨!
   <span>
   。기존 `<input>`을 ```<form:input>```으로 수정 후 해당 tag를 Mapping된 `Model` 객체 `todo`의 `description` field와 mapping하기 위해 `path="Model객체의Field명"` 속성을 선언.
->>>```html
+
+```html
   <form:input type="text" path="description" required="required"/>
->>>```
+```
+
 ▶ `path=""`속성은 `Todo` Class의 Mapping할 field명과 동일해야한다.
     <span>
 。이후 다음처럼 작성한 후 Mapping URL `localhost:8080/add-todo`로 접속.
->>>```html
+
+```html
 <div class="container">
     <h1>Todo Details</h1>
     <form:form method="post" modelAttribute="todo">
@@ -256,7 +281,8 @@ public String addTodo( ModelMap model, Todo todo ){
         <input type="submit" class="btn btn-secondary">
     </form:form>
 </div>
->>>```
+```
+
 。`<form:form>` : `modelAttribute="todo"`를 통해 model객체 `todo`와 Data Binding.
 。`<form:input>` : `Todo` Class에 구현된 field와 `path="Model객체field명"`으로 Data binding
  ![](/assets/images/velog/28fdfd056a0fbe0f93f13dc0eb5f4fb1fa848eb85374874a965b549f76fd9268.png)
@@ -266,7 +292,8 @@ public String addTodo( ModelMap model, Todo todo ){
   。Application 실행 후 `<form:form>`을 제출 시, `Spring Validation`을 통해 Model 객체 `todo`의 각 field가 `null`값을 인 것을 검출가능.
         ▶ `<form:input type="text" path="description" id="textId" required="required"/>`의 내용을 비운채로 제출이 불가능.
 >>>- `<form:input>`을 "type=hidden"으로 설정하여 태그요소를 숨김처리가능.
->>>```html
+
+```html
 <form:form method="post" modelAttribute="todo">
         <label for="textId">Description : </label>
         <form:input type="text" path="description" id="textId" required="required"/>
@@ -274,7 +301,8 @@ public String addTodo( ModelMap model, Todo todo ){
         <form:input type="hidden" path="completed"/>
         <input type="submit" class="btn btn-secondary">
 </form:form>
->>>```     
+```
+
  ![](/assets/images/velog/6699d09a2dcb9322042ac1e8a694a406c578042c45e8bda22c645f2b890dcaf4.png)
   >>>>- **2-way Binding** : 
  。 `Controller method`의 `Model` 객체 데이터로 JSP의 `<form>`에서 표시되는 단방향 Binding.
@@ -336,14 +364,18 @@ public String addTodo( ModelMap model, Todo todo ){
   ▶ 구현할 수 있는 다량의 Validation이 해당 starter에 포함됨.
   >>>**Spring Bean의 Field 최소길이 10 이하인 검증기능 구현하기**
   - `<form:form>`과 Mapping된 Model 객체의 원본 Spring Bean에서 검증을 수행할 Field앞에 **`@Size`** 선언
- >>>```java
+
+```java
       @Size(min = 10, message="Enter at least 10 characters")
     private String description;
->>>```
+```
+
   - `Controller Method`의 매개변수에서  Binding되는 `Model` 객체 앞에 **`@Valid`** 선언.
->>>```java
+
+```java
 public String addTodoPage(ModelMap model, @Valid Todo todo)
->>>```
+```
+
  。`@Valid` 선언 시 Form과 Bean간의 Binding이 이뤄지기 전 Bean에 대해 Validation을 먼저 수행하게됨.
   ▶ 10개 미만으로 문자열을 입력하여 제출 시 Validation error page 도출.
 ![](/assets/images/velog/df5c1e2b5c31eae5491ad30a46801d44c4419236e34ad2d4fd5b9d31c74c364a.png)
@@ -376,7 +408,8 @@ ID 혹은 PW에 작성 제한(글자수, 한글, 특수문자 등)을 둘때 사
     。검증 이후 발생한 Validation Error를 `JSP`에 표시.
    >>>- `Controller method`의 매개변수에서 `Validation Error`를 검출 시 `JSP`로 return하는 기능 구현.
       。**`BindingResult`**의 객체를 생성해서 `Validation Error`를 검출.
->>>```java
+
+```java
   @RequestMapping(value = "add-todo", method= RequestMethod.POST)
     public String addTodoPage(ModelMap model, @Valid Todo todo, BindingResult result){
         if(result.hasErrors()){
@@ -387,16 +420,19 @@ ID 혹은 PW에 작성 제한(글자수, 한글, 특수문자 등)을 둘때 사
         TodoService.addTodo((String)model.get("name"),todo.getDescription(), LocalDate.now().plusYears(1),false);
         return "redirect:list-todo";
     }
->>>```
+```
+
  。문자열을 10자 이하로 적을 경우, `@Size`를 통한 Validation Error이 발생 및 `BindingResult`에서 검출하여 `Todo.jsp`를 계속 반환.
       <br>
   - `spring form taglib`을 활용해서 error message도 같이 도출하게 하기.
 **```<form:errors>```**
   。JSP에서 `Spring form taglib`의 `<form:form>`의 하위 `<form:>`요소에서 발생하는 `Validation Error`의 Message를 표현.
   。`path="Model객체Field명"`을 통해 `Validation Error`이 발생할 Binding된 Model 객체의 Field 이름을 지정.
->>>```html
+
+```html
 <form:errors path="description" cssClass="text-warning"/>
->>>```
+```
+
 ![](/assets/images/velog/bc6134adf631dd35bc01d5d620f5380e3fb4c8aaa99bc98c647eb0287f511124.png)
 ▶ Spring Bean `Todo` Class의 `@Size`가 선언된 `description` field에서 `Validation Error` 발생 시 `Controller method`의 `BindingResult`에 의해 검출되어 `addTodo.jsp`를 return하면서 `@Size`에 정의된 Error Message를 `path`속성으로 Binding된 `<form:errors path="description">` 태그요소로 표현.
       <span>
@@ -414,30 +450,36 @@ ID 혹은 PW에 작성 제한(글자수, 한글, 특수문자 등)을 둘때 사
     >>- **웹 페이지에서 각각의 Todo list 옆에 삭제 버튼을 생성**
     。`listTodos.jsp` 파일의 `<table>`에서 `foreach`를 이용해 `<tr>` 내부에서 열 역할을 수행하는 ```<td>```에 ```<a>```를 이용해서 DELETE 버튼을 추가.
 。 각각의 DELETE 버튼의 href 링크에 `@RequestMapping`으로 Mapping하는 url( `"delete-todo"` )을 지정 및 해당 버튼의 todo의 id를 Query parameter( `"?id=${todo.id}"` )로 `@RequestParam`를 통해 `Controller method`에 전달.
->>```html
+
+```html
 <td><a href="delete-todo?id=${todo.id}" class="btn btn-danger">DELETE</a></td>
->>```
+```
+
 ![](/assets/images/velog/4b832ac8a767c5243fb4db63150cef7148ce8c8f2aae61262b267ca1acb2b2c9.png)
 。`id=1`의 delete button을 inspection하면 `href`를 통해 Query Parameter가 `id=1`인것을 확인 가능.
         <br>
 >>- **Todo instance를 `Static List`에서 삭제하기 위한 method를 `TodoService.java`로 따로 생성하기**
->>```java
+
+```java
     public static void deleteTodo(int id){
         Predicate<? super Todo> predicate = todo ->  todo.getId() == id ;
         todos.removeIf(predicate);
     }
->>``` 
+```
+
 >>- `predicate` : `Predicate`를 통해 입력값( `todo` instance )를 받으면 `todo.getId()`의 getter method로 얻은 `todo`의 id와 매개변수로 전달된 id를 비교하여 true 또는 false 반환.
 ▶ `List객체.removeIf(predicate객체)`에 predicate를 전달하여 `Static List` 내부의 `Todo` instance 가 각각 `Predicate`에 전달되어 람다식에서 true를 반환 시 해당 `Todo` instance를 Static List에서 삭제.      
 <br>
 >>- **`@RequestParam`를 통해 Query Parameter인 `id`를 받아 `Todo` instance를 `Static List`에서 삭제 후 `list-todo`로 redirect 해주는 `Controller Method` 생성하기**
->>```java
+
+```java
     @RequestMapping("delete-todo")
     public String DeleteTodo(@RequestParam int id){
         TodoService.deleteTodo(id);
         return "redirect:list-todo";
     }
->>```
+```
+
 ![](/assets/images/velog/f8b4658b4859024cab988768781fecbf5d34fef3ca29834f40db4be3bd0a56b3.png)
 >>>- **`predicate<T>`** : 
 `Predicate<Type> predicate = 람다식`
@@ -451,7 +493,8 @@ ID 혹은 PW에 작성 제한(글자수, 한글, 특수문자 등)을 둘때 사
 。해당 Class type뿐만 아닌 부모 Class Type까지 적용할 수 있는 predicate를 의미.
 <span>
 활용례 )
->>>```java
+
+```java
 private static List<Todo> todos = new ArrayList<>();
     static {
         todos.add(new Todo(todosCount++,"wjdtn747","Learn AWS", LocalDate.now().plusYears(1),false));
@@ -460,7 +503,8 @@ private static List<Todo> todos = new ArrayList<>();
     }
 Predicate<? super Todo> predicate = todo -> todo.getId() == 3;
 todos.removeIf(predicate);
->>>```
+```
+
 ▶ `List객체.removeIf(predicate객체)`에 predicate를 전달하여 `Static List` 내부의 `Todo` instance 가 각각 `Predicate`에 전달되어 람다식에서 true를 반환 시 해당 `Todo` instance를 Static List에서 삭제.      
 <br>
     >>>- **`list객체.removeif(조건)`** :
@@ -475,36 +519,43 @@ todos.removeIf(predicate);
 <BR>
 >>- **UPDATE `Controller Method` 구현하기.** 
 >>>- **`Static List`에서 Update할 `Todo` instance를 찾아서 return 하기 위한 method를 `TodoService.java`에서 생성하기.** [Stream 관련](https://velog.io/@wjdtn747/Java-%EC%A0%95%EB%A6%AC)
->>>```java
+
+```java
 public static Todo findById(int id){
         Predicate<? super Todo> predicate = todo -> todo.getId() == id;
         return todos.stream().filter(predicate).findFirst().get();
     }
->>>```
+```
+
 ▶ `Predicate`를 만족하는 `stream.filter`를 통해 생성된 `Stream`의 첫번째 `todo` instance를 추출
 <br>
 >>>- **`id`와 `description`을 입력받아 `Static List`의 todo를 수정하는 method를 `TodoService.java`에서 생성하기.**
->>>```java
+
+```java
 public static void updateById(int id, String description){
         Predicate<? super Todo> predicate = todo -> todo.getId() == id;
         todos.stream().filter(predicate).findFirst().get().setDescription(description);
     }
->>>```
+```
+
 ▶ `Predicate`를 만족하는 `stream.filter`를 통해 생성된 `Stream`의 첫번째 `todo` instance를 추출하여 `setter`를 통해 description을 수정.
 <br>
 >>>- **특정 `Spring Bean`을 불러와서 Update를 수행할 `JSP` page를 보여주기 위한 Controller Method**
->>>```java
+
+```java
 @RequestMapping(value="update-todo",method=RequestMethod.GET)
     public String UpdateTodo(@RequestParam int id, ModelMap model){
         model.put("todo",TodoService.findById(id));
         return "addTodo";
     }
->>>```
+```
+
 。Update를 수행할 page를 보여주기 위한 method이므로, `GET`으로 설정.
 。`Todo.jsp`는 `<form:form method="post" modelAttribute="todo">`을 통해 binding될 `Todo` instance를 요구하므로, 특정 Id에 해당하는 `Todo` instance를 찾아서 `Model`로 put하여 자동으로 Binding 되도록 설정.
 <br>
 >>>- **선택된 Id와 새로 입력된 description으로 URL를 전송해서 변경사항을 저장하기 위한 Controller method 생성하기**
->>>```java
+
+```java
 @RequestMapping(value="update-todo",method=RequestMethod.POST)
     public String UpdateTodo(@RequestParam int id,@RequestParam String description,ModelMap model, @Valid Todo todo, BindingResult result){
         if (result.hasErrors()) {
@@ -514,7 +565,8 @@ public static void updateById(int id, String description){
             return "redirect:list-todo";
         }
     }
->>>```
+```
+
 。`addTodo.jsp`에서 Id와 새로 입력된 description를 `POST`로 `<form>` data로서 해당 `Controller Method`로 전달되어 Static List의 기존 todo를 수정하는 method를 실행.
 。`@Valid`를 통해 `Spring Validation` 검증을 수행.
 。이후 수정작업이 마친 경우 `list-todo`로 redirect.
@@ -529,28 +581,33 @@ public static void updateById(int id, String description){
 。**fieldset간 여백을 만드는법**
 **class**를 이용해서 mb-1 , mb-2 , mb-3 , mb-4의 값을 선언.
 ▶ 설정 시 fieldset 하단에 여백이 생성됨.
->>```html
+
+```html
 <!--Descripition FieldSet-->
                 <fieldset class="mb-3"> <!--class 속성의 mb-3은 fieldset간 여백 생성.-->
                     <form:label path="description">Description</form:label>
                     <form:input type="text" path="description" required="required"/>
                     <form:errors path="description" cssClass="text-warning"/>
                 </fieldset>
->>```
+```
+
 >- <BR>
 <BR>
 >- **Todo를 Delete 또는 Update 할 경우 설정할 Target Date 정의하기.**
 >>- **Target Date의 `<form:input>`을 `JSP`에서 정의하기.**
->>```html
+
+```html
 <!--TargetDate FieldSet-->
                 <fieldset class="mb-3">
                     <form:label path="targetDate">Target Date</form:label>
                     <form:input type="text" path="targetDate" required="required"/>
                     <form:errors path="targetmDate" cssClass="text-warning"/>
                 </fieldset>
->>```
+```
+
 >>- **`Controller method` `addTodo()`에서 Target Date 입력 시 `Static List`에 반영되도록 설정**
->>```java
+
+```java
 @RequestMapping(value = "add-todo", method= RequestMethod.POST)
     public String addTodoPage(ModelMap model ,@Valid Todo todo, BindingResult result){
         if(result.hasErrors()){
@@ -559,20 +616,24 @@ public static void updateById(int id, String description){
         TodoService.addTodo((String)model.get("name"),todo.getDescription(), todo.getTargetDate(),false);
         return "redirect:list-todo";
     }
->>```
+```
+
 。`Form Backing Object` 활용 시 `Controller method`의 첫번째 매개변수는 `Model`로 설정 및 두번째 매개변수는 직접 Binding될 `Spring Bean`을 `Model` 객체로서 설정.
 。Validation 수행 시 `Controller Method`의 매개변수에서 Binding되는 `Model` 객체 앞에 `@Valid` 선언.
 >>- **`Controller method` `updateTodo()`에서 Target Date 입력 시 `Static List`에 반영되도록 설정.**
 。**`TodoService.java`의 Update method**
->>```java
+
+```java
 public static void updateById(int id, String description, LocalDate targetDate){
         Predicate<? super Todo> predicate = todo -> todo.getId() == id;
         todos.stream().filter(predicate).findFirst().get().setDescription(description);
         todos.stream().filter(predicate).findFirst().get().setTargetDate(targetDate);
     }
->>```
+```
+
 。**Controller method**
->>```java
+
+```java
 @RequestMapping(value="update-todo",method=RequestMethod.POST)
     public String UpdateTodo(@RequestParam int id,@RequestParam String description,@RequestParam LocalDate targetDate,ModelMap model, @Valid Todo todo, BindingResult result){
         if (result.hasErrors()) {
@@ -582,14 +643,17 @@ public static void updateById(int id, String description, LocalDate targetDate){
             return "redirect:list-todo";
         }
     }
->>```
+```
+
 ▶ 이후 Update시 form의 data가 자동으로 Bean의 field에 Auto binding.
 <br>
 >>- **입력 field에 특정 양식의 data(= `LocalDate`) 입력 시 표현되는 form의 양식을 통일하기.**
 。`application.properties`에서 다음 구문을 입력.
->>```
+
+```
 spring.mvc.format.date=yyyy-MM-dd
->>```
+```
+
 。spring에서 `"m"`은 minute을 의미하므로, Month를 표시하려면 `"M"`을 사용.
 ![](/assets/images/velog/2fe4750b5ed416f5ea5ccf44d6cb89dbbd01d5c5f3e4692cfd06b63fe82aafb7.png)
 ![](/assets/images/velog/beb9080f0c598f53da404f3771a81cd0f8a5d8e5f3c2fe2f263d4419feee3c18.png)
@@ -599,51 +663,63 @@ spring.mvc.format.date=yyyy-MM-dd
 。**`Bootstrap Datepicker`** : 
 날짜 관련 팝업을 추가하는 Bootstrap framework.
 >>>- Pom.xml에 **Bootstrap Datepicker**을 추가.
->>>```xml
+
+```xml
 <dependency>
             <groupId>org.webjars</groupId>
             <artifactId>bootstrap-datepicker</artifactId>
             <version>1.9.0</version>
 </dependency>
->>>```
+```
+
 >>>- 다음 경로의 다음 항목의 경로를 복사 후 jsp 파일에 정의하기.
 ![](/assets/images/velog/0945752cece661d263b9d433564cf4fff7afe5030f40702ca38f6c2d48c14232.png)
 。**`bootstrap-datepicker.standalone.min.css`**
 。**`bootstrap-datepicker.min.js`**
->>>```
+
+```
 webjars/bootstrap-datepicker/1.9.0/css/bootstrap-datepicker.standalone.min.css
 webjars/bootstrap-datepicker/1.9.0/js/bootstrap-datepicker.min.js
->>>```
+```
+
 。webjars를 이용해 css 파일 사용 시 `/META-INF/resources/` 를 지정할 필요가 없음.
-。html 문서에 css 활용 시 ```<head>``` 부분에 <link>를 이용해 css 파일 연결.
->>>```html
+。html 문서에 css 활용 시 ```<head>``` 부분에 &lt;link&gt;를 이용해 css 파일 연결.
+
+```html
 <link href="webjars/bootstrap-datepicker/1.9.0/css/bootstrap-datepicker.standalone.min.css" rel="stylesheet">
->>>```
+```
+
 。html 문서에서 javascript 활용 시 body의 종료태그 ```</body>``` 앞에 ```<script>```를 통해 파일 연결.
->>>```html
+
+```html
 <script src="webjars/bootstrap-datepicker/1.9.0/js/bootstrap-datepicker.min.js"></script>
->>>```
+```
+
 .
 >>>- `Datepicker framework`를 **targetDate field**에 연결하기.
 。https://bootstrap-datepicker.readthedocs.io/en/latest/
 다음 주소의 다음의 javascript 구문을 사용
 ▶ 다음 구문은 `jQuery` 형식임.
->>>```javascript
+
+```javascript
 $('.datepicker').datepicker({
     format: 'mm/dd/yyyy',
     startDate: '-3d'
 });
->>>```
+```
+
 。작성된 datepicker를 jsp에 ```<script type="text/javascript">```구문으로 추가하기.
 ▶ 해당 구문은 jquery `<script>`의 하단에 위치해야한다.
->>>```html
+
+```html
 <script src="webjars/jquery/3.6.0/jquery.min.js"></script>
 <script type="text/javascript">
             $('#targetDate').datepicker({
                 format: 'yyyy-mm-dd'
             });
 </script>
->>>```
+```
+
 。소괄호 안 `$(#tagID명)`는 jsp의 정의할 `<form:input path="targetDate">`의 id(= `#targetDate`)를 입력.
 <SPAN>
 。`$('#elementID')` : JSP Page 내 특정 ID의 element를 객체로서 참조.
@@ -652,7 +728,8 @@ $('.datepicker').datepicker({
 。format은 위에서 정의했던 양식 `"yyyy-mm-dd"`으로 설정.
 ▶ spring과 다르게 `datepicker framework`의 `"m"`은 월을 의미하므로, 소문자로 작성.
 ![](/assets/images/velog/137d8d48dab16bed00a84c8ae01bd7eace5a15bbf143247b9bcf303355eb244a.png)
->>>```jsp
+
+```jsp
 <!-- addTodo.jsp -->
 <%@ taglib prefix="form" uri="http://www.springframework.org/tags/form" %>
 <!doctype html>
@@ -712,7 +789,8 @@ JSP Page에서 JSPF를 통해 Navigation Bar 생성.
         <li class="nav-item"><a class="nav-link" href="/logout">Logout</a></li>
     </ul>
 </nav>
->```
+```
+
 。```<a>```로 정의된 각각의 버튼은 href를 통해 연결되는 url로 설정.
 。Home, Todos는 ```<div>```로 `collapse`되는 구획이며, wjdtn747과 Logout 버튼과 독립적인 list로 구분되어있음.
 。해당 html코드를 `nav-bar`을 생성할 jsp page의 ```<body>```태그에 생성.
@@ -738,7 +816,8 @@ JSP Page에서 JSPF를 통해 Navigation Bar 생성.
   。`file="JSP상대경로"` 속성을 지정하여 `JSP` 기준 `JSPF`의 상대경로를 설정.
   ▶ **`<%@ include file="JSP상대경로" %>`**
   >>- **Navigation bar를 구현 할 `JSP` 파일에 위치한 디렉토리경로 기준 `common` 폴더 생성 후 `navigation.jspf`를 생성하여 다음 코드를 입력**
-  >>```html
+
+```html
 <!-- navigation.jspf -->
 <nav class="navbar navbar-expand-md navbar-light bg-light mb-3 p-1">
     <a class="navbar-brand m-1" href="https://velog.io/@wjdtn747/posts">wjdtn747</a>
@@ -752,18 +831,22 @@ JSP Page에서 JSPF를 통해 Navigation Bar 생성.
         <li class="nav-item"><a class="nav-link" href="/logout">Logout</a></li>
     </ul>
 </nav>
-  >>```
+```
+
   >>- **`JSP`에서 ```<%@ include file="JSP상대경로" %>```로 `JSPF` 파일을 포함시키기.**
   。`file=""` 속성으로 **`JSP`파일 기준 상대경로**로 `JSPF` 파일의 경로를 설정하기.
   。해당 구문은 `JSP`의 ```<body>``` 태그 상단에서 선언.
-  >>```html
+
+```html
   <!-- JSPF 불러오기.-->
   <%@ include file="common/navigation.jspf" %>
-  >>```
+```
+
 ▶ 모든 JSP Page에 대하여 동일한 JSPF를 사용 가능!
     ![](/assets/images/velog/cd5d5113be329d765a7bf7ca374929864ca50192b29c7a8b01faeb6c9747d27d.png)
  >>- **`JSP`의 `<head>` 부분에 대해서도 공통된 중복되는 부분을 묶어서 `header.jspf`를 생성하여 입력 후 jsp 파일에서 불러와서 사용**
-    >>```html
+
+```html
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
 <%@ taglib prefix="form" uri="http://www.springframework.org/tags/form" %>
 <html lang="kor">
@@ -773,12 +856,15 @@ JSP Page에서 JSPF를 통해 Navigation Bar 생성.
     <!-- 웹페이지 태그 제목 -->
     <title>Manage Your Todo</title>
 </head>
-    >>```
-  >>```html
+```
+
+```html
   <%@ include file="common/header.jspf" %>
-  >>```
+```
+
 >>。 `JSP`의 `footer` 부분도 동일하게 `footer.jspf` 구현 후 적용하기!
->>```html
+
+```html
     <!-- script 파일 설정 -->
 <script src="webjars/bootstrap/5.1.3/js/bootstrap.min.js"></script>
 <script src="webjars/jquery/3.6.0/jquery.min.js"></script>
@@ -790,13 +876,16 @@ JSP Page에서 JSPF를 통해 Navigation Bar 생성.
 </script>
 </body>
 </html>
->>```
->>```html
+```
+
+```html
 <%@ include file="common/footer.jspf" %>
->>```
+```
+
 >>- 사용 례
   。`shift + tab` 할 경우 선택된 행의 tab이 한 칸 삭제됨.
->>```html
+
+```html
 <%@ include file="common/header.jspf" %>
     <body>
     <%@ include file="common/navigation.jspf" %>
@@ -805,4 +894,4 @@ JSP Page에서 JSPF를 통해 Navigation Bar 생성.
         <a href="list-todo">Manage</a> your todos
     </div>
 <%@ include file="common/footer.jspf" %>
->>```
+```

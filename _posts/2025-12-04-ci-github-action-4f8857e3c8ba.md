@@ -48,7 +48,8 @@ image:
 ▶ 이후 `workflow 파일`대로 실행
 <br>
 >- **`Github Runners`를 통해 `EC2 인스턴스`에 `명령`을 전달**
->```yml
+
+```yml
 name: deployment-workflow.yml
 on:
   push:
@@ -61,7 +62,8 @@ jobs:
     - name: Hello, World!
       run: |
         echo "Hello, World" >> hello.log
->```
+```
+
 > **`홈디렉토리/actions-runners`에서 `nohup ./run.sh &`을 통해 `Github Runners` 실행**
 。 이후 `main 브랜치`에 `push`를 수행하는 경우 다음처럼 `Github Runners`에 의해 `github runners 디렉토리` 내에 설치됨.
 ![](/assets/images/velog/818a75e177702f40d6a39193c33a6e55133b559a2b892cf7867a5d8ddf5dc47b.png)
@@ -113,7 +115,8 @@ jobs:
    。`.github/workflows` 내부에 `workflow`를 작성할 `yml파일`을 생성 및 로직 작성
           ▶ 파일명은 자유.
    ▶ 해당 파일을 `commit`한 후 `원격 레포지토리`에 `push`하는 경우 `Github Actions`에 의해 자동으로 식별되어 해당 `Workflows` 내용대로 실행.
-  >```yml
+
+```yml
 name: Github Actions 실행
 on:
   push:
@@ -125,7 +128,8 @@ jobs:
     steps:
       - name: Hello world
         run: echo "Hello World"
-  >```
+```
+
 >2. **`yml파일`의 `on`에 정의된 `브랜치`로 `push`를 수행 후 `GitHub 레포지토리` 접속 및 `Actions` 탭에서 확인**
     。`Git Repository`의 해당 `브랜치`로 `push`를 수행하는 경우 자동 감지하여 해당 `Workflow`에 정의된 `job`을 자동으로 실행.
 ![](/assets/images/velog/d869f763b83ea86fbec25613b989b6e0404a9bdf34ff6a107eb759662dd275e3.png)

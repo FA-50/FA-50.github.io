@@ -46,7 +46,8 @@ last_modified_at: 2026-12-12 08:17:20 +0900
 。 `JSP`가 실행 시 `Java servlet`으로 변환 후 Web Application Server에 전달되어  기능을 수행하고 생성된 데이터는 Web Page와 함께 Client로 응답.
     <SPAN>
 。 일반적으로 모든 `JSP` 파일은 Spring Boot에 의해 정의된 특정 폴더( `src/main/resources` ) 내부에서 제작.
->```JSP
+
+```JSP
 <%-- sayHello.jsp --%>
 <!doctype html>
 <html lang="ko">
@@ -62,7 +63,8 @@ last_modified_at: 2026-12-12 08:17:20 +0900
 </body>
 </html>
 <%-- html 구문을 그대로 복사 & 붙여넣기! --%>
->```
+```
+
 >>- **`JSP` 태그 종류**
  >>>- **주석** : `<%-- 내용 --%>`
 >>>- **선언** : `<%! 내용 %>`
@@ -100,26 +102,32 @@ last_modified_at: 2026-12-12 08:17:20 +0900
 
   >- **`JSP Framework`의 dependency 정의**
 >。JSP를 tomcat에서 실행하려면 다음 dependency를 pom.xml에 정의 후 Maven 재실행.
->```xml
+
+```xml
 <dependency>
     <groupId>org.apache.tomcat.embed</groupId>
     <artifactId>tomcat-embed-jasper</artifactId>
     <scope>provided</scope>
 </dependency>
->```
+```
+
 >- **JSP 파일의 공통경로 지정.**
->```
+
+```
 src/main/resources/META-INF/resources/WEB-INF/jsp/sayHello.jsp
 src/main/resources/META-INF/resources/WEB-INF/jsp/welcome.jsp
 src/main/resources/META-INF/resources/WEB-INF/jsp/login.jsp
 src/main/resources/META-INF/resources/WEB-INF/jsp/todos.jsp
->```
+```
+
 。JSP파일을 생성 시 다음처럼 코드의 경로가 불필요하게 중복되는 경우가 많다.
 ▶ 공통경로부분을 `application.properties`에 **접두어(`prefix`), 접미어(`suffix`)**로 정의
->```
+
+```
 spring.mvc.view.prefix=/WEB-INF/jsp/
 spring.mvc.view.suffix=.jsp
->```
+```
+
 。경로 `src/main/resources/META-INF/resources/` 경로까지는 spring MVC에 의해 자동으로 식별.
         ▶ 그 이후의 공통적으로 겹치는 경로인 `/WEB-INF/jsp/`를 접두사로 설정.
         ▶ 이후 `Controller Method`를 통해 문자열 `"sayhello"`가 반환시 `"/WEB-INF/jsp/sayhello.jsp"` 경로의 JSP파일을 자동으로 참조.
@@ -127,7 +135,8 @@ spring.mvc.view.suffix=.jsp
 JSP를 활용하는 간단한 Controller 구축
 -
 。 해당 `@Controller`가 선언된 Class는 `@RequestMapping`을 통해 URL이 부여된 Controller Method마다 해당 URL로 요청 시 문자열 , HTML , JSP를 반환.
->```java
+
+```java
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
@@ -158,7 +167,8 @@ public class sayHelloController {
         return "sayHello";
     }
 }
->```
+```
+
 。`@Controller` : Spring Framework에서 Class가 `Web Controller class`를 정의.
         ▶ Client의 Request( `URL` )를 처리하고 Response를 보내는 역할을 수행.
 。`@RequestMapping` : `Controller Method`에 선언하여 Method와 Client의 요청 URL과 Mapping하는 역할을 수행.
@@ -262,7 +272,8 @@ Query Parameter 활용
             <span>
 
 >- ** URL을 `localhost:8080/login?name=wjdtn747`로 추가적인 요청 파라미터를 전달 시 처리하는 Cotroller Method 작성하기.**
->```jsp
+
+```jsp
 <!-- login.jsp -->
 <!doctype html>
 <html lang="ko">
@@ -277,8 +288,9 @@ Query Parameter 활용
     My Login Page with ${name}
 </body>
 </html>
->```
->```java
+```
+
+```java
      // gotoLoginPage
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.ModelMap;
@@ -292,7 +304,8 @@ public class gotoLoginPage {
         return "login"; 
     }
 }
->```
+```
+
 `localhost:8080/login?name=wjdtn747`로 Query Parameter를 포함한 URL를 Request 할 경우
  。`@RequestParam String name` : URL의 Query Parameter인 `name=wjdtn747`의 값 `wjdtn747`를 String type으로 갖는 변수 name 설정.
 。`ModelMap model` : `ModelMap`의 객체 생성
@@ -367,7 +380,8 @@ ex) `localhost:8080/login` 일 경우, `@Controller`가 선언된 Controller cla
 >- <br>
             <br>
 >- **Java의 Controller Class와 JSP의 HTML 코드 설정**
->```java
+
+```java
     // gotoLoginPage.java
 @Controller
 public class gotoLoginPage {
@@ -376,9 +390,11 @@ public class gotoLoginPage {
         return "login";
     }
 }
->```
+```
+
  。`localhost:8080/login` 입력 시 `application.properties`에 정의된 `prefix` , `suffix`와 `Controller Method`에서 return된 `"login"`을 통해 `/WEB-INF/jsp/login.jsp`를 `ViewResolver`를 통해 검색하여 실행.
- >```html
+
+```html
      <!-- login.jsp -->
 <html lang="kor">
 <head>
@@ -399,7 +415,8 @@ public class gotoLoginPage {
     </form>
 </body>
 </html>
->  ```
+```
+
 ![](/assets/images/velog/698cbcce6fab62a066b2a51f7346b249741227c040933b68dc71e94104c11ea8.png)
 。각 `html element`를 하나의 `<form>`에 넣은 후 각각의 `<input>` field에 값을 입력 후 `<button>`을 누를 경우 Client에서 Server에 Request 되는 Request URL의 일부로서 query parameter에 포함.
   ▶ `<input>`의 `name=""`는 query parameter의 변수명으로 설정되어 `?변수명=입력값`꼴로 전달됨을 확인 가능. 
@@ -415,7 +432,8 @@ public class gotoLoginPage {
   
 > **로그인 페이지에서 리디렉션할 환영 페이지 생성하기.**
   - **환영페이지** : `welcome.jsp`로 작성.
-  ```html
+
+```html
   <html lang="kor">
     <head>
         <title>Welcome Page</title>
@@ -426,7 +444,8 @@ public class gotoLoginPage {
         <div>Your Password : ${name}</div>
     </body>
 </html>
-  ```
+```
+
 。브라우저에 `localhost:8080/login`을 통해 login 페이지 접속 시, 초기 전달될 `Request Method`는 `GET`.
  。ID와 PW를 입력하여 제출버튼을 누를 경우, 전달될 `Request Method`는 `POST`
   ▶ RequestMethod : `POST`인 경우의 다른 JSP Page 표현하기.
@@ -434,7 +453,8 @@ public class gotoLoginPage {
  - **동일 URL의 다른 Request Method에 대해서 따로 처리하는 Controller Method 제작**
  **`@RequestMapping(value="URL", method = RequestMethod.GET)`**
  。URL을 통해 `localhost:8080/login`으로 접속 시 해당 요청 URL의 Request Method에서 오직 `GET`에 대해서만 해당 Controller Method를 사용.
-  ```java
+
+```java
               // gotoLoginPage.java
   package com.wjdtn747.springframework.todo1.Controller;
 import org.springframework.stereotype.Controller;
@@ -447,11 +467,13 @@ public class gotoLoginPage {
         return "login";
     }
 }
- ```
+```
+
  `@RequestMapping(value = "login", method= RequestMethod.GET)`
     。초기 URL 접속 시 `GET`에 대해서 정의된 `Controller Method`만 존재하므로 반환되는 "login"을 통한 `ViewResolver` 기능으로 `login.jsp`가 표시.
     。ID와 PW를 입력 후 `POST`로 전송 시 동일 URL에 대해 `POST`가 정의된 `Controller Method`가 존재하지 않으므로 Error Page가 도출.
-  ```java
+
+```java
        // gotoLoginPage.java
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.ModelMap;
@@ -471,7 +493,8 @@ public class gotoLoginPage {
         return "welcome";
     }
 }
-  ```
+```
+
   。동일 URL에 `POST`를 정의 및 "welcome"을 반환하여 `ViewResolver` 기능으로 `welcome.jsp`를 표시하는  `Controller Method` 생성.
  。`POST`를 통해 form data로 전달된 ID와 PW를 `@RequestParam`을 통해 `Controller Method`의 매개변수로 받아온다.
    ▶ `@RequestParam`는 `GET`의 Query Parameter 뿐만 아니라, `POST` method를 통해 전달되는 Form Data도 전달 받을 수 있다.
@@ -491,7 +514,8 @@ ex) /login?name=wjdtn747일 경우,
   >>- 인증을 담당하는 클래스 생성하기.
   。class는 Spring이 Autowiring 하도록 Spring Bean으로 제작해야함.
   => 해당 class는 business logic을 수행하므로 **@Service**를 선언.
-  >>```java
+
+```java
  import org.springframework.stereotype.Service;
 // Spring Bean으로 제작하기.
 // 해당 클래스는 Business logic을 수행!
@@ -504,7 +528,8 @@ public class AuthenticationService {
         return isValidUsername && isValidPassword;
     }
 }
-  >>```
+```
+
   - 이때, 해당 AuthenticationService class의 참조변수를 생성 후 초기화 시, Spring에서 new AuthenticationService()로 직접 instance를 생성해서 결합하면 좋지않음.
   => Spring에서 초기화 시 가장 이상적인 방법은 **생성자주입**을 이용하는 방법.
   - 에러메시지를 출력 시 model을 생성해서 오류 메시지를 넣어주기.
@@ -548,7 +573,8 @@ public class LoginController {
     }
 }
   ```
-  ```html
+
+```html
   <html lang="kor">
     <head>
         <title>My first Login Page</title>
@@ -563,7 +589,8 @@ public class LoginController {
         </form>
     </body>
 </html>
-  ```
+```
+
 - ID와 PW를 잘못 입력하면 다음처럼 도출.
 ![](/assets/images/velog/954a61e6752d4b0db9f714cfb93b6dc0c358d0128035446937220ec0ef084229.png)
  >>- **`<pre>`** :
@@ -646,7 +673,8 @@ public class TodoService {
 >```<a href="url">``` : 
 。```<a>```는 하나의 페이지에서 다른 페이지로 연결시 사용하는 하이퍼링크를 정의 시 사용.
 ▶ `href="URL"` 속성은 링크된 페이지의 목적지 URL을 명시하는 역할을 수행.
->```html
+
+```html
 <!-- welcome.jsp -->
 <html lang="kor">
     <head>
@@ -658,8 +686,9 @@ public class TodoService {
         <div><a href="list-todo">Manage</a> your todos</div>
     </body>
 </html>
->```
->```java
+```
+
+```java
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.ModelMap;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -680,7 +709,8 @@ public class gotoLoginPage {
         return "welcome";
     }
 }
->```
+```
+
 。`ModelMap`에 추가된 Data( `model.addAttribute("name",idName)` ) 중 `Session`에 전달할 Data의 JSP변수명( `name` )을 **`@SessionAttribute("name")`**로 선언하여 `Session`에 전달.
 <span>
 。**`ModelMap객체.addAttribute("JSP변수명",변수값)`** : `ModelMap객체.put("JSP변수명",변수값)`과 동일한 기능으로 작용하지만 `@SessionAttributes("JSP변수명")`으로 `Model`에 저장되는 data를 `HttpSession`에 전달 시 **`ModelMap객체.addAttribute`**를 사용. 
@@ -688,7 +718,8 @@ public class gotoLoginPage {
 >- **URL과 To-Do Page를 Mapping할 Controller Class 생성**
 。`JSP`를 이용한 리디렉션 기능 구현.
 ▶ 해당 `listTodos.jsp`는 `gotoLoginPage` Class의 `Model`로부터 `Session`에 전달된 `name`을 `@SessionAttributes("name")`를 통해 `TodoController` Class에 전달받아서 변수 `${name}`로 이용.
->```java
+
+```java
 // TodoController
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.ModelMap;
@@ -713,8 +744,10 @@ public class TodoController {
 }
 }
 ```
+
 。**`@SessionAttributes("name")`** : `gotoLoginPage`의 `Model` data를 `@SessionAttributes("name")`를 통해 전달받아서 `listTodos.jsp`에 전달.
->```jsp
+
+```jsp
 <!-- listTodos.jsp -->
 <html lang="kor">
     <head>
@@ -725,7 +758,8 @@ public class TodoController {
         <div>Your Todos are ${todos}</div>
     </body>
 </html>
->```
+```
+
  **`@SessionAttributes("name")`** : 
 。`TodoController` Class에서 선언할 경우 `gotoLoginPage` Class의 `Model`에 추가된 변수(`name`)를 해당 `gotoLoginPage` Class에서 선언된 `@SessionAttributes("name")`을 통해 `listTodos.jsp`의 (`${name}`) 변수로 전달됨.
 <span>
@@ -791,7 +825,8 @@ public class TodoController {
 >>`pom.xml`에 다음 dependency를 추가.
 >>。 **JSTL API Dependency**
 >>。**JSTL Implementation Dependency**
->>```xml
+
+```xml
 <dependency>
             <groupId>jakarta.servlet.jsp.jstl</groupId>
             <artifactId>jakarta.servlet.jsp.jstl-api</artifactId>
@@ -800,7 +835,8 @@ public class TodoController {
             <groupId>org.glassfish.web</groupId>
             <artifactId>jakarta.servlet.jsp.jstl</artifactId>
 </dependency>
->>```
+```
+
 - **JSTL 태그 종류**
 。`JSTL` 활용 시 JSP 상단에 다음 태그를 작성한 후 연산 사용.
 ```html
@@ -812,9 +848,11 @@ public class TodoController {
 。URI :
 http://java.sun.com/jsp/jstl/core
 >>>>- **forEach 함수** : foreach 역할 수행.
->>>>```html
+
+```html
 <c:forEach items="${todos}" var="todo">
->>>>```
+```
+
 。`items` : Java에서 `Model`을 통해 전달된 source로서 List 형식 변수를 지정.
 。`var` : `<c:forEach>` 구문 내에서 사용할 변수 이름을 지정.
 >>>- <BR>
@@ -907,7 +945,8 @@ http://java.sun.com/jsp/jstl/core
 >>- `JQuery` :
 。JavaScript의 Library
 。기존의 javascript를 통한 작성방식에 비해 간단하게 작성하여 동일 결과를 도출 가능.
->>```xml
+
+```xml
 <dependency>
             <groupId>org.webjars</groupId>
             <artifactId>bootstrap</artifactId>
@@ -918,7 +957,8 @@ http://java.sun.com/jsp/jstl/core
             <artifactId>jquery</artifactId>
             <version>3.6.0</version>
 </dependency>
->>```
+```
+
 。`webjars`는 `jquery`와 `bootstrap`을 포함.
 ▶ `pom.xml`에 다음 2개의 dependency를 입력하여 `webjars`를 사용.
 <br>
@@ -943,14 +983,18 @@ webjars/jquery/3.6.0/jquery.min.js
 - **`Bootstrap framework`와 `jQuery Library`를 JSP에 불러오기.**
 。웹페이지 로딩 시 CSS 파일이 먼저 로딩됨.
 。`html`에서 `css` 활용 시 ```<head>```부분에 ```<link>```를 정의하여 파일을 연결.
->```html
+
+```html
 <link href="webjars/bootstrap/5.1.3/css/bootstrap.min.css" rel="stylesheet">
->```
+```
+
 。 `html`에서 `javascript` 활용 시 body의 종료태그 ```</body>``` 앞에 ```<script>```를 통해 파일 연결.
->```html
+
+```html
 <script src="webjars/bootstrap/5.1.3/js/bootstrap.min.js"></script>
  <script src="webjars/jquery/3.6.0/jquery.min.js"></script>
->```
+```
+
 ```html
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
 <html lang="kor">
