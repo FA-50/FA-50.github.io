@@ -73,6 +73,6 @@ image:
 > ![](/assets/images/velog/5676d16744d967479aa860585eebccf271c1674a3a1ab12966d188d9cdfbfad1.png)
 >
 > 。`Instance명 :: 클래스명`  
-> 。** 접근제한자 ** : `+` : public , `#` : protected , `-` : private  
+> 。**접근제한자** : `+` : public , `#` : protected , `-` : private  
 > 。**멤버변수** : `접근제한자(변수명):(변수type)=초기값`  
 > 。**`Method`** : `접근제한자(함수명)(매개변수):(반환type)`

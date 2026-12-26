@@ -16,7 +16,7 @@ last_modified_at: 2026-12-11 16:27:00 +0900
 > ▶ `Spring`에서 `HikariCP`가 `Connection Pool`로서 기능
 >
 > 。**`Connection Pool`은 `어플리케이션 생애주기` 간 오직 한 개만 생성되어 관리되어야한다.**  
-> ▶ `Connection Pool`을 `중복`으로 생성 시 `DB Connection 객체 수` 가 중복을 통해 과도하게 많아지므로 ** `Connection Pool`은 하나로만 관리**
+> ▶ `Connection Pool`을 `중복`으로 생성 시 `DB Connection 객체 수` 가 중복을 통해 과도하게 많아지므로 **`Connection Pool`은 하나로만 관리**
 >
 > 。`Connection Pool` 내 `DB Connection 객체`는 `유휴 상태`로 저장 및 필요 시 제공  
 > ▶ 제공된 `Connection객체.close()` 된 경우 `Connection Pool`로 반납

@@ -41,8 +41,8 @@ image:
   
   
   
-  > **`@RequestMapping(path="url", method = RequestMethod.HTTP메서드명)`**
-  。`HTTP method`를 설정하는 경우 `매핑`된 `URL Pattern`을 `요청` 시 `HTTP Method`에 해당하는 `요청`에 대해서만 해당 `Controller Method`를 사용
+  > **`@RequestMapping(path="url", method = RequestMethod.HTTP메서드명)`**  
+  > 。`HTTP method`를 설정하는 경우 `매핑`된 `URL Pattern`을 `요청` 시 `HTTP Method`에 해당하는 `요청`에 대해서만 해당 `Controller Method`를 사용
 ▶ 일일이 `RequestMethod`를 통해 `HTTP 메서드`를 지정해야하며 직관적이지 않으므로 잘 활용되지않음
 <SPAN>
  。`HTTP Method 종류` : 
@@ -53,8 +53,8 @@ image:
         return "sayHello";
     }
  >```
- >- **`클래스 레벨`에 선언하는 경우 `API`의 `URL Pattern`의 `prefix`를 지정**
-  。 `클래스`에 `@RequestMapping("/api/users")` 선언 시 `Controller`에 `@GetMapping("/1")`을 선언하는 경우 해당 `Controller`로 `/api/users/1`의 `HTTP 요청`이 `라우팅`
+ >- **`클래스 레벨`에 선언하는 경우 `API`의 `URL Pattern`의 `prefix`를 지정**  
+ > 。 `클래스`에 `@RequestMapping("/api/users")` 선언 시 `Controller`에 `@GetMapping("/1")`을 선언하는 경우 해당 `Controller`로 `/api/users/1`의 `HTTP 요청`이 `라우팅`
 > ```java
 > @RestController
 > @RequestMapping("/members")
@@ -83,12 +83,12 @@ image:
         return user;
     }
  >```
- >- **`Http Method` : `GET`이 아닌 경우 `Http Message`에 `XML` 또는 `JSON`을 포함하여 전송**
- 。`클라이언트`에서 `요청` 내 `HTTP Message Body`에 `JSON Format` 데이터를 포함 시 `@RequestBody`을 통해 `Jackson`이 동작하여 `JSON`을 `POJO`인 `DTO`로 `바인딩`하여 처리
+ >- **`Http Method` : `GET`이 아닌 경우 `Http Message`에 `XML` 또는 `JSON`을 포함하여 전송**  
+ > 。`클라이언트`에서 `요청` 내 `HTTP Message Body`에 `JSON Format` 데이터를 포함 시 `@RequestBody`을 통해 `Jackson`이 동작하여 `JSON`을 `POJO`인 `DTO`로 `바인딩`하여 처리
  <br>
- >- **`@GetMapping(value={ "URL엔드포인트1", "URL엔드포인트2", ... })`**
-      。설정된 `EndPoint`들로 `요청` 시 해당 `컨트롤러`로 `전달`
-      ▶ `PathVariable`이 전달되는 `엔드포인트`와 `컨트롤러` 공유 가능
+ >- **`@GetMapping(value={ "URL엔드포인트1", "URL엔드포인트2", ... })`**  
+ > 。설정된 `EndPoint`들로 `요청` 시 해당 `컨트롤러`로 `전달`  
+ > ▶ `PathVariable`이 전달되는 `엔드포인트`와 `컨트롤러` 공유 가능
  >```java
  	@GetMapping(value={"/path2" , "/path2/{name}"})
     public String showIndex(
@@ -105,8 +105,8 @@ image:
 HTTP Message를 통해 전달되는 JSON과 DTO 객체 간 변환을 수행하는 어노테이션
 -
       
->。`@RequestBody`, `@ResponseBody`
- ▶ `Jackson Message Converter`를 이용
+>。`@RequestBody`, `@ResponseBody`  
+> ▶ `Jackson Message Converter`를 이용
       [DTO](/posts/spring-bean-mgaacfad-1662dc67b63b/)
    <SPAN>
 。`DTO`는 `POJO`를 사용
@@ -184,12 +184,12 @@ public class UserCreateRequest {
 <br>
 >- **`@ResponseBody`는 `Return Type`을 참고 후 해당하는 `Message Converter`를 찾아 적용하여 `Conversion`을 수행**
       <span>
-  > **`Message Converter`**
-  。`POJO`를 `JSON` 등의 다양한 `Format`으로 `직렬화`하는 역할을 수행.
+  > **`Message Converter`**  
+  > 。`POJO`를 `JSON` 등의 다양한 `Format`으로 `직렬화`하는 역할을 수행.
   <span>
  。`Controller`에서 전달된 `JSON`을  `Message Converter`를 통해 `DTO`로 `역직렬화` 하거나 반환하는 `DTO`를 `HTTP Message`에 맞는 데이터( `JSON` 등 )으로 `직렬화`
-  >>  **```JacksonHttpMessageConverters```**
-  。`Spring Boot`의 기본 **`Http Message Converter`**
+  >>  **```JacksonHttpMessageConverters```**  
+  >> 。`Spring Boot`의 기본 **`Http Message Converter`**
       <span>
    。`잭슨 라이브러리`를 활용해서 `객체`로 `컨버전`을 수행
       <span>
@@ -198,8 +198,8 @@ public class UserCreateRequest {
 
 URL 패턴에 포함된 매개변수를 수신하는 어노테이션
 -
-> 。`Query Parameter` : `@RequestParam`
-      。`Path Variable` : `@PathVariable`
+> 。`Query Parameter` : `@RequestParam`  
+> 。`Path Variable` : `@PathVariable`
 
         
 > **`@RequestParam`** : 
@@ -218,25 +218,25 @@ URL 패턴에 포함된 매개변수를 수신하는 어노테이션
 > ```
   。`URL 패턴` : `/login?name=wjdtn747`일 경우,
 ▶ 매개변수에 `@RequestParam String name` 설정 시 URL의 `Query Parameter`의 `name`과 `mapping`
->- **`@RequestParam(required = true)`** 
-  。`요청` 시 `URL`에 해당 `Query Parameter`를 포함하지 않는 경우 `IllegalArgumentException`를 발생 
-        ▶ `Client`에게 `400 에러`를 반환
+>- **`@RequestParam(required = true)`**   
+> 。`요청` 시 `URL`에 해당 `Query Parameter`를 포함하지 않는 경우 `IllegalArgumentException`를 발생   
+> ▶ `Client`에게 `400 에러`를 반환
         <span>
  。`Query String`이 꼭 필요하지 않는경우 `@RequestParam(required = false)` 설정
         ▶ `Spring`은 기본적으로 `required=false`
         <br>
->- **`@RequestParam(defaultValue = "기본값")`**
-  。`요청` 시 `URL`에 해당 `Query Parameter`를 포함하지 않는 경우 설정된 `기본값`을 전달
-        ▶ `초기 개발` 시 `값`을 안넣는 경우도 존재하여 `테스트`의 `임시값 설정 용도`로 사용
+>- **`@RequestParam(defaultValue = "기본값")`**  
+> 。`요청` 시 `URL`에 해당 `Query Parameter`를 포함하지 않는 경우 설정된 `기본값`을 전달  
+> ▶ `초기 개발` 시 `값`을 안넣는 경우도 존재하여 `테스트`의 `임시값 설정 용도`로 사용
           <span>
      。`defaultValue = "20"` 입력 시 자동으로 `문자열`을 `정수형`으로 `형변환` 후 `매개변수`로 입력
-  >> **`@RequestParam`은 `HttpServletRequest`에서 `Query String`을 가져오는 과정을 단축**
-         。`WAS`에서 `HttpServletRequest`로 전달되는 `HttpServletRequest.getParameterMap()`을 통해 `Query String`을 가져오는 과정을 간편하게 단축
+  >> **`@RequestParam`은 `HttpServletRequest`에서 `Query String`을 가져오는 과정을 단축**  
+  >> 。`WAS`에서 `HttpServletRequest`로 전달되는 `HttpServletRequest.getParameterMap()`을 통해 `Query String`을 가져오는 과정을 간편하게 단축
         
           
           
-> **```@PathVariable```** : 
-        。`@RestController`의 `Controller`에 요청되는 `REST API URL`에 포함된 `Path Variable`을 `Controller Method`의 매개변수로 Mapping.
+> **```@PathVariable```** :   
+> 。`@RestController`의 `Controller`에 요청되는 `REST API URL`에 포함된 `Path Variable`을 `Controller Method`의 매개변수로 Mapping.
 > ```java
 > @GetMapping( path = "/courses/path-variable/{name}")
 >     public Course getCourse(@PathVariable String name) {
@@ -280,8 +280,8 @@ URL 패턴에 포함된 매개변수를 수신하는 어노테이션
 。`Spring MVC`에서 `HTTP Request`에서 전달된 `Query String`을 `DTO` 역할의 `POJO`로 즉시 `바인딩`하는 `어노테이션`
 ▶ `QueryString`을 `DTO`에 일일이 전달하는 코드를 작성할 필요 없음
   <br>
->- **`POJO`**
-    。`POJO`는 반드시 `Query String` 입력을 위한 `기본 생성자`와 `Getter / Setter`를 정의해야한다.
+>- **`POJO`**  
+> 。`POJO`는 반드시 `Query String` 입력을 위한 `기본 생성자`와 `Getter / Setter`를 정의해야한다.
   <span>
     。`바인딩`을 위해 `필드명`은 `QueryString명`과 동일해야한다.
     ▶ `localhost:8080/page-4?name=이름&password=비밀번호` 로 전달 시 해당 `POJO 객체`로 `바인딩`되어 `객체` 생성
@@ -294,8 +294,8 @@ URL 패턴에 포함된 매개변수를 수신하는 어노테이션
 >     }
 > ```
 >
->- **`@Controller`**
-  。`HTTP Request` 전달 시 `빈 POJO 객체` 생성 후 `Query String`을 `Setter`를 통해 `필드`로 설정한 `POJO 객체`를 `Controller`의 `매개변수`로 전달 
+>- **`@Controller`**  
+> 。`HTTP Request` 전달 시 `빈 POJO 객체` 생성 후 `Query String`을 `Setter`를 통해 `필드`로 설정한 `POJO 객체`를 `Controller`의 `매개변수`로 전달 
 > ```java
 > 	@GetMapping("/page-4")
 >     public String showPage4(

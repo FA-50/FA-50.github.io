@@ -79,55 +79,55 @@ ex) 훈련데이터의 경우 실제사진으로 했지만, 검증데이터의 �
 > > 。 $D$ : 실세계로부터 획득한 원본 DataSet  
 > > 다음을 만족.
 > >
-> > 。$g^{(D_i)}$ : 전체 Dataset $D$에서 추출된 특정 부분집합 DataSet을 기반으로 훈련한 모형  
-> > ▶ 각각의 $D_i$는 다른 $D_j$와 독립됨.
+> > 。$g^{(D&#95;i)}$ : 전체 Dataset $D$에서 추출된 특정 부분집합 DataSet을 기반으로 훈련한 모형  
+> > ▶ 각각의 $D&#95;i$는 다른 $D&#95;j$와 독립됨.
 > >
-> > 。$\bar{g}$ : **average hypothesis** : 모든 $D_i$에 대해 각각 학습한 $g^{(D_i)}$들의 평균모형
+> > 。$\bar{g}$ : **average hypothesis** : 모든 $D&#95;i$에 대해 각각 학습한 $g^{(D&#95;i)}$들의 평균모형
 > >
-> > $i,j=[1,N]$ , $i\ne j$에서  $\displaystyle D_i  \bigcap D_j=\emptyset$ 일때
+> > $i,j=[1,N]$ , $i\ne j$에서  $\displaystyle D&#95;i  \bigcap D&#95;j=\emptyset$ 일때
 > >
-> > $\bar{g}(x)=E_D{[g^{(D_i)}(x)]}$
+> > $\bar{g}(x)=E&#95;D{[g^{(D&#95;i)}(x)]}$
 > >
-> > $E_{out}\le E_{in}+\Omega$
+> > $E&#95;{out}\le E&#95;{in}+\Omega$
 > >
-> > 。$E_{out}$ : `ML`의 회귀를 통한 예측치의 Error.  
-> > 。$E_{in}$ : **`Approximation Error`** : 훈련된 신경망모형과 실제세계의 참모형간 Error  
+> > 。$E&#95;{out}$ : `ML`의 회귀를 통한 예측치의 Error.  
+> > 。$E&#95;{in}$ : **`Approximation Error`** : 훈련된 신경망모형과 실제세계의 참모형간 Error  
 > > 。$\Omega$ : **`Generalization Error`** : 수집된 데이터 간 `Variance`에 의한 Error
 > >
-> > > **DataSet $D$의 특정 부분 DataSet $D_i$를 통한 예측치의 Error**
+> > > **DataSet $D$의 특정 부분 DataSet $D&#95;i$를 통한 예측치의 Error**
 > > >
-> > > $E_{out}(g^{(D_i)}(x))=E_X[(g^{(D_i)}(x)-f(x))^2]$
+> > > $E&#95;{out}(g^{(D&#95;i)}(x))=E&#95;X[(g^{(D&#95;i)}(x)-f(x))^2]$
 > > >
-> > > $E_{out}(g^{(D_i)}(x))$ : 참모형 $f$와 훈련된 모형 $g$의 예측치 차이제곱의 기댓값.  
+> > > $E&#95;{out}(g^{(D&#95;i)}(x))$ : 참모형 $f$와 훈련된 모형 $g$의 예측치 차이제곱의 기댓값.  
 > > > ▶ 머신러닝을 통해 최대한 타겟함수 $f$와 근사한 모형 $g$를 구축.
 > > >
 > > > ![](/assets/images/velog/57db25b0d6a4373d0075b79a0eeaa84612a14fba6ba8bbebf3a2f13a0828cd17.png)
 > >
-> > > **Dataset $D$의 모든 부분 DataSet $D_i$들의 $E_{out}(g^{(D_i)}(x))$의 기댓값**  
-> > > $E_D[{E_{out}(g^{(D_i)}(x))}]=E_D{[E_X[(g^{(D_i)}(x)-f(x))^2]]}=E_X{[E_D[(g^{(D_i)}(x)-f(x))^2]]}$
+> > > **Dataset $D$의 모든 부분 DataSet $D&#95;i$들의 $E&#95;{out}(g^{(D&#95;i)}(x))$의 기댓값**  
+> > > $E&#95;D[{E&#95;{out}(g^{(D&#95;i)}(x))}]=E&#95;D{[E&#95;X[(g^{(D&#95;i)}(x)-f(x))^2]]}=E&#95;X{[E&#95;D[(g^{(D&#95;i)}(x)-f(x))^2]]}$
 > > >
 > > > ▶ 식 정리
 > > >
-> > > $E_D[(g^{(D_i)}(x)-f(x))^2]= E_D[((g^{(D_i)}(x)-\bar{g}(x))+(\bar{g}(x)+f(x)))^2]$
+> > > $E&#95;D[(g^{(D&#95;i)}(x)-f(x))^2]= E&#95;D[((g^{(D&#95;i)}(x)-\bar{g}(x))+(\bar{g}(x)+f(x)))^2]$
 > > >
 > > > 완전제곱식으로 표현 시
 > > >
-> > > $=E_D[(g^{(D_i)}(x)-\bar{g}(x))^2]+(\bar{g}(x)+f(x))^2+2(g^{(D_i)}(x)-\bar{g}(x))(\bar{g}(x)+f(x))]$
+> > > $=E&#95;D[(g^{(D&#95;i)}(x)-\bar{g}(x))^2]+(\bar{g}(x)+f(x))^2+2(g^{(D&#95;i)}(x)-\bar{g}(x))(\bar{g}(x)+f(x))]$
 > > >
-> > > $(\bar{g}(x)-f(x))^2$는 상수이므로, $E_D{[(\bar{g}(x)-f(x))^2]}=(\bar{g}(x)-f(x))^2$
+> > > $(\bar{g}(x)-f(x))^2$는 상수이므로, $E&#95;D{[(\bar{g}(x)-f(x))^2]}=(\bar{g}(x)-f(x))^2$
 > > >
-> > > $=E_D[(g^{(D_i)}(x)-\bar{g}(x))^2]+(\bar{g}(x)-f(x))^2$ + $E[2(g^{(D_i)}(x)-\bar{g}(x))(\bar{g}(x)+f(x))]$
+> > > $=E&#95;D[(g^{(D&#95;i)}(x)-\bar{g}(x))^2]+(\bar{g}(x)-f(x))^2$ + $E[2(g^{(D&#95;i)}(x)-\bar{g}(x))(\bar{g}(x)+f(x))]$
 > > >
-> > > 이때, $E_D[2(g^{(D_i)}(x)-\bar{g}(x))(\bar{g}(x)+f(x))]$ 에서 $E_D[(g^{(D_i)}(x)-\bar{g}(x))]=0$이 된다.  
-> > > ▶ $E_D[(g^{(D_i)}(x)-\bar{g}(x))]=\bar{g}(x)-f(x)=0$ 이므로.
+> > > 이때, $E&#95;D[2(g^{(D&#95;i)}(x)-\bar{g}(x))(\bar{g}(x)+f(x))]$ 에서 $E&#95;D[(g^{(D&#95;i)}(x)-\bar{g}(x))]=0$이 된다.  
+> > > ▶ $E&#95;D[(g^{(D&#95;i)}(x)-\bar{g}(x))]=\bar{g}(x)-f(x)=0$ 이므로.
 > > >
 > > > 따라서. 식정리시 다음 식이 도출됨.
 > > >
-> > > $E_D[{E_{out}(g^{(D_i)}(x))}]=E_X[E_D[(g^{(D_i)}(x)-\bar{g}(x))^2]+(\bar{g}(x)+f(x))^2]$
+> > > $E&#95;D[{E&#95;{out}(g^{(D&#95;i)}(x))}]=E&#95;X[E&#95;D[(g^{(D&#95;i)}(x)-\bar{g}(x))^2]+(\bar{g}(x)+f(x))^2]$
 > >
-> > > **분산** : $Variance(x)=E_D[(g^{(D_i)}(x)-\bar{g}(x))^2]$  
-> > > 。훈련모델 ( $g^{D_i}(x)$ )이 **Average Hypothesis ( $\bar{g}(x)$ )**를 설명하는 정도  
-> > > ▶ 훈련데이터 $D_i$에 과적합될 경우 다른 DataSet들의 훈련모형들의 평균간 차이가 커지므로 분산이 증가.
+> > > **분산** : $Variance(x)=E&#95;D[(g^{(D&#95;i)}(x)-\bar{g}(x))^2]$  
+> > > 。훈련모델 ( $g^{D&#95;i}(x)$ )이 **Average Hypothesis ( $\bar{g}(x)$ )**를 설명하는 정도  
+> > > ▶ 훈련데이터 $D&#95;i$에 과적합될 경우 다른 DataSet들의 훈련모형들의 평균간 차이가 커지므로 분산이 증가.
 > > >
 > > > 。`Generalization`에 관계됨.
 > > >
@@ -135,7 +135,7 @@ ex) 훈련데이터의 경우 실제사진으로 했지만, 검증데이터의 �
 > > > > 。 분산은 주로 훈련데이터의 `DataSet Limitation`에 의해 소량의 훈련데이터에 대하여 **`Overfitting`** 되어 발생.  
 > > > > ▶ 훈련데이터를 증가하는것으로 분산을 감소.
 > > > >
-> > > > 。분산이 증가하면 편향이 감소하지만 훈련모형( $g^{(D_i)}$ )이 `Overfitting`되어 훈련데이터($D_i$)가 아닌 다른 데이터($D_j$)를 이용한 예측( $g^{(D_j)}(x)$ )의 성능이 매우 감소한다.
+> > > > 。분산이 증가하면 편향이 감소하지만 훈련모형( $g^{(D&#95;i)}$ )이 `Overfitting`되어 훈련데이터($D&#95;i$)가 아닌 다른 데이터($D&#95;j$)를 이용한 예측( $g^{(D&#95;j)}(x)$ )의 성능이 매우 감소한다.
 > >
 > > > **편향** : $Bias^2(x)=(\bar{g}(x)+f(x))^2$  
 > > > 。**Average Hypothesis ( $\bar{g}(x)$ )**이 참모형 $f(x)$를 근사 ( `approximation` )해서 설명하는 정도
@@ -177,67 +177,67 @@ ex) 훈련데이터의 경우 실제사진으로 했지만, 검증데이터의 �
 > > **`K-fold Cross Validation`** :  
 > > 。주어진 전체 Dataset $D$를 $n$개의 각각 독립적인 부분집합으로 분리하여 **$n-1$개의 부분집합을 훈련데이터로서 사용하고, 나머지 1개의 부분집합을 검증데이터로 사용.**
 >
-> > **$L_p$ Regularization**  
+> > **$L&#95;p$ Regularization**  
 > > 。손실함수 식에 term을 추가하여 가중치값을 `regularizing`.  
 > > ▶ 특정 뉴런의 가중치를 $w=0$으로 조정하여 `Neuron Network` 모형의 `Neuron` 간 연결을 단절시켜서 `Sparse`한 `Neuron Network` 모형을 구축하면서 **`Overfitting`을 방지**.
 > >
-> > 。일반적으로 $L_1$보다 $L_2$의 성능이 안정적이고 좋으므로, $L_2$를 사용.
+> > 。일반적으로 $L&#95;1$보다 $L&#95;2$의 성능이 안정적이고 좋으므로, $L&#95;2$를 사용.
 > >
-> > $\dot{L}=L(f(x;w),y)+\lambda||w||_p$
+> > $\dot{L}=L(f(x;w),y)+\lambda||w||&#95;p$
 > >
 > > 。$\lambda$ : hyperparameter
 > >
-> > 。$||w||_p$ : $\displaystyle(\sum^n_{i=1}|w_i|^p)^{\frac{1}{p}}$ : 절댓값적용
+> > 。$||w||&#95;p$ : $\displaystyle(\sum^n&#95;{i=1}|w&#95;i|^p)^{\frac{1}{p}}$ : 절댓값적용
 > >
-> > > **$L_1$ Regularization : ( `Lasso` )**  
+> > > **$L&#95;1$ Regularization : ( `Lasso` )**  
 > > > 。특정 가중치의 값을 0으로 설정하여 모형의 연결을 단절하면서 모형의 복잡도를 감쇠.
 > > >
-> > > $\displaystyle \dot{L}=L(f(x;w),y)+\lambda\sum^n_{i=1}|w_i|$
+> > > $\displaystyle \dot{L}=L(f(x;w),y)+\lambda\sum^n&#95;{i=1}|w&#95;i|$
 > > >
-> > > 。손실함수에 해당 term( $\lambda\sum^n_{i=1}|w_i|$ )을 추가하고 역전파를 수행할 경우.
+> > > 。손실함수에 해당 term( $\lambda\sum^n&#95;{i=1}|w&#95;i|$ )을 추가하고 역전파를 수행할 경우.
 > > >
-> > > $\Delta_w\dot{L}=\Delta_wL(f(x;w),y)+\lambda*sgn(w)$
+> > > $\Delta&#95;w\dot{L}=\Delta&#95;wL(f(x;w),y)+\lambda&#42;sgn(w)$
 > > >
 > > > ▶  $sgn(w)$의 경우  
-> > > $w>0$일 경우 $sgn(w)=1$  
+> > > $w&#62;0$일 경우 $sgn(w)=1$  
 > > > $w=0$일 경우 $sgn(w)=0$  
-> > > $w<0$일 경우 $sgn(w)=-1$
+> > > $w&#60;0$일 경우 $sgn(w)=-1$
 > > >
 > > > 이후 경사법 도출 시.
 > > >
-> > > $w_{t+1}=w_t-\eta\Delta_w\dot{L}$
+> > > $w&#95;{t+1}=w&#95;t-\eta\Delta&#95;w\dot{L}$
 > > >
-> > > ▶ $w_{t+1}=w_t-\eta(\Delta_wL(f(x;w_t),y)+\lambda*sgn(w_t))$
+> > > ▶ $w&#95;{t+1}=w&#95;t-\eta(\Delta&#95;wL(f(x;w&#95;t),y)+\lambda&#42;sgn(w&#95;t))$
 > > >
-> > > ▶ $w_{t+1}=w_t-\eta\lambda*sgn(w_t)-\eta\Delta_wL(f(x;w_t),y)$
+> > > ▶ $w&#95;{t+1}=w&#95;t-\eta\lambda&#42;sgn(w&#95;t)-\eta\Delta&#95;wL(f(x;w&#95;t),y)$
 > > >
-> > > 。** $w_t-\eta\lambda*sgn(w_t)$이 선행적으로 적용되어 $w_t$를 0에 가깝게 조정한 후 경사법이 적용.**  
-> > > ▶ 가중치 $w_t$를 0에 가깝게 조정하여 `Neuron`간 연결을 단절시켜서 모형을 sparse하게 구축하여 Overfitting 방지.  
-> > > 。 $w_t>0$ 일 경우, $sgn(w_t)=1$을 만족하므로, $w_t-\eta\lambda sgn(x_t)$를 통해 $\eta\lambda$만큼 빼서 $w_t$를 0에 가깝도록 조정.
+> > > 。**$w&#95;t-\eta\lambda&#42;sgn(w&#95;t)$이 선행적으로 적용되어 $w&#95;t$를 0에 가깝게 조정한 후 경사법이 적용.**  
+> > > ▶ 가중치 $w&#95;t$를 0에 가깝게 조정하여 `Neuron`간 연결을 단절시켜서 모형을 sparse하게 구축하여 Overfitting 방지.  
+> > > 。 $w&#95;t&#62;0$ 일 경우, $sgn(w&#95;t)=1$을 만족하므로, $w&#95;t-\eta\lambda sgn(x&#95;t)$를 통해 $\eta\lambda$만큼 빼서 $w&#95;t$를 0에 가깝도록 조정.
 > > >
-> > > 。 $w_t<0$ 일 경우, $sgn(w_t)=-1$을 만족하므로, $w_t-\eta\lambda sgn(x_t)$를 통해 $\eta\lambda$만큼 더해서 $w_t$를 0에 가깝도록 조정.
+> > > 。 $w&#95;t&#60;0$ 일 경우, $sgn(w&#95;t)=-1$을 만족하므로, $w&#95;t-\eta\lambda sgn(x&#95;t)$를 통해 $\eta\lambda$만큼 더해서 $w&#95;t$를 0에 가깝도록 조정.
 > > >
-> > > 。 $w_t=0$ 일 경우, $sgn(w_t)=0$을 만족하므로 변화가 없다.
+> > > 。 $w&#95;t=0$ 일 경우, $sgn(w&#95;t)=0$을 만족하므로 변화가 없다.
 > > >
 > > > > **`Lasso` 수학적 설명**
 > > > >
 > > > > ![](/assets/images/velog/3d4e5fe0355080f837441874dab22502c5e7765918fdcc2bb20bba5331a62e06.png)
 > > > >
-> > > > 。$L_1$ norm의 제약조건은 $||\beta_1||+||\beta_2||\le t$ 로서의 다이아몬드 꼴의 제약조건
+> > > > 。$L&#95;1$ norm의 제약조건은 $||\beta&#95;1||+||\beta&#95;2||\le t$ 로서의 다이아몬드 꼴의 제약조건
 > > > >
 > > > > 。타원 : 손실함수의 등고선
 > > > >
 > > > > 。교차점 : 등고선이 제약조건에 처음으로 닿는지점 : **최적해**  
 > > > > ▶ 다이아몬드꼴의 꼭짓점에서 $\beta$계수 中 일부가 정확히 0이되는 방향으로 정규화를 수행하여 `feature selection`을 통해 모형의 sparsity를 유도.
 > >
-> > > **$L_2$ Regularization : ( `Ridge` )**  
+> > > **$L&#95;2$ Regularization : ( `Ridge` )**  
 > > > 。특정 가중치의 값을 작게 조정하여 뉴런간 연결 약화하여 `Overfitting` 방지
 > > >
-> > > $\displaystyle \dot{L}=L(f(x;w),y)+\lambda\sum^n_{i=1}w_i^2$
+> > > $\displaystyle \dot{L}=L(f(x;w),y)+\lambda\sum^n&#95;{i=1}w&#95;i^2$
 > > >
-> > > 。손실함수에 해당 term( $\lambda\sum^n_{i=1}w_i^2$ )을 추가하고 역전파를 수행할 경우.
+> > > 。손실함수에 해당 term( $\lambda\sum^n&#95;{i=1}w&#95;i^2$ )을 추가하고 역전파를 수행할 경우.
 > > >
-> > > $\Delta_w\dot{L}=\Delta_wL(f(x;w),y)+2\lambda w$
+> > > $\Delta&#95;w\dot{L}=\Delta&#95;wL(f(x;w),y)+2\lambda w$
 
       경사법 도출 시 
       $w_{t+1}=w_t-\eta\Delta_w\dot{L}$
@@ -249,14 +249,14 @@ ex) 훈련데이터의 경우 실제사진으로 했지만, 검증데이터의 �
                               $\eta,\lambda>0$ 이므로, $w_t$를 0에 가깝게 조정.
 
                  。해당 식에서 $(1-\eta2\lambda )w_t$에 의해 $(1-\eta2\lambda )$는 penalty로서 $w_t$의 값이 매우 작도록 조정하여 `Neuron`간 연결을 약화시키면서 `overfitting`을 방지.
-▶ $L_1$처럼 $w_t$를 0으로 만드는게 아닌, 값을 매우 작게 제작.
+▶ $L&#95;1$처럼 $w&#95;t$를 0으로 만드는게 아닌, 값을 매우 작게 제작.
                                ▶ 일반적으로 $L_1$보다 $L_2$의 성능이 안정적이고 좋으므로, $L_2$를 사용.
 
 > > > > **`Ridge` 수학적 설명**
 > > > >
 > > > > ![](/assets/images/velog/96350c74d07b350c9687421af75fd92f599abc8ad6f435d4e8c6000b8041e2ec.png)
 > > > >
-> > > > 。$L_2$ norm의 제약조건은 $\beta_1^2+\beta_2^2\le t$ 로서의 원형꼴의 제약조건
+> > > > 。$L&#95;2$ norm의 제약조건은 $\beta&#95;1^2+\beta&#95;2^2\le t$ 로서의 원형꼴의 제약조건
 > > > >
 > > > > 。타원 : 손실함수의 등고선
 > > > >
@@ -275,11 +275,11 @@ ex) 훈련데이터의 경우 실제사진으로 했지만, 검증데이터의 �
 > > >
 > > > 。**테스트 단계**  
 > > > 。훈련 시점의 미니배치학습의 parameter $\delta$ , $\beta$의 평균을 저장 후  
-> > > $\mu_{BN}=\frac{1}{N}\sum_iu^i_{batch}$
+> > > $\mu&#95;{BN}=\frac{1}{N}\sum&#95;iu^i&#95;{batch}$
 > > >
-> > > $\sigma^2_{BN}=\frac{1}{N}\sum_i\sigma^2_{batch}$
+> > > $\sigma^2&#95;{BN}=\frac{1}{N}\sum&#95;i\sigma^2&#95;{batch}$
 > > >
-> > > → $\displaystyle BN(X)=\delta(\frac{x-\mu_{BN}}{\sigma^2_{BN}})+\beta$  
+> > > → $\displaystyle BN(X)=\delta(\frac{x-\mu&#95;{BN}}{\sigma^2&#95;{BN}})+\beta$  
 > > > ▶ 다음 수식에 적용하여 Normalization을 수행.
 > > >
 > > > > **`Internal Covariate Shift`**
@@ -317,7 +317,7 @@ ex) 훈련데이터의 경우 실제사진으로 했지만, 검증데이터의 �
 > > >
 > > > 。또한 `dropout rate` $\alpha$를 scaling factor로서 사용할 수 있다.
 > > >
-> > > $h_k=g(\alpha W_kh_{k-1}+b_k)$
+> > > $h&#95;k=g(\alpha W&#95;kh&#95;{k-1}+b&#95;k)$
 > > >
 > > > $g$ : 활성화함수  
 > > > $\alpha$ : training phase에서 이용된 dropout rate

@@ -28,7 +28,7 @@ image:
 > >
 > > ![](/assets/images/velog/bab919b0077c08ff8dc697ba0e34a1c8ae00e0144f5b54b4bb15b16a687c7df4.png)
 > >
-> > ** 위 그림에서 `E`, `F`는 더이상 `Root 객체`에 의해 참조되지 않으므로 `GC 대상`이 된다.**
+> > **위 그림에서 `E`, `F`는 더이상 `Root 객체`에 의해 참조되지 않으므로 `GC 대상`이 된다.**
 >
 > > **`Root Object` 예시**  
 > > 。`Thread Stack`에 존재하는 `지역 변수` ( ex. 메서드 내부 변수, 매개변수 등 )

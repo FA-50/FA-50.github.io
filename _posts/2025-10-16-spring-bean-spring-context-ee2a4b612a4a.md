@@ -28,7 +28,7 @@ last_modified_at: 2026-12-16 11:21:29 +0900
 > > 。`어플리케이션 전역`으로 관리되는 `Spring Context`에 `@SpringBootApplication`가 선언된 `진입점 클래스` 이하 `패키지 경로`에 존재하는 `Spring Bean`을 등록  
 > > ▶ 가장 많이 사용하는 방식
 > >
-> > 。**`@Configuration -> @Controller -> @Service -> @Repository -> @Component` **순으로 선언된 `클래스`가 `Spring Bean`으로서 등록  
+> > 。**`@Configuration -> @Controller -> @Service -> @Repository -> @Component`**순으로 선언된 `클래스`가 `Spring Bean`으로서 등록  
 > > ▶ `단방향 의존성`에 따라 `고수준 클래스`로서 `Service 클래스 객체`를 포함하는 `Controller 클래스`가 `Service 클래스`보다 먼저 `Spring Bean`으로 등록되어야한다.
 >
 > > **`Spring Context`의 `구현체`를 생성 및 `Spring Bean`을 등록**  

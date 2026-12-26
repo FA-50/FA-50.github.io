@@ -32,19 +32,19 @@ image:
   >- <br>
     <br>
 >- REST API 고급 기능
->>- **`Internationalization`** : 
-                。사용자 언어에 따라 REST API Response를 정의. ( i18n )
+>>- **`Internationalization`** :   
+>> 。사용자 언어에 따라 REST API Response를 정의. ( i18n )
                 <br>
 >>- **`HATEOAS`**
                 <br>
->>- **`Versioning`** : 
-                。여러 버전의 REST API 생성
+>>- **`Versioning`** :   
+>> 。여러 버전의 REST API 생성
                 <br>
->>- **`Documentation`** : 
-                。REST API에 관한 문서 생성( Open API, Swagger )
+>>- **`Documentation`** :   
+>> 。REST API에 관한 문서 생성( Open API, Swagger )
                 <br>
->>- **`Content Negotiation`** : 
-                。Client가 XML Response를 원하는 경우.
+>>- **`Content Negotiation`** :   
+>> 。Client가 XML Response를 원하는 경우.
                 <br>
 >>- **`Static Filtering`**
                 <br>
@@ -162,10 +162,10 @@ ex) [카카오 REST API Document](https://developers.kakao.com/docs/latest/ko/da
 - **단일 URL에 대한 단일 Resource가 부여되지만, `header`를 전송하여 Client가 선호하는 다양한 Language, Data Format을 가질 수 있다.**
   。Client가 원하는 설정을 가진 `header`를 Server로 전송 시 Server는 해당 정보를 기반으로 적절한 response를 전달.
   <br>
->- **`Accept header`** : 
-  。Client가 원하는 Contents type ( `data type` or `MIME type` )을 서버에 전달하는데 사용.
-  。`JSON`, `XML` format 등의 data type을 설정.
-    ▶ ```application/xml``` 또는 ```application/json```으로 Server에 전달 시 XML or JSON response을 받을 수 있음.
+>- **`Accept header`** :   
+> 。Client가 원하는 Contents type ( `data type` or `MIME type` )을 서버에 전달하는데 사용.  
+> 。`JSON`, `XML` format 등의 data type을 설정.  
+> ▶ ```application/xml``` 또는 ```application/json```으로 Server에 전달 시 XML or JSON response을 받을 수 있음.
   <span>
       `Accept: text/html;q=0.8, application/json;q=1.0` 
 。`q`값 ( [ 0.0,1.0 ] )을 설정하여 우선순위를 지정.
@@ -194,17 +194,17 @@ Content-Type: text/plain
 Hello!
       >>```
   .
->>- **Header ```Accept```과 ```Content-Type```의 차이점**
-  。둘 다 Data type ( `MIME` )을 다루는 header.
+>>- **Header ```Accept```과 ```Content-Type```의 차이점**  
+>> 。둘 다 Data type ( `MIME` )을 다루는 header.
     <br>
-  >>- ```Accept``` : 
-  。Client가 서버에게 ```Accept``` Header로 특정 data type을 설정하여 전송 시 Client가 보낸 Header의 특정 data type으로만 response 해야하는 규약 설정.
+  >>- ```Accept``` :   
+  >> 。Client가 서버에게 ```Accept``` Header로 특정 data type을 설정하여 전송 시 Client가 보낸 Header의 특정 data type으로만 response 해야하는 규약 설정.
     <br>
-  >>- ```Content-Type``` :
-  。현재 전송하는 data가 어떤 type인지만 설명.
->>> **`MIME`(Multipurpose Internet Mail Extensions)** : 
-    。file 또는 data의 type을 지정하는 표준.
-    ▶ 웹에서 문서, 이미지, 오디오, 비디오 등 다양한 형식의 데이터를 올바르게 전송하고 해석하기 위해 사용
+  >>- ```Content-Type``` :  
+  >> 。현재 전송하는 data가 어떤 type인지만 설명.
+>>> **`MIME`(Multipurpose Internet Mail Extensions)** :   
+>>> 。file 또는 data의 type을 지정하는 표준.  
+>>> ▶ 웹에서 문서, 이미지, 오디오, 비디오 등 다양한 형식의 데이터를 올바르게 전송하고 해석하기 위해 사용
     
     
 >- **`HTTP Request`에 ```Accept Header```를 포함하여 Server에 전송하여 Resource에 `XML`로 Response 받기.**
@@ -284,8 +284,8 @@ private MessageSource messageSource;
 >>>- **```MessageSource```** : 
 。Spring Framework에서 국제화( `i18n`, internalization )을 지원하는 interface.
    ▶ `messages.properties`를 관리하고, 언어 및 지역에 맞는 message를 제공하는역할을 수행.
->>>>- **```MessageSource객체.getMessage(message.properties변수이름 , default message , default message, locale)```**
-    。`locale`에 해당하는 message.properties의 message를 return.
+>>>>- **```MessageSource객체.getMessage(message.properties변수이름 , default message , default message, locale)```**  
+>>>> 。`locale`에 해당하는 message.properties의 message를 return.
 
     
     
@@ -541,7 +541,7 @@ produces=application/vnd.company.app-v2+json
 
 REST API HATEOAS
 -
->- **`HATESOAS` (Hypermedia as the Engine of Application State) : **
+>- **`HATESOAS` (Hypermedia as the Engine of Application State) :**
 。`REST API`의 `HTTP Response`에서 Resource에 관한 link( = `Hypermedia` )를 포함하여 Client가 동적으로 API를 탐색할 수 있도록 하는 개념.
 ▶ REST API를 이용하는 Client가 Server와 `Hypermedia`를 통해 **동적상호작용**이 가능하도록 설계하는 방식.
   <SPAN>
@@ -620,16 +620,16 @@ import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.*;
   
   REST API Static Filtering
 -
-  >- **Filtering** : 
-  。Bean의 Field 중 Http Response Body에서 선택된 Field만 반환하도록 Customizing.
-  >- **Serialization** : 직렬화
-  。Obejct를 data stream( ex: JSON, XML )으로 Convert하는 작업
+  >- **Filtering** :   
+  > 。Bean의 Field 중 Http Response Body에서 선택된 Field만 반환하도록 Customizing.
+  >- **Serialization** : 직렬화  
+  > 。Obejct를 data stream( ex: JSON, XML )으로 Convert하는 작업
   => ex) ```List<User>```를 JSON 또는 XML로 변환
   。Java의 가장 많이 사용하는 JSON Serialization Framework : **Jackson**
  
   
-  >**Customizing REST API Reponse** :
-  。Jackson Framewok가 반환하는 REST API Response를 Customizing.
+  >**Customizing REST API Reponse** :  
+  > 。Jackson Framewok가 반환하는 REST API Response를 Customizing.
   - **#1 Response의 Field명 Customizing**
   **```@JSONProperty("변경할 field명")```** : 
   。Bean의 변수에 Annotation을 선언하여 Bean의 기존 field명이 아닌 선언된 Annotation의 명칭으로 Http Response Body의 field명에 반영하여 변경.
@@ -673,8 +673,8 @@ import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.*;
     }
 }
   ```
-  >>- **Static Filtering**
-  。동일한 Spring Bean에 대해 각각의 다른 REST API 에 대해서도 동일한 filtering을 적용.
+  >>- **Static Filtering**  
+  >> 。동일한 Spring Bean에 대해 각각의 다른 REST API 에 대해서도 동일한 filtering을 적용.
   ex : ```#1 REST API("/filtering")```에서 동일한 Bean의 ```"field1"```을 static filtering을 적용하여 전송하지 않는 경우, ```#2 REST API("/filtering-list")```의 ```field1```에 대해서 동일한 filtering을 적용.
   。```List<Bean>```에 대해서도 동일하게 적용이됨.
   。**```@JsonIgnore```** : filtering 할 Bean의 field에 선언하여 Response Body에 반영되지 않도록 설정.
@@ -710,22 +710,22 @@ public class FilteringController {
 ![](/assets/images/velog/2d55d2dbbca95e11cbd78f7456bd21de79fb7c173895048d244b0614b5fd33bf.png)
 。```@JsonIgnoreProperties```과 ```@JsonIgnore```에 의해 List의 모든 Bean의 변수 ```field1```, ```field2```에 대해서 static filtering이 적용된 Response를 반환.
   => static filtering 시 ```@JsonIgnore``` 사용을 권장.
-  >>- **Dynamic Filtering** :
-    。특정 REST API의 Bean에 대해서 Filtering을 Customizing.
+  >>- **Dynamic Filtering** :  
+  >> 。특정 REST API의 Bean에 대해서 Filtering을 Customizing.
   => 동일한 Bean에 대해 각각의 REST API 마다 각각의 다른 Customized된 filtering을 적용하여 Response의 일부로 field를 전송할지 동적으로 결정.
   ex ) ```#1 REST API("/filtering"))```에서 동일한 Bean의 ```"field1"```을 filtering을 적용하고, ```#2 REST API("/filtering-list")```의 ```field3```에 대해서 filtering. 
 。REST API 마다 다른 Filtering을 적용해야하므로, Static Filtering처럼 Bean이 아닌 REST API Contoller method에 Filtering logic을 구현.
 >>>**```MappingJacksonValue```객체를 생성하고 filtering을 적용하여 반환하는 REST API Controller Method 생성.**
-  >>>- **```MappingJacksonValue```** : 
-  。```JSON Serialization```을 처리하는데 이용되며 주로 Spring MVC 기반 Web Application에서 Java객체를 JSON으로 변환 또는 반대의 경우에 사용되는 class.
+  >>>- **```MappingJacksonValue```** :   
+  >>> 。```JSON Serialization```을 처리하는데 이용되며 주로 Spring MVC 기반 Web Application에서 Java객체를 JSON으로 변환 또는 반대의 경우에 사용되는 class.
   => Bean(= data)과 추가적으로 Serialization logic을 제공.
   。**```new MappingJacksonValue(Resource Bean)```** : 객체 생성.
   。**```MappingJacksonValue객체.setFilters(FilterProvider객체)```** : MappingJacksonValue 객체에 ```FilterProvider``` 객체를 적용.
- >>>- **```FilterProvider```** : 여러가지의 Filter들을 정의하는 class.
-  。**```new SimpleFilterProvider().addFilter("@JsonFilter에 선언할 Filter명",filter객체)```** : ```@JsonFilter```에 적용할 Filter명으로 filter 객체를 추가한 ```SimpleFilterProvider``` 객체 생성.
->>>- **```SimpleBeanPropertyFilter```** : 
-  。Filter의 규칙을 정의.
-  。**```SimpleBeanPropertyFilter.filterOutAllExcept("field명1",..)```** : 
+ >>>- **```FilterProvider```** : 여러가지의 Filter들을 정의하는 class.  
+ >>> 。**```new SimpleFilterProvider().addFilter("@JsonFilter에 선언할 Filter명",filter객체)```** : ```@JsonFilter```에 적용할 Filter명으로 filter 객체를 추가한 ```SimpleFilterProvider``` 객체 생성.
+>>>- **```SimpleBeanPropertyFilter```** :   
+>>> 。Filter의 규칙을 정의.  
+>>> 。**```SimpleBeanPropertyFilter.filterOutAllExcept("field명1",..)```** : 
   언급된 Field만 ResponseBody에 전달되어 JSON 변환.
   。**```SimpleBeanPropertyFilter.serializeAllExcept("field명1",..)```** : 지정된 Field를 제외한 나머지 field 모두를 JSON 변환. 
   >>>```java
@@ -770,9 +770,9 @@ public class FilteringController {
     }
 }
   >>>```
-  >>>- **```@JsonFilter("@JsonFilter에 선언할 Filter명")```** :
-  。JSON Conversion시 사용할 filter 객체를 Bean에 선언하여 명시.
-  。```new SimpleFilterProvider().addFilter("@JsonFilter에 선언할 Filter명",filter객체)```의 Filter명을 적용.
+  >>>- **```@JsonFilter("@JsonFilter에 선언할 Filter명")```** :  
+  >>> 。JSON Conversion시 사용할 filter 객체를 Bean에 선언하여 명시.  
+  >>> 。```new SimpleFilterProvider().addFilter("@JsonFilter에 선언할 Filter명",filter객체)```의 Filter명을 적용.
 >>>```java
 //@JsonFilter("SomeBeanFilter")
 @JsonFilter("SomeBeanListFilter")
@@ -847,10 +847,10 @@ management.endpoints.web.exposure.include=*
   
  REST API 탐색
 -
->- **```HAL Explorer```** :
-  。**```HAL( JSON Hypertext Application Language )```**를 이용하는 RESTful Hypermedia API를 탐색하는 API 탐색기.
-  。주로 구축한 API에 대해 간단하게 Test하는 용도로 사용됨.
-  。**```Spring HAL Explorer```** :  ```spring-data-rest-hal-explorer```
+>- **```HAL Explorer```** :  
+> 。**```HAL( JSON Hypertext Application Language )```**를 이용하는 RESTful Hypermedia API를 탐색하는 API 탐색기.  
+> 。주로 구축한 API에 대해 간단하게 Test하는 용도로 사용됨.  
+> 。**```Spring HAL Explorer```** :  ```spring-data-rest-hal-explorer```
   Spring Boot Project를 위해 HAL Explorer를 자동 설정.
 >```xml
   <dependency>

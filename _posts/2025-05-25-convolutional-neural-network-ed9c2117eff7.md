@@ -42,9 +42,9 @@ image:
 > > > >
 > > > > ![](/assets/images/velog/86d7f091513c84f6c3060432628b15b0f986c75a1ee6e6a4669e323f24c98981.png)
 > > > >
-> > > > ex) [0,255] 범위의 RGB 3채널의 $150(W)*100(H)*3(C)$의 이미지 한장을 Input 시 총 45,000개의 실수값으로 구성된 데이터가 input.  
+> > > > ex) [0,255] 범위의 RGB 3채널의 $150(W)&#42;100(H)&#42;3(C)$의 이미지 한장을 Input 시 총 45,000개의 실수값으로 구성된 데이터가 input.  
 > > > > ▶ 입력층의 뉴런 갯수는 45,000개의 뉴런으로 구성되어야하며 `FNN`으로서 전부 연결할 경우, `weight parameter`의 경우 총  
-> > > > $45,000 * n$개의 가중치가 필요하며, 은닉층이 전개될수록 중간까지 분포가 넓어졌다가 Feature들을 전부 표현 후 좁아지는 구조이므로 여기서 $n>45000$개이므로 엄청나게 많은 `Weight Parameter`가 요구됨을 확인 가능.
+> > > > $45,000 &#42; n$개의 가중치가 필요하며, 은닉층이 전개될수록 중간까지 분포가 넓어졌다가 Feature들을 전부 표현 후 좁아지는 구조이므로 여기서 $n&#62;45000$개이므로 엄청나게 많은 `Weight Parameter`가 요구됨을 확인 가능.
 > > > >
 > > > > **`Weight Parameter`의 수가 과도하게 많아지면 안좋은 이유?**  
 > > > > 。사용자의 `Local Machine`의 `GPU`가 동일한 경우, 활용할 수 있는 `Weight Parameter`수가 동일하다는 의미로서, 많이 구성된 신경망일 수록 Layer를 깊게 쌓을 수 없다.  
@@ -84,7 +84,7 @@ image:
 > > ![](/assets/images/velog/0b63e1aeea7e7cb0c0f1995f3d5ce0b5860a2ef0a60af469112e05ae7fe32110.png)
 > >
 > > 。`CNN`의 `Local Connectivity`의 경우 각각의 개별의 `Output neuron`이 `Receptive Field`에 위치한 일부 `input neuron`간에 연결됨.  
-> > ▶ 다음 층의 뉴런 $s_2$는 특정 `Sub-Region`에 속한 에 대해서만 $x_1,x_2,x_3$의 정보를 받고, 나머지 $x_4,x_5$로부터는 정보를 받지 않음.
+> > ▶ 다음 층의 뉴런 $s&#95;2$는 특정 `Sub-Region`에 속한 에 대해서만 $x&#95;1,x&#95;2,x&#95;3$의 정보를 받고, 나머지 $x&#95;4,x&#95;5$로부터는 정보를 받지 않음.
 > >
 > > **FNN의 경우 weight parameter가 25개지만, CNN의 경우 13개로 획기적으로 감소.**
 > >
@@ -110,7 +110,7 @@ image:
 > > **`Convolutional Layer`**  
 > > 。`3D Tensor`형태의 입력된 `image` 데이터에 대해 **`Convolution Operation`**을 수행하는 Layer
 > >
-> > ex) image는 `2D grid` 형태의 feature( $W*H$ )들로 구성된 `R G B`의 `channel`( $C$ )로서 3차원 tensor ( $W*H*C$ )의 `feature map`
+> > ex) image는 `2D grid` 형태의 feature( $W&#42;H$ )들로 구성된 `R G B`의 `channel`( $C$ )로서 3차원 tensor ( $W&#42;H&#42;C$ )의 `feature map`
 > >
 > > ![](/assets/images/velog/65d512a2418630e2b8040b2cb998382a4ab474d64432a58725fe5b8afca22055.png)
 > >
@@ -133,7 +133,7 @@ image:
 > > > **`Convolution Operation`** :  
 > > > 。주로 이미지 처리 또는 딥러닝 (`CNN`)에서 활용되는 수학연산으로서, `Filter` ( = `Kernel` )을 이용해 입력데이터인 이미지에 적용하여 특징( `feature` )를 추출.
 > > >
-> > > $s(t)=(x*w)(t)=\int x(a)w(t-a)\ da$
+> > > $s(t)=(x&#42;w)(t)=\int x(a)w(t-a)\ da$
 > > >
 > > > 。$x$ : input feature map = image  
 > > > 。$w$ : `filter` or `kernel` ( `NN`의 weight parameter )  
@@ -145,49 +145,49 @@ image:
 > > > ▶ 복수의 input( `image` , `kernel` ) 중 `image`를 고정 후 나머지 입력값( `kernel` )을 움직이면서 연산 후 Integral ( $\int$ )을 적용.
 > > >
 > > > > **상황가정**  
-> > > > **Input Feature Map ( $I$ )의 크기** : $W_{in}*H_{in}*C_{in}$
+> > > > **Input Feature Map ( $I$ )의 크기** : $W&#95;{in}&#42;H&#95;{in}&#42;C&#95;{in}$
 > > > >
-> > > > **k번째 filter ($F^k$) 의 크기** : $W_F*H_F*C_{in}$  
+> > > > **k번째 filter ($F^k$) 의 크기** : $W&#95;F&#42;H&#95;F&#42;C&#95;{in}$  
 > > > > 。 모델러의 임의대로 `Filter`의 수, `width`와 `height`를 지정할 수 있지만, `channel`은 Input된 `Image`의 `channel`과 동일해야한다.  
-> > > > 。k=$[1,..,C_{out}]$  
-> > > > ▶ $C_{out}$ : `Filter`의 총 갯수로서 `Output Feature Map`의 `depth` 또는 `channel`의 수
+> > > > 。k=$[1,..,C&#95;{out}]$  
+> > > > ▶ $C&#95;{out}$ : `Filter`의 총 갯수로서 `Output Feature Map`의 `depth` 또는 `channel`의 수
 > > > >
 > > > > **Output Feature Map ( $O$ )의 크기 :**  
-> > > > $W_{out}*H_{out}*C_{out}$
+> > > > $W&#95;{out}&#42;H&#95;{out}&#42;C&#95;{out}$
 > > > >
-> > > > > **`Convoliution Operation`시 `Output Feature Map`의 $W_{out}$ , $H_{out}$ 도출하기**  
-> > > > > 。`Input Tensor` = ( $N$ , $C_{in}$ , $H_{in}$ , $W_{in}$ )  
-> > > > > 。`Output Tensor` = ( $N$ , $C_{out}$ , $H_{out}$ , $W_{out}$ ) 라고 가정시. ( $N$ : Batch size )
+> > > > > **`Convoliution Operation`시 `Output Feature Map`의 $W&#95;{out}$ , $H&#95;{out}$ 도출하기**  
+> > > > > 。`Input Tensor` = ( $N$ , $C&#95;{in}$ , $H&#95;{in}$ , $W&#95;{in}$ )  
+> > > > > 。`Output Tensor` = ( $N$ , $C&#95;{out}$ , $H&#95;{out}$ , $W&#95;{out}$ ) 라고 가정시. ( $N$ : Batch size )
 > > > > >
-> > > > > `pytorch`에서 `nn.Conv2d(`$C_{in}$,$C_{out}$`,kernel_size,stride)`로 설정하여 `Convolution Layer`을 도출했을때,
+> > > > > `pytorch`에서 `nn.Conv2d(`$C&#95;{in}$,$C&#95;{out}$`,kernel_size,stride)`로 설정하여 `Convolution Layer`을 도출했을때,
 > > > > >
-> > > > > $\displaystyle H_{out}=\frac{(H_{in}+2*padding)-kernelsize}{stride}+1$
+> > > > > $\displaystyle H&#95;{out}=\frac{(H&#95;{in}+2&#42;padding)-kernelsize}{stride}+1$
 > > > > >
-> > > > > $\displaystyle W_{out}=\frac{(W_{in}+2*padding)-kernelsize}{stride}+1$
+> > > > > $\displaystyle W&#95;{out}=\frac{(W&#95;{in}+2&#42;padding)-kernelsize}{stride}+1$
 > > > > >
 > > > > > 。연산에 사용되는 각각의 `Feature Map` 또는 `Kernel`의 `tensor`은 보통 정방행렬( `square matrix` )을 활용  
-> > > > > ▶ $H_{in}=W_{in}$ , $H_{out}=W_{out}$ , $H_{kernel}=W_{kernel}$
+> > > > > ▶ $H&#95;{in}=W&#95;{in}$ , $H&#95;{out}=W&#95;{out}$ , $H&#95;{kernel}=W&#95;{kernel}$
 > > > > >
-> > > > > 。**`Pooling Layer`의 연산후의 `Output Feature Map`의 $W_{out}$ , $H_{out}$도 동일!**
+> > > > > 。**`Pooling Layer`의 연산후의 `Output Feature Map`의 $W&#95;{out}$ , $H&#95;{out}$도 동일!**
 > > >
-> > > > **`Convoliution Operation`으로 도출된 Output Feature Map ( $O_{i,j,k}$ )** :
+> > > > **`Convoliution Operation`으로 도출된 Output Feature Map ( $O&#95;{i,j,k}$ )** :
 > > > >
-> > > > $\displaystyle O_{i,j,k}=\sigma ( \sum^{C_{in}-1}_{l=0}\sum^{H_{F}-1}_{m=0}\sum^{W_{F}-1}_{n=0} I_{i+m,\ j+n,l}*F^k_{m,n,l}+b_k )$  
-> > > > 。$b_k$ : k번째 filter의 bias term
+> > > > $\displaystyle O&#95;{i,j,k}=\sigma ( \sum^{C&#95;{in}-1}&#95;{l=0}\sum^{H&#95;{F}-1}&#95;{m=0}\sum^{W&#95;{F}-1}&#95;{n=0} I&#95;{i+m,\ j+n,l}&#42;F^k&#95;{m,n,l}+b&#95;k )$  
+> > > > 。$b&#95;k$ : k번째 filter의 bias term
 > > >
 > > > > **단계별 도출**
 > > > >
-> > > > > $I_{i+m,\ j+n,l}*F^k_{m,n,l}+b_k$ :
+> > > > > $I&#95;{i+m,\ j+n,l}&#42;F^k&#95;{m,n,l}+b&#95;k$ :
 > > > > >
 > > > > > ▶  개별적인 `Convoliution Operation`으로 도출된값
 > > > >
-> > > > > $\displaystyle \sum^{C_{in}-1}_{l=0}\sum^{H_{F}-1}_{m=0}\sum^{W_{F}-1}_{n=0} I_{i+m,\ j+n,l}*F^k_{m,n,l}+b_k$
+> > > > > $\displaystyle \sum^{C&#95;{in}-1}&#95;{l=0}\sum^{H&#95;{F}-1}&#95;{m=0}\sum^{W&#95;{F}-1}&#95;{n=0} I&#95;{i+m,\ j+n,l}&#42;F^k&#95;{m,n,l}+b&#95;k$
 > > > > >
 > > > > > ▶ input된 Image와 Filter가 접하는 모든 영역을 `Convolution Operation`을 수행 후 더하여 정보를 취합 ( = `pre-activation` )
 > > > >
-> > > > > $\displaystyle O_{i,j,k}=\sigma ( \sum^{C_{in}-1}_{l=0}\sum^{H_{F}-1}_{m=0}\sum^{W_{F}-1}_{n=0} I_{i+m,\ j+n,l}*F^k_{m,n,l}+b_k )$
+> > > > > $\displaystyle O&#95;{i,j,k}=\sigma ( \sum^{C&#95;{in}-1}&#95;{l=0}\sum^{H&#95;{F}-1}&#95;{m=0}\sum^{W&#95;{F}-1}&#95;{n=0} I&#95;{i+m,\ j+n,l}&#42;F^k&#95;{m,n,l}+b&#95;k )$
 > > > > >
-> > > > > ▶ 취합된 정보를 활성화 ( = $O_{i,j,k}$ )
+> > > > > ▶ 취합된 정보를 활성화 ( = $O&#95;{i,j,k}$ )
 > >
 > > > **`Filter`** :  
 > > > 。`CNN`의 `Convolution Operation`을 통한 신경망전파 시 활용되는 `weight paramter`를 포함.  
@@ -198,7 +198,7 @@ image:
 > > >
 > > > 。`Filter`의 수, `width` , `height` , `stride` , `margin`은 사용자가 `hyper parameter`로서 직접 정의
 > > >
-> > > 。**`CS` 분야에서의 `Filter`는 고정되어있지만, `DL`의 `CNN`에서의 `Filter`는 Randome으로 설정된 Filter `Weight Parameter`에서 `CNN`를 학습하면서 손실함수값( = `Task Loss` )을 최소로해주는 Filter의 `Weight Parameter`를 찾도록 학습. **
+> > > 。**`CS` 분야에서의 `Filter`는 고정되어있지만, `DL`의 `CNN`에서의 `Filter`는 Randome으로 설정된 Filter `Weight Parameter`에서 `CNN`를 학습하면서 손실함수값( = `Task Loss` )을 최소로해주는 Filter의 `Weight Parameter`를 찾도록 학습.**
 > > >
 > > > > **`CS`에서의 `Computer Vision`에서 `Filter`의 개념**
 > > > >
@@ -209,7 +209,7 @@ image:
 > > > > ![](/assets/images/velog/9c0a8ea43a21eea26cda386fd9e6143bfdf6b5ad5331b3896b171f98003bd639.png)
 > > > >
 > > > > 。`Input Feature Map`의 좌측상단을 Detect 시,  
-> > > > $conv(w,x)=(50*30)+(50*30)+(50*30)+(50*30)+(20*30)+(0*30)=6600$  
+> > > > $conv(w,x)=(50&#42;30)+(50&#42;30)+(50&#42;30)+(50&#42;30)+(20&#42;30)+(0&#42;30)=6600$  
 > > > > ▶ 분포가 비슷한 곳에 `Filter`와 `Input Feature Map`간 연산곱을 적용하여 `Convolution Operation` 수행 시 큰 값을 도출
 > > > >
 > > > > ![](/assets/images/velog/9260d7d04c81cc2f21275c1b1722acf8d999aa29e641a9de4c62dcb924a2e627.png)
@@ -250,7 +250,7 @@ image:
 > > > >
 > > > > 。`Image`에서 중심점은 잘 표현하고 바깥쪽은 `Blurring` 표현하는 `Filter`
 > > > >
-> > > > ▶ **`CS` 분야에서의 `Filter`는 고정되어있지만, `DL`의 `CNN`에서의 `Filter`는 Randome으로 설정된 Filter `Weight Parameter`에서 `CNN`를 학습하면서 손실함수값( = `Task Loss` )을 최소로해주는 Filter의 `Weight Parameter`를 찾도록 학습. **
+> > > > ▶ **`CS` 분야에서의 `Filter`는 고정되어있지만, `DL`의 `CNN`에서의 `Filter`는 Randome으로 설정된 Filter `Weight Parameter`에서 `CNN`를 학습하면서 손실함수값( = `Task Loss` )을 최소로해주는 Filter의 `Weight Parameter`를 찾도록 학습.**
 > >
 > > > **`stride`**  
 > > > 。`input`된 `image`상에서 `Filter`가 움직이는 보폭으로서 사용자가 사전에 정의
@@ -289,17 +289,17 @@ image:
 > > >
 > > > **`Max Pooling`** / **`Average Pooling`** / **`Global Average Pooling`**
 > > >
-> > > > **`Pooling`시 `Output Feature Map`의 $W_{out}$ , $H_{out}$ 도출하기**  
-> > > > 。`Input Tensor` = ( $N$ , $C_{in}$ , $H_{in}$ , $W_{in}$ )  
-> > > > 。`Output Tensor` = ( $N$ , $C_{out}$ , $H_{out}$ , $W_{out}$ ) 라고 가정시. ( $N$ : Batch size )
+> > > > **`Pooling`시 `Output Feature Map`의 $W&#95;{out}$ , $H&#95;{out}$ 도출하기**  
+> > > > 。`Input Tensor` = ( $N$ , $C&#95;{in}$ , $H&#95;{in}$ , $W&#95;{in}$ )  
+> > > > 。`Output Tensor` = ( $N$ , $C&#95;{out}$ , $H&#95;{out}$ , $W&#95;{out}$ ) 라고 가정시. ( $N$ : Batch size )
 > > > >
 > > > > `pytorch`에서 **`nn.MaxPool2d(kernel_size,stride,padding)`**로 설정하여 `Max Pooling Layer`을 도출했을때,
 > > > >
-> > > > $\displaystyle H_{out}=\frac{(H_{in}+2*padding)-kernelsize}{stride}+1$
+> > > > $\displaystyle H&#95;{out}=\frac{(H&#95;{in}+2&#42;padding)-kernelsize}{stride}+1$
 > > > >
-> > > > $\displaystyle W_{out}=\frac{(W_{in}+2*padding)-kernelsize}{stride}+1$
+> > > > $\displaystyle W&#95;{out}=\frac{(W&#95;{in}+2&#42;padding)-kernelsize}{stride}+1$
 > > > >
-> > > > 。**`Convolution Operation`의 연산후의 `Output Feature Map`의 $W_{out}$ , $H_{out}$도 동일!**
+> > > > 。**`Convolution Operation`의 연산후의 `Output Feature Map`의 $W&#95;{out}$ , $H&#95;{out}$도 동일!**
 >
 > > **`Fully-Connected Layer`**  
 > > 。`CNN`에서 마지막 순번의 `Convolution Layer` 또는 `Pooling Layer`에서 도출된 `3D Tensor`인 `Output Feature Map`을 `1D Vector`로 `Flattening`.  

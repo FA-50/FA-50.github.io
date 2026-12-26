@@ -92,13 +92,13 @@ ex) To-do Web Application에서 To-do를 하나 추가할 경우, 전체 페이�
   ![](/assets/images/velog/21b120f35664b60e5f5ea4c6e79e2143641b543646adf2fee94ad6bbbc80a9cf.png)
   >>>- **1. 브라우저에서 Page 로딩 시 `React`는 해당 Page의 `Virtual DOM`을 생성하여 메모리에 저장**
            <br>
- >>>- **2. `React Component`에서 `State`를 활용해 해당 `Virtual DOM`을 Update하는 코드를 작성**
-           。실제 HTML의 `DOM`을 업데이트하는게 아닌, `Virtual DOM`을 업데이트.
-           。기존 `Virtual DOM`에서 수정된 버전의 `Virtual DOM`이 생성됨.
-           ▶ 단일 `React Component`에서 2개의 `Virtual DOM`이 생성.
+ >>>- **2. `React Component`에서 `State`를 활용해 해당 `Virtual DOM`을 Update하는 코드를 작성**  
+ >>> 。실제 HTML의 `DOM`을 업데이트하는게 아닌, `Virtual DOM`을 업데이트.  
+ >>> 。기존 `Virtual DOM`에서 수정된 버전의 `Virtual DOM`이 생성됨.  
+ >>> ▶ 단일 `React Component`에서 2개의 `Virtual DOM`이 생성.
            <BR>
->>>- **3. React가 기존의 `Virtual DOM`과 수정되어 생성된 `Virtual DOM`간의 변경사항을 파악하여 `HTML DOM`과 동기화하여 HTML Page에 반영.**
-         。`React Component`의 `Status`가 조금이라도 변경되면 `React`는 `Virtual DOM`으로부터 변경사항을 감지하여 실제 HTML의 `DOM`와 동기화를 수행.
+>>>- **3. React가 기존의 `Virtual DOM`과 수정되어 생성된 `Virtual DOM`간의 변경사항을 파악하여 `HTML DOM`과 동기화하여 HTML Page에 반영.**  
+>>> 。`React Component`의 `Status`가 조금이라도 변경되면 `React`는 `Virtual DOM`으로부터 변경사항을 감지하여 실제 HTML의 `DOM`와 동기화를 수행.
  >>>>**`DOM` ( Document Object Model )** : 문서객체모델 [Javascript-DOM](/posts/web-gis-application---javascript-adbbfb7p-bca81735869b/)
 。Browser가 `HTML`문서를 해석 시 생성하는 Tree구조의 객체 모델.
 ▶ HTML요소를 동적으로 제어하여 `JavaScript` 객체처럼 조작할 수 있는 Model
@@ -118,15 +118,15 @@ ex) To-do Web Application에서 To-do를 하나 추가할 경우, 전체 페이�
 >- **`React Component` 고려사항**
   >>- **`Class Component`보다는 `Functional Component` + `Hook`를 사용**
   >>- **각 자식 Component는 목적( `Menu, Header, Footer, Log-in` )에 따라 각 Module에 구분되어 분리되어야 좋다.**
-  >>- **`React Component`의 이름은 항상 대문자로 시작해야한다 : `PastelCase`**
-            ▶ `HTML` 태그는 (ex. `<div>` ) 항상 소문자를 사용.
+  >>- **`React Component`의 이름은 항상 대문자로 시작해야한다 : `PastelCase`**  
+  >> ▶ `HTML` 태그는 (ex. `<div>` ) 항상 소문자를 사용.
             <br>
 >>- **`JSX`는 닫는 태그가 필수적( `</태그>` )**
 >>- **`JSX`에서의 최상위 태그는 오직 한개만 허용**
 >>- **`return (JSX코드)`** 에서 2줄 이상의 `JSX`를 반환하는 목적으로 소괄호 사용.
->>- `<div className="CSS클래스명">` :  **`JSX`에서는 태그에 Class 속성 지정 시 `className=""`로 지정** 
-          ▶ `HTML`에서는 `class=""` 속성과 동일.
-     ▶ 상위태그요소에 CSS 적용 시 내부의 자식태그에도 해당 CSS Styling이 상속되어 적용됨.
+>>- `<div className="CSS클래스명">` :  **`JSX`에서는 태그에 Class 속성 지정 시 `className=""`로 지정**   
+>> ▶ `HTML`에서는 `class=""` 속성과 동일.  
+>> ▶ 상위태그요소에 CSS 적용 시 내부의 자식태그에도 해당 CSS Styling이 상속되어 적용됨.
 >- <br>
               <br>
   >- **React Component의 종류**
@@ -244,9 +244,9 @@ return (
      。**`{ boolean && JSX코드 }`**
      `Component`의 `return ()`에서 해당 `boolean`이 `true` 인 경우, JSX코드를 반환하는 구문.
       ex) `return ( { true && <div>true</div>} )` → Page에 true를 반환.
-  >>> **`Babel`** : [Babeljs](https://babeljs.io/) 
-                。최신 `JavaScript`를 브라우저가 이해할 수 있는 `Javascript` 코드로 변환할 수 있는 `compiler`.
-                ▶  `JSX`에 대해서도 `Javascript`코드로 변환할 수 있는 기능을 제공.
+  >>> **`Babel`** : [Babeljs](https://babeljs.io/)   
+  >>> 。최신 `JavaScript`를 브라우저가 이해할 수 있는 `Javascript` 코드로 변환할 수 있는 `compiler`.  
+  >>> ▶  `JSX`에 대해서도 `Javascript`코드로 변환할 수 있는 기능을 제공.
                 <span>
                 。오래된 브라우저에서도 최신버전의 `Javascript` 또는 `JSX`를 실행 가능.
                 ▶ 브라우저에 대하여 버전별 `Javascript`의 호환성을 보장.
@@ -255,20 +255,20 @@ return (
               >- <br>
               <br>
 >- **React Component의 요소**
->>- **`View`**
-      。React Component가 실제로 렌더링하는 `UI`
-      。`JSX` 코드로 작성되며 사용자에게 보이는 요소로 구성.
+>>- **`View`**  
+>> 。React Component가 실제로 렌더링하는 `UI`  
+>> 。`JSX` 코드로 작성되며 사용자에게 보이는 요소로 구성.
 <br>
->>- **`Logic`**
-      。React Component가 Data를 처리하고 동작하는 부분
-                ▶ `JSX`로 작성하여 event handler , API호출등의 Logic들이 구현.
+>>- **`Logic`**  
+>> 。React Component가 Data를 처리하고 동작하는 부분  
+>> ▶ `JSX`로 작성하여 event handler , API호출등의 Logic들이 구현.
                     <span>
     。**`onClick`** : `<button onClick={increment}>increment</button>`
 `JSX`에서 `<button>` 태그의 `onClick` 이벤트를 통해 Javascript 함수 사용 시 `onClick={JS함수명}`으로 작성.
    ▶ 기존 `HTML`에서는 `HTML`태그에 Javascript 함수 사용 시 `onclick="JS함수명()"`으로 문자열과 매개변수를 같이 표현해야했으나, `JSX`에서는 중괄호에 JS함수명만 기입하여 활용.
                 <br>
->>- **`Styling` ( `CSS` )**
-    。`CSS`를 사용하여 `Component`의 `JSX`를 통해 구현된 `HTML` 태그에 디자인을 적용.
+>>- **`Styling` ( `CSS` )**  
+>> 。`CSS`를 사용하여 `Component`의 `JSX`를 통해 구현된 `HTML` 태그에 디자인을 적용.
 >>> **`JSX`에 CSS를 적용하는 방법**
 >>>- **`JSX` 태그의 `style` 속성에 정의**
  >>>>- 태그의 `style={스타일링Object객체}`에 직접 스타일링 코드를 작성.
@@ -276,9 +276,9 @@ return (
 > > > > <button style={{backgroundColor:"#00a5ab"}}>속성에 직접명시</button>
 > > > > ```
 > > > >
->>>>- `Object객체`로서 스타일링 코드를 작성하여 `style={Object객체}`으로 적용. 
-  。`value`는 문자열 형식으로 작성.
-  。`key`에서 설정할 스타일명은 기존 `CSS`의 스타일명에서 `-`부분 뒤에 있는 문자열을 대문자로 표현.
+>>>>- `Object객체`로서 스타일링 코드를 작성하여 `style={Object객체}`으로 적용.   
+>>>> 。`value`는 문자열 형식으로 작성.  
+>>>> 。`key`에서 설정할 스타일명은 기존 `CSS`의 스타일명에서 `-`부분 뒤에 있는 문자열을 대문자로 표현.
    ex) `font-size` ▶ `fontSize`
 > > > > ```jsx
 > > > > const btnStyle={
@@ -290,8 +290,8 @@ return (
 ![](/assets/images/velog/b19cc222125938594d928c931d90e7fddd99685429214348aaddd652de9bb91f.png)
 >>>- <br>
                     <br>
->>>- **`CSS`파일을 import하여 `className="css클래스명"` 정의**
-   。CSS 코드를 작성하여 `JSX` 모듈에서 import하여 css코드를 활용. ( `import 'CSS경로'` )
+>>>- **`CSS`파일을 import하여 `className="css클래스명"` 정의**  
+>>> 。CSS 코드를 작성하여 `JSX` 모듈에서 import하여 css코드를 활용. ( `import 'CSS경로'` )
  >>>```css
     /* Counter.css  */
  .countBtn{
@@ -316,10 +316,10 @@ export default function test(){
  。`JSX`모듈에 import한 `Counter.css` 내부의 `.countBtn{스타일링정보}`를 통해 button에 스타일링을 적용.
 >>- <br>
         <br>
->>- **`State`** : 
-   。특정 React Component 내부에서 관리되는 동적데이터
-  。과거의 `React`에서는 `Class Component`에서만 `State`를 포함할 수 있었지만, 현재는 `Hook` 기능을 통해 `Function Component`에서도 State를 포함할 수 있다.
-       ▶ React에서는 `useState` `Hook`를 사용하여 상태를 변경 가능.
+>>- **`State`** :   
+>> 。특정 React Component 내부에서 관리되는 동적데이터  
+>> 。과거의 `React`에서는 `Class Component`에서만 `State`를 포함할 수 있었지만, 현재는 `Hook` 기능을 통해 `Function Component`에서도 State를 포함할 수 있다.  
+>> ▶ React에서는 `useState` `Hook`를 사용하여 상태를 변경 가능.
        <span>
  。**`React Component` instance는 고유의 `State`를 가지며 여러개의 `State`를 가질 수 있다.**
   。`React Componen`간 `State` 공유가 가능하다.
@@ -350,9 +350,9 @@ const [state,StateFunc] = useState(0)
       ▶ 버튼을 2번 눌러 2번 `StateUpdate함수`를 호출해도 비동기적으로 처리됨으로 `현재state값`은 한번만 증가할 수 있다.
              <br>
 >>>- **`State`를 사용하는 이유와 React 표현 원리**
-  >>>>- **`StateUpdate함수`를 통해 `State값`을 Update하면 자동으로 `React Component` (= `VIEW`)도 Update**
-       。`React Component`에서 `State`를 사용하는 경우 `State` 변경 시 **`React`에 의해 초기 Page loading 시 생성된 `Virtual DOM`과 `State`에 의해 변경되어 생성된 `Virtual DOM`간의 변경사항을 감지한 후 실제 `HTML`의 `DOM`과 동기화하면서 `React Component`를 자동 Update**
-      ▶ 기존의 `HTML element`는 `HTML` Page를 표현하는 `DOM Tree`의 각각의 Node로 표현되며 해당 `HTML Element`를 Update할 경우, `DOM`도 함께 Update하는 코드를 작성해야하는 비효율로 코드의 복잡성 증가.
+  >>>>- **`StateUpdate함수`를 통해 `State값`을 Update하면 자동으로 `React Component` (= `VIEW`)도 Update**  
+  >>>> 。`React Component`에서 `State`를 사용하는 경우 `State` 변경 시 **`React`에 의해 초기 Page loading 시 생성된 `Virtual DOM`과 `State`에 의해 변경되어 생성된 `Virtual DOM`간의 변경사항을 감지한 후 실제 `HTML`의 `DOM`과 동기화하면서 `React Component`를 자동 Update**  
+  >>>> ▶ 기존의 `HTML element`는 `HTML` Page를 표현하는 `DOM Tree`의 각각의 Node로 표현되며 해당 `HTML Element`를 Update할 경우, `DOM`도 함께 Update하는 코드를 작성해야하는 비효율로 코드의 복잡성 증가.
                  >>>- <br>
                  <br>
 >>>- **`useReducer(reducer , 초기값State)`**
@@ -431,8 +431,8 @@ export function useCounter() {
 자식 Component에서 Context를 통해 State의 Update 수행                 
 >>-  <br>
          <br>
->>- **`Props` : Property ** : 
-    。**`React Component` 간 데이터를 동적으로 전달하는 `Read-only` 속성**
+>>- **`Props` : Property** :   
+>> 。**`React Component` 간 데이터를 동적으로 전달하는 `Read-only` 속성**
 ▶ **`One-Way Data Flow`** : 부모 Component에서 자식 Component로 단일방향 데이터 전달
 ▶ **읽기전용** :  부모 Component에서 전달되는 `props`를 자식 Component에서는 수정이 불가능.
 ▶ **동적전달** : 부모 Component에서 전달된 `props`가 변경된 경우 자식 Component로 전달된 `props`도 자동으로 update.
@@ -472,10 +472,10 @@ function PracticingProp({ property1, property2 }){
  。자식 Component에서 `function Component명(임의의props이름){ 임의의props이름.key1 }`로 매개변수에 부모Component의 객체 `Props`를 수신.
 ▶ **구조분해( `Deconstruction` ) 활용** :  **`function Component명({key1,key2, ...}){ key1 }`로 매개변수에 중괄호( `{ }` )를 활용하여 `Object객체`가 아닌 구조분해된 `key:value`로 가져오는게 좋다**
  ![](/assets/images/velog/b9918e2dece54271a2a6898b9cb98559d46bfa31ac11fe5a538f1c042993f4db.png)
->>>-   **`특정Component.propTypes`** : 
-  。React에서 Component가 전달받는 props의 값형식을 정의하기 위해 사용.
-    。**Component의 특정 `Props`에 들어갈 수 있는 값의 Type을 제한.**
-    ▶ `특정Component.propTypes = { props변수명 : PropTypes.제한조건 }`의 `Object객체`로 설정하여 해당 Component의 `Props`의 제한조건 설정.
+>>>-   **`특정Component.propTypes`** :   
+>>> 。React에서 Component가 전달받는 props의 값형식을 정의하기 위해 사용.  
+>>> 。**Component의 특정 `Props`에 들어갈 수 있는 값의 Type을 제한.**  
+>>> ▶ `특정Component.propTypes = { props변수명 : PropTypes.제한조건 }`의 `Object객체`로 설정하여 해당 Component의 `Props`의 제한조건 설정.
       <SPAN>
     `PropTypes.제한조건` : 해당 프로퍼티를 통해 Component `props`의 조건을 제한할 수 있다.
     ▶ `import PropTypes from 'prop-types'`로 import 하여 사용.  
@@ -498,18 +498,18 @@ MyComponent.propTypes = {
 };
   >>>```
 >>> - 이후 부모 Component쪽에서 `<MyComponent name="문자열" age="문자열2" isActive={true} />`로 전달 시 `propTypes.number`에 의해 오류 발생. 
->>>>**`PropTypes` 종류**
-        。`PropTypes.string` : 문자열
-        。`PropTypes.number` : 숫자 
-        。`PropTypes.bool` : boolean
-        。`PropTypes.array` : 배열
-        。`PropTypes.object` : 객체
-        。`PropTypes.func` : 함수
-        。`PropTypes.any` : 모든 타입
+>>>>**`PropTypes` 종류**  
+>>>> 。`PropTypes.string` : 문자열  
+>>>> 。`PropTypes.number` : 숫자   
+>>>> 。`PropTypes.bool` : boolean  
+>>>> 。`PropTypes.array` : 배열  
+>>>> 。`PropTypes.object` : 객체  
+>>>> 。`PropTypes.func` : 함수  
+>>>> 。`PropTypes.any` : 모든 타입
    >>>- <br>
         <br>
-   >>>- **`특정Component.defaultProps`** : 
-        。React에서 Component가 전달받는 props의 초기값을 설정하기위해 사용.
+   >>>- **`특정Component.defaultProps`** :   
+   >>> 。React에서 Component가 전달받는 props의 초기값을 설정하기위해 사용.
    >>>```jsx
 MyComponent.defaultProps = {
     name: "lee",  
@@ -553,10 +553,10 @@ return (
    ![](/assets/images/velog/e955eaac82c5a0e47c8322c38577fb9d7f9dadbce5da08dbceb999ca7284a403.png)
 ▶ `onChange` 이벤트를 통해 입력 field의 값을 변경할때마다 `State`도 동기화되어 즉각 Update가 수행됨.
 
- > **`React Context`** : [Context 활용](/posts/spring-boot-3-spring-framework-6-section-15---application---1-27f890e3ef76/)
-      。 React에서 `Context API`를 통해 `Component Tree` 전체에 대하여 **`Global State`를 전달**
-      。 `React Component`들이 `props`를 전달하지 않아도 데이터를 공유할 수 있게하는 역할을 수행.
-      ▶ `Props Drilling` 방지
+ > **`React Context`** : [Context 활용](/posts/spring-boot-3-spring-framework-6-section-15---application---1-27f890e3ef76/)  
+ > 。 React에서 `Context API`를 통해 `Component Tree` 전체에 대하여 **`Global State`를 전달**  
+ > 。 `React Component`들이 `props`를 전달하지 않아도 데이터를 공유할 수 있게하는 역할을 수행.  
+ > ▶ `Props Drilling` 방지
       <span>
         `Props Drilling` : 중간 Component가 불필요한 `props` 전달.
       <span>
@@ -569,8 +569,8 @@ return (
       ▶ 해당 `Context` 객체는 `Component Tree` 전체에 `Global State`를 전달하기 위한 `Context API`가 구현됨.
        ▶ 다른 Component에서 Context를 참조하기위해 `Context객체` 앞에 `export`를 선언.
       <BR>
->>- **`<Context객체.Provider>`** : 
-      。`Global State`를 제공
+>>- **`<Context객체.Provider>`** :   
+>> 。`Global State`를 제공
         <span>
         >>>- **`value={{ State변수 }}`** :
         。`Context`를 통해 데이터를 `Component Tree`로 전달하는 역할을 수행.
@@ -579,9 +579,9 @@ return (
         。`value` 속성 설정 시 다른 Component에서 `useContext(전달된Context객체)`를 통해 새로운 `Context객체` 생성 시 `{ State변수 : State변수값 }` 으로 생성됨.
         >>- <br>
             <br>
->>- **`useContext(전달된Context객체)`** : 
-      。`Context`의 데이터를 직접 가져오는 역할의 `React Hook`
-      ▶ 다른 `JS`파일로부터 export된 `Context객체`를 매개변수로 전달받아 새로운 `Context객체`를 생성.
+>>- **`useContext(전달된Context객체)`** :   
+>> 。`Context`의 데이터를 직접 가져오는 역할의 `React Hook`  
+>> ▶ 다른 `JS`파일로부터 export된 `Context객체`를 매개변수로 전달받아 새로운 `Context객체`를 생성.
             <span>
       。 새로 생성된 `Context객체`는 `<기존Context객체.Provider value={{State변수}}>`를 통해 전달된 `State`값을 `Object객체` 형식으로 포함. ( `{ State변수 : State변수값 }` 
          ▶ 해당 방식으로 모든 자식 Component에서 Context의 데이터를 전역 데이터로서 접근 가능.
@@ -608,17 +608,17 @@ return (
    ▶ Component의 Rendering 후 실행되는 코드를 정의 시 사용.
                         <span>
 。`API 호출` , `Event Listener` 추가, `Timer` 설정 , `State` 변화 감지 등 작업에 활용. 
->> **의존성배열 : `Dependency List`** :
-    。`useEffect`의 2번째 인자에 선언.
+>> **의존성배열 : `Dependency List`** :  
+>> 。`useEffect`의 2번째 인자에 선언.
 <SPAN>
    。**정의안하는경우** : 모든 Rendering 시 마다 콜백함수 실행.
   ▶ 해당 API 호출 등의 작업을 Rendering할때마다 반복하므로 무한으로 사용.
    。**빈 배열 `[]`** : `React Component`가 처음 렌더링 시 한번만 콜백함수 실행.
    。**`[ 특정 변수 ]`** : 특정 변수가 변경시마다 콜백함수 실행.
     
-> **`useRef()`** : 
-  。`React Hook` 종류 중 하나로서, Component의 Rendering과 무관하게 값 유지 및 `DOM` Element를 직접 참조 시 사용됨.
-  ▶ 값을 저장하는 역할을 수행하지만, 값을 변경해도 Component는 Re-Rendering하지 않는다.
+> **`useRef()`** :   
+> 。`React Hook` 종류 중 하나로서, Component의 Rendering과 무관하게 값 유지 및 `DOM` Element를 직접 참조 시 사용됨.  
+> ▶ 값을 저장하는 역할을 수행하지만, 값을 변경해도 Component는 Re-Rendering하지 않는다.
   
   
 > **`npm` 명령어**
@@ -753,9 +753,9 @@ ex ) ```<title>Todo App</title>```로 수정 시 해당 Local URL tab의 이름�
 ![](/assets/images/velog/6442174e33b43058b3a50b09bc20327807f3ccdb82350c7117d4e45b38f65361.png)
 >- <br>
       <br>
->- **React Component 생성하기**
- 。```App.js``` Module 내에서 React Component 작성해보기.
-          ▶ 차후 Component를 개별의 모듈로 구분.
+>- **React Component 생성하기**  
+> 。```App.js``` Module 내에서 React Component 작성해보기.  
+> ▶ 차후 Component를 개별의 모듈로 구분.
                       <span>
  。React를 코드 작성 시 `JSX` 코드로 작성.
                         <span>
@@ -764,8 +764,8 @@ ex ) ```<title>Todo App</title>```로 수정 시 해당 Local URL tab의 이름�
          ▶ 해당 태그에 CSS 적용 시 내부의 태그에도 해당 CSS Styling이 상속되어 적용됨.
  ![](/assets/images/velog/2cf7cee3c039046f3bdfcbd7eeda7e004652fe2a9827d5d2229af4be6b09d552.png)
 ▶ 이때 Compile 시 발생하는 오류는 `Node.js`의 `npm start`를 실행한 콘솔창에 지시됨.
-   >>  **`App.js` 내부에서 `App()`Component의 자식 Component 생성 및 표현**
-  。생성할 React Component는 ```function App()``` Component의 자식 Component.
+   >>  **`App.js` 내부에서 `App()`Component의 자식 Component 생성 및 표현**  
+   >> 。생성할 React Component는 ```function App()``` Component의 자식 Component.
                       <br>
         >>- ** 자식 Component : 함수형 Component `function 함수명(){내용}` 생성**
             。함수형 Component 구축 시, ```function```을 선언하여 함수형식으로 작성.
@@ -781,9 +781,9 @@ function First(){
   )
 }
   >>```
-  >>- **자식 Component : Class형 Compoennt `Class 클래스명 extends Component {내용}`** 
-       。 `React Framework`의 `Component`를 상속하는 Class 형식으로 작성.
-       ▶ `import {Component} from 'react'`를 통해 Component를 import.
+  >>- **자식 Component : Class형 Compoennt `Class 클래스명 extends Component {내용}`**   
+  >> 。 `React Framework`의 `Component`를 상속하는 Class 형식으로 작성.  
+  >> ▶ `import {Component} from 'react'`를 통해 Component를 import.
                       <span>
        。Method에 `return(html태그요소)`를 구현하여 `html태그요소`를 `App()` Component에 return.
            。`render method` : Component의 일부로 Page에 표현할 내용을 return.
@@ -804,9 +804,9 @@ class Second extends Component{
   };
 }
   >>```
- >>- **`App()` Component**
-   。자식 Component를 `VIEW`에 표현하려면 **`App()`** Component의 계층 구조에 포함되어야함.
-  ▶ `App()` Component의 ```<div></div>``` 내부에 ```<자식Component이름/>``` 선언.
+ >>- **`App()` Component**  
+ >> 。자식 Component를 `VIEW`에 표현하려면 **`App()`** Component의 계층 구조에 포함되어야함.  
+ >> ▶ `App()` Component의 ```<div></div>``` 내부에 ```<자식Component이름/>``` 선언.
                           <span>
   。 `<div className="App">` 설정 시 `src/App.css`에 존재하는 `.App{css코드}` 적용
           ▶ 상위태그요소에 CSS 적용 시 내부의 자식태그( `<First/>, <Second/>` )에도 해당 CSS Styling이 상속되어 적용됨.
@@ -868,23 +868,23 @@ function App() {
  >>> **`React Component` 고려사항**
   >>>- **`Class Component`보다는 `Functional Component` + `Hook`를 사용**
   >>>- **각 자식 Component는 목적( `Menu, Header, Footer, Log-in` )에 따라 각 Module에 구분되어 분리되어야 좋다.**
-  >>>- **`React Component`의 이름은 항상 대문자로 시작해야한다 : `PastelCase`**
-            ▶ `HTML` 태그는 (ex. `<div>` ) 항상 소문자를 사용.
+  >>>- **`React Component`의 이름은 항상 대문자로 시작해야한다 : `PastelCase`**  
+  >>> ▶ `HTML` 태그는 (ex. `<div>` ) 항상 소문자를 사용.
             <br>
 >>>- **`JSX`는 닫는 태그가 필수적( `</태그>` )**
 >>>- **`JSX`에서의 최상위 태그는 오직 한개만 허용**
 >>>- **`return (JSX코드)`** 에서 2줄 이상의 `JSX`를 반환하는 목적으로 소괄호 사용.
->>>- `<div className="CSS클래스명">` :  **`JSX`에서는 태그에 Class 속성 지정 시 `className=""`로 지정** 
-          ▶ `HTML`에서는 `class=""` 속성과 동일.
-     ▶ 상위태그요소에 CSS 적용 시 내부의 자식태그에도 해당 CSS Styling이 상속되어 적용됨.
+>>>- `<div className="CSS클래스명">` :  **`JSX`에서는 태그에 Class 속성 지정 시 `className=""`로 지정**   
+>>> ▶ `HTML`에서는 `class=""` 속성과 동일.  
+>>> ▶ 상위태그요소에 CSS 적용 시 내부의 자식태그에도 해당 CSS Styling이 상속되어 적용됨.
 >- <br>
 <br>
->- **경로상 각 Component를 `src/components/` 경로 아래에 `.jsx`파일 생성하여 구분** 
-    。각각의 자식 Component는 목적( `Menu, Header, Footer, Log-in` )에 따라 각 Module로 구분하여 분리.  
-      ▶ 분리된 모듈에서 `export default Component명`을 작성하여 다른 모듈에서 사용가능하도록 설정.
->>- **React Component 코드를 포함할 `.jsx` Module 생성 및 `App.js`에서 활용**
-       。`src/components/특정디렉토리` 경로 아래에 React Component 코드를 포함한 `.jsx`파일을 생성.
-      。 **`export Component명`** , **`import Export한Component명 from '컴포넌트경로'`** 활용.
+>- **경로상 각 Component를 `src/components/` 경로 아래에 `.jsx`파일 생성하여 구분**   
+> 。각각의 자식 Component는 목적( `Menu, Header, Footer, Log-in` )에 따라 각 Module로 구분하여 분리.  
+> ▶ 분리된 모듈에서 `export default Component명`을 작성하여 다른 모듈에서 사용가능하도록 설정.
+>>- **React Component 코드를 포함할 `.jsx` Module 생성 및 `App.js`에서 활용**  
+>> 。`src/components/특정디렉토리` 경로 아래에 React Component 코드를 포함한 `.jsx`파일을 생성.  
+>> 。 **`export Component명`** , **`import Export한Component명 from '컴포넌트경로'`** 활용.
 > > ```jsx
 > >  //         src/components/practice1/First.jsx 
 > >  // export를 통해 해당 Component를 다른 모듈에서 import하여 사용가능하도록 설정.
@@ -963,8 +963,8 @@ function App() {
 > > ```
 。 `App.js`에 import한 Component들을 중간에 `Assemble.jsx` 모듈을 하나 생성하여 정리하여 깔끔하게 정리.
                             <br>
->>- **Component의 `export , import` 활용 례**
- 。  **Component를 포함하는 Module**에서 선언하여 해당 Component를 다른 module에서 사용가능하도록 설정.
+>>- **Component의 `export , import` 활용 례**  
+>> 。  **Component를 포함하는 Module**에서 선언하여 해당 Component를 다른 module에서 사용가능하도록 설정.
      >>>- **`export default Component명`** :  
              。모듈에서 기본적으로 export할 `Default Component` 선언.
              ▶ 다른 모듈에서 참조 시 `import Component명 from '모듈경로'`로 중괄호 `{ }` 생략.
@@ -979,10 +979,10 @@ function App() {
 > > > }
 > > > ```
 > > >
->>>- **`export Component명`** : 
-        。모듈에서 다른 모듈로 복수 이상의 Component를 Export할 경우의 Component에 선언.
-        。 동일한 `Module` 이내에 존재하는 Component를 참조 시에도 해당 `Component`는 export가 선언되어있어야한다. 
-      ▶ 다른 모듈에서 받을때는 `import { Compnent명, ... }` 의 중괄호로 받아서 활용.
+>>>- **`export Component명`** :   
+>>> 。모듈에서 다른 모듈로 복수 이상의 Component를 Export할 경우의 Component에 선언.  
+>>> 。 동일한 `Module` 이내에 존재하는 Component를 참조 시에도 해당 `Component`는 export가 선언되어있어야한다.   
+>>> ▶ 다른 모듈에서 받을때는 `import { Compnent명, ... }` 의 중괄호로 받아서 활용.
 > > > ```jsx
 > > >  // 복수의 Component를 Export.
 > > > export function First(){ 
@@ -1001,25 +1001,25 @@ function App() {
 > > > }
 > > > ``` 
 .
->>>- **`import Export한Component명 from '컴포넌트경로'`** : 
-      。**`defalut import` : `import Export한Component명 from '컴포넌트경로'`** 
-      。특정모듈의 `export default`가 선언된 Component를 Export할 경우의 import를 정의.
+>>>- **`import Export한Component명 from '컴포넌트경로'`** :   
+>>> 。**`defalut import` : `import Export한Component명 from '컴포넌트경로'`**   
+>>> 。특정모듈의 `export default`가 선언된 Component를 Export할 경우의 import를 정의.
 > > > ```jsx
 > > > import First from './components/practice1/First';
 > > > ```
 > > >
->>>- **`named import` : `import { Component명1, Component명2 , ... } from '모듈경로'`** : 
-        。특정 Module의 **복수 이상의 Component**를 import할 경우 중괄호 ( `{ }` ) 로 수신.
-     ▶ **import에서 중괄호를 사용하지 않는 경우** `default import`로서 `export default`가 선언된 Component만 import.
-    ▶ `{ Component명 }`이 선언된 경우 `export default Component`를 import하지 못한다.
+>>>- **`named import` : `import { Component명1, Component명2 , ... } from '모듈경로'`** :   
+>>> 。특정 Module의 **복수 이상의 Component**를 import할 경우 중괄호 ( `{ }` ) 로 수신.  
+>>> ▶ **import에서 중괄호를 사용하지 않는 경우** `default import`로서 `export default`가 선언된 Component만 import.  
+>>> ▶ `{ Component명 }`이 선언된 경우 `export default Component`를 import하지 못한다.
 > > > ```jsx
 > > > import {First, Second} from './components/practice1/First';
 > > > ```
  >>- <BR>
       <BR>
->>- **`JSX`에 `JS` 변수 전달하여 표현하기**
-  。동적인 값을 표현하기 위한 방법.
-  ▶ JS 변수를 중괄호( `{ }` )를 이용해 `<div>{변수명}</div>`로 `JSX`코드 내부에서 표현.
+>>- **`JSX`에 `JS` 변수 전달하여 표현하기**  
+>> 。동적인 값을 표현하기 위한 방법.  
+>> ▶ JS 변수를 중괄호( `{ }` )를 이용해 `<div>{변수명}</div>`로 `JSX`코드 내부에서 표현.
  >>```jsx
 import './App.css';
 const kv = {
@@ -1054,9 +1054,9 @@ export default App;
        ▶ `key:value`배열은 함수를 포함할 수 있다.
 ![](/assets/images/velog/b93f839a744a976284f9d438935c5dda461491f74a3b4e02040bd3c4c1348f70.png) 
  >>> [Javascript 배열 메소드](/posts/web-gis-application---javascript-adbbfb7p-bca81735869b/)
- >>>- **```배열.map(람다식)```** : 
-  。람다식의 매개변수를 배열의 요소로 받은 후 순회하면서 람다식에서 구현된 기능을 수행. 
-  ▶ 실무에서 자주사용.
+ >>>- **```배열.map(람다식)```** :   
+ >>> 。람다식의 매개변수를 배열의 요소로 받은 후 순회하면서 람다식에서 구현된 기능을 수행.   
+ >>> ▶ 실무에서 자주사용.
 > > > ```javascript
 > > > const kv = {
 > > >   properties:["naver","kakao","instagram"],
@@ -1067,7 +1067,7 @@ export default App;
 > > > kv.func
 > > > ```
   
->- **리액트 실습 : `CSS`와 `State`를 활용하여 카운터 Application 구축 ** 
+>- **리액트 실습 : `CSS`와 `State`를 활용하여 카운터 Application 구축** 
 。`css` 코드를 import하여 `className="CSS클래스명"`으로 CSS 스타일링 적용.
 > ```css
 > .countBtn{
@@ -1122,7 +1122,7 @@ export default App;
 。 `현재State값`의 변경은 즉시 적용이 아닌 비동기적으로 처리됨.
 >- ![](/assets/images/velog/56fb496b88367ddf9abb1a65600eaba1ff090602f6f6e62f98cd4a624bfacde6.png)
 >>- **`React Component` instance는 고유의 `State`를 갖는다**           
-     。동일한 Component를 instance로서 2개 구현 시 독립적인 `State`값을 가진다.
+>> 。동일한 Component를 instance로서 2개 구현 시 독립적인 `State`값을 가진다.
 > > ```jsx
 > >  function App() { 
 > >   return (
@@ -1188,8 +1188,8 @@ export default function Counter({number}){
  >```
 。부모 Component에서 전달한 `props`인 `number`를 매개변수로 **구조분해를 통해 전달 받은 후 증감값에 반영**
 ![](/assets/images/velog/e68bf6aa5e0ab30be48341cf392e768aa2b2294af193ee388d8b8229d11d551b.png)
->- 。부모 Component의 `Props`인 `number`의 값을 각각 다르게 설정하여 동일한 자식 Component로 전달하여 각각의 instance 생성. 
-    ▶ **동적으로 `Props`값 전달 시** 각각의 Component instance의 증감값이 다르게 반영됨.
+>- 。부모 Component의 `Props`인 `number`의 값을 각각 다르게 설정하여 동일한 자식 Component로 전달하여 각각의 instance 생성.   
+> ▶ **동적으로 `Props`값 전달 시** 각각의 Component instance의 증감값이 다르게 반영됨.
 <span>
 。 각각의 Component instance의 `State`는 고유하므로, `현재State값`이 각각 독립적으로 저장됨.
 。`Props`는 **`Read-only`**이므로, 부모 Component에서 전달된 `Props`의 값을 자식 Component에서 수정이 불가능.
@@ -1247,9 +1247,9 @@ Counter.defaultProps = {
  ▶ 이후 `App()` Component에서 `<Counter number="문자열"/>` 전달시 오류 발생.
      <br>
  >- **Component를 계층적 구조로 표현 및 전체 카운트를 재는 Component를 추가**   
-   。Component의 위계를 `App()` - `TotalCounter()` - `Counter()`로 설정.
-    。자식 Component에서는 부모 Component의 field를 참조할 수 없다.
-     ▶ 부모 Component에서 `Props`를 통해 자식 Component로 Function을 전달.
+ > 。Component의 위계를 `App()` - `TotalCounter()` - `Counter()`로 설정.  
+ > 。자식 Component에서는 부모 Component의 field를 참조할 수 없다.  
+ > ▶ 부모 Component에서 `Props`를 통해 자식 Component로 Function을 전달.
      `<자식Component 함수명={함수명}>`
  >```jsx
      // App.jsx
@@ -1307,9 +1307,9 @@ function Counter({num, TotalCount}){
   。최상단 부모 Component( = `App()` )은 자식Component ( = `TotalCounter()` )에서 Return한 VIEW를 표현.
 ![](/assets/images/velog/12586472ad6643a5ab30461a4e77733a940c485133a29b31c49012c650b9271a.png)
  >-  부모 (`TotalCounter()`) Component의 State값 ( `totalstate` )이 자식 ( `Counter()` ) Component에서 자식 Component에서 `property`로 전달한 부모 Component의 함수 ( `TotalCount(num)` )이 동작하면서 변화.
->>- **`Chrome : React Developer Tools`**
-        。`Chrome`에서 `React Component`의 계층구조를 확인하는 목적으로 사용.
-        。각 Component의 `Props`와 `State`를 확인 및 편집이 가능.
+>>- **`Chrome : React Developer Tools`**  
+>> 。`Chrome`에서 `React Component`의 계층구조를 확인하는 목적으로 사용.  
+>> 。각 Component의 `Props`와 `State`를 확인 및 편집이 가능.
         <SPAN>
         `검사-Components` 탭에서 다음 사항들을 확인할 수 있다.
         !![](/assets/images/velog/7b1559784948131c95fc90770ef2dd661196b00d0cff0dd487589f0d2dc9f5ab.png)
@@ -1320,8 +1320,8 @@ function Counter({num, TotalCount}){
             `react-dom@19.0.0`( `Virtual DOM` ) ▶ `createRoot()` ▶ `App` ▶ `TotalCounter` ▶ `Counter` 순으로 렌더링 되고있음을 관측 가능.
  >- <br>
 <br>
- >- **Component의 `현재State값`을 0으로 초기화하기**
-  。`StateUpdate함수(0)`을 선언 시 0으로 초기화가 가능.
+ >- **Component의 `현재State값`을 0으로 초기화하기**  
+ > 。`StateUpdate함수(0)`을 선언 시 0으로 초기화가 가능.
   >```jsx
 import './Counter.css'
 import {useState} from 'react'
@@ -1391,8 +1391,8 @@ export default function Counter({num, TotalCount}){
           
           
           
-> **`부모Component`가 `{children}`을 전달하고 매개변수로 `{ children }`를 전달받는 이유?**
-                  。`React Component Tree`에서 `부모Component` 내부에 포함된 다른 하위 `Component`의 Rendering을 수행하기 위한 목적.
+> **`부모Component`가 `{children}`을 전달하고 매개변수로 `{ children }`를 전달받는 이유?**  
+> 。`React Component Tree`에서 `부모Component` 내부에 포함된 다른 하위 `Component`의 Rendering을 수행하기 위한 목적.
           <span>
                   **`children`** : `React`에서 Component의 `JSX` 내부에 포함된 요소를 의미하는 `props`
 > ```jsx
@@ -1458,8 +1458,8 @@ const App = () => {
               [참고](https://songjang.tistory.com/25)
             
             
- > **`React` & `Openlayers` 연동 **
-  。`npm install ol`을 통해 OpenLayers Dependency를 정의
+ > **`React` & `Openlayers` 연동**  
+ > 。`npm install ol`을 통해 OpenLayers Dependency를 정의
 > ```javascript
 > import React ,{useContext} from 'react'
 > export const MapContext = React.createContext({});

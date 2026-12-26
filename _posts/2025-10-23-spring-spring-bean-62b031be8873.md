@@ -35,7 +35,7 @@ last_modified_at: 2026-11-17 16:49:37 +0900
 > ▶ `@Component`에서 따로 기능별로 역할구분하여 `Spring`에게 해당 `어노테이션`이 선언된 `클래스`의 목적을 암시적으로 명시하는 목적으로 `구체화`
 >
 > > **`Component Scan` 수행 시 `Spring Context`에 등록되는 `어노테이션` 순서**  
-> > 。**`@Configuration -> @Controller -> @Service -> @Repository -> @Component` **순으로 선언된 `클래스`가 `Spring Bean`으로서 등록  
+> > 。**`@Configuration -> @Controller -> @Service -> @Repository -> @Component`**순으로 선언된 `클래스`가 `Spring Bean`으로서 등록  
 > > ▶ `단방향 의존성`에 따라 `고수준 클래스`로서 `Service 클래스 객체`를 포함하는 `Controller 클래스`가 `Service 클래스`보다 먼저 `Spring Bean`으로 등록되어야한다.
 >
 > > **`어노테이션`을 선언하여 `Spring Bean` 등록 시 `싱글톤 패턴`으로 관리됨.**  

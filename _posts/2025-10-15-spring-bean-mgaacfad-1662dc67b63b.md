@@ -72,7 +72,7 @@ image:
 > **`Persistence Layer`의 `Java Bean 객체`**  
 > 。`DAO` , `DTO` , `VO`
 
-> **`DAO` ( Data Access Object ) ** :  
+> **`DAO` ( Data Access Object )** :  
 > 。`DB`에 접근하여 `상호작용`하는 `객체`  
 > ▶ `DB`의 데이터로 접근하는 `Transaction Object`로서, `DB`의 데이터를 조회하거나 조작하는 기능을 수행
 >

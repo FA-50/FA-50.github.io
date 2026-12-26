@@ -80,7 +80,7 @@ image:
 > > 。해당 방식은 다른사람의 머신에서 실행 시 출력이 달라질 수 있으므로 비추천.  
 > > ▶ 차후 방식을 통해 `Docker Image` 생성 시 `JAR`을 `Image`의 일부분으로 함께 생성되도록 설정.
 
-> ** `Docker Image` Build 시 `JAR`을 포함하여 Build 후 Container로서 실행하기**
+> **`Docker Image` Build 시 `JAR`을 포함하여 Build 후 Container로서 실행하기**
 >
 > > **`Docker Desktop` 실행**  
 > > 。`Docker Image`를 저장할 계정으로 로그인

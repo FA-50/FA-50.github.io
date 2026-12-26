@@ -109,7 +109,7 @@ image:
 > > 。현재 약 `3억 6천만개`의 도메인이 존재.  
 > > ▶ `데이터베이스`를 `계층적 구조`로 구분하여 `트래픽`을 효율적으로 처리하도록 설계
 >
-> > ** `Single point of failure`**  
+> > **`Single point of failure`**  
 > > 。`DNS`는 `Network Application`에서 필수적인 `프로토콜`  
 > > ▶  `Centralized DB`인 경우 고장 발생 시 `Host name to IP Address`가 되지않아 어떠한 `Network Application`도 실행할 수 없다
 >

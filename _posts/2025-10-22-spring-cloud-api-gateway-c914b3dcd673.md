@@ -124,40 +124,40 @@ last_modified_at: 2025-10-26 22:53:18 +0900
 。`Cross-Origin Request`를 허용할 `Origin`을 지정
 EX ) `React`로부터의 `CORS` 허용 시 `'http://localhost:3000'`
 <BR>
-  >>- **`allowedMethods`**
-  。허용할 `Http Method`를 지정
-  ▶ `allowedMethods: '*'`인 경우 모두 허용
+  >>- **`allowedMethods`**  
+  >> 。허용할 `Http Method`를 지정  
+  >> ▶ `allowedMethods: '*'`인 경우 모두 허용
   <br>
-  >>- **`allowedHeaders`**
-  。허용할 `Http header`를 지정
-  ▶ `allowedHeaders: '*'`인 경우 모두 허용
+  >>- **`allowedHeaders`**  
+  >> 。허용할 `Http header`를 지정  
+  >> ▶ `allowedHeaders: '*'`인 경우 모두 허용
   <br>
-  >>- **`allow-credentials`**
-  。`인증정보` 사용여부 설정
-  ▶ `allowedCredentials: true`인 경우 사용을 허용
+  >>- **`allow-credentials`**  
+  >> 。`인증정보` 사용여부 설정  
+  >> ▶ `allowedCredentials: true`인 경우 사용을 허용
 >- <br>
 <BR>
 >- **`spring.cloud.gateway.routes`**
 。`Api Gateway`에서 특정 `URL패턴`의 `요청`을 특정 `마이크로서비스`로 `라우팅`할 지를 등록
-  >>- **`id: `**
-  。`Route`의 `고유식별자`
+  >>- **`id: `**  
+  >> 。`Route`의 `고유식별자`
   <br>
->>- **`predicates: - Path=URL패턴`**
-  。`라우팅`을 수행할 대상 `URL패턴`의 `요청`을 결정하는 `조건`의 모음
+>>- **`predicates: - Path=URL패턴`**  
+>> 。`라우팅`을 수행할 대상 `URL패턴`의 `요청`을 결정하는 `조건`의 모음
   <span>
   ex ) `predicates: - Path=/member-service/**`인 경우 
     ▶ `localhost:8080/member-service/모든패턴`으로 요청되는 모든 `HTTP Request`를 대상으로 `라우팅`
   <br>
-  >>- **`filters: `**
-    。`요청`이 `마이크로서비스`와 `라우팅`이 된 후 전달 시 해당 `요청`을 가공하는 단계
+  >>- **`filters: `**  
+  >> 。`요청`이 `마이크로서비스`와 `라우팅`이 된 후 전달 시 해당 `요청`을 가공하는 단계
     >>>- **`- StripPrefix=숫자`**
     。`요청`의 `URL 패턴 접두어`의 `Path parameter`를 제거
     <span>
     ex ) `/member-service/req`일 때 `- StripPrefix=1`이면 `/req`으로 `마이크로서비스`에 전달 
     >>- <br>
     <br>
-  >>- **`uri: `**
-    。`predicates`에 해당하는 `요청`을 전송할 `마이크로서비스`를 지정
+  >>- **`uri: `**  
+  >> 。`predicates`에 해당하는 `요청`을 전송할 `마이크로서비스`를 지정
     <span>
       。**`lb://`의 `접두사`를 사용 시 `Eureka 서버`와 연동**하여 `Eureka`에 등록된 `마이크로서비스`의 위치로 `요청`을 전달
       <span>

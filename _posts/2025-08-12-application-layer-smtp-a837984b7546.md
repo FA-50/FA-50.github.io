@@ -85,7 +85,7 @@ image:
 > 。**전자메일을 위한 `어플리케이션 계층 프로토콜`**
 >
 > 。` Mail Server`의 `송신자 / 수신자 프로세스` 간 `Client-Server Architecture`를 가진다.  
-> ** `SMTP Client` **: `SMTP`를 사용하는 `송신자 Mail Server 프로세스`  
+> **`SMTP Client`**: `SMTP`를 사용하는 `송신자 Mail Server 프로세스`  
 > **`SMTP Server`** : `SMTP`를 사용하는 `수신자 Mail Server 프로세스`  
 > ▶ `Message Mail` 전송 시 `SMTP Client`로 동작 , `Message Mail` 수신 시 `SMTP Server`로 동작
 >

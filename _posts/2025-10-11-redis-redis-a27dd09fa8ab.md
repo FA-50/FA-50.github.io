@@ -63,7 +63,7 @@ image:
 > 。단일 `Master DB 서버`( `Write-Only` )와 복수의 `Slave DB 서버`( `Read-Only` )로 구성
 >
 > 。 `Master 서버`가 `Write 작업`을 처리하고 여러 `Slave 서버`가 `Master 서버`의 `데이터`를 실시간으로 `복제`하여 백업함으로써 `Read 작업`을 처리  
-> ▶ **`데이터 저장` 시 `Master Server`에 요청 및 `데이터 조회` 시 `Slave Server`에 요청하도록하여 `트래픽`을 분산    **
+> ▶ **`데이터 저장` 시 `Master Server`에 요청 및 `데이터 조회` 시 `Slave Server`에 요청하도록하여 `트래픽`을 분산**
 
 > **`도커`를 통해 `Redis` 설치 및 실행**  
 > [DockerHub - Redis](https://hub.docker.com/_/redis)

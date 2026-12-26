@@ -32,7 +32,7 @@ image:
 > > > 。$\displaystyle y={ x,\ \ if\ h=1 \brace 0, \ \ ow }$  
 > > > ▶ $h=1$일때 $x$를 전달하고, 아닐 경우 0을 전달.  
 > > > $or$  
-> > > 。$\ y=h*x$  
+> > > 。$\ y=h&#42;x$  
 > > > $x$의 information을 $h$ 만큼 조절하여 $y$에 전달.  
 > > > ▶ $h$ : `sigmoid function`의 활성화값 일 경우, $h=[0,1]$
 > >
@@ -53,7 +53,7 @@ image:
 > ![](/assets/images/velog/b716c5d4e68f7b6b017f5c024d8c4099669dc8a17baaf3d4965b9d9881761996.png)
 >
 > O : Operation / ㅁ : Neuron  
-> $C_{t-1}$ : `Cell State` : 이전 `time step`에서 축적된 모든 `hidden state`의 `information`
+> $C&#95;{t-1}$ : `Cell State` : 이전 `time step`에서 축적된 모든 `hidden state`의 `information`
 >
 > 。기존 `RNN`의 `long-term dependencies` 문제로 인한 `Information loss`를 해결하기 위해 설계된 `RNN`의 변형 모형  
 > ▶ `Cell State`와 `Gate`를 포함하여 `information flow`를 조절하여 중요정보는 오래 기억하고, 불필요한 정보는 잊도록 설정.
@@ -82,72 +82,72 @@ image:
 > >
 > > > **`Cell State`**  
 > > > 。`LSTM`에서 활용되면서 새롭게 등장하여 정보를 장기적으로 전달  
-> > > 。초기 시점($1$)에서 현 시점($t$)까지의  `time step`의 모든 `hidden state`( $h_i$ )를 축적하여 포함하여 과거 시점의 모든 정보를 저장하는 역할을 수행.
+> > > 。초기 시점($1$)에서 현 시점($t$)까지의  `time step`의 모든 `hidden state`( $h&#95;i$ )를 축적하여 포함하여 과거 시점의 모든 정보를 저장하는 역할을 수행.
 >
 > > **`LSTM` 구동원리**
 > >
 > > ![](/assets/images/velog/b716c5d4e68f7b6b017f5c024d8c4099669dc8a17baaf3d4965b9d9881761996.png)
 > >
 > > > **Forgetting Process**  
-> > > 。`input data` ( $x_t$ )와 이전시점 `hidden state`( $h_{t-1}$ )을 통해 `forget gate`( $f_t$ )를 도출하여 $C_{t-1}$ 의 `Information flow`의 망각정도를 결정하여 제어  
+> > > 。`input data` ( $x&#95;t$ )와 이전시점 `hidden state`( $h&#95;{t-1}$ )을 통해 `forget gate`( $f&#95;t$ )를 도출하여 $C&#95;{t-1}$ 의 `Information flow`의 망각정도를 결정하여 제어  
 > > > ▶ **과거 정보의 반영 정도를 결정**
 > > >
-> > > $f_t=\sigma(W_f*[h_{t-1},x_t]+b_f)$  
-> > > ▶ $h_{t-1}, x_t$에 `weight` 및 `bias`를 반영하여 `pre-activation` 후 `sigmoid function`을 통해 활성화하여`forget gate` ( $f_t=[0,1]$ ) 을 도출.
+> > > $f&#95;t=\sigma(W&#95;f&#42;[h&#95;{t-1},x&#95;t]+b&#95;f)$  
+> > > ▶ $h&#95;{t-1}, x&#95;t$에 `weight` 및 `bias`를 반영하여 `pre-activation` 후 `sigmoid function`을 통해 활성화하여`forget gate` ( $f&#95;t=[0,1]$ ) 을 도출.
 > > >
-> > > $f_t\approx0 \rightarrow$  정보($C_{t-1}$)를 거의 삭제  
-> > > $f_t\approx1 \rightarrow$  정보($C_{t-1}$)를 온전히 전달  
-> > > 。 이후 `Cell State`( $C_{t-1}$ )와 요소곱을 수행하여 $C_{t-1}$를 $f_t$ 만큼 전달.
+> > > $f&#95;t\approx0 \rightarrow$  정보($C&#95;{t-1}$)를 거의 삭제  
+> > > $f&#95;t\approx1 \rightarrow$  정보($C&#95;{t-1}$)를 온전히 전달  
+> > > 。 이후 `Cell State`( $C&#95;{t-1}$ )와 요소곱을 수행하여 $C&#95;{t-1}$를 $f&#95;t$ 만큼 전달.
 > > >
 > > > ![](/assets/images/velog/38ed35ca6f6469fdab0f9c4d75e3c0d4a398a71401be32764c23b8ca00264392.png)
 > > >
-> > > 。$C_{t-1}$ : $t$시점 이전의 모든 과거 information을 축적하는 `Cell State`  
-> > > 。$f_t$ : 과거정보($C_{t-1}$)의 망각정도를 결정하는 `forget gate`
+> > > 。$C&#95;{t-1}$ : $t$시점 이전의 모든 과거 information을 축적하는 `Cell State`  
+> > > 。$f&#95;t$ : 과거정보($C&#95;{t-1}$)의 망각정도를 결정하는 `forget gate`
 > > >
 > > > 。`Forgetting Process` 산출값 :  
-> > > $f_t*C_{t-1}$  
-> > > ▶ 이전 시점의 축적된 모든 정보 $C_{t-1}$ 중 중요하지 않은 오래된 정보를 $(1-f_t)$만큼 망각
+> > > $f&#95;t&#42;C&#95;{t-1}$  
+> > > ▶ 이전 시점의 축적된 모든 정보 $C&#95;{t-1}$ 중 중요하지 않은 오래된 정보를 $(1-f&#95;t)$만큼 망각
 > >
 > > > **Remembering Process**  
-> > > 。`input data` ( $x_t$ )와 이전시점 `hidden state`( $h_{t-1}$ )을 통해 $i_t$와 $\dot{C_t}$를 도출  
-> > > ▶ 입력정보 $x_t$, $h_{t-1}$를 `pre-activation` 후 `tanh` 함수를 통해 활성화하여 후보 `Cell State` $\dot{C_t}$를 생성  
-> > > ▶ `input gate`( $i_t$ )를 통해 후보 $\dot{C_t}$ 중 최종 `Cell State`( $C_t$ )의 유력한 후보를 결정
+> > > 。`input data` ( $x&#95;t$ )와 이전시점 `hidden state`( $h&#95;{t-1}$ )을 통해 $i&#95;t$와 $\dot{C&#95;t}$를 도출  
+> > > ▶ 입력정보 $x&#95;t$, $h&#95;{t-1}$를 `pre-activation` 후 `tanh` 함수를 통해 활성화하여 후보 `Cell State` $\dot{C&#95;t}$를 생성  
+> > > ▶ `input gate`( $i&#95;t$ )를 통해 후보 $\dot{C&#95;t}$ 중 최종 `Cell State`( $C&#95;t$ )의 유력한 후보를 결정
 > > >
-> > > $i_t=\sigma(W_i*[h_{t-1},x_t]+b_i)$
+> > > $i&#95;t=\sigma(W&#95;i&#42;[h&#95;{t-1},x&#95;t]+b&#95;i)$
 > > >
-> > > $i_t\approx0 \rightarrow$ 정보를 거의 삭제  
-> > > $i_t\approx1 \rightarrow$ 정보를 온전히 전달
+> > > $i&#95;t\approx0 \rightarrow$ 정보를 거의 삭제  
+> > > $i&#95;t\approx1 \rightarrow$ 정보를 온전히 전달
 > > >
-> > > $\dot{C_t}=tanh(W_C*[h_{t-1},x_t]+b_C)$  
-> > > $\dot{C_t}$ : `candidate cell state update` : `LSTM`이 `Cell State`를 새롭게 update 하고자 새로운 정보를 통해 생성한 현 시점의 후보 `Cell State`
+> > > $\dot{C&#95;t}=tanh(W&#95;C&#42;[h&#95;{t-1},x&#95;t]+b&#95;C)$  
+> > > $\dot{C&#95;t}$ : `candidate cell state update` : `LSTM`이 `Cell State`를 새롭게 update 하고자 새로운 정보를 통해 생성한 현 시점의 후보 `Cell State`
 > > >
 > > > ![](/assets/images/velog/aef4c5a9ae43d8d67335f17c05ab413dff53ebbb9e453267ca4cc2632ec4db0a.png)
 > > >
 > > > 。`Remembering Process` 산출값 :  
-> > > $i_t*\dot{C_{t}}$  
-> > > ▶ 새로 생성된 후보 `Cell State` $\dot{C_{t}}$를 $(1-i_t)$만큼 망각
+> > > $i&#95;t&#42;\dot{C&#95;{t}}$  
+> > > ▶ 새로 생성된 후보 `Cell State` $\dot{C&#95;{t}}$를 $(1-i&#95;t)$만큼 망각
 > >
 > > > **Updating Process**  
-> > > 。**Forgetting Process**와 **Remembering Process**에서 산출된 각각의 망각정도가 반영된 `Cell State`들을 취합하여 현 시점의 새로운 `Cell State`( $C_t$ )로 Update.
+> > > 。**Forgetting Process**와 **Remembering Process**에서 산출된 각각의 망각정도가 반영된 `Cell State`들을 취합하여 현 시점의 새로운 `Cell State`( $C&#95;t$ )로 Update.
 > > >
 > > > 。`Updating Process` 산출값 :  
-> > > $C_t=f_t*C_{t-1}+i_t*\dot{C_t}$
+> > > $C&#95;t=f&#95;t&#42;C&#95;{t-1}+i&#95;t&#42;\dot{C&#95;t}$
 > > >
 > > > ![](/assets/images/velog/5a7bd8c7ccf474e47ef6f3317127a5b791a665c755fb9c0c8b6e3587efb69f87.png)
 > >
 > > > **Output Process**  
-> > > 。Update된 현시점의 `Cell State` 중 현 시점의 `hidden state`($h_t$)로 도출될 `Cell State`를 결정
+> > > 。Update된 현시점의 `Cell State` 중 현 시점의 `hidden state`($h&#95;t$)로 도출될 `Cell State`를 결정
 > > >
-> > > 。Updating Process를 통해 새롭게 Update된 `Cell State`( $C_t$ )를 $tanh$로 활성화.  
-> > > 。 $x_t$ , $h_{t-1}$를 기반으로 `output gate`( $o_t$ )를 생성하여 활성화된 `Cell State` ( $tanh(C_t)$ )에 요소곱을 수행
+> > > 。Updating Process를 통해 새롭게 Update된 `Cell State`( $C&#95;t$ )를 $tanh$로 활성화.  
+> > > 。 $x&#95;t$ , $h&#95;{t-1}$를 기반으로 `output gate`( $o&#95;t$ )를 생성하여 활성화된 `Cell State` ( $tanh(C&#95;t)$ )에 요소곱을 수행
 > > >
-> > > $o_t=\sigma(W_o*[h_{t-1},x_t]+b_o)$
+> > > $o&#95;t=\sigma(W&#95;o&#42;[h&#95;{t-1},x&#95;t]+b&#95;o)$
 > > >
 > > > ![](/assets/images/velog/1fdf1f1047d57908d61d33899d29a5343eff766f8a8f8f3b6807f528ba1c80a0.png)
 > > >
 > > > 。`Output Process` 산출값 :  
-> > > $h_t=o_t*tanh(C_t)$  
-> > > ▶ Updated된 현시점의 $C_t$ 중 `output gate`를 통해 현시점의 `hidden state` ($h_t$)로 도출될 `Cell State`를 결정
+> > > $h&#95;t=o&#95;t&#42;tanh(C&#95;t)$  
+> > > ▶ Updated된 현시점의 $C&#95;t$ 중 `output gate`를 통해 현시점의 `hidden state` ($h&#95;t$)로 도출될 `Cell State`를 결정
 >
 > > **기존 `RNN`대비 `LSTM`의 개선점**  
 > > 。`Cell State`와 `Gate Mechanism`을 통해 개선
@@ -158,24 +158,24 @@ image:
 > > > **Solving Gradient Vanishing / Exploding Problem**  
 > > > 。 `BTT` 알고리즘을 통한 $T$시점에서 $t$시점의 `Cell State`의 `gradient`를 도출하고자 역전파 시
 > > >
-> > > $\displaystyle \frac{\partial C_T}{\partial C_t}=\frac{\partial C_T}{\partial C_{T-1}}\frac{\partial C_{T-1}}{\partial C_{T-2}}...\frac{\partial C_{t+1}}{\partial C_t}$
+> > > $\displaystyle \frac{\partial C&#95;T}{\partial C&#95;t}=\frac{\partial C&#95;T}{\partial C&#95;{T-1}}\frac{\partial C&#95;{T-1}}{\partial C&#95;{T-2}}...\frac{\partial C&#95;{t+1}}{\partial C&#95;t}$
 > > >
 > > > 。`LSTM`의 Updating Process를 상기하면  
-> > > $C_t=f_t*C_{t-1}+i_t*\dot{C_t}$일때,
+> > > $C&#95;t=f&#95;t&#42;C&#95;{t-1}+i&#95;t&#42;\dot{C&#95;t}$일때,
 > > >
-> > > $\frac{\partial C_t}{\partial C_{t-1}}=f_t$이 성립.
+> > > $\frac{\partial C&#95;t}{\partial C&#95;{t-1}}=f&#95;t$이 성립.
 > > >
 > > > ▶ `Cell State`의 `gradient`는 `gate mechanism`에 의한 산출값 $f$와 동일.
 > > >
 > > > 따라서, 식 정리시
 > > >
-> > > $\displaystyle \frac{\partial C_T}{\partial C_t}= f_{T}*f_{T-1}*...*f_{t+1}=\prod^T_{i=t+1}f_i$ 이 성립.
+> > > $\displaystyle \frac{\partial C&#95;T}{\partial C&#95;t}= f&#95;{T}&#42;f&#95;{T-1}&#42;...&#42;f&#95;{t+1}=\prod^T&#95;{i=t+1}f&#95;i$ 이 성립.
 > > >
 > > > 。이때, `gate` 산출값 $f$는 sigmoid를 활용 시 $f=[0,1]$의 값범위를 가지므로, `Gradient Vanishing / Exploding Problem` 문제를 해결.
 > > >
-> > > 。 $\frac{\partial C_t}{\partial C_{t-1}}=f_t \approx 1$의 큰 값일 경우,  
-> > > $C_t=f_t*C_{t-1}+i_t*\dot{C_t}$에서  
-> > > `LSTM`이 과거 정보( $C_{t-1}$ )이 중요하다고 판단.
+> > > 。 $\frac{\partial C&#95;t}{\partial C&#95;{t-1}}=f&#95;t \approx 1$의 큰 값일 경우,  
+> > > $C&#95;t=f&#95;t&#42;C&#95;{t-1}+i&#95;t&#42;\dot{C&#95;t}$에서  
+> > > `LSTM`이 과거 정보( $C&#95;{t-1}$ )이 중요하다고 판단.
 
 > **`GRU` (Gated Recurrent Unit)**  
 > 。기존 `LSTM`을 좀 더 간소화하여 연산량을 줄인 `RNN` 모델  
@@ -184,42 +184,42 @@ image:
 > ![](/assets/images/velog/506f7d71f2ecabeff75575a4211cf7bcc5b5e6eba5992a07fe4f1a43209d11ad.png)
 >
 > 좌 : `LSTM` / 우 : `GRU`  
-> 。 `LSTM`의 gate를 3개 도출 시 ( $f_t$ , $i_t$ , $o_t$ ) `GRU`의 경우 gate를 2개 도출. ( $r_t$ , $u_t$ )  
-> ▶ 연산량 감소하면서 $u_t$ / $1-u_t$를 통해 3개의 gate 효과를 도출.
+> 。 `LSTM`의 gate를 3개 도출 시 ( $f&#95;t$ , $i&#95;t$ , $o&#95;t$ ) `GRU`의 경우 gate를 2개 도출. ( $r&#95;t$ , $u&#95;t$ )  
+> ▶ 연산량 감소하면서 $u&#95;t$ / $1-u&#95;t$를 통해 3개의 gate 효과를 도출.
 >
 > > **GRU 구동원리**
 > >
 > > > **Reset Process**  
-> > > 。과거 `hidden state`를 Reset하는 용도의 `Reset Gate`($r_t$)를 생성.  
+> > > 。과거 `hidden state`를 Reset하는 용도의 `Reset Gate`($r&#95;t$)를 생성.  
 > > > ▶ `reset gate`만큼 과거 `hidden state`를 전달.
 > > >
-> > > $r_t=\sigma(W_r*[h_{t-1},x_t]+b_r)$  
-> > > $r_t\in[0,1]$ ( `Reset Gate` ) :  
-> > > 과거 `hidden state` ( $h_{t-1}$ )를 Reset하는 용도의 `gate`
+> > > $r&#95;t=\sigma(W&#95;r&#42;[h&#95;{t-1},x&#95;t]+b&#95;r)$  
+> > > $r&#95;t\in[0,1]$ ( `Reset Gate` ) :  
+> > > 과거 `hidden state` ( $h&#95;{t-1}$ )를 Reset하는 용도의 `gate`
 > > >
 > > > ![](/assets/images/velog/a1ef7a0bb62a25f39add74a7d7d7f8690a6135ffacbd6f887721d8e303adb65f.png)
 > >
 > > > **Update Process**  
-> > > 。`Update Gate`( $u_t$ )를 생성하여 `LSTM`의 `input gate`와 `forget gate`와 같은 작업을 수행.
+> > > 。`Update Gate`( $u&#95;t$ )를 생성하여 `LSTM`의 `input gate`와 `forget gate`와 같은 작업을 수행.
 > > >
-> > > $u_t=\sigma(W_u*[h_{t-1},x_t]+b_u)$  
-> > > $u_t\in[0,1]$ ( `Update Gate` ) :  
-> > > $u_t$는 `forget gate`와 비슷한 역할을 수행하며 $1-u_t$는 `input gate`와 비슷한 역할을 수행.
+> > > $u&#95;t=\sigma(W&#95;u&#42;[h&#95;{t-1},x&#95;t]+b&#95;u)$  
+> > > $u&#95;t\in[0,1]$ ( `Update Gate` ) :  
+> > > $u&#95;t$는 `forget gate`와 비슷한 역할을 수행하며 $1-u&#95;t$는 `input gate`와 비슷한 역할을 수행.
 > > >
 > > > ![](/assets/images/velog/418a518ec19b90ecde835f4c7ec30d63dc9573f244191da853fa80c71beb8063.png)
 > >
 > > > **Current Memory Content**  
-> > > 。현시점의 input $x_t$와 $h_{t-1}$를 $r_t$만큼 반영한 $r_t*h_{t-1}$를 가중치와 편향을 통해 취합하여 `pre-activation` 후 $tanh$ 함수를 통해 활성화한 $\dot{h_t}$를 도출
+> > > 。현시점의 input $x&#95;t$와 $h&#95;{t-1}$를 $r&#95;t$만큼 반영한 $r&#95;t&#42;h&#95;{t-1}$를 가중치와 편향을 통해 취합하여 `pre-activation` 후 $tanh$ 함수를 통해 활성화한 $\dot{h&#95;t}$를 도출
 > > >
-> > > $\dot{h_t}=tanh(W_h*[r_t*h_{t-1},x_t]+b_h)$
+> > > $\dot{h&#95;t}=tanh(W&#95;h&#42;[r&#95;t&#42;h&#95;{t-1},x&#95;t]+b&#95;h)$
 > > >
 > > > ![](/assets/images/velog/36193192e831ac06ad36e4be99cc2b9d9be77699432fd0184342c51425743176.png)
 > >
 > > > **Final hidden state**  
-> > > 。$h_{t-1}$를 $u_t$만큼 반영하고, $\dot{h_t}$를 $(1-u_t)$만큼 반영한 현 시점의 최종 `hidden state` ($h_t$)로 update  
-> > > ▶ $u_t$는 `LSTM`의 `forget gate`( $f_t$ ) 작용을 하고, $(1-u_t)$는 `input gate` ( $i_t$ ) 작용을 수행.
+> > > 。$h&#95;{t-1}$를 $u&#95;t$만큼 반영하고, $\dot{h&#95;t}$를 $(1-u&#95;t)$만큼 반영한 현 시점의 최종 `hidden state` ($h&#95;t$)로 update  
+> > > ▶ $u&#95;t$는 `LSTM`의 `forget gate`( $f&#95;t$ ) 작용을 하고, $(1-u&#95;t)$는 `input gate` ( $i&#95;t$ ) 작용을 수행.
 > > >
-> > > $h_t=u_t*h_{t-1}+(1-u_t)*\dot{h_t}$
+> > > $h&#95;t=u&#95;t&#42;h&#95;{t-1}+(1-u&#95;t)&#42;\dot{h&#95;t}$
 > > >
 > > > ![](/assets/images/velog/16e8103a7464f63144038e99a242f0274184ff04444a439ce96cb68d370467e0.png)
 >

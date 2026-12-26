@@ -154,7 +154,7 @@ image:
 > > 。`JPA` 또는 `Hibernate`에서 사용하는 `특정 DB`에 해당하는 `SQL문법`과 `기능`을 사용하도록 설정
 > >
 > > 。 각 `DB`는 통일된 `ANSI SQL`를 사용하나 각각 작은 차이가 존재하므로 보완할 필요가 존재  
-> > ▶ ** `Hibernate`는 해당 문법/기능적 차이를 `Dialect`를 통해 자동으로 조정**
+> > ▶ **`Hibernate`는 해당 문법/기능적 차이를 `Dialect`를 통해 자동으로 조정**
 >
 > > **`spring: jpa: properties: hibernate: jdbc: time_zone`**  
 > > 。`DB Entity`의 `저장` 시 시간을 통일하기위해 지역을 설정  
@@ -181,7 +181,7 @@ image:
 > 。각 `API`는 용도에 맞는 `SQL`들이 내장되어 호출만해도 동적으로 요소가 자동으로 변경되어 적용
 >
 > > **`구현체.flush()`** :  
-> > 。**`commit` 시 호출되어 `영속성 컨텍스트` 내 기존 `Pending 상태`인 모든 `Entity`를 `매핑`된 `DB Table`에 일괄적으로 반영하도록 `DB`에 `SQL`을 전송하는 역할을 수행 **  
+> > 。**`commit` 시 호출되어 `영속성 컨텍스트` 내 기존 `Pending 상태`인 모든 `Entity`를 `매핑`된 `DB Table`에 일괄적으로 반영하도록 `DB`에 `SQL`을 전송하는 역할을 수행**  
 > > ▶ `Pending` : `DB Entity` 변경내용이 `DB`에 반영되지않고 `영속성 컨텍스트`에만 반영된 상태
 >
 > > **`구현체.saveAndFlush(DBEntity객체)`**  

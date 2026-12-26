@@ -80,7 +80,7 @@ A b = new A() // HEAP에서 POJO로 생성
   4. **`의존성 주입` ( `DI` ) 수행**
     。`Spring Context`가 `Bean Registry` 내 저장된 `Spring Bean`을 필요로 하는 `의존객체`에 `의존성`을 정의하여 `Auto-Wiring`하여  `Spring Bean`을 `주입`
 
-  5. **초기화 **
+  5. **초기화**
  。`init method` , `@PostConstruct`
 
   6. **사용**

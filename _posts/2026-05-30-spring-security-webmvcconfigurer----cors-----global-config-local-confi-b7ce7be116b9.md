@@ -83,7 +83,7 @@ last_modified_at: 2026-12-16 03:42:39 +0900
 > > 。`CORS 정책`을 정의한 `WebMvcConfigurer 구현체`를 `Spring Bean`으로 등록 시 `Spring Security`가 참고 후 `필터`에서 `요청`을 검증  
 > > ▶ `addCorsMappings() 구현메서드`를 [익명클래스](/posts/java-8-f12d14f350e1/) 방식으로 구현한 `구현체` 생성 후 `Spring Bean`으로 등록
 > >
-> > 。 **`CORS Configuration`된 `WebMvcConfigurer`의 instance를 Spring Bean으로 반환하는 `@Bean Method` 구현. **
+> > 。 **`CORS Configuration`된 `WebMvcConfigurer`의 instance를 Spring Bean으로 반환하는 `@Bean Method` 구현.**
 > >
 > > ```java
 > > import org.springframework.web.servlet.config.annotation.CorsRegistry;

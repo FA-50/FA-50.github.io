@@ -45,7 +45,7 @@ last_modified_at: 2026-11-24 11:00:26 +0900
 > > print(add(*val_1))
 > > ```
 
-> **`가변 키워드 인자` ( var keyword argument ) : ** `**매개변수명`  
+> **`가변 키워드 인자` ( var keyword argument ) :** `**매개변수명`  
 > 。`가변 갯수`의 `key=value`를 `함수`의 `인자`로 전달하는 경우 `Keyword Arguments`로서 `매개변수`를 `Dictionary 객체`로서 받는 `기능`
 >
 > 。관행적으로 `네이밍컨벤션` : `**kwargs`로 지정  

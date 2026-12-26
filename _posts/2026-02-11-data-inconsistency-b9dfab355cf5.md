@@ -97,7 +97,7 @@ last_modified_at: 2026-12-12 19:16:12 +0900
 > **`Race Condition` 상황에서의 `데이터 불일치` 발생 원리**  
 > 。전역변수 `int count = 5`일때
 >
-> > ** `생산자 프로세스`에서 `CPU`를 배정받아 `count++`를 실행 중 `register1 = register1 + 1`에서 `Context Switch`가 발생**  
+> > **`생산자 프로세스`에서 `CPU`를 배정받아 `count++`를 실행 중 `register1 = register1 + 1`에서 `Context Switch`가 발생**  
 > > 。`register1 = register1 + 1`에서 `문맥교환`이 발생하여 문제가 발생하는 단계
 > >
 > > 。`생산자 프로세스`는 `register1 = 5+1 = 6` 정보만을 저장 후 전역변수 `count`에 대해 값 할당없이 `소비자 프로세스`로 `Context Switch`

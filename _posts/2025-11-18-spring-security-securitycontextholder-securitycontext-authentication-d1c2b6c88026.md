@@ -60,7 +60,7 @@ image:
 >
 > 。`SecurityContext` 내부에 현재 `스레드`로 `로그인` 중인 `Authentication 객체`의 `principal`을 `Controller`의 `@AuthenticationPrincipal`을 통해 `UserDetails 구현체`에 `의존성 주입`하여 현재 `로그인 사용자`의 `principal` 정보를 전달이 가능
 >
-> > ** `WAS`를 통한 별도의 `스레드`로 접속한 각 `사용자`는 `인증`이 완료되어 완전히 생성된 `Authentication 구현체`를 `SecurityContextHolder` 내 `스레드` 별로 구분된 `Security Context`에 저장**  
+> > **`WAS`를 통한 별도의 `스레드`로 접속한 각 `사용자`는 `인증`이 완료되어 완전히 생성된 `Authentication 구현체`를 `SecurityContextHolder` 내 `스레드` 별로 구분된 `Security Context`에 저장**  
 > > 。인증이 완료된 `Authentication 구현체`는 `스레드` 별로 할당된 `SecurityContext`에 저장되므로, 다른 `스레드`에서 해당 `Authentication 구현체`를 조회할 수 없다.
 
 > **`Authentication`** :  

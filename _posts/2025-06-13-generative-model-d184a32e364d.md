@@ -62,7 +62,7 @@ image:
 > 。**`Latent Modeling`** : $x$를 `Encoder`를 통해 `Latent`( $h(x)$ )로 압축 시 $h(x)$에 $x$의 모든 잠재적인 `feature representation`를 포함하도록 `Auto Encoder`를 학습  
 > ▶ `Latent Modeling`을 통해 도출된 `Auto Encoder`의 `Latent` $h(x)$와 $x$간 확률분포를 모델링한 `Generative Model`을 도출.
 >
-> $\displaystyle P(x)=\sum_{h(x)}P(x,h(x))$
+> $\displaystyle P(x)=\sum&#95;{h(x)}P(x,h(x))$
 >
 > ▶ 이후 정의된 `Generative Model`의 확률분포 $P(x)$에서 `Sampling`하여 데이터를 생성
 >
@@ -85,7 +85,7 @@ image:
 > >
 > > > **`Decoder`** :
 > > >
-> > > $\hat{x}=o(\hat{a}(x))=\sigma(c+W^*h(x))$
+> > > $\hat{x}=o(\hat{a}(x))=\sigma(c+W^&#42;h(x))$
 > > >
 > > > 。`Encoder`에 의해 압축된 `Latent Vector`를 다시 원래 차원의 데이터로 **Reconstruction**  
 > > > ▶ `Encoder`와 대칭적으로 유사한 `MLP` 구조를 가진다.
@@ -94,13 +94,13 @@ image:
 > >
 > > 。 **`이진 크로스엔트로피 함수`**
 > >
-> > $\displaystyle L(f(x))=-\sum^D_{d=1}(x_d log(\hat{x}_d)+(1-x_d)log(1-\hat{x}_d))$
+> > $\displaystyle L(f(x))=-\sum^D&#95;{d=1}(x&#95;d log(\hat{x}&#95;d)+(1-x&#95;d)log(1-\hat{x}&#95;d))$
 > >
 > > 。 **`MSE`**
 > >
-> > $\displaystyle L(f(x))=\frac{\sum^D_{d=1}(\hat{x}_d-x_d)^2}{2}$
+> > $\displaystyle L(f(x))=\frac{\sum^D&#95;{d=1}(\hat{x}&#95;d-x&#95;d)^2}{2}$
 > >
-> > ▶ **입력 데이터 $x_d$와 Decoder의 Output $\hat{x}_d$의 차이( $Loss$ )를 최소화하도록 `AutoEncoder`를 학습**
+> > ▶ **입력 데이터 $x&#95;d$와 Decoder의 Output $\hat{x}&#95;d$의 차이( $Loss$ )를 최소화하도록 `AutoEncoder`를 학습**
 >
 > > **Stacked Denoising Autoencoder**  
 > > 。`Robustness`가 높은 생성형 모델을 구축하기 위해 기존 `Auto Encoder`에서 `Noise Process`가 추가.  
@@ -117,19 +117,19 @@ image:
 > >
 > > > **Noise Process  = Data Augmentation**
 > > >
-> > > $\dot{x}=q_D(x)$
+> > > $\dot{x}=q&#95;D(x)$
 > >
 > > > **Noise 기법 종류**
 > > >
 > > > > **Additive Gaussian Noise**
 > > > >
-> > > > $q_D{x}=x+\epsilon$
+> > > > $q&#95;D{x}=x+\epsilon$
 
        where $\epsilon$~$N(\mu_D,\sigma_D)$
 
 > > > > **Masking Noise**
 > > > >
-> > > > $q_D(x)=x*\epsilon$
+> > > > $q&#95;D(x)=x&#42;\epsilon$
 
        where $\epsilon$~$Bernoulli(p)$
 
@@ -141,7 +141,7 @@ image:
 > >
 > > > **`Decoder`** :
 > > >
-> > > $\hat{x}=o(\hat{a}(\dot{x}))=\sigma(c+W^*h(\dot{x}))$
+> > > $\hat{x}=o(\hat{a}(\dot{x}))=\sigma(c+W^&#42;h(\dot{x}))$
 > > >
 > > > 。`Noise`가 포함된 `Latent Vector`를 다시 원본 입력데이터( $x$ )로 복원  
 > > > ▶ $\dot{x}$의 Noise를 제거한 $x$로 복원.
@@ -155,42 +155,42 @@ image:
 > > > 。설정 : $Z$이 정규분포( $Z$~$N(\mu,\sigma^2)$ )를 따르는 확률변수이고,  데이터 $X$가 주어졌을때  
 > > > ▶ 데이터 $X$를 `evidence`로서 $Z$~$N(\mu(X),\sigma^2(X))$이 성립하도록 학습
 > > >
-> > > 。**변분분포**( $q_{\phi}{(Z|X)}$ )로서 정규분포( $Z$~$N(\mu(X),\sigma^2(X))$ )를 설정 후 **변분추론**을 통한 학습을 통해 $D_{KL}(q_\phi(Z|X)||p_\theta(Z|X))$를 최소화하여 현실세계를 표현하는 참의 확률분포( $p_\theta(Z|X)$ )와 근사한 확률분포를 구현하도록 `Latent Modeling`을 수행.
+> > > 。**변분분포**( $q&#95;{\phi}{(Z|X)}$ )로서 정규분포( $Z$~$N(\mu(X),\sigma^2(X))$ )를 설정 후 **변분추론**을 통한 학습을 통해 $D&#95;{KL}(q&#95;\phi(Z|X)||p&#95;\theta(Z|X))$를 최소화하여 현실세계를 표현하는 참의 확률분포( $p&#95;\theta(Z|X)$ )와 근사한 확률분포를 구현하도록 `Latent Modeling`을 수행.
 > > >
 > > > ![](/assets/images/velog/d2728b971fdb21825662fc080aeb68cb44c137ebe640b53a802da3de6549a968.png)
 > > >
-> > > 。`VAE`에서 input ($X$)를 `Encoder` ( $q_\phi(Z|X)$ )를 통해 `latent`( $Z$ )으로 압축  
+> > > 。`VAE`에서 input ($X$)를 `Encoder` ( $q&#95;\phi(Z|X)$ )를 통해 `latent`( $Z$ )으로 압축  
 > > > ▶ 이때 , 변분분포로서 $Z$~$N(\mu(X),\sigma^2(X))$로 정의
 > > >
-> > > 。`latent`( $Z$ )을 `Decoder` ( $p_\theta(X|Z)$ )를 통해 $\hat{X}$를 Reconstruction.
+> > > 。`latent`( $Z$ )을 `Decoder` ( $p&#95;\theta(X|Z)$ )를 통해 $\hat{X}$를 Reconstruction.
 > > >
-> > > 。 이후 `VAE`의 $Loss$를 최소화하여 `latent`의 확률분포 $Z$~$N(\mu(X),\sigma^2(X))$ $\approx$ $p_\phi(X)$으로 최대한 근사하도록 **`Latent Modeling`**을 수행.  
-> > > ▶ 훈련데이터를 `VAE`를 통해 학습된 `Generative Model` ( $p_\phi(X)$ )를  Sampling하여 훈련데이터에는 없는 새로운 데이터를 생성할 수 있다.
+> > > 。 이후 `VAE`의 $Loss$를 최소화하여 `latent`의 확률분포 $Z$~$N(\mu(X),\sigma^2(X))$ $\approx$ $p&#95;\phi(X)$으로 최대한 근사하도록 **`Latent Modeling`**을 수행.  
+> > > ▶ 훈련데이터를 `VAE`를 통해 학습된 `Generative Model` ( $p&#95;\phi(X)$ )를  Sampling하여 훈련데이터에는 없는 새로운 데이터를 생성할 수 있다.
 > >
 > > > **`VAE`에서의 $Loss$**
 > > >
 > > > `latent` $h(x)=Z$ 일때
 > > >
-> > > $Loss=E_{q\phi(Z|X)}[log(p_\theta(X|Z))]-D_{KL}(q_{\phi}(Z|X)||p_{\theta}(Z))$
+> > > $Loss=E&#95;{q\phi(Z|X)}[log(p&#95;\theta(X|Z))]-D&#95;{KL}(q&#95;{\phi}(Z|X)||p&#95;{\theta}(Z))$
 > > >
 > > > 。`Reconstruction Error` :
 > > >
-> > > $E_{q\phi(Z|X)}[log(p_\theta(X|Z))]$
+> > > $E&#95;{q\phi(Z|X)}[log(p&#95;\theta(X|Z))]$
 > > >
 > > > ▶ `input`( $X$ )를 `latent`( $Z$ )로 압축 후 다시 `input`( $\hat{X}$ )으로 `Reconstruction` 시 발생하는 Error
 > > >
 > > > 。`Regularizer` :
 > > >
-> > > $D_{KL}(q_{\phi}(Z|X)||p_{\theta}(Z))$
+> > > $D&#95;{KL}(q&#95;{\phi}(Z|X)||p&#95;{\theta}(Z))$
 > > >
-> > > $p_{\theta}(Z)$ : 사전확률로서 변분분포 $q_{\phi}(Z|X)$가 완전한 정규분포로 추론되는 것을 방지하기위한 자유도 제한 역할.  
+> > > $p&#95;{\theta}(Z)$ : 사전확률로서 변분분포 $q&#95;{\phi}(Z|X)$가 완전한 정규분포로 추론되는 것을 방지하기위한 자유도 제한 역할.  
 > > > ▶ 참모형이 정규분포는 아니므로 정규분포로 완전히 학습되는것을 방지.
 > > >
 > > > > **`KL Divergence` ( Kullback-Leibler Divergence )**  
 > > > > 。두 확률분포 간 차이를 측정하는 지표  
 > > > > ▶ 보통 실제(참) 확률분포($P(x)$)를 기준으로 근사한(모델) 확률분포($Q(x)$)가 얼마나 다른지 수치로 지시
 > > > >
-> > > > $\displaystyle D_{KL}(P||Q)=\sum_xP(x)log\frac{P(x)}{Q(x)}$
+> > > > $\displaystyle D&#95;{KL}(P||Q)=\sum&#95;xP(x)log\frac{P(x)}{Q(x)}$
 > > >
 > > > > **변분분포 ( Variational Distribution ) $q(z|x)$**  
 > > > > 。현실세계의 복잡한 데이터를 표현하는 이론상의 확률분포( $p(z|x)$ ) 대신 직접 정의하고 학습 가능한 **근사확률분포**
@@ -203,9 +203,9 @@ image:
 > > > > **변분분포를 사용하는 이유**  
 > > > > 。사후확률 $p(z|x)$ 를 도출하는 경우
 > > > >
-> > > > $\displaystyle p(z|x)=\frac{p(x|z)p(z)}{p(x)}=\frac{p(x|z)p(z)}{\sum_i p(x|z_i)p(z_i)}$에서
+> > > > $\displaystyle p(z|x)=\frac{p(x|z)p(z)}{p(x)}=\frac{p(x|z)p(z)}{\sum&#95;i p(x|z&#95;i)p(z&#95;i)}$에서
 > > > >
-> > > > $p(x)=\sum_i p(x|z_i)p(z_i)$의 계산은 현실적으로 불가능하므로, $q(z|x)$의 변분분포로 대체하여 활용
+> > > > $p(x)=\sum&#95;i p(x|z&#95;i)p(z&#95;i)$의 계산은 현실적으로 불가능하므로, $q(z|x)$의 변분분포로 대체하여 활용
 > > >
 > > > > **변분추론 ( `VA` : Variational Inference )**
 > > > >
@@ -216,7 +216,7 @@ image:
 > > > >
 > > > > $q(z|x)=N(\mu(x),\sigma^2(x))$ 일때
 > > > >
-> > > > 。$D_{KL}(q(z|x)||p(z|x))$ 를 최소화.
+> > > > 。$D&#95;{KL}(q(z|x)||p(z|x))$ 를 최소화.
 > > > >
 > > > > ▶ $\mu(x)$과 $\sigma^2(x)$를 정의하여 $q(z|x)$를 정의.
 
@@ -258,37 +258,37 @@ image:
 > >
 > > > $z$ : `input noise variable` 용도로 사용되는 `Latent Variable`
 > >
-> > > $p_z(z)$ :  
+> > > $p&#95;z(z)$ :  
 > > > 。`Generator`에서 `Fake Image`를 생성하기위해 입력될 `Latent Variable`( $z$ )의 사전분포  
 > > > ▶ `Generator`는 `NN`으로서 `Fake Image Output`( $x$ )을 생성하기위해 `Input`( $z$ )이 필요.
 > > >
-> > > 。$z$ 의 사전분포( $p_z(z)$ )는 모델러가 사전에 정의.  
-> > > $p_z(z)$~$N(0,1)$  
-> > > ▶ 사전분포 $p_z(z)$는 표준정규분포라는 의미  
-> > > ▶ $z$ ~ $p_z(z)$ = $z$ ~ $N(0,1)$
+> > > 。$z$ 의 사전분포( $p&#95;z(z)$ )는 모델러가 사전에 정의.  
+> > > $p&#95;z(z)$~$N(0,1)$  
+> > > ▶ 사전분포 $p&#95;z(z)$는 표준정규분포라는 의미  
+> > > ▶ $z$ ~ $p&#95;z(z)$ = $z$ ~ $N(0,1)$
 > > >
-> > > 。**`Latent Variable` $z$의 사전분포 ( $p_z(z)$ )이 `True Image Data`의 분포( $P_{data}(x)$ )와 동일해질때까지 학습하는게 `Generator`의 목표**
+> > > 。**`Latent Variable` $z$의 사전분포 ( $p&#95;z(z)$ )이 `True Image Data`의 분포( $P&#95;{data}(x)$ )와 동일해질때까지 학습하는게 `Generator`의 목표**
 > >
-> > > $p_{data}(x)$ : `True Image Data` $x$의 분포  
-> > > ▶ $p_z(z)$의 target
+> > > $p&#95;{data}(x)$ : `True Image Data` $x$의 분포  
+> > > ▶ $p&#95;z(z)$의 target
 > >
-> > > $p_g(x)$ :  
-> > > 。$z$ ~ $p_z$일때 획득한 $G(z)$의 분포  
+> > > $p&#95;g(x)$ :  
+> > > 。$z$ ~ $p&#95;z$일때 획득한 $G(z)$의 분포  
 > > > 。 $G(z)$ : `Generator`가 noise( $z$ )으로부터 생성한 `Fake Image`
 > > >
 > > > 。`noise` $z$를 `Image Data` $x$로 `Mapping`
 > >
-> > > $G(z;\theta_g)$ : `Generator`  
-> > > 。입력을 `noise`( $z$ )으로 받고 `Model Parameter`( $\theta_g$ )인 `MLP`  
+> > > $G(z;\theta&#95;g)$ : `Generator`  
+> > > 。입력을 `noise`( $z$ )으로 받고 `Model Parameter`( $\theta&#95;g$ )인 `MLP`  
 > > > ▶ `Output`으로 `Fake Image`( $G(z)$ ) 생성
 > >
-> > > $D(x;\theta_d)$ : `Discriminator`  
-> > > 。입력을 이미지데이터 $x$로 받고  `Model Parameter`( $\theta_d$ )인 `MLP`  
+> > > $D(x;\theta&#95;d)$ : `Discriminator`  
+> > > 。입력을 이미지데이터 $x$로 받고  `Model Parameter`( $\theta&#95;d$ )인 `MLP`  
 > > > ▶ `Output`으로 $[0,1]$의 스칼라값을 반환
 > > >
-> > > $\displaystyle D(x;\theta_d)=1$ ▶ $x$ = `True Image`  
-> > > $\displaystyle D(x;\theta_d)=1$ ▶ $x$ = `False Image`  
-> > > $\displaystyle D(x;\theta_d)=0.7$ ▶ $x$는 `True Image`일 확률이 70%
+> > > $\displaystyle D(x;\theta&#95;d)=1$ ▶ $x$ = `True Image`  
+> > > $\displaystyle D(x;\theta&#95;d)=1$ ▶ $x$ = `False Image`  
+> > > $\displaystyle D(x;\theta&#95;d)=0.7$ ▶ $x$는 `True Image`일 확률이 70%
 > > >
 > > > 。$x$는 훈련데이터의 `True Image`이거나 생성자의 `Fake Image`일 수 있다.
 >
@@ -297,24 +297,24 @@ image:
 > >
 > > 。`Generator` 입장에서 $D(G(z))=1$이 되도록 `True Image`로 오판할 정도의 `Fake Image`를 생성하도록 학습
 > >
-> > $min_G\ max_DV(D,G)=E_{x~p_{data(x)}}[logD(X)]+E_{z~p_z(z)}[log(1-D(G(z))]$
+> > $min&#95;G\ max&#95;DV(D,G)=E&#95;{x~p&#95;{data(x)}}[logD(X)]+E&#95;{z~p&#95;z(z)}[log(1-D(G(z))]$
 > >
 > > 。 식 $V(D,G)$은 2개의 기댓값의 합으로 표현  
-> > ▶ **`Discriminator`( $D$ ) 및 `Generator`( $G$ )와 관련된 기댓값 $E_{z~p_z(z)}[log(1-D(G(z))]$는 $G$에 대해서 최소화, $D$에 대해서 최대화하는 방향으로 학습을 수행
+> > ▶ **`Discriminator`( $D$ ) 및 `Generator`( $G$ )와 관련된 기댓값 $E&#95;{z~p&#95;z(z)}[log(1-D(G(z))]$는 $G$에 대해서 최소화, $D$에 대해서 최대화하는 방향으로 학습을 수행
 > >
-> > ▶ `Discriminator`( $D$ )와 관련된 기댓값 $E_{x~p_{data(x)}}[logD(X)]$는 $D$에 대해서 최대화**하는 방향으로 학습을 수행
+> > ▶ `Discriminator`( $D$ )와 관련된 기댓값 $E&#95;{x~p&#95;{data(x)}}[logD(X)]$는 $D$에 대해서 최대화**하는 방향으로 학습을 수행
 > >
-> > > $E_{x~p_{data(x)}}[logD(X)]$
+> > > $E&#95;{x~p&#95;{data(x)}}[logD(X)]$
 > > >
-> > > 。`Discriminator` $D(x;\theta_d)=[0,1]$ 범위의 값이므로, $D(x;\theta_d)=1$이 되야 최댓값이 성립  
+> > > 。`Discriminator` $D(x;\theta&#95;d)=[0,1]$ 범위의 값이므로, $D(x;\theta&#95;d)=1$이 되야 최댓값이 성립  
 > > > ▶ `Discriminator` 입장에서 $x$ = `True Image`일때 $D(x)=0.7$이 아닌 최대한 $D(x)=1$이 되도록 판별하도록 학습해야 이상적
 > >
-> > > $E_{z~p_z(z)}[log(1-D(G(z))]$
+> > > $E&#95;{z~p&#95;z(z)}[log(1-D(G(z))]$
 > > >
 > > > > **$G$ 관점에서 $log(1-D(G(z))$를 최소화**  
 > > > > 。 $D(G(z))$을 최대화
 > > > >
-> > > > 。 $D(x;\theta_d)=[0,1]$이므로 따라서. $D(G(z))=1$를 항상 만족해야한다.  
+> > > > 。 $D(x;\theta&#95;d)=[0,1]$이므로 따라서. $D(G(z))=1$를 항상 만족해야한다.  
 > > > > ▶ **`Generator` 입장에서 `Discriminator`이 `Fake Image`( $G(z)$ )을 `True Image`로 오판할 정도의 `Fake Image`를 생성하도록 학습해야 이상적**
 > > >
 > > > > **$D$ 관점에서 $log(1-D(G(z))$를 최대화**  
@@ -356,7 +356,7 @@ image:
 > >
 > > > `Implicit Generative Model` $GAN$의 `Loss Function`이 다음과 같을 때 ,
 > > >
-> > > $min_G\ max_DV(D,G)=E_{x~p_{data(x)}}[logD(X)]+E_{z~p_z(z)}[log(1-D(G(z))]$
+> > > $min&#95;G\ max&#95;DV(D,G)=E&#95;{x~p&#95;{data(x)}}[logD(X)]+E&#95;{z~p&#95;z(z)}[log(1-D(G(z))]$
 > > >
 > > > ![](/assets/images/velog/c882f16d89b22e7e42bb02c7b49532f937b5bf62c0e893d9257a4aad208d707f.png)
 > > >
@@ -393,24 +393,24 @@ image:
 > > ![](/assets/images/velog/768e1951100d9d3fd6396f3679195536b4487c8d0b5139ce71784e7ed68ef842.png)
 > >
 > > > **Forward Process**  
-> > > 。훈련 Image ( $x_0$ )에 Step을 통하여 Noise( = `Gaussian Noise` )를 누적하여 완전한 무작위 `Random Noise`( $x_T$ )를 구축.  
-> > > ▶ `Data Spcae`의 Real Image ( $x_0$ )를 `Latent Space`의 `latent variable`( $h(x)=z$ )으로서 Encoding 하는 과정  
-> > > $\displaystyle q(x_{1:T}|x_{0})=\prod^T_{t=1}q(x_t|x_{t-1}),q(x_t|x_{t-1})=N(x_t;\sqrt{1-\beta_t}x_{t-1},\beta_tI)$
+> > > 。훈련 Image ( $x&#95;0$ )에 Step을 통하여 Noise( = `Gaussian Noise` )를 누적하여 완전한 무작위 `Random Noise`( $x&#95;T$ )를 구축.  
+> > > ▶ `Data Spcae`의 Real Image ( $x&#95;0$ )를 `Latent Space`의 `latent variable`( $h(x)=z$ )으로서 Encoding 하는 과정  
+> > > $\displaystyle q(x&#95;{1:T}|x&#95;{0})=\prod^T&#95;{t=1}q(x&#95;t|x&#95;{t-1}),q(x&#95;t|x&#95;{t-1})=N(x&#95;t;\sqrt{1-\beta&#95;t}x&#95;{t-1},\beta&#95;tI)$
 > > >
 > > > 。$\beta$ : scailing 역할의 Modeler가 임의로 정의하는 hyper parameter
 > > >
-> > > 。`latent space` 상 Noise가 적용된 input $x_t$의 데이터분포는 정규분포 ( $N(\sqrt{1-\beta_t}x_{t-1},\beta_tI)$ )로 가정
+> > > 。`latent space` 상 Noise가 적용된 input $x&#95;t$의 데이터분포는 정규분포 ( $N(\sqrt{1-\beta&#95;t}x&#95;{t-1},\beta&#95;tI)$ )로 가정
 > >
 > > > **Reverse Process**  
-> > > 。Forward Process의 `latent space` 상 `Random Noise`( $x_T$ )에서 Step을 통해 점진적으로 `Noise`를 제거하면서 원래 `data space`의 `image` ( $\dot{x_0}$ )으로 복원하는 과정
+> > > 。Forward Process의 `latent space` 상 `Random Noise`( $x&#95;T$ )에서 Step을 통해 점진적으로 `Noise`를 제거하면서 원래 `data space`의 `image` ( $\dot{x&#95;0}$ )으로 복원하는 과정
 > > >
 > > > 。 단일 수식 ( `denoised function` )으로 Mapping을 수행.  
 > > > ▶  $GAN$처럼 생성자와 식별자 간 `Adversarial Learning`을 통한 수렴과정이 아닌, 단일 `NN` 모델로 훈련을 수행
 > >
 > > > **Noise Prediction**  
-> > > $\displaystyle p_\theta(x_{0:T})=p(x_T)\prod^T_{t=1}p_\theta(x_{t-1}|x_t),p_\theta(x_{t-1}|x_t)=N(x_{t-1};\mu_\theta(x_t,t),\sigma_\theta(x_t,t))$
+> > > $\displaystyle p&#95;\theta(x&#95;{0:T})=p(x&#95;T)\prod^T&#95;{t=1}p&#95;\theta(x&#95;{t-1}|x&#95;t),p&#95;\theta(x&#95;{t-1}|x&#95;t)=N(x&#95;{t-1};\mu&#95;\theta(x&#95;t,t),\sigma&#95;\theta(x&#95;t,t))$
 > > >
-> > > 。해당 과정에서 `Neural Network`의 학습을 통해 $N(x_{t-1};\mu_\theta(x_t,t),\sigma_\theta(x_t,t))$를 추론하여 `Noise`를 예측.
+> > > 。해당 과정에서 `Neural Network`의 학습을 통해 $N(x&#95;{t-1};\mu&#95;\theta(x&#95;t,t),\sigma&#95;\theta(x&#95;t,t))$를 추론하여 `Noise`를 예측.
 
 > **`LLM` ( Large Language Model )**  
 > 。`Transformer`를 기반으로 백억개 수준의 많은 parameter와 trained된 광범위한 양의 `text data`를 포함하는 큰 규모의 `Language Model`를 의미.

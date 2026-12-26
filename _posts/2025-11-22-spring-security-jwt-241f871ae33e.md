@@ -494,7 +494,7 @@ public class JwtService {
 >         .build();
 > ```
 >
-> > ** `JwtClaimsSet.builder()`** :  
+> > **`JwtClaimsSet.builder()`** :  
 > > `JwtClaimsSet 객체` 생성
 >
 > > **`JwtClaimsSet객체.issuer("발급자(iss)명칭")`** :  

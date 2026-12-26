@@ -1684,7 +1684,7 @@ ex) ```map1.getLayers().array_[1].getSource().getFeatures()[5].getProperties().p
 > > </filter-mapping>
 > > ```
 
-> **`React` & `Openlayers` 연동 ** [Context 분리 참고](https://github.com/sbjang123456/react-context-openlayer)  
+> **`React` & `Openlayers` 연동** [Context 분리 참고](https://github.com/sbjang123456/react-context-openlayer)  
 > 。`npm install ol`을 통해 OpenLayers Dependency를 정의
 >
 > ```javascript

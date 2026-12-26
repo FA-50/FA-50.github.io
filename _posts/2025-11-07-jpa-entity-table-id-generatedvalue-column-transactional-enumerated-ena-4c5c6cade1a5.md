@@ -75,7 +75,7 @@ last_modified_at: 2026-12-11 16:30:40 +0900
 > **`@GeneratedValue(strategy = GenerationType.정책, generator = "인덱스생성자명ㅈ")`** : `jakarta.persistence`  
 > 。주로 `@Id`가 선언된 `PK` 역할의 `Field`에 함께 선언하여 `DB`의 `AUTO INCREMENT` 기능을 사용하도록 설정하는 `어노테이션`
 >
-> 。 `@Id`가 선언된 `Field`는 **`Entity 객체` 생성 시 `필드`에 `null`로 설정하여 생성되며, ** `@GeneratedValue`에 의해 `Entity 영속화 시점`에서 `DB`에서 할당된 `식별자값`을 가져와서 `PK값`이 `Entity`에 `자동 할당`
+> 。 `@Id`가 선언된 `Field`는 **`Entity 객체` 생성 시 `필드`에 `null`로 설정하여 생성되며,** `@GeneratedValue`에 의해 `Entity 영속화 시점`에서 `DB`에서 할당된 `식별자값`을 가져와서 `PK값`이 `Entity`에 `자동 할당`
 
 > **`Strategy` 종류**  
 > 。`@Id Field`에 대해 다음 전략들을 설정
@@ -182,7 +182,7 @@ last_modified_at: 2026-12-11 16:30:40 +0900
 > 	private Gender gender; 
 > ```
 >
-> > ** `@Enumerated(EnumType.ORDINAL)`**  
+> > **`@Enumerated(EnumType.ORDINAL)`**  
 > > 。`ordinal` : `enum`의 `인덱스`를 `DB`에 저장하는 방식으로 `기본설정`되어있으나 **사용하지 않는다.**  
 > > ▶ `Enum Class` 수정 시 `데이터 순서`가 임의로 변경될 수 있으므로 사용하지 않는 것을 권고
 

@@ -114,7 +114,7 @@ image:
 > >
 > > 。**`Resource`** ( 자원 )  
 > > 。**`Actions`** ( 수행 작업 )  
-> > 。`Validation`을 포함한 **`HTTP Request & Response`에 사용되는 `DTO` 구조 **
+> > 。`Validation`을 포함한 **`HTTP Request & Response`에 사용되는 `DTO` 구조**
 >
 > > **`API Document`가 최신으로 `Up-to-date` 되었는지, 코드와 정확하게 `동기화`되었는지 확인**
 >

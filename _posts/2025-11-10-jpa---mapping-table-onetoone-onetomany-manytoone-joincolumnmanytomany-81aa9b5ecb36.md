@@ -61,7 +61,7 @@ image:
 > > ▶ `FetchType.LAZY`의 경우 `Hibernate`에 의해 `프록시객체`를 생성하여 `초기화`
 > >
 > > 。이때 해당 `DB Entity`가 가 수행되지않아 `영속화`되기전인 `비영속 상태`인 경우 `POJO`로서 해당 `field`는 `영속화` 될때까지 비어있는 `new ArrayList<>()` 상태로 존재  
-> > ▶ 이러한 ** 다른 `Entity`와 `의존성`이 존재하지 않는 상태의 `비영속 상태`인 경우 `단위테스트`가 가능**
+> > ▶ 이러한 **다른 `Entity`와 `의존성`이 존재하지 않는 상태의 `비영속 상태`인 경우 `단위테스트`가 가능**
 >
 > > **`부모 Entity`가 먼저 `영속성 컨텍스트`에 등록된 후 `자식 Entity`를 `영속성 컨텍스트`에 등록**
 > >
@@ -468,7 +468,7 @@ image:
 
 > **주의사항 :**
 >
-> > ** `OrderProductEntity`가 생성 된 경우 `양방향관계`의 `부모 Entity`의 `@OneToMany List<> 필드`에도 생성된 `Entity 객체`를 추가해야한다.**  
+> > **`OrderProductEntity`가 생성 된 경우 `양방향관계`의 `부모 Entity`의 `@OneToMany List<> 필드`에도 생성된 `Entity 객체`를 추가해야한다.**  
 > > 。해당 `mapping`용 `메서드`를 `부모Entity` 내 구현하여 추후 `Mapping Table` 용도의 `Entity 객체`가 새로 생성된 경우 해당 `메서드`를 통해 반영
 > >
 > > ```java
