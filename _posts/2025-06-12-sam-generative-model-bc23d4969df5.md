@@ -56,7 +56,7 @@ image:
 > > **Shapness of Minima 개념**  
 > > `Sharpness` 개념을 수식으로 표현하는 경우
 > >
-> > $C&#95;{\epsilon}=&#92;{z\in \R^p:-\epsilon(|(A^+x)&#95;i|+1)\le z&#95;i \le \epsilon (|(A^+ x)&#95;i|+1)&#92;}$  
+> > $C&#95;{\epsilon}=&#92;{z\in \R^p:-\epsilon(&#124;(A^+x)&#95;i&#124;+1)\le z&#95;i \le \epsilon (&#124;(A^+ x)&#95;i&#124;+1)&#92;}$  
 > > $\forall\ \ i\in&#92;{1,...,p&#92;}$ 일때
 > >
 > > $x\in\R^n$ , $\epsilon&#62;0$ , $A\in\R^{n&#42;p}$를 만족 시
@@ -78,7 +78,7 @@ image:
 > > > 。$max&#95;{y\in C&#95;{\epsilon}}f(x+Ay)$ : `maximally pertubed Loss`  
 > > > ▶ `Model Parameter`에 작은양의 변화를 부여 시 발생할 수 있는 가장 큰 $Loss$
 > > >
-> > > 。 $C&#95;{\epsilon}=&#92;{z\in \R^p:-\epsilon(|(A^+x)&#95;i|+1)\le z&#95;i \le \epsilon (|(A^+ x)&#95;i|+1)&#92;}$
+> > > 。 $C&#95;{\epsilon}=&#92;{z\in \R^p:-\epsilon(&#124;(A^+x)&#95;i&#124;+1)\le z&#95;i \le \epsilon (&#124;(A^+ x)&#95;i&#124;+1)&#92;}$
 > > >
 > > > $C&#95;{\epsilon}$ : 제약조건을 통한 허용범위를 설정하여 탐색범위를 제한하는 용도의 `box`  
 > > > $A^+$ : 의사역행렬  
@@ -142,13 +142,13 @@ image:
 > > 。`Population Loss`( $L&#95;D(w)$ )의 `Upperbound`를 `minimize`할 경우 $Loss$와 함께 `sharpness`를 감소.  
 > > ▶ $Loss$를 최소화하는 `flat minimum`을 찾는것과 동일.
 > >
-> > 。일반적으로 `SAM Optimizer`가 `Generalization`을 고려하면서 기존 Optimizer ($SGD$ 등) 에 비해 성능이 좋지만, **$max&#95;{||\epsilon||\le \rho}L&#95;S(w+\epsilon)$를 도출 후 해당 `Maximally Pertubed Loss`를 최소화하는 2번의 Optimize를 거치기 때문에 기존 $SGD$에 비해 2배 가량의 시간이 더 소요됨**
+> > 。일반적으로 `SAM Optimizer`가 `Generalization`을 고려하면서 기존 Optimizer ($SGD$ 등) 에 비해 성능이 좋지만, **$max&#95;{&#124;&#124;\epsilon&#124;&#124;\le \rho}L&#95;S(w+\epsilon)$를 도출 후 해당 `Maximally Pertubed Loss`를 최소화하는 2번의 Optimize를 거치기 때문에 기존 $SGD$에 비해 2배 가량의 시간이 더 소요됨**
 > >
 > > > **부등식 증명**  
 > > > 。Sample의 `Maximally Perbuted Loss`는 모집단의 `Population Loss`보다 항상 크다는 수식을 만족  
 > > > ▶ **Sample의 `Maximally Perbuted Loss`를 통해 `Population Loss`의 `Upperbound`를 규정할 수 있음**
 > > >
-> > > $\displaystyle L&#95;D(w)\le max&#95;{||\epsilon||\le\rho}L&#95;S(w+\epsilon)+h(\frac{||w||^2&#95;2}{\rho^2})$
+> > > $\displaystyle L&#95;D(w)\le max&#95;{&#124;&#124;\epsilon&#124;&#124;\le\rho}L&#95;S(w+\epsilon)+h(\frac{&#124;&#124;w&#124;&#124;^2&#95;2}{\rho^2})$
 > > >
 > > > 。$D$ : population dataset : 실세계로부터 획득한 모든 Dataset  
 > > > 。$S$ : training dataset : 실제로 가질 수 있는 $D$의 부분 DataSet ( $S\in D$ )
@@ -156,36 +156,36 @@ image:
 > > > 。$L&#95;D(w)$ **: `Population Loss`** : 모집단의 전체 DataSet에서 `Model`의 `Expected Loss`  
 > > > ▶ 현실세계의 데이터에 대해 얼마나 잘 작동하는지를 의미
 > > >
-> > > 。$max&#95;{||\epsilon||\le\rho}L&#95;S(w+\epsilon)$ : **`Maximally Perbuted Loss`** : `Model Parameter`에 작은양의 변화를 부여 시 발생할 수 있는 가장 큰 Loss  
+> > > 。$max&#95;{&#124;&#124;\epsilon&#124;&#124;\le\rho}L&#95;S(w+\epsilon)$ : **`Maximally Perbuted Loss`** : `Model Parameter`에 작은양의 변화를 부여 시 발생할 수 있는 가장 큰 Loss  
 > > > ▶ $\epsilon$은 사용자가 정의
 > >
 > > > **모집단 `Population Loss`의 `Upperbound`를 `Minimize`할 경우 `Sharpness`도 동일하게 `Minimize`됨**
 > > >
 > > > 。위 부등식을 다음처럼 refomulate
 > > >
-> > > $\displaystyle L&#95;D(w)\le [max&#95;{||\epsilon||\le\rho}L&#95;S(w+\epsilon)-L&#95;S(w)]+L&#95;S(w)+h(\frac{||w||^2&#95;2}{\rho^2})$
+> > > $\displaystyle L&#95;D(w)\le [max&#95;{&#124;&#124;\epsilon&#124;&#124;\le\rho}L&#95;S(w+\epsilon)-L&#95;S(w)]+L&#95;S(w)+h(\frac{&#124;&#124;w&#124;&#124;^2&#95;2}{\rho^2})$
 > > >
 > > > 。해당 부등식에서,  
-> > > $max&#95;{||\epsilon||\le\rho}L&#95;S(w+\epsilon)-L&#95;S(w)$ 의 경우
+> > > $max&#95;{&#124;&#124;\epsilon&#124;&#124;\le\rho}L&#95;S(w+\epsilon)-L&#95;S(w)$ 의 경우
 > > >
 > > > `sharpness` 공식에서의 $max&#95;{y\in C&#95;{\epsilon}}f(x+Ay)-f(x)$와 똑같은 개념.
 > > >
-> > > ▶ $\displaystyle L&#95;D(w)\le Sharpness+Loss+h(\frac{||w||^2&#95;2}{\rho^2})$ 로 해석할 수 있다.
+> > > ▶ $\displaystyle L&#95;D(w)\le Sharpness+Loss+h(\frac{&#124;&#124;w&#124;&#124;^2&#95;2}{\rho^2})$ 로 해석할 수 있다.
 > > >
 > > > 。 **`Population Loss`( $L&#95;D(w)$ )의 `Upperbound`를 `minimize`할 경우,  $Loss$( $L&#95;S(w)$ )를 감소시키면서 동시에  
-> > > `sharpness`( $max&#95;{||\epsilon||\le\rho}L&#95;S(w+\epsilon)-L&#95;S(w)$  )도 함께 감소하는 의미로 해석**  
+> > > `sharpness`( $max&#95;{&#124;&#124;\epsilon&#124;&#124;\le\rho}L&#95;S(w+\epsilon)-L&#95;S(w)$  )도 함께 감소하는 의미로 해석**  
 > > > ▶ $Loss$를 최소화하는 `flat minimum`을 찾는것과 동일.
 > >
 > > > **`SAM` 식 정의**
 > > >
-> > > $min&#95;w(L&#95;S^{SAM}(w))+\lambda||w||^2&#95;2$
+> > > $min&#95;w(L&#95;S^{SAM}(w))+\lambda&#124;&#124;w&#124;&#124;^2&#95;2$
 
-        where $L_S^{SAM}=max_{||\epsilon||\le \rho}L_S(w+\epsilon)$
+where $L_S^{SAM}=max_{&#124;&#124;\epsilon&#124;&#124;\le \rho}L_S(w+\epsilon)$
 
- 。 $\epsilon$을 조정하면서 `Maximally Pertubed Loss`( $max&#95;{||\epsilon||\le \rho}L&#95;S(w+\epsilon)$ )를 도출 후 `Optimizer`을 통해 해당 Loss를 최소화하도록 역전파를 수행.
+ 。 $\epsilon$을 조정하면서 `Maximally Pertubed Loss`( $max&#95;{&#124;&#124;\epsilon&#124;&#124;\le \rho}L&#95;S(w+\epsilon)$ )를 도출 후 `Optimizer`을 통해 해당 Loss를 최소화하도록 역전파를 수행.
     ▶ `Maximally Pertubed Loss`를 최소화 시 `Sharpness`와 `Loss`를 최소화.
 
-  $L&#95;S^{SAM}=max&#95;{||\epsilon||\le \rho}L&#95;S(w+\epsilon)=[max&#95;{||\epsilon||\le \rho}L&#95;S(w+\epsilon)-L&#95;S(w)]+L&#95;S(w)=sharpness+Loss$
+  $L&#95;S^{SAM}=max&#95;{&#124;&#124;\epsilon&#124;&#124;\le \rho}L&#95;S(w+\epsilon)=[max&#95;{&#124;&#124;\epsilon&#124;&#124;\le \rho}L&#95;S(w+\epsilon)-L&#95;S(w)]+L&#95;S(w)=sharpness+Loss$
    ![](/assets/images/velog/25b08ddcf6afcda939cdc1a7ee7ac4aa55542f8218394e1f000093ddea229d41.png)
 이후 수식 전개 시 다음처럼 도출
  ▶ `Inner maximization`에서 $L&#95;S^{SAM}=\epsilon^&#42;$를 도출하여 가상으로 이동 후 해당지점에서 Gradient $\Delta&#95;wL^{SAM}&#95;S(w)$ 도출하고 실제 `Model Parameter`를 해당 Gradinet만큼 Update
@@ -195,7 +195,7 @@ image:
 
 > > **`SAM`과 기존 Optimizer와 성능비교**
 > >
-> > 。일반적으로 `SAM Optimizer`가 `Generalization`을 고려하면서 기존 Optimizer ($SGD$ 등) 에 비해 성능이 좋지만, **$max&#95;{||\epsilon||\le \rho}L&#95;S(w+\epsilon)$를 도출 후 해당 `Maximally Pertubed Loss`를 최소화하는 2번의 Optimize를 거치기 때문에 기존 $SGD$에 비해 2배 가량의 시간이 더 소요됨**
+> > 。일반적으로 `SAM Optimizer`가 `Generalization`을 고려하면서 기존 Optimizer ($SGD$ 등) 에 비해 성능이 좋지만, **$max&#95;{&#124;&#124;\epsilon&#124;&#124;\le \rho}L&#95;S(w+\epsilon)$를 도출 후 해당 `Maximally Pertubed Loss`를 최소화하는 2번의 Optimize를 거치기 때문에 기존 $SGD$에 비해 2배 가량의 시간이 더 소요됨**
 > >
 > > 。따라서 각각 **`SGD Optimizer`를 `SAM Optimizer` 대비 2배의 `Epoch`**로 설정하여 다양한 `DL Model`과 `Data Augmentation`를 사용하여 학습 후 성능비교 시 다음처럼 도출.
 > >
@@ -203,4 +203,4 @@ image:
 > >
 > > ▶ `SAM Optimizer`는 `SGD`에 비해 2배가량 `Epoch`가 적음에도 불구
 
-      하고 대부분 성능이 좋음을 관측가능.
+하고 대부분 성능이 좋음을 관측가능.

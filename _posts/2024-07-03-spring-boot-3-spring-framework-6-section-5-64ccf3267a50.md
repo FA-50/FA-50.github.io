@@ -103,7 +103,7 @@ last_modified_at: 2026-12-08 03:12:33 +0900
 > > ex) DB와 통신하는 Web Application을 구축 시 Spring Module 중 Spring MVC , Core , JDBC , JPA만 선택하여 사용하고 나머지 모듈은 사용 x  
 > > ▶ 각 Application에 대해 유연하게 대처가 가능.
 >
-> > ** Spring Framework 기능**  
+> > **Spring Framework 기능**  
 > > `IoC Container` / `Dependency Injection` / `Auto-Wiring` / `Loose Coupling` / `Scope` .. etc
 >
 > > **`Spring Core` (Module)**  

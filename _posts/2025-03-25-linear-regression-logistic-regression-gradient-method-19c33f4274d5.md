@@ -81,70 +81,70 @@ image:
 > 。`독립변수`의 `선형결합`을 통해 `사건 발생 가능성`을 예측하여 `이진분류`를 수행하는 `통계 기법`
 >
 > 。**이진분류 ( `Binary Classification` ) : 입력값을 2가지 종류로 예측하는 이진문제에서 사용하는 확률분류모델( `Probabilistic Classifier` )**.  
-> ▶ 조건부확률($P(Y|X)$)을  `Logistic Function`을 통한 fitting을 수행하여 이진분류 문제를 해결.  
+> ▶ 조건부확률($P(Y&#124;X)$)을  `Logistic Function`을 통한 fitting을 수행하여 이진분류 문제를 해결.  
 > ▶ 선형회귀와 비슷하게 독립변수, 출력변수 간 관계의 회귀모형식을 모델링을 하나, 선형회귀와 달리 값의 범위를 제한하므로, 일반적으로 Sigmoid 함수를 회귀모형식으로 사용.
 >
 > 。**일반 선형회귀모형식에서 `Logistic Function`을 반영하여 모델링.**  
 > ▶ `Logit` 과 `Logistic`간의 역함수관계를 이용하여 선형회귀모형식에서 [0,1] 사이의 확률을 비선형함수로 추정하는 회귀모형 $f$를 모델링.
 >
-> 。입력값 $X$를 두가지 범주 중 하나가 될 $P(Y|X)$의 확률을 도출하기 위해 **함수( ex : 시그모이드 함수)**를 적용.  
+> 。입력값 $X$를 두가지 범주 중 하나가 될 $P(Y&#124;X)$의 확률을 도출하기 위해 **함수( ex : 시그모이드 함수)**를 적용.  
 > ▶ Sigmoid 함수를 활용에 출력값이 0에 가까운지, 1에 가까운지 모델링하는데 초점.
 >
-> 。**신경망모델**에서 한개의 뉴런으로서 출력값($Y$)이 두가지 범주로 구성 시(ex. `0,1` ) 데이터 $X_i$가 Class $0$에 속할 확률($P(Y=0|X)$)를 기준으로 특정값 ( ex $P(Y=0|X)\ge0.5$ ) 데이터 $X$의 범주에 대한 분류를 수행.
+> 。**신경망모델**에서 한개의 뉴런으로서 출력값($Y$)이 두가지 범주로 구성 시(ex. `0,1` ) 데이터 $X_i$가 Class $0$에 속할 확률($P(Y=0&#124;X)$)를 기준으로 특정값 ( ex $P(Y=0&#124;X)\ge0.5$ ) 데이터 $X$의 범주에 대한 분류를 수행.
 
 > **이진분류에서 분류(classification)이며 이진(binary)변수인 출력값 $Y$를 예측하기**
 >
 > > $Y=\{0,1\}$ 가정 시, 데이터 $X_i$의 Class $Y$를 예측하는 방법?  
-> > 。**data $X$가 분류될 `Class`의 확률 $P(Y|X)$을 예측하는 함수** $f()$를 통해 예측.
+> > 。**data $X$가 분류될 `Class`의 확률 $P(Y&#124;X)$을 예측하는 함수** $f()$를 통해 예측.
 > >
-> > 。 $f(X)=P(Y=1|X)$ :  
-> > ** data $X$일때 Class($Y$) = 1에 속할 확률을 예측하는 함수**  
-> > ▶ $Y$는 이진변수이므로,  나머지 확률 $P(Y=0|X)$을 쉽게 도출가능.  
+> > 。 $f(X)=P(Y=1&#124;X)$ :  
+> > **data $X$일때 Class($Y$) = 1에 속할 확률을 예측하는 함수**  
+> > ▶ $Y$는 이진변수이므로,  나머지 확률 $P(Y=0&#124;X)$을 쉽게 도출가능.  
 > > ▶ $f$를 주로 비선형함수 ( ex. 시그모이드 함수 ) 사용.
 > >
-> > > **$P(Y|X)$ 예측함수 $f$가 선형함수이고, $Y=[0,1]$일때의 $f$의 그래프**
+> > > **$P(Y&#124;X)$ 예측함수 $f$가 선형함수이고, $Y=[0,1]$일때의 $f$의 그래프**
 > > >
 > > > ![](/assets/images/velog/6d2dc90659cb9f61739ac8519eecc57a0479a489f3373e3371b792b6afb4065e.png)
 > > >
 > > > 。 선형함수로 도출 시 결정경계가 제대로 관측치 $X_i$를 제대로 구분하지 못한다.  
 > > > ▶ 비선형함수 ( ex. 시그모이드 함수 ) 사용.
 > >
-> > > **$P(Y|X)$ 예측함수 $f$가 비선형함수이고, $Y=[0,1]$일때의 $f$의 그래프**  
+> > > **$P(Y&#124;X)$ 예측함수 $f$가 비선형함수이고, $Y=[0,1]$일때의 $f$의 그래프**  
 > > > ▶ 비선형함수 : **시그모이드 함수** 일때,
 > > >
 > > > ![](/assets/images/velog/5d4398ce3d70012df6e282f8770532e075f85b7d6b345a326aebe6c3f547a734.png)
 > > >
 > > > ▶ $X=[-\infty,\infty]$ 일때 $f$에 의해 대응되는 $Y$의 그래프꼴로서 **결정경계( `Decision Boundary` )**
 > > >
-> > > 。$Y_0=f(X_0)=P(Y|X_0)=0.5$일때, 임의의 data $X_i$의 경우
+> > > 。$Y_0=f(X_0)=P(Y&#124;X_0)=0.5$일때, 임의의 data $X_i$의 경우
 > > >
 > > > ▶ $X_i\ge X_0$일때, $f(X_i)\ge 0.5$를 만족. $\rightarrow Y_i$는 Class 1에 속한다.
 > > >
 > > > ▶ $o.w$ $f(x_i)<0.5$을 만족하므로, $\rightarrow Y_i$는 Class 0에 속한다.
 
-분류를 수행할 Data $X$를 $f(X)$로 input하여 도출된 확률$P(Y|X)$을 기반으로 Data $X$의 Class 분류를 수행. 
+분류를 수행할 Data $X$를 $f(X)$로 input하여 도출된 확률$P(Y&#124;X)$을 기반으로 Data $X$의 Class 분류를 수행. 
 
 > > **로지스틱회귀모형 $f$ 추정유도** :
 > >
 > > 선형회귀모형  : $f(X;\theta)=X\theta$ , $_{f(X;\theta)=[-\infty,\infty]}$ 이 제시된 상황에서
 > >
-> > 동일한 방식으로 $f(X)=P(Y|X)$   , $_{P(Y|X)=[0,1]}$를 추정하는 회귀모형을 생성.
+> > 동일한 방식으로 $f(X)=P(Y&#124;X)$   , $_{P(Y&#124;X)=[0,1]}$를 추정하는 회귀모형을 생성.
 > >
-> > > **데이터 $X$를 입력하여 $P(Y|X)\in[0,1]$ 확률을 도출하는 로지스틱 회귀모형 $f$ 모델링**
+> > > **데이터 $X$를 입력하여 $P(Y&#124;X)\in[0,1]$ 확률을 도출하는 로지스틱 회귀모형 $f$ 모델링**
 > > >
-> > > $f(X;\theta)=X\theta=P(Y|X)$를 적용하려면 **등식의 좌항(LHS)과 우항(RHS)이 같은 범위**를 가져야한다.
+> > > $f(X;\theta)=X\theta=P(Y&#124;X)$를 적용하려면 **등식의 좌항(LHS)과 우항(RHS)이 같은 범위**를 가져야한다.
 > > >
-> > > ▶ **기존 선형회귀모형의 경우 출력값 범위가 $Y=[-\infty,\infty]$지만, $P(Y|X)$은 출력값 범위가 $Y =[0,1]$로 제한**
+> > > ▶ **기존 선형회귀모형의 경우 출력값 범위가 $Y=[-\infty,\infty]$지만, $P(Y&#124;X)$은 출력값 범위가 $Y =[0,1]$로 제한**
 > > >
-> > > 。 **$P(Y|X)$의 출력값을 $Y=[-\infty,\infty]$로 설정하는 함수 $g$를 추가하여 $g(P(Y|X))$를 선형회귀모형식에 적용.**
+> > > 。 **$P(Y&#124;X)$의 출력값을 $Y=[-\infty,\infty]$로 설정하는 함수 $g$를 추가하여 $g(P(Y&#124;X))$를 선형회귀모형식에 적용.**
 > > >
-> > > $f(X;\theta)=X\theta=g(P(Y|X))$
+> > > $f(X;\theta)=X\theta=g(P(Y&#124;X))$
 > > >
-> > > ▶ 선형회귀모형을 이용해 $P(Y|X)$을 추정.
+> > > ▶ 선형회귀모형을 이용해 $P(Y&#124;X)$을 추정.
 
                    <BR><BR>
 
-> > > **$P(Y|X)$ 범위를 $[-\infty,\infty]로$ 설정하는 함수 $g()$ 설정**  
+> > > **$P(Y&#124;X)$ 범위를 $[-\infty,\infty]로$ 설정하는 함수 $g()$ 설정**  
 > > > ▶ 좌항, 우항의 범위를 통일하여 선형회귀모형으로 추정.
 > > >
 > > > 。함수 $g()$는 **Logit Function**으로 설정.  
@@ -152,50 +152,50 @@ image:
 > > > $X=[0,1]$ , $Y=[-\infty,\infty]$
 > > >
 > > > 。선형회귀모형식 :  
-> > > $f(X;\theta)=X\theta=g(P(Y|X))$이 성립한다.  
-> > > ▶ 범위를 통일하여 선형회귀모형식으로 $g(P(Y|X))$를 유도 가능.
+> > > $f(X;\theta)=X\theta=g(P(Y&#124;X))$이 성립한다.  
+> > > ▶ 범위를 통일하여 선형회귀모형식으로 $g(P(Y&#124;X))$를 유도 가능.
 > > >
-> > > $g(P(Y|X))=X\theta$ $\rightarrow$ $P(Y|X)=g^{-1}(X\theta)$일때,
+> > > $g(P(Y&#124;X))=X\theta$ $\rightarrow$ $P(Y&#124;X)=g^{-1}(X\theta)$일때,
 > > >
 > > > 。**Logit Function** $g$의 역함수 $g^{-1}$는 **Logistic Function** $f$이므로 다음식이 성립.  
 > > > **Logistic Function** 범위 :  
 > > > $X=[-\infty,\infty]$ , $Y=[0,1]$
 > > >
-> > > $P(Y|X)=g^{-1}(X\theta)=f(X\theta)$ ,
+> > > $P(Y&#124;X)=g^{-1}(X\theta)=f(X\theta)$ ,
 > > >
 > > > ▶ `Logit` 과 `Logistic`간의 역함수관계를 이용하여 선형회귀모형식에서 [0,1] 사이의 확률을 비선형함수로 추정하는 회귀모형 $f$를 모델링.
 > > >
-> > > 따라서, **로지스틱회귀모형** $f(X)=P(Y|X)=f(X\theta)$의 관계가 성립
+> > > 따라서, **로지스틱회귀모형** $f(X)=P(Y&#124;X)=f(X\theta)$의 관계가 성립
 > > >
-> > > ▶  **로지스틱회귀모형** :   $\displaystyle P(Y|X)=f(X\theta)=\frac{1}{1+e^{-X\theta}}$
+> > > ▶  **로지스틱회귀모형** :   $\displaystyle P(Y&#124;X)=f(X\theta)=\frac{1}{1+e^{-X\theta}}$
 
                    <BR><BR>
 
-> > > **$f(X)=P(Y|X)=f(X\theta)$ 증명하기**
+> > > **$f(X)=P(Y&#124;X)=f(X\theta)$ 증명하기**
 > > >
-> > > 선형회귀모형 $f(X;\theta)=X\theta=g(P(Y|X))$ 일때
+> > > 선형회귀모형 $f(X;\theta)=X\theta=g(P(Y&#124;X))$ 일때
 > > >
 > > > $g()$ 함수를 **logit function**으로 설정 시,
 > > >
-> > > $\displaystyle X\theta=logit(P(Y|X))=log(\frac{P(Y|X)}{1-P(Y|X)})$
+> > > $\displaystyle X\theta=logit(P(Y&#124;X))=log(\frac{P(Y&#124;X)}{1-P(Y&#124;X)})$
 
     양변에 $e$ 추가 시 $\displaystyle e^{X\theta}=\frac{P(Y|X)}{1-P(Y|X)}$ 성립.
 
- $\displaystyle P(Y|X)=\frac{e^{X\theta}}{1+e^{X\theta}}=\frac{1}{1+e^{-X\theta}}$
+ $\displaystyle P(Y&#124;X)=\frac{e^{X\theta}}{1+e^{X\theta}}=\frac{1}{1+e^{-X\theta}}$
 
- 이때, **Logistic Function**의 식은 $\displaystyle f(x)=\frac{1}{1+e^{-x}}$이므로 $X\theta$ 대입 시  로지스틱회귀모형의 $P(Y|X)$와
+ 이때, **Logistic Function**의 식은 $\displaystyle f(x)=\frac{1}{1+e^{-x}}$이므로 $X\theta$ 대입 시  로지스틱회귀모형의 $P(Y&#124;X)$와
        서로 동일함을 확인 가능.
- ▶ $\displaystyle P(Y|X)=f(X\theta)=\frac{1}{1+e^{-X\theta}}$
+ ▶ $\displaystyle P(Y&#124;X)=f(X\theta)=\frac{1}{1+e^{-X\theta}}$
 
 > > > **함수 $g()$의 후보함수 종류**  
 > > > 。**등식의 좌항(LHS)과 우항(RHS)이 같은 범위**를 가져야한다.  
-> > > ▶ 입력값( $P(Y|X)\in[0,1]$ ) 일때 출력값 $g(P(Y|X))$가 선형회귀모형의 범위 $[-\infty,\infty]$를 만족해야한다.
+> > > ▶ 입력값( $P(Y&#124;X)\in[0,1]$ ) 일때 출력값 $g(P(Y&#124;X))$가 선형회귀모형의 범위 $[-\infty,\infty]$를 만족해야한다.
 > > >
 > > > > **Odds function**
 > > > >
 > > > > $\displaystyle Odds(\mu)=\frac{\mu}{1-\mu}$
 > > > >
-> > > > $\mu=P(Y|X)\in [0,1]$일때,  
+> > > > $\mu=P(Y&#124;X)\in [0,1]$일때,  
 > > > > ▶ $Odds(\mu)\in[0,\infty]$ 로서 음수를 가질 수 없는 하한이 존재.
 > > > >
 > > > > ![](/assets/images/velog/a70447b6a9e63f8aa4e9cba651351ca068b739ffe93ab844cf94f5eef74364ba.png)
@@ -205,48 +205,48 @@ image:
 > > > >
 > > > > $\displaystyle logit(\mu)=log(Odds(\mu))=log(\frac{\mu}{1-\mu})$
 > > > >
-> > > > $\mu=P(Y|X)\in [0,1]$일때,  
+> > > > $\mu=P(Y&#124;X)\in [0,1]$일때,  
 > > > > ▶ $logit(\mu)\in[-\infty,\infty]$로서 일반 $Odds$식에 비해 범위에서 음수를 가질수 있다.
 > > > >
 > > > > ![](/assets/images/velog/2a0496ec64fe4d88a83719c73fed75531b421c8f89b020c4365634125482a107.png)
 >
 > > **Logistic Regression 도출하기**  
-> > `Logistic Regression` :  조건부확률( $P(Y|X)$ )을  `Logistic Function`을 통해 fitting을 수행하여 이진분류(Binary Classification) 문제를 해결하는 분류모델( `Probability Classifier` )
+> > `Logistic Regression` :  조건부확률( $P(Y&#124;X)$ )을  `Logistic Function`을 통해 fitting을 수행하여 이진분류(Binary Classification) 문제를 해결하는 분류모델( `Probability Classifier` )
 > >
 > > > **베르누이 확률변수의 확률분포 설정**  
-> > > `pmf` : $P(y|x)=p(x)^y(1-p(x))^{1-y}$
+> > > `pmf` : $P(y&#124;x)=p(x)^y(1-p(x))^{1-y}$
 > > >
-> > > ▶ $P(y=1|x)=p(x)$
+> > > ▶ $P(y=1&#124;x)=p(x)$
 
 <br><BR>
 
-> > > **$P(Y|X)$의 최적의 $\theta$ 도출하기**  
+> > > **$P(Y&#124;X)$의 최적의 $\theta$ 도출하기**  
 > > > 기존 로지스틱 회귀모형의 회귀모형 식.
 > > >
-> > > $\displaystyle f(X\theta)=P(Y|X)=\frac{1}{1+e^{-X\theta}}$
+> > > $\displaystyle f(X\theta)=P(Y&#124;X)=\frac{1}{1+e^{-X\theta}}$
 > > >
-> > > 。Data $X$는 고정되있으므로, 해당 식의 $P(Y|X)$는 $\theta$값에 따라 확률이 결정.  
+> > > 。Data $X$는 고정되있으므로, 해당 식의 $P(Y&#124;X)$는 $\theta$값에 따라 확률이 결정.  
 > > > ▶ **`MCLE`**를 활용해 **Optimal $\theta^*$ 찾기.**  
 > > > ▶ 해당 `MCLE` 방식은 실패하므로, 차후 **경사법**을 활용해 **Optimal $\theta^*$**의 근사값을 추정
 
                    <BR><BR>
 
 > > > **`MCLE`( Maximum Conditional Likelihood Estimation )**  
-> > > 。기존 `MAP`의 우도(Likelihood) $P(D|\theta)$를 최대화하는게 아닌, **조건부 우도( Conditional Likelihood ) $P(Y|X;\theta)$를 최대화하는 $\theta^*$를 찾는것이므로 `MCLE` 활용.**
+> > > 。기존 `MAP`의 우도(Likelihood) $P(D&#124;\theta)$를 최대화하는게 아닌, **조건부 우도( Conditional Likelihood ) $P(Y&#124;X;\theta)$를 최대화하는 $\theta^*$를 찾는것이므로 `MCLE` 활용.**
 > > >
-> > > $P(Y_i|X_i;\theta)_{1\le i\le N}$ 이 서로 $i.i.d$를 만족 시,
+> > > $P(Y_i&#124;X_i;\theta)_{1\le i\le N}$ 이 서로 $i.i.d$를 만족 시,
 > > >
-> > > $\displaystyle \hat{\theta}=argmax_\theta P(D|\theta)=argmax_\theta \prod_{1\le i \le N}P(Y_i|X_i;\theta)$
+> > > $\displaystyle \hat{\theta}=argmax_\theta P(D&#124;\theta)=argmax_\theta \prod_{1\le i \le N}P(Y_i&#124;X_i;\theta)$
 > > >
 > > > **log likelihood 적용 시**
 > > >
-> > > $\displaystyle = argmax_\theta\ log(\prod_{1\le i \le N}P(Y_i|X_i;\theta))$
+> > > $\displaystyle = argmax_\theta\ log(\prod_{1\le i \le N}P(Y_i&#124;X_i;\theta))$
 > > >
-> > > $= \displaystyle argmax_\theta\ \sum_{1\le i \le N}{log(P(Y_i|X_i;\theta))}$
+> > > $= \displaystyle argmax_\theta\ \sum_{1\le i \le N}{log(P(Y_i&#124;X_i;\theta))}$
 > > >
-> > > **베르누이 확률분포** $P(Y_i|X_i;\theta)=p(X_i)^{Y_i}(1-p(X_i))^{1-Y_i}$
+> > > **베르누이 확률분포** $P(Y_i&#124;X_i;\theta)=p(X_i)^{Y_i}(1-p(X_i))^{1-Y_i}$
 > > >
-> > > $= log(P(Y_i|X_i;\theta)=log(p(X_i)^{Y_i}(1-p(X_i))^{1-Y_i})$
+> > > $= log(P(Y_i&#124;X_i;\theta)=log(p(X_i)^{Y_i}(1-p(X_i))^{1-Y_i})$
 > > >
 > > > $=Y_ilog(p(X_i))+(1-Y_i)log(1-p(X_i))$
 > > >
@@ -258,7 +258,7 @@ image:
 > > >
 > > > $=Y_iX_i\theta+log(1-p(X_i))$
 > > >
-> > > 이때, $\displaystyle p(X_i)=P(Y|X_i)=\frac{1}{1+e^{-X_i\theta}}=\frac{e^{X_i\theta}}{1+e^{X_i\theta}}$
+> > > 이때, $\displaystyle p(X_i)=P(Y&#124;X_i)=\frac{1}{1+e^{-X_i\theta}}=\frac{e^{X_i\theta}}{1+e^{X_i\theta}}$
 > > >
 > > > ▶ $\displaystyle 1-p(X_i)=\frac{1}{1+e^{X_i\theta}}$
 > > >
@@ -270,11 +270,11 @@ image:
 > >
 > > $\displaystyle \frac{\sigma}{\sigma\theta_j}\{\sum_{1\le i\le N}Y_iX_i\theta-log(1+e^{X_i\theta})\}=0$
 > >
-> > $=\displaystyle \sum_{1\le i\le N}{Y_iX_{i,j}}-\sum_{1\le i\le N}(\frac{X_{i,j}e^{X_i\theta}}{1+e^{X_i\theta}})$
+> > $=\displaystyle \sum&#95;{1\le i\le N}{Y&#95;iX&#95;{i,j}}-\sum&#95;{1\le i\le N}(\frac{X&#95;{i,j}e^{X&#95;i\theta}}{1+e^{X&#95;i\theta}})$
 > >
-> > $=\displaystyle \sum_{1\le i\le N}X_{i,j}(Y_i-\frac{e^{X_i\theta}}{1+e^{X_i\theta}})$
+> > $=\displaystyle \sum&#95;{1\le i\le N}X&#95;{i,j}(Y&#95;i-\frac{e^{X&#95;i\theta}}{1+e^{X&#95;i\theta}})$
 > >
-> > $=\displaystyle \sum_{1\le i\le N}X_{i,j}(Y_i-P(Y_i=1|X_i;\theta))=0$
+> > $=\displaystyle \sum&#95;{1\le i\le N}X&#95;{i,j}(Y&#95;i-P(Y&#95;i=1&#124;X&#95;i;\theta))=0$
 > >
 > > 。이때, **로지스틱회귀분석**으로 `MCLE`를 수행하는 경우 더이상의 식전개가 불가능.  
 > > ▶ **선형회귀분석( Closed Form )**의 사례처럼 정규방정식을 통한 $\theta=(X^TX)^{-1}X^TY$ 도출이 불가능.  
@@ -283,9 +283,9 @@ image:
 > > > **경사법( Gradient Method )를 활용한 테일러급수 전개**  
 > > > 。`Gradient Ascent Method`를 활용하여 테일러 전개하여 근사식 도출.
 > > >
-> > > $\displaystyle f(x)=f(a)+\frac{f'(a)}{1!}(x-a)+O(||x-a||^2)$
+> > > $\displaystyle f(x)=f(a)+\frac{f'(a)}{1!}(x-a)+O(&#124;&#124;x-a&#124;&#124;^2)$
 > > >
-> > > 。$O(||x-a||^2)$ : T급수에서 $n=2,..,\infty$ 의 항을 표현.
+> > > 。$O(&#124;&#124;x-a&#124;&#124;^2)$ : T급수에서 $n=2,..,\infty$ 의 항을 표현.
 
 이때, 테일러급수를 경사법으로 적용하기위해 
      $x=x_{t+1}=x_t+h\mu$ , $a=x_t$로 정의 시
@@ -296,9 +296,9 @@ image:
 
     $= f(x_t)+f'(x_t)(x_t+h\mu-x_t)+O(||x_t+h\mu-x_t||^2)$
 
-$=f(x_t)+h f'(x_t)\mu+O(||h\mu||^2)$
+$=f(x_t)+h f'(x_t)\mu+O(&#124;&#124;h\mu&#124;&#124;^2)$
 
-  이때, `Norm(Unit Vector)=1`이므로, $||\mu||^2=1$ 
+  이때, `Norm(Unit Vector)=1`이므로, $&#124;&#124;\mu&#124;&#124;^2=1$ 
 
 $=f(x_t)+h f'(x_t)\mu+h^2O(1)$
 
@@ -310,7 +310,7 @@ $f(x_t+h\mu) \cong f(x_t)+h f'(x_t)\mu$
 > > >
 > > > $h f'(x_t)\mu \cong f(x_t+h\mu)-f(x_t)$일때,
 > > >
-> > > 。`Gradient Ascent Method`는 $x_t$가 $x_{t+1}$로 iteration 될때마다 $f(x_{t+1})$는 점점 커져야된다.
+> > > 。`Gradient Ascent Method`는 $x&#95;t$가 $x&#95;{t+1}$로 iteration 될때마다 $f(x&#95;{t+1})$는 점점 커져야된다.
 > > >
 > > > ▶ $f(x_t+h\mu)$항의 크기는 크고, $f(x_t)$항의 크기는 작을수록 좋다.
 > > >
@@ -318,11 +318,11 @@ $f(x_t+h\mu) \cong f(x_t)+h f'(x_t)\mu$
 
       목표 : $\mu^*=argmax_\mu(h f'(x_t)\mu)$ 도출.
 
-   。이때, $h$는 고정된 상수이므로 임의로 제거 및 ** $f'(x_t)\mu$의 최댓값을 도출 시 벡터내적의 개념 활용**
+   。이때, $h$는 고정된 상수이므로 임의로 제거 및 **$f'(x_t)\mu$의 최댓값을 도출 시 벡터내적의 개념 활용**
 
   $f'(x_t)$ : Gradient Vector , $\mu$ : Unit Vector로서 개념은 두 벡터간의 내적이며, 내적의 최댓값을 도출 시
           $f'(x_t)\mu=|f'(x_t)||\mu|cos\theta$ 이며, $\theta=0$일때 내적이 최댓값.
-   ▶ ** $f'(x_t)$와 $\mu$가 서로 동일한 방향일때 최댓값이 도출된다.**
+   ▶ **$f'(x_t)$와 $\mu$가 서로 동일한 방향일때 최댓값이 도출된다.**
 
     ▶ $\mu^*=argmax_\mu(h f'(x_t)\mu)=f'(x_t)$
 
@@ -332,7 +332,7 @@ $f(x_t+h\mu) \cong f(x_t)+h f'(x_t)\mu$
             <br><br>
 
 > > > **식정리**  
-> > > $\displaystyle x_{t+1}=x_t+h\frac{f'(x_t)}{||f'(x_t)||}$
+> > > $\displaystyle x_{t+1}=x_t+h\frac{f'(x_t)}{&#124;&#124;f'(x_t)&#124;&#124;}$
 
       이때, $\eta=\displaystyle \frac{h}{||f'(x_t)||}$이며, $\eta$는 **학습률( learning rate )**이라고 한다.
 
@@ -346,14 +346,14 @@ $f(x_t+h\mu) \cong f(x_t)+h f'(x_t)\mu$
 > > > >
 > > > > 。목표 : $\mu^*=argmin_\mu(\eta f'(x_t)\mu)$ 도
 > > > >
-> > > > 。$\eta$는 고정된 상수이므로 임의로 제거 및 ** $f'(x_t)\mu$의 최솟값 도출 시 벡터내적 개념 활용.**
+> > > > 。$\eta$는 고정된 상수이므로 임의로 제거 및 **$f'(x_t)\mu$의 최솟값 도출 시 벡터내적 개념 활용.**
 > > > >
-> > > > 。$f'(x_t)\mu=|f'(x_t)||\mu|cos\theta$ 이며, $\theta=\pi$일때 내적이 최솟값.  
-> > > > ▶ ** $f'(x_t)$와 $\mu$가 서로 반대방향일때 최솟값이 도출된다.**
+> > > > 。$f'(x_t)\mu=&#124;f'(x_t)&#124;&#124;\mu&#124;cos\theta$ 이며, $\theta=\pi$일때 내적이 최솟값.  
+> > > > ▶ **$f'(x_t)$와 $\mu$가 서로 반대방향일때 최솟값이 도출된다.**
 > >
 > > > **최종 정리**
 > > >
-> > > 。`Linear Regression` : $\displaystyle P(Y=1|X)=\frac{1}{1+e^{-\theta X}}$
+> > > 。`Linear Regression` : $\displaystyle P(Y=1&#124;X)=\frac{1}{1+e^{-\theta X}}$
 > > >
 > > > ▶ 선형회귀모형식 , 로지스틱회귀모형식과 `Logit function` , `Logistic function`으로 도출
 > > >
@@ -427,7 +427,7 @@ $f(x_t+h\mu) \cong f(x_t)+h f'(x_t)\mu$
 > > >
 > > > $\displaystyle \frac{d}{dx}g(x) = \frac{e^{-x}}{(1+e^{-x})^2}$
 > > >
-> > > $\displaystyle = \frac{1}{1+e^{-x}}*\frac{e^{-x}}{1+e^{-x}}=\frac{1}{1+e^{-x}}*\frac{1-1+e^{-x}}{1+e^{-x}}$
+> > > $\displaystyle = \frac{1}{1+e^{-x}}&#42;\frac{e^{-x}}{1+e^{-x}}=\frac{1}{1+e^{-x}}&#42;\frac{1-1+e^{-x}}{1+e^{-x}}$
 > > >
 > > > $\displaystyle =g(x)(1-g(x))$
 > >

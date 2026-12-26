@@ -151,7 +151,7 @@ Application 초기화 시 정의된 DB Table에 삽입할 초기 데이터를 �
 
 > **`Persistence Layer`의 Java Bean 객체.**
 >
-> > **`DAO` ( Data Access Object ) ** :  
+> > **`DAO` ( Data Access Object )** :  
 > > 。`DB`의 데이터로 접근하는 `Transaction Object`로서, `DB`의 데이터를 조회하거나 조작하는 기능을 수행하는 객체.
 > >
 > > 。 `Spring`에서는 Spring Bean으로서 `@Repository` Annotation으로 Class에 선언하여 `Spring Bean` instance으로 생성.  

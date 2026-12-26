@@ -37,7 +37,7 @@ image:
 >
 > > **`인라인` : `HTML태그`의 `onclick="JS코드"` 속성에 `JavaScript` 코드 정의**
 > >
-> > ** `<button onclick="alert('js로딩')">버튼</button>`**  
+> > **`<button onclick="alert('js로딩')">버튼</button>`**  
 > > 。버튼을 클릭 시 `alert()` 함수 실행
 >
 > > **`내부 스크립트` : `HTML문서`의 ```<script>``` 태그 내부에 `JavaScript` 코드를 정의**
@@ -1047,7 +1047,7 @@ console.log(user1);
 > ```
 >
 > > **Class의 상속**  
-> > 。**```extends``` : **```class 자식클래스 extends 부모클래스 {}```  
+> > 。**```extends``` :**```class 자식클래스 extends 부모클래스 {}```  
 > > class 상속 시 이용하는 keyword  
 > > 。**```super```** : 부모 class의 객체를 지칭.  
 > > 。**```super(부모생성자의 매개변수)```** :  

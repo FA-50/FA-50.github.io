@@ -322,7 +322,7 @@ layer의 모든 field를 포함하여 생성됨.
 Shapefile shp = 맵컨트롤.get_Shapefile(layerindex);
 ```
 
-- **shapeFile.Labels.Generate("[열이름]",라벨위치 , 가시화여부) : **
+- **shapeFile.Labels.Generate("[열이름]",라벨위치 , 가시화여부) :**
 - layer에 라벨 설정.
 
 ```cs
@@ -428,7 +428,7 @@ axMap1.ZoomToSelected(layerHandle_gu);
 。opt.LineWidth : 선 굵기
 。opt.FillColor : 색 설정
 。opt.FillTransparency : 투명도 설정
-- **shapeFile.Labels.Generate("[열이름]",라벨위치 , 가시화여부) : **
+- **shapeFile.Labels.Generate("[열이름]",라벨위치 , 가시화여부) :**
 - layer에 라벨 설정.
 
 ```cs

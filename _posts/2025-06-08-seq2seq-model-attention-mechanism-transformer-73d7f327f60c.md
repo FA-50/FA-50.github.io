@@ -100,9 +100,9 @@ image:
 > > >
 > > > 。$h_N$ : `information Loss`가 적용된 모든 `hidden state`를 포함
 > > >
-> > > 。 ** `Context Vector` 생성 시 `Encoder`의 모든 `hidden state`를 직접적으로 포함하도록 설정( `Attention Mechanism` )**
+> > > 。 **`Context Vector` 생성 시 `Encoder`의 모든 `hidden state`를 직접적으로 포함하도록 설정( `Attention Mechanism` )**
 > > >
-> > > $a_t=a_1*h_1+...+a_N*h_N$
+> > > $a&#95;t=a&#95;1&#42;h&#95;1+...+a&#95;N&#42;h&#95;N$
 > > >
 > > > $a_t$ : **`Attention Value`** : `attention score`를 반영한 모든  
 > > > `Encoder hidden state`를 포함하는 `Context Vector `           <span>  
@@ -126,7 +126,7 @@ image:
 >
 > 。`Seq2Seq Model`의 **병목현상**과 **`Information Loss`**를 방지하기위해 각 `Decoding Step` $t$ 마다 생성된 $s_t$와 가장 유사도가 높은 `Encoder`의 $h_i$에 대해 높은 `attention score`를 부여한 `Attention Value` $a_t$를 생성.
 >
-> $a_t=<s_t,h_1>*h_1+...+<s_t,h_N>*h_N$
+> $a&#95;t=<s&#95;t,h&#95;1>&#42;h&#95;1+...+<s&#95;t,h&#95;N>&#42;h&#95;N$
 >
 > ▶ Attention Score : $<s_t,h_i>=a_i$로서 `Dot-Product Attention` 기법등 으로 산출.
 >
@@ -168,7 +168,7 @@ image:
 > > >
 > > > ▶ 일반 `Seq2Seq Model`의 `Context Vector` : $a=h_N$  
 > > > ▶ `Attention` 적용한 `Seq2Seq Model`의 `Attention Value`:  
-> > > $a_t=a_1*h_1+...+a_N*h_N$
+> > > $a&#95;t=a&#95;1&#42;h&#95;1+...+a&#95;N&#42;h&#95;N$
 >
 > > **Attention Mechanism 원리**  
 > > 。하단의 과정을 `Attention Mechanism`이라고 한다.  
@@ -208,7 +208,7 @@ image:
 > > >
 > > > 。$a^t$를 구성하는 `Attention Score`를 `Encoder`의 `hidden state`에 적용하여 가중합한 `Context Vector`를 도출
 > > >
-> > > $\displaystyle a_t=\sum_{i=1}^Na_i^th_i=\frac{e^{s_t^Th_1}}{\sum_i^Ne^{s_t^Th_i}}*h_1+...+\frac{e^{s_t^Th_N}}{\sum_i^Ne^{s_t^Th_i}}*h_N$
+> > > $\displaystyle a&#95;t=\sum&#95;{i=1}^Na&#95;i^th&#95;i=\frac{e^{s&#95;t^Th&#95;1}}{\sum&#95;i^Ne^{s&#95;t^Th&#95;i}}&#42;h&#95;1+...+\frac{e^{s&#95;t^Th&#95;N}}{\sum&#95;i^Ne^{s&#95;t^Th&#95;i}}&#42;h&#95;N$
 > >
 > > > **predict output**
 > > >
@@ -221,7 +221,7 @@ image:
 >
 > > **Attention Score 산출법**
 > >
-> > 。$a_t=<s_t,h_1>*h_1+...+<s_t,h_N>*h_N$ 에서  
+> > 。$a&#95;t=<s&#95;t,h&#95;1>&#42;h&#95;1+...+<s&#95;t,h&#95;N>&#42;h&#95;N$ 에서  
 > > Attention Score $<s_t,h_i>=a_i$ 산출 시 사용하는 기법
 > >
 > > 。`Scaled Dot-Product Attention`를 가장 많이 사용
@@ -328,18 +328,18 @@ image:
 > >
 > > > **`Attention Mechanism`을 적용한 `Seq2Seq Model`의 `Attention Value`**
 > > >
-> > > $a_t=<s_t,h_1>*h_1+...+<s_t,h_N>*h_N$
+> > > $a&#95;t=<s&#95;t,h&#95;1>&#42;h&#95;1+...+<s&#95;t,h&#95;N>&#42;h&#95;N$
 > >
 > > > **`Attention Mechanism`과 `Self-Attention Mechanism`을 적용한 `Transformer`의 `Attention Value`**  
-> > > 。`Self-Attention`을 통해 각 `hidden state` $s_t^*$와 $a_i^*$를 도출 후 `Attention`을 통해 `Attention Value` 산출
+> > > 。`Self-Attention`을 통해 각 `hidden state` $s&#95;t^&#42;$와 $a&#95;i^&#42;$를 도출 후 `Attention`을 통해 `Attention Value` 산출
 > > >
-> > > $a_t=<s_t^*,h_1^*>*h_1^*+...+<s_t^*,h_N^*>*h_N^*$
+> > > $a&#95;t=<s&#95;t^&#42;,h&#95;1^&#42;>&#42;h&#95;1^&#42;+...+<s&#95;t^&#42;,h&#95;N^&#42;>&#42;h&#95;N^&#42;$
 > > >
-> > > ▶ $h_i^*$과 $s_t^*$의 경우 `Self-Attention Mechanism`에 의해서 도출
+> > > ▶ $h&#95;i^&#42;$과 $s&#95;t^&#42;$의 경우 `Self-Attention Mechanism`에 의해서 도출
 > > >
-> > > 。$h_i^*=<h_i,h_1>*h_1+...+<h_i,h_N>*h_N$
+> > > 。$h&#95;i^&#42;=<h&#95;i,h&#95;1>&#42;h&#95;1+...+<h&#95;i,h&#95;N>&#42;h&#95;N$
 > > >
-> > > 。$s_t^*=<s_t,s_1>*s_1+...+<s_t,s_t>*s_t$
+> > > 。$s&#95;t^&#42;=<s&#95;t,s&#95;1>&#42;s&#95;1+...+<s&#95;t,s&#95;t>&#42;s&#95;t$
 >
 > > **Self-Attention Mechanism**  
 > > 。`특정 단어`가 이외 다른 `모든 단어`와 어떤 `관계`를 형성하고 있는지 한번에 계산하는 방식  
@@ -353,7 +353,7 @@ image:
 > >
 > > 。 특정 `Sequence`를 구성하는 각각의 `element`( $h_1,...,h_N$ )들은 `Sequence` 내 다른 모든 `element`에 대한 `attention weight`( $<h_i,h_1>,..,<h_i,h_N>$ )이 각각 존재.
 > >
-> > ex) $h_i^*=<h_i,h_1>*h_1+...+<h_i,h_N>*h_N$  
+> > ex) $h&#95;i^&#42;=<h&#95;i,h&#95;1>&#42;h&#95;1+...+<h&#95;i,h&#95;N>&#42;h&#95;N$  
 > > ▶ 각각의 `element`는 `Sequence` 내 모든 element에 대한 연관관계를 포함.
 
 > > > **`Tranformer`에서의 `Self Attention`**  
@@ -397,11 +397,11 @@ image:
 > > >
 > > > $\displaystyle score(s_t,h_i)=\frac{s_t^Th_i}{\sqrt{n}}$
 > > >
-> > > 。 **단어 $I$ , $I$의 $Q,K,V$ 대해 `scaled dot-product attention` 적용하여 $score("I","I")$ 도출 시 **
+> > > 。 **단어 $I$ , $I$의 $Q,K,V$ 대해 `scaled dot-product attention` 적용하여 $score("I","I")$ 도출 시**
 > > >
 > > > $\displaystyle score("I","I")=\frac{Q_{"I"}K^T_{"I"}}{\sqrt{d_k}}=\frac{\begin{bmatrix} 1&1&1&1 \end{bmatrix}*\begin{bmatrix}1\\0\\1\\1\end{bmatrix}}{\sqrt{4}}=\frac{3}{\sqrt{4}}=1.5$
 > > >
-> > > 。** `Sequence`를 구성하는 모든 단어에 대해 각각 `scaled dot-product attention`를 적용한 `Attention Score`의 matrix를 도출 시**
+> > > 。**`Sequence`를 구성하는 모든 단어에 대해 각각 `scaled dot-product attention`를 적용한 `Attention Score`의 matrix를 도출 시**
 > > >
 > > > $\displaystyle score(Q,K)=\frac{QK^T}{\sqrt{d_k}}$
 > > >
@@ -427,15 +427,15 @@ image:
 > > >
 > > > 。`Attention Distribution` $a$ 를 `Value Embedding Vector` $V$와 행렬곱하여 최종 `Attention Value` $\alpha$ 도출
 > >
-> > > ** `Self Attention Mechanism`은 `Attention Value`는 `Attention Mechanism`에 의해 `Attention Value` ( $a_t$ ) 도출 시 활용되는 $s_t^*$ , $h_i^*$ 산출 시 활용**
+> > > **`Self Attention Mechanism`은 `Attention Value`는 `Attention Mechanism`에 의해 `Attention Value` ( $a&#95;t$ ) 도출 시 활용되는 $s&#95;t^&#42;$ , $h&#95;i^&#42;$ 산출 시 활용**
 > > >
-> > > `Attention Mechanism`에 의한 `Attention Value` $a_t=<s_t^*,h_1^*>*h_1^*+...+<s_t^*,h_N^*>*h_N^*$
+> > > `Attention Mechanism`에 의한 `Attention Value` $a&#95;t=<s&#95;t^&#42;,h&#95;1^&#42;>&#42;h&#95;1^&#42;+...+<s&#95;t^&#42;,h&#95;N^&#42;>&#42;h&#95;N^&#42;$
 > > >
-> > > ▶ $h_i^*$과 $s_t^*$의 경우 `Self-Attention Mechanism`에 의한 `Attention Value`로서 도출
+> > > ▶ $h&#95;i^&#42;$과 $s&#95;t^&#42;$의 경우 `Self-Attention Mechanism`에 의한 `Attention Value`로서 도출
 > > >
-> > > 。$h_i^*=<h_i,h_1>*h_1+...+<h_i,h_N>*h_N$
+> > > 。$h&#95;i^&#42;=<h&#95;i,h&#95;1>&#42;h&#95;1+...+<h&#95;i,h&#95;N>&#42;h&#95;N$
 > > >
-> > > 。$s_t^*=<s_t,s_1>*s_1+...+<s_t,s_t>*s_t$
+> > > 。$s&#95;t^&#42;=<s&#95;t,s&#95;1>&#42;s&#95;1+...+<s&#95;t,s&#95;t>&#42;s&#95;t$
 
 > **Transformer 구조 및 원리**
 >
@@ -531,7 +531,7 @@ image:
 > > > >
 > > > > 。각 Head의`Attention Distribution`( $a$ )의 차원 : $N*N$차원
 > > > >
-> > > > 。각 Head의 `Attention Value`( $\alpha$ )의 차원 : $\alpha=a*V\rightarrow N*2$차원
+> > > > 。각 Head의 `Attention Value`( $\alpha$ )의 차원 : $\alpha=a&#42;V\rightarrow N&#42;2$차원
 > > > >
 > > > > 。각 Head의 `Attention Value`을 `Concatenate`한 최종 `Attention Value`의 차원 : $N*(2+2+2+2)$ 차원
 > > > >
@@ -587,7 +587,7 @@ image:
 > > >
 > > > 。이후 `Attention Ditribution`에 $V$ Vector를 곱하여 각각의 `Head` 의 `Attention Value`를 도출 후 취합
 > >
-> > > ** ex) `I am a student` → `Je suis etudiant`로 번역 시**  
+> > > **ex) `I am a student` → `Je suis etudiant`로 번역 시**  
 > > > 。**output sequence ( `<sos> Je suis etudiant` )** 의 `Embedding Vector` 를 `Self-Attention`을 통한 `Attention Value` 도출 시 만약 `suis`를 `Self-Attention` 할 경우 `<sos> Je`까지 고려하고 `etudiant`를 고려하면 안된다.
 > > >
 > > > ![](/assets/images/velog/8bfc25dbf411c82708af466b49c12127568c0070d9b6556f0146360e5faba90c.png)

@@ -1429,7 +1429,7 @@ export default function WelcomeComponent(){
 > > >     }
 > > > ```
 > > >
-> > > 。** `JpaRepository객체.save(DBEntity)`는 `INSERT`와 `UPDATE`를 수행**.  
+> > > 。**`JpaRepository객체.save(DBEntity)`는 `INSERT`와 `UPDATE`를 수행**.  
 > > > ▶  **기존 `DB Entity`는 `UPDATE` , 새로운 `DB Entity`는 `INSERT`**  
 > > > ▶ `DELETE` 후 `INSERT`를 수행하는 경우 동시성 문제가 발생하므로 주의.
 > >

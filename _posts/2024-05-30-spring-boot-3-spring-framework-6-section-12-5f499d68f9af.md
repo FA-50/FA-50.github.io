@@ -424,7 +424,7 @@ person3Parameters 의 매개변수에 각 Bean들의 type과 명칭을 적고 �
 
 >@Component 와 @Configuration의 차이점?
 -
-- ** @Component** : 
+- **@Component** : 
 。개발자가 직접 작성한 class를 Bean으로 등록할 때 사용
 。@Controller , @Service , @Repository :  @Component에서 구체화 된 형태.
 - **@Configuration** : 

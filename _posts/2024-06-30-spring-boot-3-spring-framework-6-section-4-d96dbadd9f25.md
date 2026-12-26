@@ -214,7 +214,7 @@ public class PrePostAnnotationsContextLauncherApp {
 ![](/assets/images/velog/707fc0e09e7830e0226674382bd6d886909cdb73195c2a17aa7022e12aee6807.png)
 
 
-> **Spring LifeCycle Annotation **
+> **Spring LifeCycle Annotation**
 > 。`Spring Bean`의 초기화 또는 `cleanup`을 위해 사용.  
 > 。method에 선언하여 사용.
 >- **`@PostConstruct`** : 

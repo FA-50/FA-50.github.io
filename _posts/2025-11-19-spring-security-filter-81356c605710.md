@@ -55,7 +55,7 @@ image:
 > > 。외부에서** `Web Security Configuration`으로서 `@Configuration Class`로 정의한 `SecurityFilterChain`을 `Spring Bean`으로서 등록 시 `Delegating Filter Proxy`를 통해 `Servlet Filter Chain`에 포함되어 `필터`로서 기능**  
 > > ▶ 해당 기능을 사용하여 `Dispatcher Servlet`에 `요청`이 전달 될 때 `검증`만 수행하고 내부에서 `forward`되는 `요청`은 `검증`하지 않는 `filter`를 설정하는** `OncePerRequestFilter`**를 `SecurityFilterChain`에 추가하여 `FilterChain`에 포함하도록 설정
 
-> **`Filter` : **`jakarta.servlet`  
+> **`Filter` :**`jakarta.servlet`  
 > 。`Servlet Filter` `인터페이스`  
 > ▶ 모든 `필터`는 `서블릿`에 해당
 >

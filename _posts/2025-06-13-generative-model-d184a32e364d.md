@@ -15,8 +15,8 @@ image:
 
 > > **`판별형모델` ( Discriminative Model )**  
 > > 。기존 `RNN` / `ANN` / `CNN` 을 의미  
-> > 。$P(Y|X)$ 를 모델링하는 **`결정경계학습`**  
-> > ▶ 입력 $X$을 통해 출력 $P(Y|X)$를 예측하는 관계를 모델링
+> > 。$P(Y&#124;X)$ 를 모델링하는 **`결정경계학습`**  
+> > ▶ 입력 $X$을 통해 출력 $P(Y&#124;X)$를 예측하는 관계를 모델링
 > >
 > > ex)  강아지 사진 ( $X$ )를 input하는 경우 Dog Class( $Y$ )로 예측
 
@@ -155,14 +155,14 @@ image:
 > > > 。설정 : $Z$이 정규분포( $Z$~$N(\mu,\sigma^2)$ )를 따르는 확률변수이고,  데이터 $X$가 주어졌을때  
 > > > ▶ 데이터 $X$를 `evidence`로서 $Z$~$N(\mu(X),\sigma^2(X))$이 성립하도록 학습
 > > >
-> > > 。**변분분포**( $q&#95;{\phi}{(Z|X)}$ )로서 정규분포( $Z$~$N(\mu(X),\sigma^2(X))$ )를 설정 후 **변분추론**을 통한 학습을 통해 $D&#95;{KL}(q&#95;\phi(Z|X)||p&#95;\theta(Z|X))$를 최소화하여 현실세계를 표현하는 참의 확률분포( $p&#95;\theta(Z|X)$ )와 근사한 확률분포를 구현하도록 `Latent Modeling`을 수행.
+> > > 。**변분분포**( $q&#95;{\phi}{(Z&#124;X)}$ )로서 정규분포( $Z$~$N(\mu(X),\sigma^2(X))$ )를 설정 후 **변분추론**을 통한 학습을 통해 $D&#95;{KL}(q&#95;\phi(Z&#124;X)&#124;&#124;p&#95;\theta(Z&#124;X))$를 최소화하여 현실세계를 표현하는 참의 확률분포( $p&#95;\theta(Z&#124;X)$ )와 근사한 확률분포를 구현하도록 `Latent Modeling`을 수행.
 > > >
 > > > ![](/assets/images/velog/d2728b971fdb21825662fc080aeb68cb44c137ebe640b53a802da3de6549a968.png)
 > > >
-> > > 。`VAE`에서 input ($X$)를 `Encoder` ( $q&#95;\phi(Z|X)$ )를 통해 `latent`( $Z$ )으로 압축  
+> > > 。`VAE`에서 input ($X$)를 `Encoder` ( $q&#95;\phi(Z&#124;X)$ )를 통해 `latent`( $Z$ )으로 압축  
 > > > ▶ 이때 , 변분분포로서 $Z$~$N(\mu(X),\sigma^2(X))$로 정의
 > > >
-> > > 。`latent`( $Z$ )을 `Decoder` ( $p&#95;\theta(X|Z)$ )를 통해 $\hat{X}$를 Reconstruction.
+> > > 。`latent`( $Z$ )을 `Decoder` ( $p&#95;\theta(X&#124;Z)$ )를 통해 $\hat{X}$를 Reconstruction.
 > > >
 > > > 。 이후 `VAE`의 $Loss$를 최소화하여 `latent`의 확률분포 $Z$~$N(\mu(X),\sigma^2(X))$ $\approx$ $p&#95;\phi(X)$으로 최대한 근사하도록 **`Latent Modeling`**을 수행.  
 > > > ▶ 훈련데이터를 `VAE`를 통해 학습된 `Generative Model` ( $p&#95;\phi(X)$ )를  Sampling하여 훈련데이터에는 없는 새로운 데이터를 생성할 수 있다.
@@ -171,54 +171,54 @@ image:
 > > >
 > > > `latent` $h(x)=Z$ 일때
 > > >
-> > > $Loss=E&#95;{q\phi(Z|X)}[log(p&#95;\theta(X|Z))]-D&#95;{KL}(q&#95;{\phi}(Z|X)||p&#95;{\theta}(Z))$
+> > > $Loss=E&#95;{q\phi(Z&#124;X)}[log(p&#95;\theta(X&#124;Z))]-D&#95;{KL}(q&#95;{\phi}(Z&#124;X)&#124;&#124;p&#95;{\theta}(Z))$
 > > >
 > > > 。`Reconstruction Error` :
 > > >
-> > > $E&#95;{q\phi(Z|X)}[log(p&#95;\theta(X|Z))]$
+> > > $E&#95;{q\phi(Z&#124;X)}[log(p&#95;\theta(X&#124;Z))]$
 > > >
 > > > ▶ `input`( $X$ )를 `latent`( $Z$ )로 압축 후 다시 `input`( $\hat{X}$ )으로 `Reconstruction` 시 발생하는 Error
 > > >
 > > > 。`Regularizer` :
 > > >
-> > > $D&#95;{KL}(q&#95;{\phi}(Z|X)||p&#95;{\theta}(Z))$
+> > > $D&#95;{KL}(q&#95;{\phi}(Z&#124;X)&#124;&#124;p&#95;{\theta}(Z))$
 > > >
-> > > $p&#95;{\theta}(Z)$ : 사전확률로서 변분분포 $q&#95;{\phi}(Z|X)$가 완전한 정규분포로 추론되는 것을 방지하기위한 자유도 제한 역할.  
+> > > $p&#95;{\theta}(Z)$ : 사전확률로서 변분분포 $q&#95;{\phi}(Z&#124;X)$가 완전한 정규분포로 추론되는 것을 방지하기위한 자유도 제한 역할.  
 > > > ▶ 참모형이 정규분포는 아니므로 정규분포로 완전히 학습되는것을 방지.
 > > >
 > > > > **`KL Divergence` ( Kullback-Leibler Divergence )**  
 > > > > 。두 확률분포 간 차이를 측정하는 지표  
 > > > > ▶ 보통 실제(참) 확률분포($P(x)$)를 기준으로 근사한(모델) 확률분포($Q(x)$)가 얼마나 다른지 수치로 지시
 > > > >
-> > > > $\displaystyle D&#95;{KL}(P||Q)=\sum&#95;xP(x)log\frac{P(x)}{Q(x)}$
+> > > > $\displaystyle D&#95;{KL}(P&#124;&#124;Q)=\sum&#95;xP(x)log\frac{P(x)}{Q(x)}$
 > > >
-> > > > **변분분포 ( Variational Distribution ) $q(z|x)$**  
-> > > > 。현실세계의 복잡한 데이터를 표현하는 이론상의 확률분포( $p(z|x)$ ) 대신 직접 정의하고 학습 가능한 **근사확률분포**
+> > > > **변분분포 ( Variational Distribution ) $q(z&#124;x)$**  
+> > > > 。현실세계의 복잡한 데이터를 표현하는 이론상의 확률분포( $p(z&#124;x)$ ) 대신 직접 정의하고 학습 가능한 **근사확률분포**
 
-현실세계의 확률분포가 $p(z|x)$이면, 이를 도출하는건 현실적으로 불가능하므로, 이를 대신하여  변분분포 $q(z|x)$를 도출.
+현실세계의 확률분포가 $p(z&#124;x)$이면, 이를 도출하는건 현실적으로 불가능하므로, 이를 대신하여  변분분포 $q(z&#124;x)$를 도출.
 
   。보통 **변분분포는 정규분포**로 설정.
      ▶ $q(z|x)=N(\mu(x),\sigma^2(x))$
 
 > > > > **변분분포를 사용하는 이유**  
-> > > > 。사후확률 $p(z|x)$ 를 도출하는 경우
+> > > > 。사후확률 $p(z&#124;x)$ 를 도출하는 경우
 > > > >
-> > > > $\displaystyle p(z|x)=\frac{p(x|z)p(z)}{p(x)}=\frac{p(x|z)p(z)}{\sum&#95;i p(x|z&#95;i)p(z&#95;i)}$에서
+> > > > $\displaystyle p(z&#124;x)=\frac{p(x&#124;z)p(z)}{p(x)}=\frac{p(x&#124;z)p(z)}{\sum&#95;i p(x&#124;z&#95;i)p(z&#95;i)}$에서
 > > > >
-> > > > $p(x)=\sum&#95;i p(x|z&#95;i)p(z&#95;i)$의 계산은 현실적으로 불가능하므로, $q(z|x)$의 변분분포로 대체하여 활용
+> > > > $p(x)=\sum&#95;i p(x&#124;z&#95;i)p(z&#95;i)$의 계산은 현실적으로 불가능하므로, $q(z&#124;x)$의 변분분포로 대체하여 활용
 > > >
 > > > > **변분추론 ( `VA` : Variational Inference )**
 > > > >
-> > > > 。변분분포( $q(z|x)$ )를 이론상 현실세계를 대변하는 참의 확률분포 $p(z|x)$에 근사하도록 학습을 수행  
-> > > > ▶ $q(z|x)\approx p(z|x)$
+> > > > 。변분분포( $q(z&#124;x)$ )를 이론상 현실세계를 대변하는 참의 확률분포 $p(z&#124;x)$에 근사하도록 학습을 수행  
+> > > > ▶ $q(z&#124;x)\approx p(z&#124;x)$
 > > > >
 > > > > 。보통 **변분분포는 정규분포**로 설정 후 **`KL Divergence`**를 통해 도출한 두 확률분포 간 차이를 최소화
 > > > >
-> > > > $q(z|x)=N(\mu(x),\sigma^2(x))$ 일때
+> > > > $q(z&#124;x)=N(\mu(x),\sigma^2(x))$ 일때
 > > > >
-> > > > 。$D&#95;{KL}(q(z|x)||p(z|x))$ 를 최소화.
+> > > > 。$D&#95;{KL}(q(z&#124;x)&#124;&#124;p(z&#124;x))$ 를 최소화.
 > > > >
-> > > > ▶ $\mu(x)$과 $\sigma^2(x)$를 정의하여 $q(z|x)$를 정의.
+> > > > ▶ $\mu(x)$과 $\sigma^2(x)$를 정의하여 $q(z&#124;x)$를 정의.
 
 > **적대적 생성형 모형 (`GAN` : Generative Adversarial Network )**  
 > 。`Deep Generative Model`의 `Implicit Density Modeling`  
@@ -395,7 +395,7 @@ image:
 > > > **Forward Process**  
 > > > 。훈련 Image ( $x&#95;0$ )에 Step을 통하여 Noise( = `Gaussian Noise` )를 누적하여 완전한 무작위 `Random Noise`( $x&#95;T$ )를 구축.  
 > > > ▶ `Data Spcae`의 Real Image ( $x&#95;0$ )를 `Latent Space`의 `latent variable`( $h(x)=z$ )으로서 Encoding 하는 과정  
-> > > $\displaystyle q(x&#95;{1:T}|x&#95;{0})=\prod^T&#95;{t=1}q(x&#95;t|x&#95;{t-1}),q(x&#95;t|x&#95;{t-1})=N(x&#95;t;\sqrt{1-\beta&#95;t}x&#95;{t-1},\beta&#95;tI)$
+> > > $\displaystyle q(x&#95;{1:T}&#124;x&#95;{0})=\prod^T&#95;{t=1}q(x&#95;t&#124;x&#95;{t-1}),q(x&#95;t&#124;x&#95;{t-1})=N(x&#95;t;\sqrt{1-\beta&#95;t}x&#95;{t-1},\beta&#95;tI)$
 > > >
 > > > 。$\beta$ : scailing 역할의 Modeler가 임의로 정의하는 hyper parameter
 > > >
@@ -408,7 +408,7 @@ image:
 > > > ▶  $GAN$처럼 생성자와 식별자 간 `Adversarial Learning`을 통한 수렴과정이 아닌, 단일 `NN` 모델로 훈련을 수행
 > >
 > > > **Noise Prediction**  
-> > > $\displaystyle p&#95;\theta(x&#95;{0:T})=p(x&#95;T)\prod^T&#95;{t=1}p&#95;\theta(x&#95;{t-1}|x&#95;t),p&#95;\theta(x&#95;{t-1}|x&#95;t)=N(x&#95;{t-1};\mu&#95;\theta(x&#95;t,t),\sigma&#95;\theta(x&#95;t,t))$
+> > > $\displaystyle p&#95;\theta(x&#95;{0:T})=p(x&#95;T)\prod^T&#95;{t=1}p&#95;\theta(x&#95;{t-1}&#124;x&#95;t),p&#95;\theta(x&#95;{t-1}&#124;x&#95;t)=N(x&#95;{t-1};\mu&#95;\theta(x&#95;t,t),\sigma&#95;\theta(x&#95;t,t))$
 > > >
 > > > 。해당 과정에서 `Neural Network`의 학습을 통해 $N(x&#95;{t-1};\mu&#95;\theta(x&#95;t,t),\sigma&#95;\theta(x&#95;t,t))$를 추론하여 `Noise`를 예측.
 

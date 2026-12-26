@@ -142,9 +142,9 @@ image:
 >
 > > **Formulate the error function 𝐽(𝜃) when 𝑦=1 and 𝑦=0,respectively, and state the condition when the error function is minimized.(15pt)**  
 > > $\displaystyle J(\theta)=-\frac{\sum^{n}&#95;{i=1}y^{(i)}log(\hat{y}^{(i)})+(1-y^{(i)})log(1-\hat{y}^{(i)})}{n}$  
-> > $\displaystyle J(\theta|y=1)=-\frac{1}{n}\sum^n&#95;{i=1}(log(\hat{y}^{(i)}))$
+> > $\displaystyle J(\theta&#124;y=1)=-\frac{1}{n}\sum^n&#95;{i=1}(log(\hat{y}^{(i)}))$
 > >
-> > $\displaystyle J(\theta|y=0)=-\frac{1}{n}\sum^n&#95;{i=1}(log(1-\hat{y}^{(i)}))$
+> > $\displaystyle J(\theta&#124;y=0)=-\frac{1}{n}\sum^n&#95;{i=1}(log(1-\hat{y}^{(i)}))$
 > >
 > > $y^{(i)}$는 Groundtruth 이므로 상수항으로 가정하고, $\hat{y}^{(i)}$은 Prediction이므로 $\theta$를 포함하므로 해당 항을 미분 시
 > >
@@ -182,7 +182,7 @@ $=\displaystyle \frac{1}{n}\sum^n&#95;{i=1}X&#95;i(\hat{y&#95;i}-y&#95;i)$
 > >
 > > $\theta&#95;i=\theta&#95;{i-1}-\eta&#42;\sum^n&#95;{i=1}X&#95;i(\hat{y&#95;i}-y&#95;i)$
 > >
-> > 。`MCLE`를 통해 Likelihood( $P(D|\theta)$ )를 최대화하는 경사상승법
+> > 。`MCLE`를 통해 Likelihood( $P(D&#124;\theta)$ )를 최대화하는 경사상승법
 > >
 > > $\theta&#95;i=\theta&#95;{i-1}+\eta&#42;\sum^n&#95;{i=1}X&#95;{i,j}(y&#95;i-\hat{y&#95;i})$
 > >
