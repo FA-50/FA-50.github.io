@@ -16,7 +16,7 @@ last_modified_at: 2026-11-09 05:01:23 +0900
 。`CDI`는 규격(=Interface)이므로 구현이 없고 , Spring framework는 `CDI`를 상속.
 。 Java의 `Annotation` 그룹을 정의한 규격.
 ▶ 의존성 주입 수행 시 해당 Annotation을 활용 가능.
-  <span>
+
 。`CDI`를 사용하기전에 Spring boot의 xml 파일 (pom.xml)에서 dependency를 추가해서 사용.
 ```xml
 <dependency>

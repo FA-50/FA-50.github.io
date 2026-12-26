@@ -181,8 +181,8 @@ image:
 > > 。Web Application에서 `<form>`을 통한 사용자의 입력을 담는 개체로서, `<form>`의 데이터를 검증 및 `Controller`에서 처리하는데 활용.  
 > > 。`<form>`과 관련된 Validation logic을 포함 가능.  
 > > 。**`Spring MVC`에서 Client-side에서 HTML의 `<form>`과 Server-side에서 `Model` 객체( = Spring Bean )간 Data Binding을 수행**
-
-    ex ) JSP의 `<form>`의 요소에 상관 없이 `Todo` Class를 `Model`객체로서 Data Binding 하여 사용.
+> >
+> > ex ) JSP의 `<form>`의 요소에 상관 없이 `Todo` Class를 `Model`객체로서 Data Binding 하여 사용.
 
 > > **`Form Backing Object`의 역할**
 > >
@@ -325,8 +325,8 @@ image:
 > > > >
 > > > > > **`<%@ taglib %>`** [JSP 태그 종류](/posts/spring-boot-3-spring-framework-6-section-7-ba0bb45c846c/)  
 > > > > > 。`taglib` : 사용자가 만든 tag library를 사용하기위해 사용하는 **`JSP` 지시자**
-
-    ex) **spring form taglib** : 
+> > > > >
+> > > > > ex) **spring form taglib** : 
     `<%@ taglib prefix="form" uri="http://www.springframework.org/tags/form" %>`
 
     `uri="tag library 위치"`

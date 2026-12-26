@@ -17,7 +17,7 @@ last_modified_at: 2026-06-27 20:32:50 +0900
 ▶ `시계열 데이터`의 경우, 시간에 따라서 `데이터 변화`를 관측하므로 사용된 `NN`을 재활용할 필요가 있어서 `RNN`을 사용
 >> **기존 `FNN`의 한계 : `Temporal Modeling`**
 。`시계열 Dataset`의 `Sequence` 중 `현재 시점` ( `t` )의 `데이터`를 `FNN`에 Input하여 `Feed Forward`를 수행 시 `현재 시점` ( `t` )의 output을 도출.
-<SPAN>
+
 。`FNN`의 경우 다음 `t+1` 시점의 `데이터`를 input 시 `t`시점과 `t+1`시점의 `두 시점` 간 `입력층`과 `은닉층`의 **`temporal modeling`**( = `시간관계 모델링` )이 존재하지 않음.
   ▶ `시계열데이터`는 서로 `시간축` ( `t` )에 대해 `상관관계`가 존재하는데, `FNN`상에서는 이러한 `temporal modeling`이 존재하지 않아서 `학습된 FNN 모형`은 `시계열 특징`을 제대로 반영하지못해 성능이 저하.
 <br>
@@ -28,7 +28,7 @@ last_modified_at: 2026-06-27 20:32:50 +0900
   <br>
   >- **`시계열 데이터` ( `time-series data` ) 특화**
   。`시계열 형태`의 데이터를 기반으로 `Task` 수행 시 `RNN`이 필요
-  <span>
+
   。기존의 `FNN` 또는 `CNN`으로 수행한 이미지데이터셋은 **`single time point`**로서 `동일시점`에서 수집된 데이터.
 ▶ **`RNN`**의 경우 `텍스트 데이터`, `이미지 데이터` 등을 `시계열` 형태로 각각 다른 시점에서 수집된 데이터를 활용 시 활용되는 방식.
     >> **`시계열 데이터` ( `time-series Data` )**
@@ -37,7 +37,7 @@ last_modified_at: 2026-06-27 20:32:50 +0900
 ![](/assets/images/velog/d0599e2e3543f85a703ab8f663fa3c6f0f589f411be5064af18933eef2c0bc5b.png)
    。주로 `데이터`의 `시간`에 따른 변화를 `Tracking`하는 `Task`에서 주로 활용됨
       ▶ `Trend Analysis` / `Forecasting` / `Casuality Analysis`
-  <span>
+
     。`Data Point` ( = `Observation` ) : `DataSet`에 속해있는 관측치
    。`Sequence` : 시간 / 순차적 순서가 존재하는 연속적인 데이터의 집합 ( Set )
  ▶ `Data Point` $\in$ `Sequence`  
@@ -48,16 +48,16 @@ last_modified_at: 2026-06-27 20:32:50 +0900
     
 >**`RNN` ( Recurrent Neural Network )**
     。현 시점의 `은닉층`을 구현 시 이전 시점의 `은닉층`을 추가반영.
-    <span>
+
     。보통 `RNN` / `LSTM`의 활성화함수는 $tanh$ 함수를 사용
 ![](/assets/images/velog/be4782c81a6da70e19632d2d0763552e2677aa1e0262f501ea7a54f6f1a3191f.png)
 ![](/assets/images/velog/7795339d42c465fb1781f18d31212772cd3aee1f21dc219e1b24551474d4cd9a.png)
 ![](/assets/images/velog/922c0af4040347e1f1ce2cb3bb5e8ecd7f1c8cf197c0360a0648c135029efdcf.png)
      $h_{t+1}=\sigma(Wx_{t+1}+Uh_{t}+b)$
     $U$ : 이전 시점의 은닉층에서 현시점 은닉층으로 정보전달 시 가중치
-    <span>
+
 。기존 `FNN` 구조에서 `t+1`시점에서 은닉층을 구현하고자 `pre-activation` 시 추가적으로 이전 `t`시점에서 구현된 은닉층( $U^{1}*h^{t,1}(x)$ )의 정보를 반영 및 활성화하여 `t+1` 시점의 은닉층( $h^{t+1,1}(x)$ )을 도출.
-    <SPAN>
+
 ▶ 해당 과정을 time interval 마다 반복( `Recurrent` )하여 데이터 시점 간 `Temporal Modeling`을 구현.
 >- **`pytorch` 상 RNN 구조**
    `torch.nn.RNN` 모듈로 구현.
@@ -67,14 +67,14 @@ last_modified_at: 2026-06-27 20:32:50 +0900
                   $N$ : batch size
                   $L$ : sequence Length
                   $H_{in}$ : input size
-      <span>
+
  。`output` : `output` 데이터
     ▶ `tensor shape` : $(N,L,H_{out})$ 
  $H_{out}$ : hidden size
-       <span>
+
 。$h_0$ : 최초 `hidden state`
  ▶ `tensor shape` : $($ Numlayers , $N$ , $H_{out}$ $)$
-         <span>
+
  。$h_n$ : 마지막 `hidden state`
     ▶ `tensor shape` : $($numlayer , $N$ , $H_{out}$$)$
       <br>

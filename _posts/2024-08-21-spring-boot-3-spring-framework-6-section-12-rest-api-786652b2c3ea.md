@@ -71,32 +71,32 @@ REST API Documentation
 >- **REST API Documentation Specification 종류**  
 > 。`REST API`의 문서화를 수행하기 위한 API Specification format  
 > ▶ `REST API`를 문서화하여 개발자가 쉽게 이해하고 테스트할 수 있도록함.
-  <SPAN>
-。`RESTful API`를 정해진 규칙에 맞게 **`.json` or `.yaml` 형식으로 정의**
+>
+> 。`RESTful API`를 정해진 규칙에 맞게 **`.json` or `.yaml` 형식으로 정의**
   >>- **`Swagger Specification`** :   
   >> 。초창기 `REST API` 문서화 표준   
   >> ▶ RESTful API Design에 대한 정의.
-  <SPAN>
-    。`JSON` , `YAML`을 지원.
-。**현재 `OAS` ( Open API specification )**으로 이름이 변경되어 대체되었고, `Swagger`라는 키워드는 `Documentation tool`의 일종으로 사용됨.
+  >>
+  >> 。`JSON` , `YAML`을 지원.  
+  >> 。**현재 `OAS` ( Open API specification )**으로 이름이 변경되어 대체되었고, `Swagger`라는 키워드는 `Documentation tool`의 일종으로 사용됨.
   <BR>
 >>- **`OAS` ( Open API Specification )**  :   
 >> 。`Swagger Specification` 기반으로 발전된 형태의 API Specification format.  
 >> ▶ **현재 API Documentation의 공식 표준**
-    <span>
-      。`JSON` , `YAML`을 지원.
-    。누구나 사용하도록 `API endpoint`가 개방됨.
-▶ 이를 통해 `API Source code`를 보거나 추가적인 `API Document`를 참고할 필요 없이 서비스를 이해할 수 있음.
-![](/assets/images/velog/fa375a7bf088954f9bdbc02efa3eb58cc60d73c0a3e7c3dfab0373b0800f64ef.png)
+>>
+>> 。`JSON` , `YAML`을 지원.  
+>> 。누구나 사용하도록 `API endpoint`가 개방됨.  
+>> ▶ 이를 통해 `API Source code`를 보거나 추가적인 `API Document`를 참고할 필요 없이 서비스를 이해할 수 있음.  
+>> ![](/assets/images/velog/fa375a7bf088954f9bdbc02efa3eb58cc60d73c0a3e7c3dfab0373b0800f64ef.png)
 >- <br>
     <br>
 >- **REST API Documentation Tool**
 >>- **`Swagger`** :   
 >> 。개발한 `RESTful API`를 `OAS` 사양으로 API의 Specification을 정의하는 Open API Document를 **자동으로** 생성하는 framework.  
 >> ▶ 해당 `REST API`가 어떤 logic을 수행하고, logic을 수행하기위해 어떤 value를 요청하며, 이에 따른 응답값은 무엇인지 정리하여 문서화.
-    <SPAN>
-。`SwaggerUI`를 통해 `OAS`의 API Document에 대해 시각화 및 이용할 수 있는 기능을 추가 제공.
-      <SPAN>
+>>
+>> 。`SwaggerUI`를 통해 `OAS`의 API Document에 대해 시각화 및 이용할 수 있는 기능을 추가 제공.
+
 ```SwaggerUI``` : 
 。`OAS`의 `REST API Document`와 상호작용하여 Web UI로 볼 수 있는 Application.
 。`REST API Document`를 시각화하는 코드가 자동 생성되고, 간편하게 API를 테스트할 수 있으며 API Document를 직접 작성할 필요가 없음.
@@ -544,11 +544,11 @@ REST API HATEOAS
 >- **`HATESOAS` (Hypermedia as the Engine of Application State) :**  
 > 。`REST API`의 `HTTP Response`에서 Resource에 관한 link( = `Hypermedia` )를 포함하여 Client가 동적으로 API를 탐색할 수 있도록 하는 개념.  
 > ▶ REST API를 이용하는 Client가 Server와 `Hypermedia`를 통해 **동적상호작용**이 가능하도록 설계하는 방식.
-  <SPAN>
- 。Client가 API를 Request할때, Server는 Resource를 포함한 Response와 함께 Client가 다음에 행할 추가적인 Request(= `Action`)에 대한 URL(= `link`)까지 함께 반환.
-  ▶ 해당 URL를 통해 Client는 `Application State`를 다음 Request로 transfer하여 후속 작업을 수행하는것이 가능.
-  <SPAN>
-。중요 개념 : **```EntityModel```, ```WebMvcLinkBuilder```**
+>
+> 。Client가 API를 Request할때, Server는 Resource를 포함한 Response와 함께 Client가 다음에 행할 추가적인 Request(= `Action`)에 대한 URL(= `link`)까지 함께 반환.  
+> ▶ 해당 URL를 통해 Client는 `Application State`를 다음 Request로 transfer하여 후속 작업을 수행하는것이 가능.
+>
+> 。중요 개념 : **```EntityModel```, ```WebMvcLinkBuilder```**
 >> **HATESOAS 구현 방법**
 >>- **Custom Format으로 임의 설계 후 구현**  
 >> 。`Spring Bean`에서 해당 link에 관한 구조를 생성한 후 구현해야하므로 유지보수가 까다롭다.

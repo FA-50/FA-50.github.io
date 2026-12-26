@@ -124,9 +124,9 @@ image:
 > >
 > > > **원격저장소 : `Remote Repository`**  
 > > > 。기업 또는 개인이 운영하는 별도의 원격저장소
-
-        (ex. `Nexus` 등)
-        ▶ `mvn deploy` 명령어 실행 시 해당 저장소에 `Project`의 Package파일 ( `JAR`, `WAR` 등 )이 저장됨.
+> > >
+> > > (ex. `Nexus` 등)  
+> > > ▶ `mvn deploy` 명령어 실행 시 해당 저장소에 `Project`의 Package파일 ( `JAR`, `WAR` 등 )이 저장됨.
 
 > > **`Maven` 기본 명령어**  
 > > 。`Build Process`를 간소화하여 `Project`의 `실행, Test , Packaging`의 전 과정을 체계적 관리  

@@ -117,7 +117,7 @@ last_modified_at: 2025-10-26 22:53:18 +0900
 >- **`spring.cloud.gateway.globalcors`**  
 > 。`API Gateway`에서 ``CorsWebFilter``으로서 `CORS 처리`를 수행하는 코드  
 > ▶ `웹브라우저`와 직접통신하는 `API Gateway`에만 정의
-<span>
+
   `cors-configurations.'[/**]':` 
   ▶ 모든 `경로`에 대해 다음 설정을 적용
 >>- **`allowedOrigins`**  
@@ -144,32 +144,32 @@ last_modified_at: 2025-10-26 22:53:18 +0900
   <br>
 >>- **`predicates: - Path=URL패턴`**  
 >> 。`라우팅`을 수행할 대상 `URL패턴`의 `요청`을 결정하는 `조건`의 모음
-  <span>
-  ex ) `predicates: - Path=/member-service/**`인 경우 
-    ▶ `localhost:8080/member-service/모든패턴`으로 요청되는 모든 `HTTP Request`를 대상으로 `라우팅`
+>>
+>> ex ) `predicates: - Path=/member-service/**`인 경우   
+>> ▶ `localhost:8080/member-service/모든패턴`으로 요청되는 모든 `HTTP Request`를 대상으로 `라우팅`
   <br>
   >>- **`filters: `**  
   >> 。`요청`이 `마이크로서비스`와 `라우팅`이 된 후 전달 시 해당 `요청`을 가공하는 단계
     >>>- **`- StripPrefix=숫자`**
     。`요청`의 `URL 패턴 접두어`의 `Path parameter`를 제거
-    <span>
+
     ex ) `/member-service/req`일 때 `- StripPrefix=1`이면 `/req`으로 `마이크로서비스`에 전달 
     >>- <br>
     <br>
   >>- **`uri: `**  
   >> 。`predicates`에 해당하는 `요청`을 전송할 `마이크로서비스`를 지정
-    <span>
-      。**`lb://`의 `접두사`를 사용 시 `Eureka 서버`와 연동**하여 `Eureka`에 등록된 `마이크로서비스`의 위치로 `요청`을 전달
-      <span>
-    ex ) `uri: lb://member-service`
-    ▶ 해당 `마이크로서비스명`(= `member-service`)은 `마이크로서비스`의 `application.yml`에서 `spring.application.name: member-service`로 설정되어 `Eureka 서버`로 등록됨
+  >>
+  >> 。**`lb://`의 `접두사`를 사용 시 `Eureka 서버`와 연동**하여 `Eureka`에 등록된 `마이크로서비스`의 위치로 `요청`을 전달
+  >>
+  >> ex ) `uri: lb://member-service`  
+  >> ▶ 해당 `마이크로서비스명`(= `member-service`)은 `마이크로서비스`의 `application.yml`에서 `spring.application.name: member-service`로 설정되어 `Eureka 서버`로 등록됨
     
         
 > **`GlobalFilter`를 구현할 `자바 클래스` 정의**  
 > 。`application.yml`에서 `CorsWebFilter` 처리가 끝난 후 `요청`에 포함된 `토큰`을 꺼내 `토큰 검증` , `요청 헤더` 재가공 수행 후  `라우팅` 용도의 `GatewayFilter` 로 복귀
-        <SPAN>
-  。`GlobalFilter`를 사용하여 `인증처리`( `org.springframework.cloud.gateway.filter.GlobalFilter;` )
-    ▶ `APIGateway`는 `Netty`를 사용하므로 `비동기`에 최적화된 `Global Filter` 사용
+>
+> 。`GlobalFilter`를 사용하여 `인증처리`( `org.springframework.cloud.gateway.filter.GlobalFilter;` )  
+> ▶ `APIGateway`는 `Netty`를 사용하므로 `비동기`에 최적화된 `Global Filter` 사용
 > ```java
 > import java.util.List;
 > import org.springframework.beans.factory.annotation.Value;
@@ -253,5 +253,5 @@ last_modified_at: 2025-10-26 22:53:18 +0900
 > ```
 。`토큰` 검증 후 `마이크로서비스`로 `라우팅`할 `요청`에 `사용자인증정보`를 `토큰`에서 추출 후 `커스텀 헤더`에 포함하여 추가하여 가공
      ▶ `커스텀헤더`는 `X`를 붙이는것이 관례
-          <SPAN>
+
      ex : `X-User-Id : userId`로 재전달할 `요청`에 추가

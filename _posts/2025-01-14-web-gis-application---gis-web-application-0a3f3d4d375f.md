@@ -581,8 +581,8 @@ last_modified_at: 2026-12-20 00:56:11 +0900
 > > > > >
 > > > > > > **`providerId`**  
 > > > > > > 。`authentication`에 사용되는 provider를 지시하는 문자열
-
-              ex) 이메일/비밀번호 인증의 경우 `password`
+> > > > > >
+> > > > > > ex) 이메일/비밀번호 인증의 경우 `password`
 
 > > > > > > **`operationType`**  
 > > > > > > 。작업유형을 지시하는 문자열.  

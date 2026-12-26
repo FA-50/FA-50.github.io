@@ -233,10 +233,10 @@ image:
 >
 > > **`지표 종류`**  
 > > 。**`System CPU Usage`** :
-
-          전체 시스템의 CPU 사용률.
-。**`Process CPU Usage`** : 
-          애플리케이션 프로세스의 CPU 사용률.
+> >
+> > 전체 시스템의 CPU 사용률.  
+> > 。**`Process CPU Usage`** :   
+> > 애플리케이션 프로세스의 CPU 사용률.
 
 > > **`CPU Usage 주요 증상`**  
 > > 。 **`CPU Usage 급등`** :  
@@ -251,10 +251,10 @@ image:
 >
 > > **`지표 종류`**  
 > > 。**`Load Average (1m)`** :
-
-              최근 1분간 `CPU 평균 부하`
-。**`CPU Core Size`** : 
-              사용 중인 `CPU 코어 수`
+> >
+> > 최근 1분간 `CPU 평균 부하`  
+> > 。**`CPU Core Size`** :   
+> > 사용 중인 `CPU 코어 수`
 
 > > **``Load Average 주요 증상``**  
 > > 。**`Load Average 값이 CPU 코어 수를 초과`**  

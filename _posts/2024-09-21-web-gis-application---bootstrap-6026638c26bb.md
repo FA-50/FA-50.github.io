@@ -645,8 +645,8 @@ image:
 > >
 > > 。**```class="mb-숫자"```** :  
 > > 요소의 하단의 여백의 정도를 설정 (1, 2, 3, 4)
-
-      ex)
+> >
+> > ex)
 
 ```html
       <div class="container mb-3">
@@ -710,9 +710,9 @@ image:
 >
 > > **점보트론(Jumbotron)** :  
 > > **```<div class="jumbotron">```**
-
-        [부트스트랩-점보트론](https://getbootstrap.com/docs/4.0/components/jumbotron/)
-  。Banner처럼 간단한 정보를 눈에 띄게 보여주는 역할을 수행.
+> >
+> > [부트스트랩-점보트론](https://getbootstrap.com/docs/4.0/components/jumbotron/)  
+> > 。Banner처럼 간단한 정보를 눈에 띄게 보여주는 역할을 수행.
 
   **`class="jumbotron-fluid"`** :
         。jumbotron이 해당 `container`의 width로 제한되지 않고, 화면 전체 너비에 걸쳐 늘어나도록 설정
@@ -733,10 +733,10 @@ image:
 
 
 > > **modal** : **```<div class="modal">```**
-
-        [ 부트스트랩-모달](https://getbootstrap.com/docs/4.0/components/modal/)
-        。웹페이지상에서 form을 수정 및 저장 등의 기능을 수행하여 정상적으로 반영될 경우 사용자에게 지시되는 메세지창
-        。modal 코드는 container 등의 요소에 포함되지 않고, 반드시 독립적으로 사용되어야함.
+> >
+> > [ 부트스트랩-모달](https://getbootstrap.com/docs/4.0/components/modal/)  
+> > 。웹페이지상에서 form을 수정 및 저장 등의 기능을 수행하여 정상적으로 반영될 경우 사용자에게 지시되는 메세지창  
+> > 。modal 코드는 container 등의 요소에 포함되지 않고, 반드시 독립적으로 사용되어야함.
 
 ```html
 <!-- Button trigger modal -->

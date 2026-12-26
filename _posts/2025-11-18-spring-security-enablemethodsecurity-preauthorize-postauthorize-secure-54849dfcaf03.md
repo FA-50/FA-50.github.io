@@ -127,6 +127,6 @@ last_modified_at: 2026-12-20 03:51:45 +0900
 > ▶ 선행적으로 `@Configuration Class`에 ``@EnableMethodSecurity(jsr250Enabled = true)``이 선언되야 한다.
 >
 > 。**`@PreAuthorize`와 달리 기능이 제한적이며 `SpEL`을 사용 불가능.**
-
-          ex) `@RolesAllowed({"ROLE_USER", "ROLE_ADMIN"})`
-           `"ROLE_USER"` 또는 `"ROLE_ADMIN"`의 권한을 가진 사용자만 접근허용하는 `Annotation`.
+>
+> ex) `@RolesAllowed({"ROLE_USER", "ROLE_ADMIN"})`  
+> `"ROLE_USER"` 또는 `"ROLE_ADMIN"`의 권한을 가진 사용자만 접근허용하는 `Annotation`.

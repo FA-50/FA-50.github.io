@@ -71,15 +71,15 @@ image:
 >**React.js** :  
 > 。Meta(현 Facebook)에서 오픈소스로 공개한 UI( User Interface )를 구축하기 위한 Front-End JavaScript Library  
 > ▶ 주로 **Web SPA Application 구축**에 사용됨.
-      <SPAN>
-。동일 성격의 다른 Library로는 ```Angular, Vue.js```가 존재. 
-。**`React Component`**의 조합으로 Application을 제작.
- ▶ `React Component`의 재사용으로 개발과정을 단순화 및 유지보수가 용이함.
+>
+> 。동일 성격의 다른 Library로는 ```Angular, Vue.js```가 존재.   
+> 。**`React Component`**의 조합으로 Application을 제작.  
+> ▶ `React Component`의 재사용으로 개발과정을 단순화 및 유지보수가 용이함.
 >>- **`SPA` ( Single Page Applications )** :   
 >> 。하나의 HTML로 구성된 Web Application으로서, 서버에서 필요한 데이터만 비동기로 받아와서 동적으로 현재 화면에 다시 Rendering하는 방식.  
 >> ex) To-do Web Application에서 To-do를 하나 추가할 경우, 전체 페이지가 새로고침되어 변경되는것이 아닌, 페이지에서 변경되는 해당 부분만 새로고침되어 변경됨.
-        <span>
-。Application과 상호작용 할때마다 서버에 요청하며 전체 HTML 화면을 받아오는게 아닌, 화면 렌더링을 Local PC에서 생성하므로 빠르게  화면전환이 가능!
+>>
+>> 。Application과 상호작용 할때마다 서버에 요청하며 전체 HTML 화면을 받아오는게 아닌, 화면 렌더링을 Local PC에서 생성하므로 빠르게  화면전환이 가능!
         <br>
 >>- **`React Native`**  
 >> 。Facebook에서 제작한 오픈소스 모바일 application framework.  
@@ -111,7 +111,7 @@ image:
 ![](/assets/images/velog/e3b43ed7922d8f3e8113cb12c9faf98ea51bc736395b0b6d8113bd056d70d1af.png)
 각 Page( = `View` )는 `Menu, Header, Footer, Log-in` 등 여러 Page가 존재.
 ▶ **React Application을 `JS`파일로 모듈화하여 각 Page를 `React Component`로 분리하여 재사용성을 높임.**
-            <span>
+
 。React Application에서 처음 **load되는 `React Component`는 ```src/index.js```의 ```<App />``` ( `App() Component` ).**
 ▶ 다른 `React Component`를 생성 시 보통 해당 `src/app.js`에서 구현된 **`App() Component`**의 자식 Component으로 생성.
   <br>
@@ -134,10 +134,10 @@ image:
               。가장 많이 사용하는 방식.
               。`useState` , `useEffect`등의 `Hook`를 사용 가능.
               ▶ `Hook`를 사용하여 `State`를 구현 가능.
-              <span>
+
               **`Hook`** : `Functional Component`에서 `State`를 추가 및 Life-Cycle를 관리할 수 있게 하는 기능.
                 ▶ `React 16.8`에서 도입되어 `Class Component`보다 더 간단하고 직관적인 코드를 작성.
-                <span>
+
                 。`useNavigate()` , `useContext()`등의 `react hook`를 사용하여 객체 생성 시 `Component` 내부 Scope에서 선언.
                 ▶ `Component`의 특정함수 내에서 객체를 선언하면 안된다.
               >>```javascript
@@ -214,14 +214,14 @@ class Second extends Component{
                 `const element = <h1>Hello, world!</h1>;`
                 。`React`에서 VIEW( `UI` )를 작성하기 위해 `Javascript`를 확장한 문법.
                 ▶ `Javascript`의 모든 기능이 포함됨.
-                <span>
+
                 。`Javascript` 코드 내부에서 `HTML` 태그를 작성하여 동적기능 부여
                 ▶ React Component가 `HTML`, `JS`를 별도 파일로 인위적으로 분리하는게 아닌, 둘다 포함하는 특성을 통해 사용 가능.
-                  <span>
+
        。`<div className="CSS클래스명">` :   **`JSX`에서는 태그에 Class 속성 지정 시 `className=""`로 지정** 
           ▶ `HTML`에서의 `class=""` 속성과 동일.
           ▶ 해당 태그에 CSS 적용 시 내부의 태그에도 해당 CSS Styling이 상속되어 적용됨.
-                  <SPAN>
+
                 。 `JSX`는 브라우저에서 실행할 수 없으므로 **`Babel`**을 통해 `Javascript`로 변환하여 브라우저에 전달.
                 。**`JSX`는 닫는 태그( `</태그>` )가 필수**적이고, `Functional Component`에서 return하는 **최상위 태그는 오직 한개만 허용**
                   ▶ 복수 이상의 태그를 return 하는게 아닌, 단일 태그 내부에 복수 태그를 정의하여 return을 수행.
@@ -238,20 +238,20 @@ return (
               >>```
 。`return ( JSX )` 코드에서 소괄호 `()`를 사용하는 이유?
  ▶ 한줄만 작성할 경우 없어도되나, 2줄 이상의 복잡한 `JSX`를 반환하는 목적.
-                  <SPAN>
+
 。`JSX` 에서는 빈태그 ( `<>` )도 사용 가능.
-                    <span>
-     。**`{ boolean && JSX코드 }`**
+
+   。**`{ boolean && JSX코드 }`**
      `Component`의 `return ()`에서 해당 `boolean`이 `true` 인 경우, JSX코드를 반환하는 구문.
       ex) `return ( { true && <div>true</div>} )` → Page에 true를 반환.
   >>> **`Babel`** : [Babeljs](https://babeljs.io/)   
   >>> 。최신 `JavaScript`를 브라우저가 이해할 수 있는 `Javascript` 코드로 변환할 수 있는 `compiler`.  
   >>> ▶  `JSX`에 대해서도 `Javascript`코드로 변환할 수 있는 기능을 제공.
-                <span>
-                。오래된 브라우저에서도 최신버전의 `Javascript` 또는 `JSX`를 실행 가능.
-                ▶ 브라우저에 대하여 버전별 `Javascript`의 호환성을 보장.
-        ![](/assets/images/velog/6ba836d3229b0e2a04acd4ec815a5151a5bb8d237827f42c5bf712b75f1bb7e5.png)
-▶ `JSX` 코드로 작성된 내용을 `Javascript` 내용으로 변환.
+  >>>
+  >>> 。오래된 브라우저에서도 최신버전의 `Javascript` 또는 `JSX`를 실행 가능.  
+  >>> ▶ 브라우저에 대하여 버전별 `Javascript`의 호환성을 보장.  
+  >>> ![](/assets/images/velog/6ba836d3229b0e2a04acd4ec815a5151a5bb8d237827f42c5bf712b75f1bb7e5.png)  
+  >>> ▶ `JSX` 코드로 작성된 내용을 `Javascript` 내용으로 변환.
               >- <br>
               <br>
 >- **React Component의 요소**
@@ -262,10 +262,10 @@ return (
 >>- **`Logic`**  
 >> 。React Component가 Data를 처리하고 동작하는 부분  
 >> ▶ `JSX`로 작성하여 event handler , API호출등의 Logic들이 구현.
-                    <span>
-    。**`onClick`** : `<button onClick={increment}>increment</button>`
-`JSX`에서 `<button>` 태그의 `onClick` 이벤트를 통해 Javascript 함수 사용 시 `onClick={JS함수명}`으로 작성.
-   ▶ 기존 `HTML`에서는 `HTML`태그에 Javascript 함수 사용 시 `onclick="JS함수명()"`으로 문자열과 매개변수를 같이 표현해야했으나, `JSX`에서는 중괄호에 JS함수명만 기입하여 활용.
+>>
+>> 。**`onClick`** : `<button onClick={increment}>increment</button>`  
+>> `JSX`에서 `<button>` 태그의 `onClick` 이벤트를 통해 Javascript 함수 사용 시 `onClick={JS함수명}`으로 작성.  
+>> ▶ 기존 `HTML`에서는 `HTML`태그에 Javascript 함수 사용 시 `onclick="JS함수명()"`으로 문자열과 매개변수를 같이 표현해야했으나, `JSX`에서는 중괄호에 JS함수명만 기입하여 활용.
                 <br>
 >>- **`Styling` ( `CSS` )**  
 >> 。`CSS`를 사용하여 `Component`의 `JSX`를 통해 구현된 `HTML` 태그에 디자인을 적용.
@@ -320,23 +320,23 @@ export default function test(){
 >> 。특정 React Component 내부에서 관리되는 동적데이터  
 >> 。과거의 `React`에서는 `Class Component`에서만 `State`를 포함할 수 있었지만, 현재는 `Hook` 기능을 통해 `Function Component`에서도 State를 포함할 수 있다.  
 >> ▶ React에서는 `useState` `Hook`를 사용하여 상태를 변경 가능.
-       <span>
- 。**`React Component` instance는 고유의 `State`를 가지며 여러개의 `State`를 가질 수 있다.**
-  。`React Componen`간 `State` 공유가 가능하다.
-  。**Controlled Method** : 사용자가 `Form element`로 입력한 변수 값을 `Component State`로서 유지 가능.
-         <span>
-   **`Hook`** : `Functional Component`에서 `State`를 추가 및 Life-Cycle를 관리할 수 있게 하는 기능.
-                ▶ `React 16.8`에서 도입되어 `Class Component`보다 더 간단하고 직관적인 코드를 작성.
+>>
+>> 。**`React Component` instance는 고유의 `State`를 가지며 여러개의 `State`를 가질 수 있다.**  
+>> 。`React Componen`간 `State` 공유가 가능하다.  
+>> 。**Controlled Method** : 사용자가 `Form element`로 입력한 변수 값을 `Component State`로서 유지 가능.
+>>
+>> **`Hook`** : `Functional Component`에서 `State`를 추가 및 Life-Cycle를 관리할 수 있게 하는 기능.  
+>> ▶ `React 16.8`에서 도입되어 `Class Component`보다 더 간단하고 직관적인 코드를 작성.
 >>>- **`useState(초기값)`** : `Const [ 현재State값, StateUpdate함수 ] = useState(초기값)`
      `import {useState} from 'react';`를 통해 React Framework에서 import.
       。`React`의 `Hook`의 일종으로서, **매개변수로 State초기값을 전달하여 Component의 `State`를 추가 및 관리 시 사용.**
          ▶ `Functional Component`에서도 `State`를 관리하도록 설정.
-           <span>
+
    。**`StateUpdate함수(값)`** : `현재State값`을 특정값으로 설정.
              ▶ `StateUpdate함수(0)`으로 선언하여 Component State의 초기화를 수행 가능.
-             <span>
+
          。**`Functional Component`에서 `useState` 활용 시 함수 내부에서 Component를 지칭하기위해 `this`를 선언할 필요가 없다.**
-               <span>
+
    。 **`현재State값`과 `StateUpdate함수`를 반환**하며 **`StateUpdate함수`로 `현재State값` 변경 시 해당 State의 Component가 다시 비동기로 Rendering.**
        ▶ **`현재state값`**은 직접 수정하면 안되고 반드시 `StateUpdate함수`를 활용하여 수정.
       >>>```jsx
@@ -357,16 +357,16 @@ const [state,StateFunc] = useState(0)
                  <br>
 >>>- **`useReducer(reducer , 초기값State)`**
    `const [state, dispatch] = useReducer(reducer, initialState);`
-            <span>
+
   `useState()`처럼 `React`의 `State`를 관리하는 `Hook`
    ▶ `useState`보다 복잡한 State logic을 관리 시 사용.
-            <span>
+
 `reducer` : `State Update` 함수
  ▶ `(state, action)=>{new State}`
-            <span>
+
  `action` : 어떤 action을 수행할 지 결정하는 Object.
   ▶ `type`, `payload`를 포함.
-            <span>
+
 `dispatch` : `reducer`에 Action을 보내는 함수
  ▶ `action`에 해당하는 `type`을 전달 시 해당 `action`의 `state`값이 전달됨.
  ▶ `dispatch({ type: "ACTION_TYPE", payload : 전달값 })`
@@ -436,12 +436,12 @@ export function useCounter() {
 >> ▶ **`One-Way Data Flow`** : 부모 Component에서 자식 Component로 단일방향 데이터 전달  
 >> ▶ **읽기전용** :  부모 Component에서 전달되는 `props`를 자식 Component에서는 수정이 불가능.  
 >> ▶ **동적전달** : 부모 Component에서 전달된 `props`가 변경된 경우 자식 Component로 전달된 `props`도 자동으로 update.
-             <span>
-    。단일 `React Component`는 여러개의 `Props`를 가질 수 있다.
-        ▶ 다수의 `Props`를 다른 `React Component`로 전달 가능.
-<span>
- 。**`Props`는 부모 Component에서 구현된 function을 자식 Component로 전송할 수 있다**
-  ▶ 자식 Component는 부모 Component의 함수를 참조하지 못하므로, `Property`를 통해 전달하여 자식 Component에서 사용이 가능하다.
+>>
+>> 。단일 `React Component`는 여러개의 `Props`를 가질 수 있다.  
+>> ▶ 다수의 `Props`를 다른 `React Component`로 전달 가능.
+>>
+>> 。**`Props`는 부모 Component에서 구현된 function을 자식 Component로 전송할 수 있다**  
+>> ▶ 자식 Component는 부모 Component의 함수를 참조하지 못하므로, `Property`를 통해 전달하여 자식 Component에서 사용이 가능하다.
   >>```jsx
 function App() { 
   function Func1(){
@@ -468,7 +468,7 @@ function PracticingProp({ property1, property2 }){
 >>```
 。부모 Component에서 `props` 작성 시 `<Component명 key1="value1" , .../>` 형식으로 자식 Component로 전달.
 ▶ 부모 Component의 `Props`는 **객체( `Object` ) 형태로 전달된다.** `{ key1: 'value1', ...}`
-  <span>
+
  。자식 Component에서 `function Component명(임의의props이름){ 임의의props이름.key1 }`로 매개변수에 부모Component의 객체 `Props`를 수신.
 ▶ **구조분해( `Deconstruction` ) 활용** :  **`function Component명({key1,key2, ...}){ key1 }`로 매개변수에 중괄호( `{ }` )를 활용하여 `Object객체`가 아닌 구조분해된 `key:value`로 가져오는게 좋다**
  ![](/assets/images/velog/b9918e2dece54271a2a6898b9cb98559d46bfa31ac11fe5a538f1c042993f4db.png)
@@ -476,9 +476,9 @@ function PracticingProp({ property1, property2 }){
 >>> 。React에서 Component가 전달받는 props의 값형식을 정의하기 위해 사용.  
 >>> 。**Component의 특정 `Props`에 들어갈 수 있는 값의 Type을 제한.**  
 >>> ▶ `특정Component.propTypes = { props변수명 : PropTypes.제한조건 }`의 `Object객체`로 설정하여 해당 Component의 `Props`의 제한조건 설정.
-      <SPAN>
-    `PropTypes.제한조건` : 해당 프로퍼티를 통해 Component `props`의 조건을 제한할 수 있다.
-    ▶ `import PropTypes from 'prop-types'`로 import 하여 사용.  
+>>>
+>>> `PropTypes.제한조건` : 해당 프로퍼티를 통해 Component `props`의 조건을 제한할 수 있다.  
+>>> ▶ `import PropTypes from 'prop-types'`로 import 하여 사용.  
   >>>```jsx
 import PropTypes from 'prop-types';
 const MyComponent = ({ name, age, isActive }) => {
@@ -525,12 +525,12 @@ MyComponent.defaultProps = {
 > 。입력 field에 입력한 value가 **`React State`**로서 관리되며 value가 변화할때마다 `onChange` 이벤트를 통해 `State`도 같이 동기화되어 Update.  
 > ▶ `Controlled Component`를 설정하면서 사용자가 `Form element`로 입력한 변수 값을 `Component State`로서 유지 가능.
     `DOM value` : `HTML`태그로서 `<input value="값">` 등 `Form` 자체의 `value`
-  <span>
+
     。사용자가 입력 field에 입력할때마다 `onChange` 이벤트로 `State`를 상시 Update할 수 있다. 
     >>- **`Controlled Component` 선언하는 방법** [Input 속성](/posts/web-gis-application---html-714a640bfd61/)
     。Component의 `state`와 `<input>`의 `onChange` , `value` 속성을 활용해야한다.
     ▶ `import {useState} from 'react'`를 선언하여 State사용.
-    <span>
+
     。**`const [ 현재State값, StateUpdate함수 ] = useState(초기값)`**을 선언하여 `JSX`의 입력 Form element **`<input value={현재State값}>`**을 설정하여 Binding.
     。**`<input onChange={함수}>`를 설정**하여 해당 `onChange event`를 매개변수로 받는 함수를 구현 및 내부에 `StateUpdate함수`를 활용해 `event객체.target.value`를 설정하여 `현재State값`이 변경되도록 설정.
     `event객체.target` : `onChange` 이벤트를 수행한 `<input>`의 JS객체를 지시.
@@ -557,10 +557,10 @@ return (
  > 。 React에서 `Context API`를 통해 `Component Tree` 전체에 대하여 **`Global State`를 전달**  
  > 。 `React Component`들이 `props`를 전달하지 않아도 데이터를 공유할 수 있게하는 역할을 수행.  
  > ▶ `Props Drilling` 방지
-      <span>
-        `Props Drilling` : 중간 Component가 불필요한 `props` 전달.
-      <span>
-       。`Context`의 `Global State`를 통해 `React Application`의 `Login State` 유지 등의 작업을 수행 가능. 
+ >
+ > `Props Drilling` : 중간 Component가 불필요한 `props` 전달.
+ >
+ > 。`Context`의 `Global State`를 통해 `React Application`의 `Login State` 유지 등의 작업을 수행 가능. 
       >> **`Context` 관련 기능**
         `import { Context관련기능 } from 'react'`
 >>- **`createContext()`** :
@@ -571,22 +571,22 @@ return (
       <BR>
 >>- **`<Context객체.Provider>`** :   
 >> 。`Global State`를 제공
-        <span>
-        >>>- **`value={{ State변수 }}`** :
+
+   >>>- **`value={{ State변수 }}`** :
         。`Context`를 통해 데이터를 `Component Tree`로 전달하는 역할을 수행.
           ▶ `value` 속성에 전달할 데이터를 정의하면 모든 자식 Component가 데이터에 전역적으로 접근할 수 있음.
-          <span>
+
         。`value` 속성 설정 시 다른 Component에서 `useContext(전달된Context객체)`를 통해 새로운 `Context객체` 생성 시 `{ State변수 : State변수값 }` 으로 생성됨.
         >>- <br>
             <br>
 >>- **`useContext(전달된Context객체)`** :   
 >> 。`Context`의 데이터를 직접 가져오는 역할의 `React Hook`  
 >> ▶ 다른 `JS`파일로부터 export된 `Context객체`를 매개변수로 전달받아 새로운 `Context객체`를 생성.
-            <span>
-      。 새로 생성된 `Context객체`는 `<기존Context객체.Provider value={{State변수}}>`를 통해 전달된 `State`값을 `Object객체` 형식으로 포함. ( `{ State변수 : State변수값 }` 
-         ▶ 해당 방식으로 모든 자식 Component에서 Context의 데이터를 전역 데이터로서 접근 가능.
-              <span>
-                。`Context`를 전달 시 `props`를 활용한 전달방식을 사용하지 않아도된다. 
+>>
+>> 。 새로 생성된 `Context객체`는 `<기존Context객체.Provider value={{State변수}}>`를 통해 전달된 `State`값을 `Object객체` 형식으로 포함. ( `{ State변수 : State변수값 }`   
+>> ▶ 해당 방식으로 모든 자식 Component에서 Context의 데이터를 전역 데이터로서 접근 가능.
+>>
+>> 。`Context`를 전달 시 `props`를 활용한 전달방식을 사용하지 않아도된다. 
       
 >- **React에서 `Routing`**  
 > 。Client가 브라우저에서 URL을 전달 시 해당 URL에 Mapping된 Component를 Rendering하는 기능을 의미.  
@@ -606,15 +606,15 @@ return (
  `import { useEffect } from 'react'`
 。 `Functional Component`에서 `Side effect`를 처리하는데 사용하는 `React Hook`
    ▶ Component의 Rendering 후 실행되는 코드를 정의 시 사용.
-                        <span>
+
 。`API 호출` , `Event Listener` 추가, `Timer` 설정 , `State` 변화 감지 등 작업에 활용. 
 >> **의존성배열 : `Dependency List`** :  
 >> 。`useEffect`의 2번째 인자에 선언.
-<SPAN>
-   。**정의안하는경우** : 모든 Rendering 시 마다 콜백함수 실행.
-  ▶ 해당 API 호출 등의 작업을 Rendering할때마다 반복하므로 무한으로 사용.
-   。**빈 배열 `[]`** : `React Component`가 처음 렌더링 시 한번만 콜백함수 실행.
-   。**`[ 특정 변수 ]`** : 특정 변수가 변경시마다 콜백함수 실행.
+>>
+>> 。**정의안하는경우** : 모든 Rendering 시 마다 콜백함수 실행.  
+>> ▶ 해당 API 호출 등의 작업을 Rendering할때마다 반복하므로 무한으로 사용.  
+>> 。**빈 배열 `[]`** : `React Component`가 처음 렌더링 시 한번만 콜백함수 실행.  
+>> 。**`[ 특정 변수 ]`** : 특정 변수가 변경시마다 콜백함수 실행.
     
 > **`useRef()`** :   
 > 。`React Hook` 종류 중 하나로서, Component의 Rendering과 무관하게 값 유지 및 `DOM` Element를 직접 참조 시 사용됨.  
@@ -657,7 +657,7 @@ ex) ```npm install --save react-router-dom```
 **```Create React App```**
 。React `SPA` Application 생성 시 사용.
 。```Node.js```의 최신버전을 사용해야 사용가능.
-                <span>
+
 >- **```PowerShell```에서 ```package.json, node_modules, package-lock.json```이 존재하는 폴더에 경로 설정**
 ```cd "C:\Users\LG\Desktop\Web Programming\FullStack"```
                 <br>

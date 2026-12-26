@@ -76,11 +76,11 @@ last_modified_at: 2026-04-27 11:07:02 +0900
 > > > 。각 `Peer`는 `Server`일 수도, `Client`일 수도 있다
 > >
 > > > **클라우드 컴퓨팅(Cloud Computing) = Edge Computing**
-
-            [클라우드 서비스](https://velog.io/@wjdtn747/Spring-Boot-3-Spring-Framework-6-Section-23-AWS-%EB%B0%8F-Cloud)
-      ![](/assets/images/velog/53939db65c3ca85c4dff462c3011ad805dc1dfc1dadf2a42b0af551c1b22a28c.png)
-。`Cient`에게 인터넷을 통해 가상화된 `Computing Resource` 제공하는 서비스
-▶ 인터넷을 통해 `서버` , `Storage` , `DB` , `네트워크` 등 `Computing Resource`를 제공하는 기술
+> > >
+> > > [클라우드 서비스](https://velog.io/@wjdtn747/Spring-Boot-3-Spring-Framework-6-Section-23-AWS-%EB%B0%8F-Cloud)  
+> > > ![](/assets/images/velog/53939db65c3ca85c4dff462c3011ad805dc1dfc1dadf2a42b0af551c1b22a28c.png)  
+> > > 。`Cient`에게 인터넷을 통해 가상화된 `Computing Resource` 제공하는 서비스  
+> > > ▶ 인터넷을 통해 `서버` , `Storage` , `DB` , `네트워크` 등 `Computing Resource`를 제공하는 기술
 
 
 > **네트워크 상에서 `프로세스간 통신` : `IPC`**

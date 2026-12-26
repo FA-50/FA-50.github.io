@@ -1083,7 +1083,7 @@ Postgres DB와 Spring Boot 연결하기 [참고](https://positive-impactor.tisto
 > > > >
 > > > > 。 `Spring JDBC`의 `JdbcTemplate`객체의 경우 직접 `SQL`을 작성하여 `JdbcTemplate객체.update(SQL)`로 상호작용한다면 `JpaRepository`는 자동으로 `Query`가 생성되는 Method를 제공.
 > > > >
-> > > > > **`DAO` ( Data Access Object ) ** :  
+> > > > > **`DAO` ( Data Access Object )** :  
 > > > > > 。`DB`와 직접 상호작용을 수행하는 `Object`로서 개발자가 `SQL`을 직접 작성하여 `CRUD`를 수행.  
 > > > > > ▶ `Spring`에서는 보통 `@Repository` Annotation으로 선언하여 `Spring Bean` instance으로 생성.
 > > > > >

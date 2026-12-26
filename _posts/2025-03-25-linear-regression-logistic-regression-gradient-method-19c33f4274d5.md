@@ -68,12 +68,12 @@ image:
 > > 따라서, $\theta^*=argmin_\theta(\theta^TX^TX\theta-2\theta^TX^TY)$
 > >
 > > 。$argmin_\theta(\theta^TX^TX\theta-2\theta^TX^TY)$을 구하기 위해 미분하여 $\theta$의 극소값을 도출. ( 정규방정식 $N=A^TA$ 도출 )
+> >
+> > $\theta^*=\displaystyle \frac{d}{d\theta}(\theta^TX^TX\theta-2\theta^TX^TY)=0$
 
-     $\theta^*=\displaystyle \frac{d}{d\theta}(\theta^TX^TX\theta-2\theta^TX^TY)=0$
+   = $X^TX\theta+\theta^TX^TX-2X^TY=2X^TX\theta-2X^TY=0$
 
-       = $X^TX\theta+\theta^TX^TX-2X^TY=2X^TX\theta-2X^TY=0$
-
-       $\theta^*=(X^TX)^{-1}X^TY=N^{-1}X^TY$
+   $\theta^*=(X^TX)^{-1}X^TY=N^{-1}X^TY$
 
 
 
@@ -178,14 +178,14 @@ image:
 > > > $g()$ 함수를 **logit function**으로 설정 시,
 > > >
 > > > $\displaystyle X\theta=logit(P(Y&#124;X))=log(\frac{P(Y&#124;X)}{1-P(Y&#124;X)})$
-
-    양변에 $e$ 추가 시 $\displaystyle e^{X\theta}=\frac{P(Y|X)}{1-P(Y|X)}$ 성립.
-
- $\displaystyle P(Y&#124;X)=\frac{e^{X\theta}}{1+e^{X\theta}}=\frac{1}{1+e^{-X\theta}}$
-
- 이때, **Logistic Function**의 식은 $\displaystyle f(x)=\frac{1}{1+e^{-x}}$이므로 $X\theta$ 대입 시  로지스틱회귀모형의 $P(Y&#124;X)$와
-       서로 동일함을 확인 가능.
- ▶ $\displaystyle P(Y&#124;X)=f(X\theta)=\frac{1}{1+e^{-X\theta}}$
+> > >
+> > > 양변에 $e$ 추가 시 $\displaystyle e^{X\theta}=\frac{P(Y&#124;X)}{1-P(Y&#124;X)}$ 성립.
+> > >
+> > > $\displaystyle P(Y&#124;X)=\frac{e^{X\theta}}{1+e^{X\theta}}=\frac{1}{1+e^{-X\theta}}$
+> > >
+> > > 이때, **Logistic Function**의 식은 $\displaystyle f(x)=\frac{1}{1+e^{-x}}$이므로 $X\theta$ 대입 시  로지스틱회귀모형의 $P(Y&#124;X)$와  
+> > > 서로 동일함을 확인 가능.  
+> > > ▶ $\displaystyle P(Y&#124;X)=f(X\theta)=\frac{1}{1+e^{-X\theta}}$
 
 > > > **함수 $g()$의 후보함수 종류**  
 > > > 。**등식의 좌항(LHS)과 우항(RHS)이 같은 범위**를 가져야한다.  
@@ -294,7 +294,7 @@ image:
 
   $f(x_t+h\mu)$
 
-    $= f(x_t)+f'(x_t)(x_t+h\mu-x_t)+O(||x_t+h\mu-x_t||^2)$
+$= f(x_t)+f'(x_t)(x_t+h\mu-x_t)+O(&#124;&#124;x_t+h\mu-x_t&#124;&#124;^2)$
 
 $=f(x_t)+h f'(x_t)\mu+O(&#124;&#124;h\mu&#124;&#124;^2)$
 
@@ -315,32 +315,32 @@ $f(x_t+h\mu) \cong f(x_t)+h f'(x_t)\mu$
 > > > ▶ $f(x_t+h\mu)$항의 크기는 크고, $f(x_t)$항의 크기는 작을수록 좋다.
 > > >
 > > > ▶ 따라서, $h f'(x_t)\mu$의 크기가 클수록 좋다.
-
-      목표 : $\mu^*=argmax_\mu(h f'(x_t)\mu)$ 도출.
-
-   。이때, $h$는 고정된 상수이므로 임의로 제거 및 **$f'(x_t)\mu$의 최댓값을 도출 시 벡터내적의 개념 활용**
-
-  $f'(x_t)$ : Gradient Vector , $\mu$ : Unit Vector로서 개념은 두 벡터간의 내적이며, 내적의 최댓값을 도출 시
-          $f'(x_t)\mu=|f'(x_t)||\mu|cos\theta$ 이며, $\theta=0$일때 내적이 최댓값.
-   ▶ **$f'(x_t)$와 $\mu$가 서로 동일한 방향일때 최댓값이 도출된다.**
-
-    ▶ $\mu^*=argmax_\mu(h f'(x_t)\mu)=f'(x_t)$
-
-  。이때, $\mu$는 **Unit Vector이므로 크기를 1로 유지**해야하기 때문에 $f'(x_t)$를 $f'(x_t)$의 norm으로 나눠야한다.
-
-       따라서, $\displaystyle \mu^*=\frac{f'(x_t)}{||f'(x_t)||}$
+> > >
+> > > 목표 : $\mu^*=argmax_\mu(h f'(x_t)\mu)$ 도출.
+> > >
+> > > 。이때, $h$는 고정된 상수이므로 임의로 제거 및 **$f'(x_t)\mu$의 최댓값을 도출 시 벡터내적의 개념 활용**
+> > >
+> > > $f'(x_t)$ : Gradient Vector , $\mu$ : Unit Vector로서 개념은 두 벡터간의 내적이며, 내적의 최댓값을 도출 시  
+> > > $f'(x_t)\mu=&#124;f'(x_t)&#124;&#124;\mu&#124;cos\theta$ 이며, $\theta=0$일때 내적이 최댓값.  
+> > > ▶ **$f'(x_t)$와 $\mu$가 서로 동일한 방향일때 최댓값이 도출된다.**
+> > >
+> > > ▶ $\mu^*=argmax_\mu(h f'(x_t)\mu)=f'(x_t)$
+> > >
+> > > 。이때, $\mu$는 **Unit Vector이므로 크기를 1로 유지**해야하기 때문에 $f'(x_t)$를 $f'(x_t)$의 norm으로 나눠야한다.
+> > >
+> > > 따라서, $\displaystyle \mu^*=\frac{f'(x_t)}{&#124;&#124;f'(x_t)&#124;&#124;}$
             <br><br>
 
 > > > **식정리**  
 > > > $\displaystyle x_{t+1}=x_t+h\frac{f'(x_t)}{&#124;&#124;f'(x_t)&#124;&#124;}$
-
-      이때, $\eta=\displaystyle \frac{h}{||f'(x_t)||}$이며, $\eta$는 **학습률( learning rate )**이라고 한다.
-
-         $\displaystyle x_{t+1}=x_t+\eta f'(x_t)$
-
-     ▶ **경사법의 Parameter를 테일러급수의 1차항 근사식에 대입하여 유도 시 `Gradient Method` 공식이 도출!**
-
-    ▶ 미분한 방향( $f'(x_t)$ )으로 계속 업데이트를 수행할 경우 함수의 최댓값으로 도출가능.
+> > >
+> > > 이때, $\eta=\displaystyle \frac{h}{&#124;&#124;f'(x_t)&#124;&#124;}$이며, $\eta$는 **학습률( learning rate )**이라고 한다.
+> > >
+> > > $\displaystyle x_{t+1}=x_t+\eta f'(x_t)$
+> > >
+> > > ▶ **경사법의 Parameter를 테일러급수의 1차항 근사식에 대입하여 유도 시 `Gradient Method` 공식이 도출!**
+> > >
+> > > ▶ 미분한 방향( $f'(x_t)$ )으로 계속 업데이트를 수행할 경우 함수의 최댓값으로 도출가능.
 
 > > > > **경사하강법의 경우? (`Gradient Descent Method`)**
 > > > >
@@ -368,7 +368,7 @@ $f(x_t+h\mu) \cong f(x_t)+h f'(x_t)\mu$
 > > > >
 > > > > $u=[x,y,z]$ 일때
 
-          벡터 $u$의 norm : $||u||=\sqrt{x^2+y^2+z^2}$
+   벡터 $u$의 norm : $&#124;&#124;u&#124;&#124;=\sqrt{x^2+y^2+z^2}$
 
 벡터 $u$ 정규화
  $\displaystyle \hat{u}=[\frac{x}{\sqrt{x^2+y^2+z^2}},\frac{y}{\sqrt{x^2+y^2+z^2}},\frac{z}{\sqrt{x^2+y^2+z^2}}]$
@@ -397,9 +397,9 @@ $f(x_t+h\mu) \cong f(x_t)+h f'(x_t)\mu$
 > > > ▶ $Y$의 범위는 Bounded지만, $X$는 Bounded되면 안된다.
 > > >
 > > > 。**positive derivative** :
-
-          미분 시 도출되는 기울기의 부호가 항상 양(+)을 만족.
-          ▶ 증가함수이어야한다.
+> > >
+> > > 미분 시 도출되는 기울기의 부호가 항상 양(+)을 만족.  
+> > > ▶ 증가함수이어야한다.
 
 > > **시그모이드계열함수 종류**  
 > > ▶ 위 시그모이드 함수조건을 만족하는 함수

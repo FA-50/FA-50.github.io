@@ -109,9 +109,9 @@ image:
 > > ex ) `"Effect" : "Allow"` : 허용
 
 > > **`Resource`** :
-
-          、 `Action`이 적용될 `AWS 자원`을 설정
-       ex ) `"Resource" : ["arn:자원명"]` : 해당 `ARN`에 해당하는 `AWS Resource`에 대해서
+> >
+> > 、 `Action`이 적용될 `AWS 자원`을 설정  
+> > ex ) `"Resource" : ["arn:자원명"]` : 해당 `ARN`에 해당하는 `AWS Resource`에 대해서
 
 > > **`Condition`** :  
 > > 。`정책`이 적용되는 `조건`  

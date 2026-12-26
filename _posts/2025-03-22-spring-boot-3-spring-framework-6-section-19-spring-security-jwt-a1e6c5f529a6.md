@@ -541,8 +541,8 @@ last_modified_at: 2026-12-19 05:21:32 +0900
 > > 。`OAuth2 Client` , `Spring Web` 추가.
 >
 > > **Application의 Test를 위한 `Google` 개발자 자격증명 생성**
-
-                    [Google Firebase 활용사례](/posts/web-gis-application---gis-web-application-0a3f3d4d375f/)
+> >
+> > [Google Firebase 활용사례](/posts/web-gis-application---gis-web-application-0a3f3d4d375f/)
 
 > > > **[Google API Console](https://console.cloud.google.com/projectselector2/apis/dashboard?supportedpurview=project)에 접속하여 Google Cloud Project 생성**
 > > >
@@ -595,8 +595,8 @@ last_modified_at: 2026-12-19 05:21:32 +0900
 > > ```
 > >
 > > ▶`localhost:8080/` 접속 시 `HTTP Request`의 `Authentication Header`의 `Authentication` instance가 `AuthenticationManager`을 통해 인증을 거친 후  `principal, authorities, credentials` 정보를 return.
-
-                      [Spring Security 인증원리](/posts/spring-boot-3-spring-framework-6-section-18-spring-security-ea6a550635d8/)
+> >
+> > [Spring Security 인증원리](/posts/spring-boot-3-spring-framework-6-section-18-spring-security-ea6a550635d8/)
 
 > > **`Spring Application`에서 `Google`을 이용한 로그인 기능 구현하기**  
 > > 。`@Configuration Class`에서 `HttpSecurity` instance의 Configuration을 수행 후 `SecurityFilterChain` instance를 return하는 `@Bean Method`를 생성.  

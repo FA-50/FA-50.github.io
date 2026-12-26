@@ -387,8 +387,8 @@ image:
 > > > > > 。입력값 크기에 관계없이 **고정된 길이의 `Hash`** 생성. ( `SHA-256` : 64자 )  
 > > > > > 。충돌방지를 예방하기 위해 서로 다른 입력값으로 `Hasing` 시 **동일한 `Hash`를 갖지 않도록 설계**.  
 > > > > > 。`Bcrypt` , `SHA-256`을 통한 암호화 알고리즘을 사용하여 보안성 존재.
-
-    [Spring Security - `BCrypt hashing` 활용](/posts/spring-boot-3-spring-framework-6-section-9-c311cbdcb52b/)
+> > > > >
+> > > > > [Spring Security - `BCrypt hashing` 활용](/posts/spring-boot-3-spring-framework-6-section-9-c311cbdcb52b/)
 
 > > > > > **`Hashing` 활용**
 > > > > >

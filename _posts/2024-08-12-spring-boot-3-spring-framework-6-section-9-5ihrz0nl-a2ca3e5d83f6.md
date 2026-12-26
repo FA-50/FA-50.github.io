@@ -92,10 +92,10 @@ Spring JPA를 활용하여 H2 In-Memory DB 사용하기.
 > > ▶ `@Bean method`에서는 `HttpSecurity` instance를 이용하여 `SecurityFilterChain`의 기본기능( Default )과 추가기능( Additional )을 모두 구현 후 `HttpSecurity` instance를 반환.
 > >
 > > 。`Filter Chain @Bean method`에 `throws Exception`이 구현된 이유?
-
-     return되는 `http.build()`에서 Exception이 발생하므로.
-
-。다음 구문을 `Spring Security` 설정에 관여하는 Class( `SpringSecurityConfig.java` )에 추가 할 경우,  `h2-console`에 진입이 가능해짐!
+> >
+> > return되는 `http.build()`에서 Exception이 발생하므로.
+> >
+> > 。다음 구문을 `Spring Security` 설정에 관여하는 Class( `SpringSecurityConfig.java` )에 추가 할 경우,  `h2-console`에 진입이 가능해짐!
 
 ```java
 @Bean

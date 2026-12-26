@@ -84,8 +84,8 @@ last_modified_at: 2026-12-08 18:56:51 +0900
 > > `@Size( max="최댓값" )` : 입력값의 최댓값 설정
 >
 > > `@Size( message="에러메세지" )` : 검증 실패 시 표현될 메시지.
-
-ex ) `@Size(min=2, message = "Enter at least 2 characters")`
+> >
+> > ex ) `@Size(min=2, message = "Enter at least 2 characters")`
 
 > **`@Pattern(regexp="정규표현식")`**  
 > 。`정규표현식`으로 설정한 `조건`을 기반으로 선언된 `필드`의 `입력값 검증`  

@@ -56,8 +56,8 @@ image:
 > > **`<meta>`** :  
 > > 。문서의 `메타데이터`를 저장.  
 > > `charset="문자집합"` : 인코딩 정보를 저장.
-
-        ex) `<meta charset="UTF-8">`
+> >
+> > ex) `<meta charset="UTF-8">`
 
 
 
@@ -71,8 +71,8 @@ image:
 > > 。`HTML`에서 웹페이지의 Header 부분을 정의 시 사용하는 `semantic` 태그.
 > >
 > > 。`<header>`가 포함하는 내용
-
-    로고, 제목, `navigation bar` , 소개문 등
+> >
+> > 로고, 제목, `navigation bar` , 소개문 등
 
 > > **`<footer>`** :  
 > > 。`HTML`에서 Webpage의 footer 부분을 정의 시 사용하는 `semantic` 태그.  
@@ -680,9 +680,9 @@ ex)
 >
 > 。 ```<form>```에 속하는 모든 `입력요소`의 `데이터`를 한번에 서버로 전송  
 > ▶ `웹서버`가 처리 후의 결과에 따른 또 다른 `웹페이지`를 지시
-
-ex) ```<form>```에 두 ```<input>``` 태그요소가 존재하고 이들을 각각 입력 후 ```<button type="submit">```을 누를 경우, 다음처럼 url에 ```Query parameter```형식으로 `HTTP 요청`으로서 전달됨.
-▶ ```<input>``` 요소가 각각 ```type="date"``` , ```type="checkbox"```(복수 체크)일때,
+>
+> ex) ```<form>```에 두 ```<input>``` 태그요소가 존재하고 이들을 각각 입력 후 ```<button type="submit">```을 누를 경우, 다음처럼 url에 ```Query parameter```형식으로 `HTTP 요청`으로서 전달됨.  
+> ▶ ```<input>``` 요소가 각각 ```type="date"``` , ```type="checkbox"```(복수 체크)일때,
 
 ```
 http://127.0.0.1:5500/WebGIS.html?date=2024-09-04&checkboxseries=check1&checkboxseries=check2

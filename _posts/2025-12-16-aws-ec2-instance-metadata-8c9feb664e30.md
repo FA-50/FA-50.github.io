@@ -43,9 +43,9 @@ image:
 > > 。`요청` 시 `Amazon EC2 Instance Metadata` 정보를 `응답`하는 서비스
 > >
 > > 。`Instance MetaData Service V1` :
-
-      별도 `보안인증`이 없는 `요청 / 응답` 방식
-
-    。`Instance MetaData Service V2` ( `Default` ) : 
-      `토큰` 기반 인증을 수행하는 `세션` 방식
-   ▶ 우선 `토큰`을 `발급` 받은 후 `EC2 인스턴스`의 `메타데이터`를 조회
+> >
+> > 별도 `보안인증`이 없는 `요청 / 응답` 방식
+> >
+> > 。`Instance MetaData Service V2` ( `Default` ) :   
+> > `토큰` 기반 인증을 수행하는 `세션` 방식  
+> > ▶ 우선 `토큰`을 `발급` 받은 후 `EC2 인스턴스`의 `메타데이터`를 조회

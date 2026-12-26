@@ -89,8 +89,8 @@ last_modified_at: 2026-12-11 16:27:00 +0900
 > **`HikariCP`를 통해 `Connection Pool` 생성 및 활용 원리**
 >
 > > **`MavenRepository`에서 연결할 `DBMS`의 `DB Driver`랑 `HikariCP`의 `의존성` 가져온 후 `build.gradle`에 설정하기**
-
-      [주소](https://mvnrepository.com/artifact/com.zaxxer/HikariCP)
+> >
+> > [주소](https://mvnrepository.com/artifact/com.zaxxer/HikariCP)
 
 ```gradle
     implementation 'com.zaxxer:HikariCP:7.0.2'

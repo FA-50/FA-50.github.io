@@ -179,19 +179,19 @@ image:
 > > > **`SAM` 식 정의**
 > > >
 > > > $min&#95;w(L&#95;S^{SAM}(w))+\lambda&#124;&#124;w&#124;&#124;^2&#95;2$
-
-where $L_S^{SAM}=max_{&#124;&#124;\epsilon&#124;&#124;\le \rho}L_S(w+\epsilon)$
-
- 。 $\epsilon$을 조정하면서 `Maximally Pertubed Loss`( $max&#95;{&#124;&#124;\epsilon&#124;&#124;\le \rho}L&#95;S(w+\epsilon)$ )를 도출 후 `Optimizer`을 통해 해당 Loss를 최소화하도록 역전파를 수행.
-    ▶ `Maximally Pertubed Loss`를 최소화 시 `Sharpness`와 `Loss`를 최소화.
-
-  $L&#95;S^{SAM}=max&#95;{&#124;&#124;\epsilon&#124;&#124;\le \rho}L&#95;S(w+\epsilon)=[max&#95;{&#124;&#124;\epsilon&#124;&#124;\le \rho}L&#95;S(w+\epsilon)-L&#95;S(w)]+L&#95;S(w)=sharpness+Loss$
-   ![](/assets/images/velog/25b08ddcf6afcda939cdc1a7ee7ac4aa55542f8218394e1f000093ddea229d41.png)
-이후 수식 전개 시 다음처럼 도출
- ▶ `Inner maximization`에서 $L&#95;S^{SAM}=\epsilon^&#42;$를 도출하여 가상으로 이동 후 해당지점에서 Gradient $\Delta&#95;wL^{SAM}&#95;S(w)$ 도출하고 실제 `Model Parameter`를 해당 Gradinet만큼 Update
-    ![](/assets/images/velog/925ce557d6a417b605d44feacc81ed01249df96394044e3f69ea1270952cda6c.png)
-。`SAM Optimizer`로 Update 시 기존 `SGD Optimizer`과 다른 방향으로 Update.
-            ▶ **`Flat Optima`로 이동**
+> > >
+> > > where $L_S^{SAM}=max_{&#124;&#124;\epsilon&#124;&#124;\le \rho}L_S(w+\epsilon)$
+> > >
+> > > 。 $\epsilon$을 조정하면서 `Maximally Pertubed Loss`( $max&#95;{&#124;&#124;\epsilon&#124;&#124;\le \rho}L&#95;S(w+\epsilon)$ )를 도출 후 `Optimizer`을 통해 해당 Loss를 최소화하도록 역전파를 수행.  
+> > > ▶ `Maximally Pertubed Loss`를 최소화 시 `Sharpness`와 `Loss`를 최소화.
+> > >
+> > > $L&#95;S^{SAM}=max&#95;{&#124;&#124;\epsilon&#124;&#124;\le \rho}L&#95;S(w+\epsilon)=[max&#95;{&#124;&#124;\epsilon&#124;&#124;\le \rho}L&#95;S(w+\epsilon)-L&#95;S(w)]+L&#95;S(w)=sharpness+Loss$  
+> > > ![](/assets/images/velog/25b08ddcf6afcda939cdc1a7ee7ac4aa55542f8218394e1f000093ddea229d41.png)  
+> > > 이후 수식 전개 시 다음처럼 도출  
+> > > ▶ `Inner maximization`에서 $L&#95;S^{SAM}=\epsilon^&#42;$를 도출하여 가상으로 이동 후 해당지점에서 Gradient $\Delta&#95;wL^{SAM}&#95;S(w)$ 도출하고 실제 `Model Parameter`를 해당 Gradinet만큼 Update  
+> > > ![](/assets/images/velog/925ce557d6a417b605d44feacc81ed01249df96394044e3f69ea1270952cda6c.png)  
+> > > 。`SAM Optimizer`로 Update 시 기존 `SGD Optimizer`과 다른 방향으로 Update.  
+> > > ▶ **`Flat Optima`로 이동**
 
 > > **`SAM`과 기존 Optimizer와 성능비교**
 > >
@@ -202,5 +202,5 @@ where $L_S^{SAM}=max_{&#124;&#124;\epsilon&#124;&#124;\le \rho}L_S(w+\epsilon)$
 > > ![](/assets/images/velog/2097666f3a13e474fa6ed97cf13589876363c52c208314abe0ff6517d02841f5.png)
 > >
 > > ▶ `SAM Optimizer`는 `SGD`에 비해 2배가량 `Epoch`가 적음에도 불구
-
-하고 대부분 성능이 좋음을 관측가능.
+> >
+> > 하고 대부분 성능이 좋음을 관측가능.

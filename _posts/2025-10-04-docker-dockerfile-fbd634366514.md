@@ -180,13 +180,13 @@ image:
 > > 。필요한 기본적인 `dependency`들을 전부 구성하여 간편하게 사용가능하게하는 `Starter Project` 역할 수행
 >
 > > **`VM` 내 `디렉토리`에서 해당 `프로젝트`를 `git clone`을 수행**
-
-    [연습용 스프링 프로젝트](https://github.com/FA-50/Build-Practice)
-    。`vagrant`를 통해 `우분투`로 진입 및 `docker`에 로그인 후 특정 `디렉토리`에서 `git clone 깃레포지토리주소`를 수행
-
-      。`sudo -i`를 통해 `root 권한`으로 변경
-![](/assets/images/velog/5089681dbe129503c5a6481bbd782aa4f86b74ca3f86b5c0f73ecca210dd3b45.png)
-▶ 해당 `경로`로 `프로젝트`의 `clone`이 생성.
+> >
+> > [연습용 스프링 프로젝트](https://github.com/FA-50/Build-Practice)  
+> > 。`vagrant`를 통해 `우분투`로 진입 및 `docker`에 로그인 후 특정 `디렉토리`에서 `git clone 깃레포지토리주소`를 수행
+> >
+> > 。`sudo -i`를 통해 `root 권한`으로 변경  
+> > ![](/assets/images/velog/5089681dbe129503c5a6481bbd782aa4f86b74ca3f86b5c0f73ecca210dd3b45.png)  
+> > ▶ 해당 `경로`로 `프로젝트`의 `clone`이 생성.
 
 > > **`도커 이미지` 빌드 수행**  
 > > 。`Git`에 의해 설치된 `VM` 내 `프로젝트`에서 해당 `Dockerfile`이 존재하는 `디렉토리`로 이동 후 다음 코드를 실행하여 `도커이미지`를 빌드

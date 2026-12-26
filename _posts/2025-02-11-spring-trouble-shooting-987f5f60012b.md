@@ -11,7 +11,7 @@ velog_id: 54970290-b22d-4250-a70b-bc16931fe910
 last_modified_at: 2026-12-03 08:13:18 +0900
 ---
 
-> > React문제 : ** `axios`를 통해 `HTTP Request`의 `Response`로 배열객체를 가져와서 `State변경함수`를 통해 `State값`으로 설정 후 `State배열.map()` `JSX코드`로 표현 시 `TypeError: State배열.map is not a function`으로 에러가 발생하는 경우** [사용례](/posts/spring-boot-3-spring-framework-6-section-16---application---2-backend-f43ee0cb2779/)  
+> > React문제 : **`axios`를 통해 `HTTP Request`의 `Response`로 배열객체를 가져와서 `State변경함수`를 통해 `State값`으로 설정 후 `State배열.map()` `JSX코드`로 표현 시 `TypeError: State배열.map is not a function`으로 에러가 발생하는 경우** [사용례](/posts/spring-boot-3-spring-framework-6-section-16---application---2-backend-f43ee0cb2779/)  
 > > 。원인 : 초기 `State`를 설정한 `React Component`를 렌더링 시 `State`값의 초기값이 `null`로 설정되어있으므로,`JSX코드` 내부에 구현된 `State배열.map()`이 해당값을 인식하지 못한다.  
 > > ▶ `JSX코드`에서 `{ State배열 && State배열.map() }`을 정의하여 `State배열`에 값이 들어왔을때 `map`함수가 작동되도록 설정.
 >
@@ -67,8 +67,8 @@ last_modified_at: 2026-12-03 08:13:18 +0900
 > > **`JSP`에 `JS / CSS` 적용이 안되는 문제**  
 > > 。`Spring Boot`상에서 JS와 CSS등의 static 자료의 기본경로는 `src/main/resources`로 설정됨.  
 > > ▶ JSP 파일의 절대경로를 기준으로 경로를 설정하는게 아닌, `src/main/resource` 디렉토리를 기준으로 내부에 `JS / CSS`파일을 저장하여 경로를 설정.
-
-ex) CSS 파일이 `src/main/resource/css/stylegis.css`에 저장이 된 경우, JSP파일에는 `<link rel="stylesheet" href="/css/stylegis.css">`로 경로를 지정하여 CSS파일을 등록.
+> >
+> > ex) CSS 파일이 `src/main/resource/css/stylegis.css`에 저장이 된 경우, JSP파일에는 `<link rel="stylesheet" href="/css/stylegis.css">`로 경로를 지정하여 CSS파일을 등록.
 
 > > **Spring JPA의 `@Entity`를 통해 DB Table 생성 및 `data.sql`을 통해 초기값 데이터 구성 후 Application 실행 시 발생하는 오류**  
 > > 。**`application.properties`에 다음 구문을 추가하기**  

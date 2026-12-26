@@ -293,9 +293,9 @@ last_modified_at: 2026-12-20 12:02:19 +0900
 > > `페이징` 시 `페이지번호` 와 `페이지 사이즈`를 포함하는 `DTO`용도로 사용
 > >
 > > **`Pageable pageable = PageRequest.of(page-1 , size);`**
-
-    、 `클라이언트`에게 `Controller`에서 `페이지번호` 와 `페이지 사이즈`를 입력받아 `구현체`를 생성 및 `Service`로 전달되는 `DTO`로 활용되거나 조회 후 `Page<Entity>`에 포함되어 `클라이언트`에게 반환되는 용도
-            ▶ `페이지`는 `1번`부터 시작하나 `SQL`에서 `offset 0 * 데이터수`부터 시작하므로 `페이지-1` 처리
+> >
+> > 、 `클라이언트`에게 `Controller`에서 `페이지번호` 와 `페이지 사이즈`를 입력받아 `구현체`를 생성 및 `Service`로 전달되는 `DTO`로 활용되거나 조회 후 `Page<Entity>`에 포함되어 `클라이언트`에게 반환되는 용도  
+> > ▶ `페이지`는 `1번`부터 시작하나 `SQL`에서 `offset 0 * 데이터수`부터 시작하므로 `페이지-1` 처리
 
 > **`PageRequest`** : `org.srpingframework.data.domain.PageRequest`  
 > 。`Pageable 인터페이스 구현체`  

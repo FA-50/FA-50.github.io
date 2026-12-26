@@ -14,9 +14,9 @@ last_modified_at: 2026-11-10 16:29:20 +0900
 > **`커스텀`한 `UserDetails 구현체`를 생성**  
 > 。기존 `UserDetails`에 `개별 사용자의 이름, PW, 권한` 등의 세부정보를 추가로 정의하여 현재 `로그인`한 `유저`의 정보를 추가로 포함하는  `UserDetails 구현체`를 정의
 [UserDetailsService / UserDetails](/posts/spring-security-user-userdetails-userdetailsservice-421b33b72dbe/)
-<SPAN>
+
 。해당 `UserDetails 구현체`는 `원본 유저 테이블`에 저장된 `데이터`를 추출하여 `Spring Security`에 의해 `인증`이 수행되는 `DTO 역할`을 수행한다. 
-<span>
+
  **。`Controller`의 `@AuthenticationPrincipal`을 통해 해당 `UserDetail 구현체`에 현재 로그인중인 `Authentication 객체`의 `principal`을 주입하여 `@PathVariable` 등을 사용하지 않아도 현재 로그인한 사용자의 `principal` 정보를 가져올 수 있음**
   
   
@@ -35,8 +35,8 @@ last_modified_at: 2026-11-10 16:29:20 +0900
 >
 >- **`UserDetails 구현체 클래스` 정의**  
 > 。해당 ``UserDetail 구현체``는 `Controller`에서 `@AuthenticationPrincipal`에 의해 주입되서 활용됨 
-<span>
-。`UserDetails 인터페이스` 구현 시 `getUsername()`, `getPassword()`만 구현
+>
+> 。`UserDetails 인터페이스` 구현 시 `getUsername()`, `getPassword()`만 구현
 > ```java
 > @Getter
 > @Accessors(chain = true)

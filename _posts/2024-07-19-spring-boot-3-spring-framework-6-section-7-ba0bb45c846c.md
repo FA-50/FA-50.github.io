@@ -85,8 +85,8 @@ last_modified_at: 2026-12-12 08:17:20 +0900
 > > > >
 > > > > > **`<%@ taglib %>`**  
 > > > > > 。`taglib` : 사용자가 만든 tag library를 사용하기위해 사용하는 `JSP` 지시자.
-
-    ex) **spring form taglib** : 
+> > > > >
+> > > > > ex) **spring form taglib** : 
     `<%@ taglib prefix="form" uri="http://www.springframework.org/tags/form" %>`
 
     `uri="tag library 위치"`
@@ -282,7 +282,7 @@ Query Parameter 활용
 -
 。특정 URL을 통해 정보를 전달하는 방법 : ( `@RequestParam` , `ModelMap` )
 
-> > ** URL을 `localhost:8080/login?name=wjdtn747`로 추가적인 요청 파라미터를 전달 시 처리하는 Cotroller Method 작성하기.**
+> > **URL을 `localhost:8080/login?name=wjdtn747`로 추가적인 요청 파라미터를 전달 시 처리하는 Cotroller Method 작성하기.**
 > >
 > > ```jsp
 > > <!-- login.jsp -->

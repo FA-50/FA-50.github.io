@@ -24,8 +24,8 @@ last_modified_at: 2026-11-11 06:10:53 +0900
 
 
 > **`커널 기반 임계영역 문제 해결` ( Kernel-based Solution )**
-
-       [커널모드에서 Context Switching 발생하여 Race Condition을 유발하는 경우](/posts/race-condition---csp-5235a7272451/) 사용하는 해결방법
+>
+> [커널모드에서 Context Switching 발생하여 Race Condition을 유발하는 경우](/posts/race-condition---csp-5235a7272451/) 사용하는 해결방법
 
 > > **`비선점형 커널` ( Non-Preemtive Kernel )**  
 > > 。특정 `프로세스`가 `커널 모드`에서 작동 시 `커널모드`에서 `exit`하거나 `Block`되거나 `CPU`를 자발적으로 양보할때까지 `CPU`를 배정  
@@ -96,14 +96,14 @@ last_modified_at: 2026-11-11 06:10:53 +0900
 > 。`Atomic Instruction`과 `lock`이 `entry section` 과 `exit section` 역할 수행
 >
 > 。`test_and_set()`의 경우
-
-    전역변수 `lock = false`인 경우
-![](/assets/images/velog/ec00855d39c59891ad3cce039c290b263f00e8d87b1b2f2011b86c23aa1c7464.jpg)
- 。`compare_and_swap()`의 경우
-          전역변수 `lock = 0`인 경우
-![](/assets/images/velog/d55f9acf6901dcefd9c72aeba43be304866cc390611d46d6b8729f13bd29c9e6.jpg)
-  。다음 `Atomic Instruction`을 활용할 경우 `프로세스` 간 `상호배제`를 충족
-        ▶ 단 `Progress`와 `Bounded Waiting`를 충족시키지는 못함.
+>
+> 전역변수 `lock = false`인 경우  
+> ![](/assets/images/velog/ec00855d39c59891ad3cce039c290b263f00e8d87b1b2f2011b86c23aa1c7464.jpg)  
+> 。`compare_and_swap()`의 경우  
+> 전역변수 `lock = 0`인 경우  
+> ![](/assets/images/velog/d55f9acf6901dcefd9c72aeba43be304866cc390611d46d6b8729f13bd29c9e6.jpg)  
+> 。다음 `Atomic Instruction`을 활용할 경우 `프로세스` 간 `상호배제`를 충족  
+> ▶ 단 `Progress`와 `Bounded Waiting`를 충족시키지는 못함.
 
 
 > **`원자적 변수` ( Atomic Variable )**  

@@ -48,11 +48,11 @@ image:
 
 > > **`서브 도메인`** :  
 > > 。`Domain` 앞에 추가적으로 붙은 추가문자열 `Domain`
-
-        ( `prod.example.com`,  `dev.example.com`에서 `prod, dev`에 해당 )
-
-。보통 `브라우저`에 `도메인주소` ( `naver.com` )으로 접속 시 자동으로 `www.naver.com`으로 접속
-▶ `브라우저`는 암묵적으로 `www`가 축약되었다고 판단.
+> >
+> > ( `prod.example.com`,  `dev.example.com`에서 `prod, dev`에 해당 )
+> >
+> > 。보통 `브라우저`에 `도메인주소` ( `naver.com` )으로 접속 시 자동으로 `www.naver.com`으로 접속  
+> > ▶ `브라우저`는 암묵적으로 `www`가 축약되었다고 판단.
 
 > > **`APEX 도메인`**  
 > > 。`Domain name` 중 `서브 도메인`이 없는 순수한 `최상위 도메인`

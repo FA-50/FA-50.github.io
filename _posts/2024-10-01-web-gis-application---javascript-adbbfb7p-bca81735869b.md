@@ -2070,9 +2070,9 @@ console.log(iterator1.next());
 > > > > > 。User Device를 지속적으로 관측하면서 위치 변경시마다 callback 기능 호출.
 > > > > >
 > > > > > 。`navigator.geolocation.ClearWatch(watchPosition객체)` :
-
-                주어진 watchPosition객체의 위치 관측을 중단.
-                  ex)
+> > > > >
+> > > > > 주어진 watchPosition객체의 위치 관측을 중단.  
+> > > > > ex)
 
 ```javascript
 const watchId = navigator.geolocation.watchPosition(

@@ -25,7 +25,7 @@ Python
 >- **`nltk` ( Natural Language Toolkit )**
     。`cmd`에서 `pip install nltk`로 라이브러리 설치
   。자연어처리 ( `NLP` )를 위한 `python library`
-  <span>
+
   。영어 기반 문장의 전집 ( `corpus` )에 대하여 `Text Preprocessing`를 위한 `Capitalization`, 토큰화( `Tokenization` ), 불용어 제거 ( `Stopword Removal` ) 같은 기능을 제공
 <br>
 - **`PyTorch`** :
@@ -38,14 +38,14 @@ Python
 >- **`string`** : `import string`
   。`python`의 표준 library에 포함된 문자열 관련 `module`
     ▶ 문자, 숫자, 기호, 문자열 상수 등의 함수를 제공
-    <span>
+
  。`string.punctuation`을 통해 구두점을 확인 가능
   
  > **`정규표현식` ( `Regex` : Regular Expression )**
       。`문자열`에서 특정 `패턴`을 검색, 처리하기 위한 문법체계
 <br> 
       > **`정규표현식` 문법**
-<span>
+
       >- **`문자열.문자열`** : 특정 문자열 사이 임의의 한 문자로서 검색
       ▶ `'a.b'` ▶ `acb` , `arb`를 포함하는 문자열 선택
       <br>
@@ -92,7 +92,7 @@ Python
 > **`PyTorch`** : 
     。딥러닝 및 신경망 모형을 훈련 및 구현하는데 활용되는 `Python Machine Learning Library`.
     ▶ `GPU`를 통한 고속연산이 가능.
-    <span>
+
 。기존 `Tensor`에서 많이 개선되었으며, `Gradient`를 자동으로 계산하여 `ANN`의 구현이 간편.
 
  > **`torch`** : `import torch as t`
@@ -101,11 +101,11 @@ Python
       <br>
   >- **`t.optim.Adam(모형매개변수, lr=학습율)`** : 
       。`adam` 형식의 `optimizer`객체를 생성.
-      <span>
+
         **`optimizer객체.zero_grad()`**:
         。현재 `gradient` 초기화
         ▶ `배치 학습` 중 매 `iteration`마다 `gradient`를 초기화하여 누적하는 것을 방지
-        <span>
+
   >**`optimizer객체.step()`**
        。모형의 매개변수를 update.
         <br>
@@ -117,7 +117,7 @@ Python
         。이미지 데이터의 처리, 변환을 수행하는 모듈
 <br>
         >- **`torchvision.datasets`** : `import torchvision.datasets as datasets`
-<span>
+
     **`datasets객체.MNIST(root=".data", train=훈련데이터여부, download= root경로에서 다운로드여부, transform=transform변수)`**
       。`MNIST` 데이터셋을 생성.
       <BR>
@@ -127,16 +127,16 @@ Python
         ![](/assets/images/velog/e9c4014f47f4ff46f731adfe87d88a73d6e0be6e5f4f06a7e96f03dbc37fb8bd.png)
 ▶ `0.5, 0.5` 를 평균으로 갖는 값으로 `정규화` 후 변환.
 <br>
->- ** `torch.nn`** 
+>- **`torch.nn`** 
         。`Neural Network` 모형을 구현하는 모듈
         `import torch.nn as nn`
         >>>- **`nn.Module`** : 
         。`Pytorch`의 모든 신경망의 기본 Class.
         ▶ 신경망 모형 생성 시 해당 Class를 상속하여 활용.
-        <span>
+
           。신경망 모형 내부에 여러 Layer ( `nn.Linear`, `nn.Conv2d` )를 정의.
           ▶ 이후 순전파연산 `forward` 구현
-          <span>
+
          。`모형객체.train()` : 모형 학습수행
           <br>
         >>>- **`nn.ReLU()`**
@@ -154,7 +154,7 @@ Python
             <br>
             >>>- **`nn.Conv2d(Input 채널수, Output 채널수 , Kernel size , Stride Size , Padding size )`**
     。`Convolution Layer`를 구현하는 `pytorch` module
-            <span>
+
     。**`input 채널수`** : `Input Feature Map`의 `depth`
     ex) RGB의 `Image`의 경우 3
   。**`output 채널수`** : `Output Feature Map`의 `depth`
@@ -167,7 +167,7 @@ Python
               <br>
     >>>- **`nn.MaxPool2d(kernel_size,stride,padding)`**
        。`Max Pooling Layer`를 구현하는 `pytorch` module
-              <span>
+
       。`stride` : 기본값 = `kernel_size`
       。`padding` : 기본값 = 0
                 <br>
@@ -175,7 +175,7 @@ Python
     。**`Fully-Connected Layer`**를 구현하는 `pytorch` module
          ▶ `Fully-Connected Layer`를 활용하기 전에, `input tensor`를 1차원 Vector로 `flattening`
           ex) `CNN`에서 $x$의 size가 ( $N$,$C$,$H$,$W$ )의 `tensor`일때, **`x=x.view(-1,H*W*C)`**로 1차원 벡터로 Flattening.
-                <span>
+
     。뉴런의 `PreActivation`으로 $y=b+\sum wx$와 동일.
         。`Network` 모형의 `__init__()`에서 class 기본속성을 설정 시 정의.
         ▶ 해당 기능은 `forward()`에서 활용. 
@@ -190,15 +190,15 @@ Python
                   $N$ : batch size
                   $L$ : sequence Length
                   $H_{in}$ : input size
-      <span>
+
  。$h_0$ : 최초 `hidden state`
  ▶ `tensor shape` : $($ Numlayers , $N$ , $H_{out}$ $)$
-        <span>
+
 **`output`** : [ `output` 데이터 , $h_n$ ]
 `output` 데이터
     ▶ `tensor shape` : $(N,L,H_{out})$ 
  $H_{out}$ : hidden size
-       <span>
+
  。$h_n$ : 마지막 `hidden state`
     ▶ `tensor shape` : $($numlayer , $N$ , $H_{out}$$)$
  >>>>- **`input_size`** : 

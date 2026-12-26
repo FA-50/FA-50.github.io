@@ -135,12 +135,12 @@ image:
 >
 > 。`JWT 검증`의 경우 `JwtDecoder객체.decode(토큰)`를 통해 수행  
 > ▶ 해당 `서버`의 `Public Key`로 발급한 `JWT토큰`이 아닌 경우 다음 `필터`로 전달
-
-    [JWT 발급 / 검증](/posts/spring-security-jwt-241f871ae33e/)
-
-。`검증`이 모두 완료된 경우 `JWT Token ID`를 기준으로 [JwtService](/posts/spring-security-jwt-241f871ae33e/) 클래스 내 구현된 `메서드`를 통해 `UserDetails`를 생성 후 이를 기반으로  위에서 정의한 `인증`된 `AuthenticationToken 클래스 객체` 생성 후 `SecurityContextHolder`에 등록
-▶ `AuthenticationToken 클래스`는  `AbstractAuthenticationToken 클래스`를 상속하여 정의한 `Authentication 인터페이스 구현체`이므로 `SecurityContextHolder`에 등록 가능 
-▶ `JwtFilter` 에서 `SecurityContextHolder` 에 `setAuthentication` 할 때 `Authentication.getPrincipal()` 으로 세팅한 `DefaultCurrentUser` 가 `@AuthenticationPrincipal UserDetails객체`로 `주입` [SecurityContextHolder/SecurityContext/Authentication](/posts/spring-security-securitycontextholder-securitycontext-authentication-d1c2b6c88026/)
+>
+> [JWT 발급 / 검증](/posts/spring-security-jwt-241f871ae33e/)
+>
+> 。`검증`이 모두 완료된 경우 `JWT Token ID`를 기준으로 [JwtService](/posts/spring-security-jwt-241f871ae33e/) 클래스 내 구현된 `메서드`를 통해 `UserDetails`를 생성 후 이를 기반으로  위에서 정의한 `인증`된 `AuthenticationToken 클래스 객체` 생성 후 `SecurityContextHolder`에 등록  
+> ▶ `AuthenticationToken 클래스`는  `AbstractAuthenticationToken 클래스`를 상속하여 정의한 `Authentication 인터페이스 구현체`이므로 `SecurityContextHolder`에 등록 가능   
+> ▶ `JwtFilter` 에서 `SecurityContextHolder` 에 `setAuthentication` 할 때 `Authentication.getPrincipal()` 으로 세팅한 `DefaultCurrentUser` 가 `@AuthenticationPrincipal UserDetails객체`로 `주입` [SecurityContextHolder/SecurityContext/Authentication](/posts/spring-security-securitycontextholder-securitycontext-authentication-d1c2b6c88026/)
 
 > > **이후 정의된 해당 `커스텀 JWT 필터 구현체`를 `@Configuration 클래스`의 `Security Filter Chain`에 추가**
 > >

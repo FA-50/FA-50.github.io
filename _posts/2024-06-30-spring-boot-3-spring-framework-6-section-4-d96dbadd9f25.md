@@ -24,7 +24,7 @@ image:
 - **Lazy Initialization(지연 초기화)** :
 。**`@Lazy`**로 선언하여 자동 초기화를 억제하도록 설정하며 권장되는 방식은 아님.
 ▶ `@Lazy`를 지정하지 않으면 `Spring Context`의 각각의 `Spring Bean`은 Application이 실행되는 즉시 자동 초기화가 적용.
-<span>
+
 。초기화되는 시점은 `@Lazy`가 선언된 `Spring Bean`이 참조되거나 활용 시에 초기화가 적용됨.
 。`@Component`가 선언된 Class , `@Configuration`가 선언된 Class( 선언 시 내부에 정의된 `@Bean Method`들이 모두 지연초기화 적용 ) , 개별 `@Bean method`에 사용이 가능.
 。초기화로 인해 발생되는 Error을 확인하는게 어렵다.
@@ -68,7 +68,7 @@ public class LazyInitializationLauncherApp {
 >```
 ![](/assets/images/velog/f08aa51dd8b2cda44038b5fe58a0abfcaaf00824d3db76dbeccfed899f74adaf.png)
 。`classA`가 먼저 자동초기화된 후 `classB`가 `Spring Bean`으로서 호출되는 시점에서 지연초기화가 수행됨.
-  <span>
+
 。`classB`는 Constructor-based 의존성 주입으로 인한 `classA`의 `Spring Bean` instance가 주입되어 초기화.
 ▶ `@Lazy`를 선언 했으므로 자동초기화 억제되고 지연초기화가 수행.
 ▶ 초기화되는 시점은 `classB`의 Spring Bean이 참조되거나 호출되는 시점에 초기화.
@@ -85,7 +85,7 @@ Spring Bean Scope
 。Class 객체의 instance를 한개만 생성하게 하는 패턴으로서, 메모리 절약을 위해 instance가 필요할 때 동일한 instance를 일일이 생성하지 않고 기존의 instance를 가져와 활용하는 기법.
 。`Spring Context` 당 하나의 `Context instance`만 존재.
     ▶ Spring의 기본 Scope로서 `Spring Context`의 시작과 종료까지 유지되는 가장 넓은범위의 Scope.
-    <span>
+
  。기본적으로 Spring Framework에서 생성되는 모든 `Spring Bean`은 싱글톤 패턴.
           ▶ `Spring Bean`을 참조 시 동일한 Spring Bean Instance가 반환
       ▶ `Spring Bean`을 따로 설정하지 않았다면 Singleton으로 선언됨.
@@ -101,7 +101,7 @@ Spring Bean Scope
 >>- **Prototype** : 
 。`@Scope(value = ConfigurableBeanFactory.SCOPE_PROTOTYPE)`를 이용하여 선언.
       ▶Class 객체에서 생성되는 `Spring Bean` instance의 `Scope`를 `Prototype`으로 설정.
-      <span>
+
 。`Spring Context` 당 복수의 `Context Instance`가 존재할 수 있음.
 。`Spring Bean` Class 객체 참조 시 매번 새로운 Spring Bean Instance가 생성되어 반환.
    ▶ `Prototype` 선언 시 Spring은 `Spring Bean`의 생성 및 의존성 주입만 관여하고 더는 관리하지 않는다.
@@ -159,7 +159,7 @@ public class BeanScopeLauncherApp {
 ![](/assets/images/velog/1dd2918daca78a2094920b0004f3762cb2e5f35e91eb8b2e4b3d89864c80c1a8.png)
 。`Spring Scope`가 `Singleton`으로 선언된 Class객체로 생성된 `Spring Bean` instance는 호출 및 생성 시 동일한 instance로 반환.
   ▶ 기본값이므로 따로 `@Scope`를 정의할 필요는 없다.
- <span>
+
 。`Spring Scope`가 `Prototype`으로 선언된 Class객체로 생성된 `Spring Bean` instance는 호출 및 생성 시 별개의 instance로 반환.
       
  
@@ -207,7 +207,7 @@ public class PrePostAnnotationsContextLauncherApp {
 ```
 。`classA`객체의 `Spring Bean` instance가 `ct.getBeanDefinitionNames()`에 의해 호출되어 생성 및 의존성이 주입되었을때, `@PostConstruct`에 의해 정의된 `initialize method` 실행.
   ▶ `initialize method`에 `ClassA`객체의 `Spring Bean` instance의 **resource , default value , `logging`**를 설정하는 기능(`initialization logic`)을 구현해야 한다.
-   <span>
+
 。`Spring Bean`이 실행이 완료된 후 제거되기 전 `@PreDestroy`에 의해 정의된 `cleanup method` 실행.
 ▶ 만약 `ClassA` 객체의 `Spring Bean` instance가 DB에 연결이 된 경우, `cleanup method`에 **Resource와 DB Connection을 해제**하는 기능(`cleanup logic`)을 작성해야한다.
 
@@ -221,15 +221,15 @@ public class PrePostAnnotationsContextLauncherApp {
 。`Spring Bean`의 instance를 생성 및 의존성 주입이 완료될 경우 자동으로 `@PostConstruct`로 Annotation한 `initialization method`를 호출하여 `Spring Bean`을 초기화.
 。`@PostConstruct`가 선언된 method는 해당 Class를 참조하기 전에 먼저 호출되어야한다.
 ex ) DB에서 데이터를 가져오는 Dependency를 연결 시, 초기화를 하는 작업 수행을 수행 후 활용.
-   <span>
-     `initialization logic` : `Spring Bean`의 resource 설정, default value 설정, `logging` 설정
+
+   `initialization logic` : `Spring Bean`의 resource 설정, default value 설정, `logging` 설정
      ▶ `@PostConstruct`로 Annotation한 `initialization method`에 다음 기능을 구현해야한다.
    <br>
 >- **`@PreDestroy`** :
 。`Spring Context`에서 `Spring Bean` Instance를 삭제하기 이전에 자동으로 `@PreDestroy`를 Annotation한 `cleanup method`를 호출하여 `cleanup`을 수행.
 。일반적으로 `@PreDestroy`를 Annotation한 `cleanup method`는 `Spring Context`가 보유하고 있는 Resource를 해제하는데 사용된다.
 ▶ `Spring Context`에서 해당 `Spring Bean`이 삭제되기 전 `@PreDestory`로 선언된 `cleanup method`를 수행하여 활성화된 연결들을 모두 닫아야한다.
-<span>
+
   `cleanup logic` : `Spring Bean`의 DB Connection 해제 , Resource 해제
 ▶  `@PreDestory`로 선언된 `cleanup method`에 다음 기능을 구현해야한다.
 
@@ -239,7 +239,7 @@ ex ) DB에서 데이터를 가져오는 Dependency를 연결 시, 초기화를 �
 。`CDI`는 규격(=Interface)이므로 구현이 없고 , Spring framework는 `CDI`를 상속.
 。 Java의 `Annotation` 그룹을 정의한 규격.
 ▶ 의존성 주입 수행 시 해당 Annotation을 활용 가능.
-  <span>
+
 。`CDI`를 사용하기전에 Spring boot의 xml 파일 (pom.xml)에서 dependency를 추가해서 사용.
 ```xml
 <dependency>

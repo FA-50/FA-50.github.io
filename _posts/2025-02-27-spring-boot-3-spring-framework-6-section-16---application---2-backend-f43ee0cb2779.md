@@ -182,10 +182,10 @@ image:
 > > > ▶ 이후 `jsx` 파일에서 `import axios from 'axios'`로 import하여 사용.
 
 > **`React Project`에서 Spring에서 구축한 `REST API`를 호출**
-
-    [Spring에서 구축한 REST API](/posts/spring-boot-3-spring-framework-6-section-13-rest-api--db-14432c6a499b/)
-  。`React Project`에서 `Axios` dependency를 추가 후 사용할 `jsx`파일에 `import axios from 'axios'`로 `Axios`를 import.
-    ▶ `Axios`를 활용해 `HTTP Method`에 해당하는 `HTTP Request`를 Spring이 Mapping한 `REST API URL`로 전달.
+>
+> [Spring에서 구축한 REST API](/posts/spring-boot-3-spring-framework-6-section-13-rest-api--db-14432c6a499b/)  
+> 。`React Project`에서 `Axios` dependency를 추가 후 사용할 `jsx`파일에 `import axios from 'axios'`로 `Axios`를 import.  
+> ▶ `Axios`를 활용해 `HTTP Method`에 해당하는 `HTTP Request`를 Spring이 Mapping한 `REST API URL`로 전달.
 
 ```jsx
 import {useParams,Link} from 'react-router-dom'

@@ -66,8 +66,8 @@ last_modified_at: 2026-12-18 21:28:18 +0900
 > >
 > > > **`<%@ taglib %>`**  
 > > > 。`taglib` : 사용자가 만든 tag library를 사용하기위해 사용하는 `JSP` 지시자.
-
-    ex) **spring form taglib** : 
+> > >
+> > > ex) **spring form taglib** : 
     `<%@ taglib prefix="form" uri="http://www.springframework.org/tags/form" %>`
 
     `uri="tag library 위치"`

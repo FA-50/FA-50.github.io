@@ -143,8 +143,8 @@ style: function (feature) {
 > > > > > > 。해당 Polygon 객체의 위도, 경도 기준 경계를 JSON format 객체로 return.
 > > > > > >
 > > > > > > ![](/assets/images/velog/a1cc76a98e2e268e3d3886871f3946e5522e9367ed1b796c6c81247c250648f3.png)
-
-    활용례 : `map객체.fitBounds(polygon객체.getBounds())`
+> > > > > >
+> > > > > > 활용례 : `map객체.fitBounds(polygon객체.getBounds())`
 
 > > > **leaflet.marker** [leaflet/marker](https://leafletjs.com/reference.html#marker)  
 > > > **`leaflet.marker(위경도 좌표, {option})`**  

@@ -57,21 +57,21 @@ last_modified_at: 2026-12-13 02:11:27 +0900
 > > ▶ `웹페이지` $\in$ `웹사이트` $\in$ `웹
 
 > **`클라우드 컴퓨팅` (Cloud Computing) = Edge Computing**
-
-            [클라우드 서비스](https://velog.io/@wjdtn747/Spring-Boot-3-Spring-Framework-6-Section-23-AWS-%EB%B0%8F-Cloud)
-      ![](/assets/images/velog/53939db65c3ca85c4dff462c3011ad805dc1dfc1dadf2a42b0af551c1b22a28c.png)
-。`Cient`에게 인터넷을 통해 가상화된 `Computing Resource` 제공하는 서비스
-▶ 인터넷을 통해 `서버` , `Storage` , `DB` , `네트워크` 등 `Computing Resource`를 제공하는 기술
- ▶ 사용자는 `Cloud Computing`에서 제공하는 자원을 잘 조합해서 사용하면 된다.
-
-。사용자는 `물리적 서버` 구축에 필요한 `데이터센터` 등의 Infrastructure를 구축할 필요없이, `클라우드` 서비스를 통해 서버를 임대하는 서비스를 제공받을 수 있음.
-  ▶ `Traditional Computing`처럼 `물리적 서버`를 구현할 필요가 없다.
-
-。정보를 `클라우드`로 연결된 다른 컴퓨터로 처리하는 기술
-
-。대표적인 클라우드 서비스 : `Amazon AWS` / `Microsoft Azure` / `Google Cloud`
-
-。**`클라우드 ( Cloud )`** : 인터넷 혹은 인터넷을 활용한 `Computing Resource`를 사용하는 행위
+>
+> [클라우드 서비스](https://velog.io/@wjdtn747/Spring-Boot-3-Spring-Framework-6-Section-23-AWS-%EB%B0%8F-Cloud)  
+> ![](/assets/images/velog/53939db65c3ca85c4dff462c3011ad805dc1dfc1dadf2a42b0af551c1b22a28c.png)  
+> 。`Cient`에게 인터넷을 통해 가상화된 `Computing Resource` 제공하는 서비스  
+> ▶ 인터넷을 통해 `서버` , `Storage` , `DB` , `네트워크` 등 `Computing Resource`를 제공하는 기술  
+> ▶ 사용자는 `Cloud Computing`에서 제공하는 자원을 잘 조합해서 사용하면 된다.
+>
+> 。사용자는 `물리적 서버` 구축에 필요한 `데이터센터` 등의 Infrastructure를 구축할 필요없이, `클라우드` 서비스를 통해 서버를 임대하는 서비스를 제공받을 수 있음.  
+> ▶ `Traditional Computing`처럼 `물리적 서버`를 구현할 필요가 없다.
+>
+> 。정보를 `클라우드`로 연결된 다른 컴퓨터로 처리하는 기술
+>
+> 。대표적인 클라우드 서비스 : `Amazon AWS` / `Microsoft Azure` / `Google Cloud`
+>
+> 。**`클라우드 ( Cloud )`** : 인터넷 혹은 인터넷을 활용한 `Computing Resource`를 사용하는 행위
 
 > > **`Cloud Computing` 원리**
 > >
@@ -133,5 +133,5 @@ last_modified_at: 2026-12-13 02:11:27 +0900
 > > **실시간 운영체제 ( `RTOS` : Real-Time Operating System )**  
 > > 。정해진 시간 내 작업을 완료해야하는 실시간 시스템에서 사용하는 운영체제  
 > > ▶ 주로 `Embedded System`에서 활용됨
-
-       ex ) `VxWorks`
+> >
+> > ex ) `VxWorks`

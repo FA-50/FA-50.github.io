@@ -44,9 +44,9 @@ image:
 > 。`FTP`로 `index.html 파일` 전송하여 확인
 >
 > > **`EC2 인스턴스` 생성 및 `웹서버` 구축**
-
-    [EC2 인스턴스 생성 및 웹서버 구축](/posts/aws-ec2-d75798c6097d/)
-   。이때, `보안그룹` 설정 시 `포트 22, 80` ( `SSH`, `HTTP` )에 대해 허용하도록 설정
+> >
+> > [EC2 인스턴스 생성 및 웹서버 구축](/posts/aws-ec2-d75798c6097d/)  
+> > 。이때, `보안그룹` 설정 시 `포트 22, 80` ( `SSH`, `HTTP` )에 대해 허용하도록 설정
 
 > > **`FileZilla` 실행 및 사이트 추가**  
 > > 。`프로비저닝`중인 `EC2 인스턴스`의 정보를 입력
@@ -84,7 +84,7 @@ image:
 > ![](/assets/images/velog/032b8d1da69bf1cb3b52d39cc283b9b8756a641227e2cd61420a317714997dcc.png)
 >
 > ▶ `username`은 `EC2 인스턴스` 이름으로 지정
-
-        ex ) 기본 유저명 : `Amazon EC2 : ec2-user` / `ubuntu : ubuntu`
-        ![](/assets/images/velog/fbfa63d50e17be95625412bc4d047ed53bb16df9c1d77a8cc034ad7f412b76ba.png)
-▶ 다음처럼 `EC2 인스턴스 콘솔`에 `SSH`를 통해 `원격접속` 되었음을 확인가능
+>
+> ex ) 기본 유저명 : `Amazon EC2 : ec2-user` / `ubuntu : ubuntu`  
+> ![](/assets/images/velog/fbfa63d50e17be95625412bc4d047ed53bb16df9c1d77a8cc034ad7f412b76ba.png)  
+> ▶ 다음처럼 `EC2 인스턴스 콘솔`에 `SSH`를 통해 `원격접속` 되었음을 확인가능

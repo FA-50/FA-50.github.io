@@ -175,11 +175,11 @@ image:
 > ▶  `Request Body` 내 `데이터`는 `암호화`되어 `송신자 브라우저`가 아니면 확인할 수 없으므로
 >
 > 。`Service Layer`에 `Login ID`와 `PW`를 전달한 후 `로그인 성공` 시 `Service Layer`에서 발급하여 전달한 `Access Token`과 `Refresh Token`을 `DTO`에 포함 후 **`ResponseBody`**를 통해 `클라이언트`에게 응답
-
-    [공통응답을 정의하는 커스텀클래스](/posts/spring-647b779ae392/)
-
-。 `Access Token`과 `Refresh Token`을 각각 발급하여 `AT`는 `Response Body`, `RT`는 `Cookie`에 담아서 `클라이언트`에게 전송
-▶ 이후 `사용자`는 `만료`된 `토큰`을 `서버`에 전달하는 경우 `Redis`의 `Refresh Token`과 함께 초기화 후 제공
+>
+> [공통응답을 정의하는 커스텀클래스](/posts/spring-647b779ae392/)
+>
+> 。 `Access Token`과 `Refresh Token`을 각각 발급하여 `AT`는 `Response Body`, `RT`는 `Cookie`에 담아서 `클라이언트`에게 전송  
+> ▶ 이후 `사용자`는 `만료`된 `토큰`을 `서버`에 전달하는 경우 `Redis`의 `Refresh Token`과 함께 초기화 후 제공
 
 ```java
     private static final String cookieName = "RT";

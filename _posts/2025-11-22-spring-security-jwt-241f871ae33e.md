@@ -361,8 +361,8 @@ last_modified_at: 2026-12-18 23:08:56 +0900
 > 。`Request`의 `Authorization Header`에 포함된  `JWT 토큰`을 받아서 사전에 `Spring Bean`으로 등록한 `JwtDecoder객체.decode(Bearer가 제거된 토큰)`을 통해 `검증`을 수행  
 > ▶ 해당 `JwtDecoder`는 `JWKSource`를 통해 `검증`에 필요한 `Public Key`를 참조하여 해당 서버의 `Public Key`로 발급한 `JWT토큰`인지 `검증`을 수행  
 > ▶ `JWT`의 `검증 목적`의 `Filter 구현체`에서 해당 `검증기능`을 사용
-
-                   [JWT를 검증하는 필터](/posts/spring-security-jwt-a41682471a7c/)
+>
+> [JWT를 검증하는 필터](/posts/spring-security-jwt-a41682471a7c/)
 
 ```java
 @Component

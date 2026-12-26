@@ -706,11 +706,11 @@ spring.jpa.show-sql=true
 > > >
 > > > > **트랜잭션(Transaction)** :  
 > > > > 。DB의 트랜잭션의 경우 DBMS에서의 상태변화의 한 주기.
-
-           주기 : 직전 Commit부터 다음 Commit까지의 주기.
-
-。트랙잭션 시작 ▶ DB관련작업 ▶ 트랜잭션 종료 
-  **트랜잭션 종료 : 단위 Transaction 내 DB관련작업이 성공하면 Transaction을 Commit하여 작업을 영구적 저장, 하나라도 실패 시 Rollback 하여 이전 상태로 복구.**
+> > > >
+> > > > 주기 : 직전 Commit부터 다음 Commit까지의 주기.
+> > > >
+> > > > 。트랙잭션 시작 ▶ DB관련작업 ▶ 트랜잭션 종료   
+> > > > **트랜잭션 종료 : 단위 Transaction 내 DB관련작업이 성공하면 Transaction을 Commit하여 작업을 영구적 저장, 하나라도 실패 시 Rollback 하여 이전 상태로 복구.**
 
 > > > **`JPA` 사용 시, Background에서 어떤 SQL query가 생성되는지 확인하는 방법**  
 > > > 。`JpaRepository<>`를 활용한 `Spring JPA`의 method(`save()`, `findById()` )의 Query 확인용도로도 사용됨.  

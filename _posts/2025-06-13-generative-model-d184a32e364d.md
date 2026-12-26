@@ -124,14 +124,14 @@ image:
 > > > > **Additive Gaussian Noise**
 > > > >
 > > > > $q&#95;D{x}=x+\epsilon$
-
-       where $\epsilon$~$N(\mu_D,\sigma_D)$
+> > > >
+> > > > where $\epsilon$~$N(\mu_D,\sigma_D)$
 
 > > > > **Masking Noise**
 > > > >
 > > > > $q&#95;D(x)=x&#42;\epsilon$
-
-       where $\epsilon$~$Bernoulli(p)$
+> > > >
+> > > > where $\epsilon$~$Bernoulli(p)$
 
 > > > **`Encoder`** :
 > > >
@@ -198,7 +198,7 @@ image:
 현실세계의 확률분포가 $p(z&#124;x)$이면, 이를 도출하는건 현실적으로 불가능하므로, 이를 대신하여  변분분포 $q(z&#124;x)$를 도출.
 
   。보통 **변분분포는 정규분포**로 설정.
-     ▶ $q(z|x)=N(\mu(x),\sigma^2(x))$
+   ▶ $q(z&#124;x)=N(\mu(x),\sigma^2(x))$
 
 > > > > **변분분포를 사용하는 이유**  
 > > > > 。사후확률 $p(z&#124;x)$ 를 도출하는 경우

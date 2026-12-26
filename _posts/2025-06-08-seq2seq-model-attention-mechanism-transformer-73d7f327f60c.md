@@ -107,19 +107,19 @@ image:
 > > > $a_t$ : **`Attention Value`** : `attention score`를 반영한 모든  
 > > > `Encoder hidden state`를 포함하는 `Context Vector `           <span>  
 > > > $a_i\ \ i=[1,N]$ : **`Attention Score`** :
-
-         각 `hidden state` $h_i$의 유사도 가중치
-         ▶ $\sum^N_{i=1}a_i=1$
-    $t$ : `Decoding Step`
-
-     ▶ `Decoding Step`( $t$ )을 기준으로 `Encoder`를 구성하는 모든 `hidden state`( $h_i$ )의 `attention score`( $a_i$ )를 매번 Update 및 반영해서 취합하여 $t$에 적합한 `Attention Value`( $a_t$ ) 생성.
-
-      ▶ `Decoder`의 `Decoding Step` 시점에 적합한 `Context Vector`를 생성하여 추가적으로 **병목현상** 방지.
-
-     ▶ `attention score` $a_i$의 경우 `similarity`를 기준으로 결정되며 $\sum^N_{i=1}a_i=1$을 만족
-    ex) `<sos>`를 통해 신호를 전달 후 `Decoder`에서 `Decoding Step` $t$에서 $s_t$ `hidden state` 생성 시 $s_t$를 모든 `encoder hidden state` ( $h_1$, $...,$ $h_N$ )까지 전부 비교 후 **비슷한 $h_i$에 대해 가중치( $a_i$ )를 높이는 방식**으로 가중치를 조절하여 `Attention Value` $a_t$를 생성 후 `Decoding Step` $t+1$에서 $s_{t+1}$ 생성 시 직접적으로 반영하도록 설정
-
-    이때, `Attention Score`를 통해 취합된 `Context Vector`( $a_t$ )를 `Attention Value`라고 지칭하기도하며, $a_t$의 가중치 $a_i$를 `attention score`라고 지칭.
+> > >
+> > > 각 `hidden state` $h_i$의 유사도 가중치  
+> > > ▶ $\sum^N_{i=1}a_i=1$  
+> > > $t$ : `Decoding Step`
+> > >
+> > > ▶ `Decoding Step`( $t$ )을 기준으로 `Encoder`를 구성하는 모든 `hidden state`( $h_i$ )의 `attention score`( $a_i$ )를 매번 Update 및 반영해서 취합하여 $t$에 적합한 `Attention Value`( $a_t$ ) 생성.
+> > >
+> > > ▶ `Decoder`의 `Decoding Step` 시점에 적합한 `Context Vector`를 생성하여 추가적으로 **병목현상** 방지.
+> > >
+> > > ▶ `attention score` $a_i$의 경우 `similarity`를 기준으로 결정되며 $\sum^N_{i=1}a_i=1$을 만족  
+> > > ex) `<sos>`를 통해 신호를 전달 후 `Decoder`에서 `Decoding Step` $t$에서 $s_t$ `hidden state` 생성 시 $s_t$를 모든 `encoder hidden state` ( $h_1$, $...,$ $h_N$ )까지 전부 비교 후 **비슷한 $h_i$에 대해 가중치( $a_i$ )를 높이는 방식**으로 가중치를 조절하여 `Attention Value` $a_t$를 생성 후 `Decoding Step` $t+1$에서 $s_{t+1}$ 생성 시 직접적으로 반영하도록 설정
+> > >
+> > > 이때, `Attention Score`를 통해 취합된 `Context Vector`( $a_t$ )를 `Attention Value`라고 지칭하기도하며, $a_t$의 가중치 $a_i$를 `attention score`라고 지칭.
 
 > **Attention Mechanism** :  
 > 。 `Decoder`가 `Decoding Step`에 따른 각각의 `Output Sequence`를 생성 시 해당 `Decoding Step`에 따른 `Encoder`의 특정 `Input Sequence`에 집중할지 결정하는 Mechanism
@@ -378,10 +378,10 @@ image:
 > > > ![](/assets/images/velog/42d945c4cf22716556d3500cb45a37510a1d04401c1eb282116e895ab30e148d.png)
 > > >
 > > > 。단어 $"I"$의 인코딩된 임베딩벡터 $I_{Embedding}=[1,1,1,1]$ 일때,
-
-    단어 $I$의 `Attention Score` 계산을 위한 **각각의 임베딩된 Query( $Q$ ) , Key( $K$ ) , Value( $V$ ) Vector**를 각각 도출.
-![](/assets/images/velog/5fefd4e0ccc28e6f400b45a6af661e9b5bdc55c71570646f061d6e62dcba9356.png)
-각각의 가중치행렬 ($W^Q,W^K,W^V$)는 학습이 가능한 가중치행렬
+> > >
+> > > 단어 $I$의 `Attention Score` 계산을 위한 **각각의 임베딩된 Query( $Q$ ) , Key( $K$ ) , Value( $V$ ) Vector**를 각각 도출.  
+> > > ![](/assets/images/velog/5fefd4e0ccc28e6f400b45a6af661e9b5bdc55c71570646f061d6e62dcba9356.png)  
+> > > 각각의 가중치행렬 ($W^Q,W^K,W^V$)는 학습이 가능한 가중치행렬
 。$W^Q$ : 특정 `Embedding Vector`를 `Query 
         <SPAN>Embedding Vector`로 Mapping 하기위한 가중치행렬
 。$W^K$ : 특정 `Embedding Vector`를 `Key Embedding Vector`로 Mapping 하기위한 가중치행렬

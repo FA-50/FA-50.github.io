@@ -110,8 +110,8 @@ image:
 > > > > **```View객체.fit(geometry 범위 , options)```** :  
 > > > > 。특정 geometry 영역을 html element의 범위(viewport)에 맞추도록 조정하는 기능을 제공.  
 > > > > ▶ 이를 통해 지정한 geometry 범위를 Map객체의 View에 맞게 확대, 축소가 가능.
-
-    geometry 범위 : ```[minX, minY, maxX, maxY]```
+> > > >
+> > > > geometry 범위 : ```[minX, minY, maxX, maxY]```
 
 ```javascript
 var extent = dragBox.getGeometry().getExtent();

@@ -86,8 +86,8 @@ last_modified_at: 2026-11-26 13:25:27 +0900
 > > 。 `MethodArgumentNotValidException`가 발생할 경우 `Exception`보다 `구체화`된 `MethodArgumentNotValidException`를 처리하는 `메서드`를 우선적으로 실행하여 처리
 > >
 > > ▶ 사용자가 정의한 `Custom Exception`도 발생한 경우 catch하여 처리할 수 있다.
-
-      [사용자 정의 예외](/posts/exception-d633530239ee/)
+> >
+> > [사용자 정의 예외](/posts/exception-d633530239ee/)
 
 
 > **`@RestControllerAdvice`**  

@@ -342,7 +342,7 @@ function installalert(){
 
  。`deferredPrompt = null` : `PWA`를 설치하기 위한 해당 `prompt`를 한번만 실행하기 위해 `prompt`를 실행 후 변수를 `null`로 설정.
 
-      。이후 위 `installalert()` method를 사용자계정이 `sign-in` 상태일 때 `prompt`를 실행하도록 `auth객체.onAuthStateChanged()`에서 정의.
+。이후 위 `installalert()` method를 사용자계정이 `sign-in` 상태일 때 `prompt`를 실행하도록 `auth객체.onAuthStateChanged()`에서 정의.
   ![](/assets/images/velog/6330ed10b6f5a123836b0e2289170d61c729aa7eaf88c8825eea592bff0165a4.png)
 
 > > > > > **`DeferredPrompt`** :  
@@ -406,8 +406,8 @@ function installalert(){
 > > > 。Cloud Firestore의 Data Model은 유연한 계층적 데이터 구조를 지원
 > > >
 > > > **。고급 쿼리문, 확장성을 가진 데이터모델을 사용하는 Application에 적합.**
-
-                 단순한 `JSON tree` 구조의 data로 구성된 다수의 구조화된 DB를 가질 때 `Realtime DB`를, `Collection`으로 구성된 대용량데이터를 자주 활용하며 단일 DB를 가질 때 **Cloud Firestore**를 사용
+> > >
+> > > 단순한 `JSON tree` 구조의 data로 구성된 다수의 구조화된 DB를 가질 때 `Realtime DB`를, `Collection`으로 구성된 대용량데이터를 자주 활용하며 단일 DB를 가질 때 **Cloud Firestore**를 사용
 
 > > > **Firebase DB 특징**
 > > >
