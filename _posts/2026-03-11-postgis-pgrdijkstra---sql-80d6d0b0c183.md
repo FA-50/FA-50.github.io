@@ -13,10 +13,11 @@ image:
   path: /assets/images/velog/27330b74e2a2168f27befc8233f57451b0d476d8f3bf8313dd1749a1cdb8fa2d.png
 ---
 
-> **기존문제 **
-。다음 구문을 실행하는 경우 정상적으로 대략 `8초`가 소요되는 문제가 존재.
-▶ 전체 `네트워크 범위`의 약 `1132164`개의 `링크`에 대해서 `FULL TABLE SCAN`을 수행하므로 매우 느림.
->```sql
+> **기존문제**  
+> 。다음 구문을 실행하는 경우 정상적으로 대략 `8초`가 소요되는 문제가 존재.  
+> ▶ 전체 `네트워크 범위`의 약 `1132164`개의 `링크`에 대해서 `FULL TABLE SCAN`을 수행하므로 매우 느림.
+
+```sql
 select
 			uuid_generate_v4() as id,
 			st_asgeojson(x.geom) as geojson,
@@ -41,11 +42,13 @@ select
   	) as y
 		on x.id = y.edge
 		order by y.seq
->```
->- **`검색범위` 감소**
-。`전체 링크 네트워크`가 아닌, `시작 노드`와 `도착노드` 간 `사각형 범위`( = `BBOX : Boundary Box` ) 내 `링크`만 조회하도록 제한
-▶ `스캔`할 `네트워크 링크` 수를 대폭 감소하여 성능향상
->```sql
+```
+
+> > **`검색범위` 감소**  
+> > 。`전체 링크 네트워크`가 아닌, `시작 노드`와 `도착노드` 간 `사각형 범위`( = `BBOX : Boundary Box` ) 내 `링크`만 조회하도록 제한  
+> > ▶ `스캔`할 `네트워크 링크` 수를 대폭 감소하여 성능향상
+
+```sql
 SELECT *
 FROM pgr_dijkstraVia(
 -$$
@@ -62,13 +65,18 @@ WHERE geom && ST_Expand(
 -$$,
 ARRAY[87311,89920]
 );
->```
-▶ `WHERE 조건`에 `Geom`을 설정하였으므로 `Geom`에 `공간인덱스` 적용
->```sql
+```
+
+> > ▶ `WHERE 조건`에 `Geom`을 설정하였으므로 `Geom`에 `공간인덱스` 적용
+
+```sql
 CREATE INDEX idx_linknetwork_geom
 ON linknetwork
 USING GIST(geom);
->```
-![](/assets/images/velog/561ffb60d4e0d4d4573e9b783f4afb97c5313dca9f6f1fcc358abf030044553e.png)
-![](/assets/images/velog/27330b74e2a2168f27befc8233f57451b0d476d8f3bf8313dd1749a1cdb8fa2d.png)
-▶ `12.603 초 -> 3.665 초`로 기존 `SQL 구문` 대비 $\frac{12.603-3.665}{12.603}=0.71$으로 `71%`의 `시간 감축` 성공
+```
+
+> > ![](/assets/images/velog/561ffb60d4e0d4d4573e9b783f4afb97c5313dca9f6f1fcc358abf030044553e.png)
+> >
+> > ![](/assets/images/velog/27330b74e2a2168f27befc8233f57451b0d476d8f3bf8313dd1749a1cdb8fa2d.png)
+> >
+> > ▶ `12.603 초 -> 3.665 초`로 기존 `SQL 구문` 대비 $\frac{12.603-3.665}{12.603}=0.71$으로 `71%`의 `시간 감축` 성공

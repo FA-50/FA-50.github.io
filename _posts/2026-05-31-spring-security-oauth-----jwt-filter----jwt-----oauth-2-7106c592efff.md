@@ -13,19 +13,16 @@ image:
   path: /assets/images/velog/9cf4e0dd111c5e906f8c87a29330eb07203814c1774acd509f5340de9d549666.png
 ---
 
->- **`커스텀 JWT 필터`는 [OncePerRequestFilter](/posts/spring-security-filter-81356c605710/)를 `상속` 및 `doFilterInternal()`를 `구현`하면서 `필터체인` 내 구성할 수 있도록 적용**
-<BR>
->- **`커스텀 JWT 필터 구현체`를 `@Configuration 클래스`의 `Security Filter Chain`에 추가**
+> > **`커스텀 JWT 필터`는 [OncePerRequestFilter](/posts/spring-security-filter-81356c605710/)를 `상속` 및 `doFilterInternal()`를 `구현`하면서 `필터체인` 내 구성할 수 있도록 적용**
+>
+> > **`커스텀 JWT 필터 구현체`를 `@Configuration 클래스`의 `Security Filter Chain`에 추가**
 
+> [이전 JWT 발급 작업](https://velog.io/@wjdtn747/Spring-Security-SimpleUrlAuthenticationSuccessHandler)
+>
+> > **`로그인` 시 `JWT 검증`하는 `필터 구현체` 정의**  
+> > 。[참고](/posts/spring-security-jwt-a41682471a7c/)
 
-  
-  
-
->[이전 JWT 발급 작업](https://velog.io/@wjdtn747/Spring-Security-SimpleUrlAuthenticationSuccessHandler)
-<BR>
->- **`로그인` 시 `JWT 검증`하는 `필터 구현체` 정의**
-。[참고](/posts/spring-security-jwt-a41682471a7c/)
->```java
+```java
 @Component
 @RequiredArgsConstructor
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
@@ -76,32 +73,34 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         return null;
     }
 }
->```
+```
+
 1. **`Http Request` 내 `Authorization Header`에서 `토큰` 추출**
 。 `Bearer 키워드` 제거한 후 반환
-<br>
+
 2. **`토큰 유효성 검사` : `Request`의 `Authorization Header`에 `JWT Token`이 미포함된 경우 `다음 필터`로 전달하도록 설정**
-<br>
+
 2-1.  **`토큰이 유효한 경우` : `토큰`을 기반으로 `Security Context Holder`에 해당 `스레드`의 `Authentication 구현체`를 등록하여 `인증 유지`**
-<span>
+
 。`JWT 토큰`의 `Claims 정보`를 기반으로 `OAuth2User 구현체` ( = `UserDetails` )를 생성 및 이를 기반으로  `AbstractAuthenticationToken 구현체`를 생성 후 `Security Context Hoder`에 등록
 ▶ `AbstractAuthenticationToken`는 `Authentication 구현체`
-<span>
+
 。`AbstractAuthenticationToken` 생성 시 `인증`된 `Authentication 구현체`는 `Credentials 정보`가 더 이상 필요없으므로, `Null`로 설정 
-<span>
+
 。 `SecurityContextHolder`에서 `현재 스레드`의 `SecurityContext`를 가져온 후 `Authentication 구현체`를 등록
-<span>
+
 ▶ 이후 `2-2`의 `filterChain.doFilter(request, response);`에 의해 [`Security Filter Chain`](/posts/spring-security-securityfilterchain-597b65ec641f/) 내 다음 `필터` ( [`UsernamePasswordAuthenticationFilter`](/posts/spring-security-securityfilterchain-597b65ec641f/) ) 이동 시 등록된 `Authentication 구현체`에 의해 다음 `필터`가 동작하지 않음.
-<br>
+
 2-2. **`토큰이 무효한 경우` : 단순히 다음 `필터`로 전달하여 `후속`에서 `로그인`을 수행하도록 설정**
-<br>
->- **`필터 구현체`를 `Security Filter Chain` 내 등록**
-。`JWT 기반 로그인 검증`을 수행하는 경우 `Security Filter Chain`의 `UsernamePasswordAuthenticationFilter` 직전에 `JWT 토큰검사 필터`를 삽입
-  <span>
-▶ `로그인` 이후 `SecurityContextHolder`의 `Authentication 구현체`에 등록 시 `UsernamePasswordAuthenticationFilter`와 `DefaultLoginPageFeneratingFilter`는 `Skip`하도록 설정
-<span>
- ▶ `Authentication 구현체`가 등록되지 않은 경우 `UsernamePasswordAuthenticationFilter`와 `DefaultLoginPageFeneratingFilter`가 동작하여 `로그인 페이지` 도출
->```java
+
+> > **`필터 구현체`를 `Security Filter Chain` 내 등록**  
+> > 。`JWT 기반 로그인 검증`을 수행하는 경우 `Security Filter Chain`의 `UsernamePasswordAuthenticationFilter` 직전에 `JWT 토큰검사 필터`를 삽입
+> >
+> > ▶ `로그인` 이후 `SecurityContextHolder`의 `Authentication 구현체`에 등록 시 `UsernamePasswordAuthenticationFilter`와 `DefaultLoginPageFeneratingFilter`는 `Skip`하도록 설정
+> >
+> > ▶ `Authentication 구현체`가 등록되지 않은 경우 `UsernamePasswordAuthenticationFilter`와 `DefaultLoginPageFeneratingFilter`가 동작하여 `로그인 페이지` 도출
+
+```java
 @Configuration
 @RequiredArgsConstructor
 public class SecurityConfig {
@@ -112,12 +111,8 @@ public class SecurityConfig {
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)
   //
 }
->```
-![](/assets/images/velog/9cf4e0dd111c5e906f8c87a29330eb07203814c1774acd509f5340de9d549666.png)
-▶ 이후 `JWT 토큰`을 `인증헤더`에 넣어서 전송하면서 로그인 시 다음처럼 `OAuth2User`에 포함된 `Email` 정보를 확인 가능
+```
 
-
-
-
-
-
+> > ![](/assets/images/velog/9cf4e0dd111c5e906f8c87a29330eb07203814c1774acd509f5340de9d549666.png)
+> >
+> > ▶ 이후 `JWT 토큰`을 `인증헤더`에 넣어서 전송하면서 로그인 시 다음처럼 `OAuth2User`에 포함된 `Email` 정보를 확인 가능

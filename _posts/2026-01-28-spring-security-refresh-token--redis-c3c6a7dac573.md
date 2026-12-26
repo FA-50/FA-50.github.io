@@ -14,7 +14,8 @@ image:
 ---
 
 > **전체 과정**
->```
+
+```
 클라이언트 요청
   ↓
 Access Token 만료
@@ -29,32 +30,36 @@ Refresh Token 검증
 새 AT + (선택) 새 RefreshToken 발급
   ↓
 Redis RefreshToken 갱신
->```
+```
 
-> **`클라이언트`가 `로그인` 시 `JWT Token`을 발급하는 경우 `서버`는 `Redis`에 `Refresh Token`를 저장**
-。`Access Token 재발급 end point : /auth/refresh`
-<SPAN>
-。`Access Token`은 `프론트엔드 단`에서 `Axios API`를 통해 `인증 헤더`의 `만료된 토큰`을 교환하도록 `로직`을 작성.
-<br>
->- **`서버`에서 `Refresh Token`을 `Redis`에 저장하는 이유**
-。`NoSQL`의 `Key - Value 자료구조`로서 `인메모리 DB 방식`으로 빠르게 접근
-<SPAN>
- 。`인메모리 DB 서버`이므로 `브라우저`에 비해 `서버 사이드`에 있으므로 탈취가능성이 낮음
-  <SPAN>
-  。`Refresh Token`은 `비밀번호`처럼 영구히 남는 데이터가 아니므로 `인메모리 DB`를 통해 설사 `데이터`가 `만료`되더라도 큰 문제가 발생하지 않음.
-   
+> **`클라이언트`가 `로그인` 시 `JWT Token`을 발급하는 경우 `서버`는 `Redis`에 `Refresh Token`를 저장**  
+> 。`Access Token 재발급 end point : /auth/refresh`
+>
+> 。`Access Token`은 `프론트엔드 단`에서 `Axios API`를 통해 `인증 헤더`의 `만료된 토큰`을 교환하도록 `로직`을 작성.
+>
+> > **`서버`에서 `Refresh Token`을 `Redis`에 저장하는 이유**  
+> > 。`NoSQL`의 `Key - Value 자료구조`로서 `인메모리 DB 방식`으로 빠르게 접근
+> >
+> > 。`인메모리 DB 서버`이므로 `브라우저`에 비해 `서버 사이드`에 있으므로 탈취가능성이 낮음
+> >
+> > 。`Refresh Token`은 `비밀번호`처럼 영구히 남는 데이터가 아니므로 `인메모리 DB`를 통해 설사 `데이터`가 `만료`되더라도 큰 문제가 발생하지 않음.
 
 > **사전 설정**
->- **`redis 설치`**
->```
+>
+> > **`redis 설치`**
+
+```
 docker run --name redis-container -d -p 6379:6379 redis
->```
->- **`Spring` 설정**
->```java
+```
+
+> > **`Spring` 설정**
+
+```java
 implementation 'org.springframework.boot:spring-boot-starter-data-redis'
 implementation 'org.redisson:redisson-spring-boot-starter:4.4.0'
->```
->```yml
+```
+
+```yml
 custom:
   redis:
     host: ${redis.host:localhost}
@@ -62,13 +67,15 @@ custom:
   datasource:
     hikari:
       maximum-pool-size: 100
->```
- 。`spring: datasource: hikari: maximum-pool-size` 는 `Auto Configuration`를 통해 생성 및 `Spring Bean`으로 등록될 `DataSource`의 `Connection Pool` 내 최대 `준비`될 `DB Connection 수`를 지정
-   ▶ 약 100개의 `스레드`로 통한 `DB 트랜잭션`을 각각 수행하므로 100으로 지정
-   <span>
-   。`spring: data: redis`의 `DB Connection 정보`는 `RedisConfiguration`에서 `RedisProperties`를 통해 `의존성주입`되어 `URI` 설정 시 활용됨
-  ▶ `환경변수`로 값 설정
->```java
+```
+
+> > 。`spring: datasource: hikari: maximum-pool-size` 는 `Auto Configuration`를 통해 생성 및 `Spring Bean`으로 등록될 `DataSource`의 `Connection Pool` 내 최대 `준비`될 `DB Connection 수`를 지정  
+> > ▶ 약 100개의 `스레드`로 통한 `DB 트랜잭션`을 각각 수행하므로 100으로 지정
+> >
+> > 。`spring: data: redis`의 `DB Connection 정보`는 `RedisConfiguration`에서 `RedisProperties`를 통해 `의존성주입`되어 `URI` 설정 시 활용됨  
+> > ▶ `환경변수`로 값 설정
+
+```java
 @Getter
 @Setter
 @ConfigurationProperties(prefix = "custom.redis")
@@ -76,16 +83,18 @@ public class RedisProperties {
     private String host;
     private String port;
 }
->```
->- **`Redis`의 `Configuration file` 생성**
-。`RedissonClient`를 활용하기위해 `Spring Bean`으로 등록
-    <span>
- 。`RedissonClient`에 설정될 `URI` 정보는  `RedisProperties 객체`를 통해 `의존성 주입` 후 `application.yml` 내 `spring: data: redis`에서 작성한 `host`, `port` 정보를 읽어와서 `URI`로 작성 후 입력
-  ▶ `redis://localhost:6379`
-      ▶ `RedisConnectionFactory` 도 동일
-<span>
-。각각 다른 `Redis DB`를 사용하도록 설정
->```java
+```
+
+> > **`Redis`의 `Configuration file` 생성**  
+> > 。`RedissonClient`를 활용하기위해 `Spring Bean`으로 등록
+> >
+> > 。`RedissonClient`에 설정될 `URI` 정보는  `RedisProperties 객체`를 통해 `의존성 주입` 후 `application.yml` 내 `spring: data: redis`에서 작성한 `host`, `port` 정보를 읽어와서 `URI`로 작성 후 입력  
+> > ▶ `redis://localhost:6379`  
+> > ▶ `RedisConnectionFactory` 도 동일
+> >
+> > 。각각 다른 `Redis DB`를 사용하도록 설정
+
+```java
 @Configuration
 @RequiredArgsConstructor
 public class RedisConfiguration {
@@ -125,17 +134,17 @@ public class RedisConfiguration {
         return redisTemplate;
     }
 }
->```
-。`인증 토큰 용 Redis`는 `1번 DB`, `캐싱 용 Redis`는 `2번 DB`를 사용하도록 설정
-<SPAN>
-。[Redis 캐싱](/posts/redis-redis----remote-caching---redistemplate-ba21a797a775/)을 사용하는 경우 `Redis`에서 각각 다른 `DB`( `0 ~ 15` )를 사용하도록 구성
-▶ `@RedisHash`는 `@Primary`가 선언된 `RedisConnectionFactory 객체`를 우선적으로 `주입`되어 해당 `RedisConnectionFactory`에 설정된 `DB`에서 수행
-   
-   
-    
- > **`Redis`에 `발급`한 `Refresh Token` 저장할 `Entity`를 선언**
-     。선언된 `Entity Class` 구조대로 `Redis`에 저장됨.
->```java
+```
+
+> > 。`인증 토큰 용 Redis`는 `1번 DB`, `캐싱 용 Redis`는 `2번 DB`를 사용하도록 설정
+> >
+> > 。[Redis 캐싱](/posts/redis-redis----remote-caching---redistemplate-ba21a797a775/)을 사용하는 경우 `Redis`에서 각각 다른 `DB`( `0 ~ 15` )를 사용하도록 구성  
+> > ▶ `@RedisHash`는 `@Primary`가 선언된 `RedisConnectionFactory 객체`를 우선적으로 `주입`되어 해당 `RedisConnectionFactory`에 설정된 `DB`에서 수행
+
+> **`Redis`에 `발급`한 `Refresh Token` 저장할 `Entity`를 선언**  
+> 。선언된 `Entity Class` 구조대로 `Redis`에 저장됨.
+
+```java
 import org.springframework.data.redis.core.RedisHash;
 import org.springframework.data.annotation.Id;
 @RedisHash(value = "refreshToken", timeToLive = 604800)
@@ -152,15 +161,17 @@ public class RefreshToken {
         this.email = email;
     }
 }
->```
-  >- **`@RedisHash(value = "KeyNamespace명", timeToLive = TTL(Sec))`**
-      。`Redis Lettuce`를사용하여 `Redis`에 저장할 `Entity`임을 지시하는 `어노테이션`
-   <span>
-     。`value = "KeyNamespace명" 속성` : `Redis`에서 `Key namespace`가 설정
-     <br>
->- **`Redis`에서 저장되는 경우**
-。`value = "resfreshToken"`, `@Id 필드` : `abc123` , `email 필드` : `wjdtn747@naver.com`인 경우
->```
+```
+
+> > **`@RedisHash(value = "KeyNamespace명", timeToLive = TTL(Sec))`**  
+> > 。`Redis Lettuce`를사용하여 `Redis`에 저장할 `Entity`임을 지시하는 `어노테이션`
+> >
+> > 。`value = "KeyNamespace명" 속성` : `Redis`에서 `Key namespace`가 설정
+>
+> > **`Redis`에서 저장되는 경우**  
+> > 。`value = "resfreshToken"`, `@Id 필드` : `abc123` , `email 필드` : `wjdtn747@naver.com`인 경우
+
+```
 // key
 refreshToken:abc123 :
 // value
@@ -168,34 +179,33 @@ refreshToken:abc123 :
     "@Id필드명":"abc123",
     "email":"wjdtn747@naver.com"
 }
->```
-▶ 다음 형식으로 저장됨.
-<span>
-。`Refresh Token` 저장 시 `key` : `{키명}:{RefreshToken}`  / `value` : `{ "refreshToken" : "토큰값" }` 형식으로 저장
-▶ 이후 `RefreshToken`를 기반으로 `refreshTokenRepository.findById(refreshToken)`를 통해 해당 `Redis DB`의 `Key Namespace` 내부에 `value : { refreshToken:{토큰값} , ... }`을 가진 `Key`가 있는지 확인 후  [화이트리스트 방식](/posts/token-jwt-token-45c8dcd24ae7/)을 수행
-<span>
-。**`@RedisHash(timeToLive = 604800)`를 지정하여 `Refresh Token`의 `TTL`을 설정**
-▶ 해당 `refreshToken`의 `Key명`으로 `Entity`를 통해 저장 시 `7일`이 `수명`으로 설정
-     <br>
-  >- **`@Id`**
-     。선언된 `필드`가 `Redis Key 값`으로 설정됨
-     ▶ `null`인 경우 `랜덤값`으로 설정
-     <span>
-    。**`@Id 필드`는 `RefreshToken`로 설정**
-       ▶ 이후 재발급 시 `클라이언트`에서 전송한 `쿠키`에 포함된 `RefreshToken`를 통해 해당 `RefreshToken`을 찾아야하므로.
-     <span>
-  。`JPA`의 `@Id`가 아닌 `import org.springframework.data.annotation.Id;`의 `@Id`를 선언해야한다.
-     <span>
-    。`@RedisHash(value = "keynamespace")`와 `@Id Long id`의 `필드값`이 `"id"`인 경우
-       ▶ `Redis 자료구조`에서는 `keynamespace:id`로 `키값`으로 저장
+```
 
-       
-       
-   
- > **`RefreshToken Repository` 생성**
-       。`CrudRepository<>`를 확장하여 생성
-       ▶ `JpaRepository<>`를 선언 시 `JPA`와 `Redis` 가 동시에 해당 `Entity`를 참조하려 하면서 오류 발생하므로
->```java
+> > ▶ 다음 형식으로 저장됨.
+> >
+> > 。`Refresh Token` 저장 시 `key` : `{키명}:{RefreshToken}`  / `value` : `{ "refreshToken" : "토큰값" }` 형식으로 저장  
+> > ▶ 이후 `RefreshToken`를 기반으로 `refreshTokenRepository.findById(refreshToken)`를 통해 해당 `Redis DB`의 `Key Namespace` 내부에 `value : { refreshToken:{토큰값} , ... }`을 가진 `Key`가 있는지 확인 후  [화이트리스트 방식](/posts/token-jwt-token-45c8dcd24ae7/)을 수행
+> >
+> > 。**`@RedisHash(timeToLive = 604800)`를 지정하여 `Refresh Token`의 `TTL`을 설정**  
+> > ▶ 해당 `refreshToken`의 `Key명`으로 `Entity`를 통해 저장 시 `7일`이 `수명`으로 설정
+>
+> > **`@Id`**  
+> > 。선언된 `필드`가 `Redis Key 값`으로 설정됨  
+> > ▶ `null`인 경우 `랜덤값`으로 설정
+> >
+> > 。**`@Id 필드`는 `RefreshToken`로 설정**  
+> > ▶ 이후 재발급 시 `클라이언트`에서 전송한 `쿠키`에 포함된 `RefreshToken`를 통해 해당 `RefreshToken`을 찾아야하므로.
+> >
+> > 。`JPA`의 `@Id`가 아닌 `import org.springframework.data.annotation.Id;`의 `@Id`를 선언해야한다.
+> >
+> > 。`@RedisHash(value = "keynamespace")`와 `@Id Long id`의 `필드값`이 `"id"`인 경우  
+> > ▶ `Redis 자료구조`에서는 `keynamespace:id`로 `키값`으로 저장
+
+> **`RefreshToken Repository` 생성**  
+> 。`CrudRepository<>`를 확장하여 생성  
+> ▶ `JpaRepository<>`를 선언 시 `JPA`와 `Redis` 가 동시에 해당 `Entity`를 참조하려 하면서 오류 발생하므로
+
+```java
 @Repository
 public interface RefreshTokenRepository extends CrudRepository<RefreshToken, String> {
     default RefreshToken findByIdOrThrow(String refreshToken){
@@ -204,14 +214,14 @@ public interface RefreshTokenRepository extends CrudRepository<RefreshToken, Str
         );
     }
 }
- >```
-。 `클라이언트`에서 전송한 `RefreshToken`을 통해 `@ID 필드`를 기반으로 `Redis`에서 저장된 `RefreshToken`을 찾는 `메서드` 작성
-       ▶ `RefreshToken 클래스`의 `@Id 필드 = RefreshToken`인 이유
+```
 
-       
-       
- > **`JWT 발급`을 하는 단계에서 다음 `RefreshToken Repository`를 통해 `Redis`에 저장하는 `코드` 추가**
->```java
+> 。 `클라이언트`에서 전송한 `RefreshToken`을 통해 `@ID 필드`를 기반으로 `Redis`에서 저장된 `RefreshToken`을 찾는 `메서드` 작성  
+> ▶ `RefreshToken 클래스`의 `@Id 필드 = RefreshToken`인 이유
+
+> **`JWT 발급`을 하는 단계에서 다음 `RefreshToken Repository`를 통해 `Redis`에 저장하는 `코드` 추가**
+
+```java
 private String issueRefreshToken(
             String email
     ){
@@ -230,29 +240,29 @@ private String issueRefreshToken(
         );
         return issuedRefreshToken;
     }
->```
-。이후 `로그인`하여 `JWT 토큰` 생성 및 `Redis`에서 조회 시 다음처럼 저장됨을 확인가능.
-![](/assets/images/velog/ba56d02bb9129c7bd1ba6dd1f5349bc6d215f27ca7a1be4ae44aeabe8f3df81e.png)
-       <span>
-  。 `refreshToken:wjdtn747@naver.com` : 
-         ▶ `refreshToken` : `@RedisHash(value="refreshToken")`의 `접두사`
-         ▶ `wjdtn747@naver.com` : `RefreshToken 클래스`에서 `@Id 필드`에 해당
-           <span>
-     。**`Refresh Token`은 `String`이 아니므로 출력되지 않음.**
-▶ `HGETALL 키명` 입력 시 출력
-      
-             
-             
-             
-   > **`ACCESS TOKEN` 재발급**
-    。`클라이언트`가 `만료`된 `Access Token`을 전송 시 `401 UnAthorize`를 반환하며, 이에 대응하여 `클라이언트`는 `/api/auth/refresh`를 호출
-             <span>
-。 [JWT 로그인 로직 작성](/posts/spring-security-jwt-8adffb927856/)에서 구현한 `로직`에 따라 `Cookie`에 포함된 `Refresh Token`을 가져오는 `로직` 사용
-         <br>
-  >- **`서비스 레이어`에서 `Refresh Token`을 추출하는 `메서드` 작성**
-。`Cookie`에서 찾은 `RefreshToken`를 기반으로 `Redis DB`에 저장된 `RefreshToken`을 검색 후 존재 시 `Access Token`을 재발급 후 `컨트롤러`로 반환
-▶ [화이트리스트 방식](/posts/token-jwt-token-45c8dcd24ae7/)
- >```java
+```
+
+> 。이후 `로그인`하여 `JWT 토큰` 생성 및 `Redis`에서 조회 시 다음처럼 저장됨을 확인가능.
+>
+> ![](/assets/images/velog/ba56d02bb9129c7bd1ba6dd1f5349bc6d215f27ca7a1be4ae44aeabe8f3df81e.png)
+>
+> 。 `refreshToken:wjdtn747@naver.com` :  
+> ▶ `refreshToken` : `@RedisHash(value="refreshToken")`의 `접두사`  
+> ▶ `wjdtn747@naver.com` : `RefreshToken 클래스`에서 `@Id 필드`에 해당
+>
+> 。**`Refresh Token`은 `String`이 아니므로 출력되지 않음.**  
+> ▶ `HGETALL 키명` 입력 시 출력
+
+> **`ACCESS TOKEN` 재발급**  
+> 。`클라이언트`가 `만료`된 `Access Token`을 전송 시 `401 UnAthorize`를 반환하며, 이에 대응하여 `클라이언트`는 `/api/auth/refresh`를 호출
+>
+> 。 [JWT 로그인 로직 작성](/posts/spring-security-jwt-8adffb927856/)에서 구현한 `로직`에 따라 `Cookie`에 포함된 `Refresh Token`을 가져오는 `로직` 사용
+>
+> > **`서비스 레이어`에서 `Refresh Token`을 추출하는 `메서드` 작성**  
+> > 。`Cookie`에서 찾은 `RefreshToken`를 기반으로 `Redis DB`에 저장된 `RefreshToken`을 검색 후 존재 시 `Access Token`을 재발급 후 `컨트롤러`로 반환  
+> > ▶ [화이트리스트 방식](/posts/token-jwt-token-45c8dcd24ae7/)
+
+```java
 public KeyPair refreshToken(String refreshToken){
         // NPE 검증
         PreConditions.validate(
@@ -277,11 +287,13 @@ public KeyPair refreshToken(String refreshToken){
                 foundedUser.getRole()
         );
     }
- >```
->- **`컨트롤러 레이어`에서 `HttpRequest`를 받아서 `서비스레이어`에서 생성한 `Access Token`을 반환하는 `로직` 작성**
-   。`HttpRequest`에서 `Cookie`를 추출하는 `메서드` 작성
-   ▶ [JWT 로그인 로직](/posts/spring-security-jwt-8adffb927856/)에서 설정한 `Cookie명`을 활용하여 해당 `Refresh Token`을 찾는다.
-   >```java
+```
+
+> > **`컨트롤러 레이어`에서 `HttpRequest`를 받아서 `서비스레이어`에서 생성한 `Access Token`을 반환하는 `로직` 작성**  
+> > 。`HttpRequest`에서 `Cookie`를 추출하는 `메서드` 작성  
+> > ▶ [JWT 로그인 로직](/posts/spring-security-jwt-8adffb927856/)에서 설정한 `Cookie명`을 활용하여 해당 `Refresh Token`을 찾는다.
+
+```java
 	private final AuthService authService;
     private final JwtProperties jwtProperties;
     private static final String REFRESH_TOKEN_HEADER_NAME = "RT";
@@ -316,10 +328,13 @@ public KeyPair refreshToken(String refreshToken){
         }
         return null;
     }
-   >```
-   ▶ `클라이언트`가 `Access Token`이 만료되더라도 `브라우저`에서 `RefreshToken`을 가진 유효한 `Cookie`를 포함하는 경우, 해당 `API`를 호출하여 `AccessToken`을 발급받을 수 있다.
->- **[JWT 필터](/posts/spring-security-jwt-a41682471a7c/)에서 해당 `/api/auth/refresh`를 거치지않도록 작성하기**
->```java
+```
+
+> > ▶ `클라이언트`가 `Access Token`이 만료되더라도 `브라우저`에서 `RefreshToken`을 가진 유효한 `Cookie`를 포함하는 경우, 해당 `API`를 호출하여 `AccessToken`을 발급받을 수 있다.
+>
+> > **[JWT 필터](/posts/spring-security-jwt-a41682471a7c/)에서 해당 `/api/auth/refresh`를 거치지않도록 작성하기**
+
+```java
 	@Override
 	protected void doFilterInternal(
 		HttpServletRequest request,
@@ -332,7 +347,10 @@ public KeyPair refreshToken(String refreshToken){
 			chain.doFilter(request, response);
 			return;
 		}
->```
- ![](/assets/images/velog/7ec797fd7ad9e2579a011bcdabac1a7b7468d3fbb6973c25b1ad577b66b87688.png)
-▶ 이후 `RefreshToken`을 포함한 `쿠키`를 기반으로 `Access Token`이 새로 생성됨을 확인 가능
-![](/assets/images/velog/afb04e14cc0fa254e062097d445bd3b3b7cadbd80890d71cbcfabf669f35e31a.png)
+```
+
+> > ![](/assets/images/velog/7ec797fd7ad9e2579a011bcdabac1a7b7468d3fbb6973c25b1ad577b66b87688.png)
+> >
+> > ▶ 이후 `RefreshToken`을 포함한 `쿠키`를 기반으로 `Access Token`이 새로 생성됨을 확인 가능
+> >
+> > ![](/assets/images/velog/afb04e14cc0fa254e062097d445bd3b3b7cadbd80890d71cbcfabf669f35e31a.png)

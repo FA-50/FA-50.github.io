@@ -13,49 +13,54 @@ image:
   path: /assets/images/velog/324858895c141628e1beb0451cafc57ced4bc9d78c3a775d7f2e42a0cdc4ddab.png
 ---
 
-> **`RedisTemplate`**
-。`Spring`에서 `Redis DB`에 접근하여 `CRUD 및 Redis 명령`을 수행하는 역할을 수행하는 `클래스`
-▶ `JDBC`의 `JdbcTemplate`와 같은 역할을 수행
-<SPAN>
-。`RDBMS`가 아닌, `Redis`에서 `캐싱`을 통해 저장 및 `데이터 조회`를 수행하는 이유?
-▶ `인메모리 DB`이므로 `디스크 I/O`가 발생하지 않아 성능이 압도적으로 좋으므로.
-<span>
-。`캐싱`을 수행 시 `@Cacheable`이 적용 가능하지만 기능이 `추상화`되어 `Redis`가 제공하는 기능( `다양한 자료구조` / `TTL 설정` 등 )의 활용이 어려운 단점이 존재.
-▶ `RedisTemplate`를 사용하여 직접적으로 `로직`을 작성하여 `제어`를 수행.
-<BR>
->- **`StringRedisTemplate 클래스`**
-`StringRedisTemplate`는 `RedisTemplate<String,String>`을 `상속`한 `DAO 클래스 객체`
->```java
+> **`RedisTemplate`**  
+> 。`Spring`에서 `Redis DB`에 접근하여 `CRUD 및 Redis 명령`을 수행하는 역할을 수행하는 `클래스`  
+> ▶ `JDBC`의 `JdbcTemplate`와 같은 역할을 수행
+>
+> 。`RDBMS`가 아닌, `Redis`에서 `캐싱`을 통해 저장 및 `데이터 조회`를 수행하는 이유?  
+> ▶ `인메모리 DB`이므로 `디스크 I/O`가 발생하지 않아 성능이 압도적으로 좋으므로.
+>
+> 。`캐싱`을 수행 시 `@Cacheable`이 적용 가능하지만 기능이 `추상화`되어 `Redis`가 제공하는 기능( `다양한 자료구조` / `TTL 설정` 등 )의 활용이 어려운 단점이 존재.  
+> ▶ `RedisTemplate`를 사용하여 직접적으로 `로직`을 작성하여 `제어`를 수행.
+>
+> > **`StringRedisTemplate 클래스`**  
+> > `StringRedisTemplate`는 `RedisTemplate<String,String>`을 `상속`한 `DAO 클래스 객체`
+
+```java
 public class StringRedisTemplate extends RedisTemplate<String, String> {
 		// 생략
 }
->```
->- **`RedisTemplate객체.opsForValue()`**
-。`Key:Value`에서 `Value : String 자료형`을 다루는 `연산`( = `Value Operations` )을 반환하는 `메서드`
-▶ `Redis 자료구조` 중 `String Type`을 조작하기 위한 `API`를 가져옴
-<span>
-**`RedisTemplate객체.opsForValue().set(키, 값, TTL, TimeUnit.MILLISECONDS)`** : 
-。[`Redis`의 `SET 명령`](/posts/redis-57d06e79e7bb/)을 실행하는 `메서드`
->```java
+```
+
+> > **`RedisTemplate객체.opsForValue()`**  
+> > 。`Key:Value`에서 `Value : String 자료형`을 다루는 `연산`( = `Value Operations` )을 반환하는 `메서드`  
+> > ▶ `Redis 자료구조` 중 `String Type`을 조작하기 위한 `API`를 가져옴
+> >
+> > **`RedisTemplate객체.opsForValue().set(키, 값, TTL, TimeUnit.MILLISECONDS)`** :  
+> > 。[`Redis`의 `SET 명령`](/posts/redis-57d06e79e7bb/)을 실행하는 `메서드`
+
+```java
 RedisTemplate객체.opsForValue().set(
 	KEY,
   	VALUE,
   	TTL값,
   	TimeUnit.MILLISECONDS
 );
->```
-。 `KEY=email:abc123` / `VALUE=jwt-token` / `TTL=300000` / `TimeUnit.MILLISECONDS`인 경우
-▶ `email:abc123 -> jwt-token`라는 `Key`가 `5분`간 저장.
-<SPAN>
-**`redisTemplate.opsForValue().setIfAbsent(키, 값, TTL, TimeUnit.MILLISECONDS)`**
-。[Redis의 SET NX 명령](/posts/redis-57d06e79e7bb/)을 실행하는 `메서드`
-▶ `해당 Key`가 존재하지 않을 경우에만 `값`을 저장
-<span>
-。`Boolean`을 반환
-▶ `값`이 실제로 저장되었는지 여부를 반환
-<span>
-。`setIfAbsent()`의 경우 `Redis`에서 `원자적`으로 수행되므로, 오직 한 `요청`에 대해서만 성공하므로, `멱등성`을 보장 시 활용됨
->```java
+```
+
+> > 。 `KEY=email:abc123` / `VALUE=jwt-token` / `TTL=300000` / `TimeUnit.MILLISECONDS`인 경우  
+> > ▶ `email:abc123 -> jwt-token`라는 `Key`가 `5분`간 저장.
+> >
+> > **`redisTemplate.opsForValue().setIfAbsent(키, 값, TTL, TimeUnit.MILLISECONDS)`**  
+> > 。[Redis의 SET NX 명령](/posts/redis-57d06e79e7bb/)을 실행하는 `메서드`  
+> > ▶ `해당 Key`가 존재하지 않을 경우에만 `값`을 저장
+> >
+> > 。`Boolean`을 반환  
+> > ▶ `값`이 실제로 저장되었는지 여부를 반환
+> >
+> > 。`setIfAbsent()`의 경우 `Redis`에서 `원자적`으로 수행되므로, 오직 한 `요청`에 대해서만 성공하므로, `멱등성`을 보장 시 활용됨
+
+```java
 // Redis에 저장
   Boolean acquired = redisTemplate.opsForValue().setIfAbsent(
     requestKey,
@@ -65,45 +70,41 @@ RedisTemplate객체.opsForValue().set(
   );
   // 동시에 유입된 다른 요청이 이미 먼저 처리했으므로, 취소
   if(!Boolean.TRUE.equals(acquired)) return;
->```
-▶ `Boolean`을 반환하므로, `null`이 포함될 수 있으므로, `NPE`가 발생할 문제가 존재하므로, `조건문`은 다음처럼 작성
-<br>
->- **`RedisTemplate객체.opsForHash()`**
-。`Value : Hash 자료형`을 위한 `연산`
-<br>
->- **`RedisTemplate객체.opsForList()`**
-。`Value : List 자료형`을 위한 `연산`
-<br>
->- **`RedisTemplate객체.opsForSet()`**
-。`Value : Set 자료형`을 위한 `연산`
-<br>
->- **`RedisTemplate객체.opsForZSet()`**
-。`Value : Sorted Set 자료형`을 위한 `연산`
+```
 
-
-
-
-
-
-
-
-
-
+> > ▶ `Boolean`을 반환하므로, `null`이 포함될 수 있으므로, `NPE`가 발생할 문제가 존재하므로, `조건문`은 다음처럼 작성
+>
+> > **`RedisTemplate객체.opsForHash()`**  
+> > 。`Value : Hash 자료형`을 위한 `연산`
+>
+> > **`RedisTemplate객체.opsForList()`**  
+> > 。`Value : List 자료형`을 위한 `연산`
+>
+> > **`RedisTemplate객체.opsForSet()`**  
+> > 。`Value : Set 자료형`을 위한 `연산`
+>
+> > **`RedisTemplate객체.opsForZSet()`**  
+> > 。`Value : Sorted Set 자료형`을 위한 `연산`
 
 > **`Spring Project`에 의존성 정의**
->```java
+
+```java
 implementation 'org.springframework.boot:spring-boot-starter-data-redis'
->```
->- **`application.yml` 설정**
->```yml
+```
+
+> > **`application.yml` 설정**
+
+```yml
 spring:
   data:
     redis:
       host: ${redis.host:localhost}
       port: ${redis.port:6379}
-  >```
->- **`DTO` 정의**
->```java
+```
+
+> > **`DTO` 정의**
+
+```java
 @Getter
 @Setter
 @Component
@@ -112,12 +113,14 @@ public class RedisProperties {
     private String host;
     private Integer port;
 }
->```
->- **`Redis`의 `@Configuration 클래스` 정의**
-。각 용도별로 `Redis` 내 `0 ~ 15`까지의 `DB` 중 하나를 선택하여 `RedisTemplate 객체`를 생성하여 사용하도록 설정 
-<span>
-。`화이트리스트 방식` `Refresh Token`을 관리하는 경우 `@Primary`를 설정 시 [@RedisHash 클래스](/posts/spring-security-refresh-token--redis-c3c6a7dac573/)는 해당 `DB`를 사용하도록 설정된 `RedisStandaloneConfiguration 객체`를 사용하도록 설정
->```java
+```
+
+> > **`Redis`의 `@Configuration 클래스` 정의**  
+> > 。각 용도별로 `Redis` 내 `0 ~ 15`까지의 `DB` 중 하나를 선택하여 `RedisTemplate 객체`를 생성하여 사용하도록 설정
+> >
+> > 。`화이트리스트 방식` `Refresh Token`을 관리하는 경우 `@Primary`를 설정 시 [@RedisHash 클래스](/posts/spring-security-refresh-token--redis-c3c6a7dac573/)는 해당 `DB`를 사용하도록 설정된 `RedisStandaloneConfiguration 객체`를 사용하도록 설정
+
+```java
 @Configuration
 @RequiredArgsConstructor
 public class RedisConfiguration {
@@ -145,9 +148,11 @@ public class RedisConfiguration {
         return redisTemplate;
     }
 }
->```
->- **`도메인` 정의**
->```java
+```
+
+> > **`도메인` 정의**
+
+```java
 @Builder
 @Getter
 @Entity
@@ -163,9 +168,11 @@ public class Book {
         return soldOut;
     }
 }
->```
->- **`JpaRepository` 구현**
->```java
+```
+
+> > **`JpaRepository` 구현**
+
+```java
 public interface BookRepository extends JpaRepository<Book, Long> {
     default Book findByIdOrThrow(Long id){
         return findById(id).orElseThrow(
@@ -173,19 +180,21 @@ public interface BookRepository extends JpaRepository<Book, Long> {
         );
     }
 }
->```
->- **`캐시 기능` 구현 : [Cache Aside](/posts/velog-7187956a7bfd/)**
-。`@Qualifier`을 통해 `의존성 주입`을 지정
-  <SPAN>
-。`RedisTemplate`를 `의존성 주입` 및 활용해서 `Redis Cache`에서 먼저 `Key`에 해당하는 `데이터`를 조회 후 `캐싱 데이터`가 존재 시 `응답`
-  ▶ `Key : {CacheKey접두사}:{EntityId명}`으로 설정 후 조회를 수행
-<span>
-。`redisTemplate`로 `데이터`를 받는 경우 `String`으로 수신
-▶ `ObjectMapper`를 사용해서 `자바 객체`로 `역직렬화`
-<span>
-。`캐싱 데이터`가 없는 경우 `DB`에서 조회 및 `캐시`에 저장 및 반환
-▶ `DB`에서 `조회`된 `자바객체`를 `직렬화`하여 `Redis`에 저장
->```java
+```
+
+> > **`캐시 기능` 구현 : [Cache Aside](/posts/velog-7187956a7bfd/)**  
+> > 。`@Qualifier`을 통해 `의존성 주입`을 지정
+> >
+> > 。`RedisTemplate`를 `의존성 주입` 및 활용해서 `Redis Cache`에서 먼저 `Key`에 해당하는 `데이터`를 조회 후 `캐싱 데이터`가 존재 시 `응답`  
+> > ▶ `Key : {CacheKey접두사}:{EntityId명}`으로 설정 후 조회를 수행
+> >
+> > 。`redisTemplate`로 `데이터`를 받는 경우 `String`으로 수신  
+> > ▶ `ObjectMapper`를 사용해서 `자바 객체`로 `역직렬화`
+> >
+> > 。`캐싱 데이터`가 없는 경우 `DB`에서 조회 및 `캐시`에 저장 및 반환  
+> > ▶ `DB`에서 `조회`된 `자바객체`를 `직렬화`하여 `Redis`에 저장
+
+```java
 @Slf4j
 @Service
 @Transactional
@@ -226,10 +235,13 @@ public class BookPracticeService {
         return founded;
     }
 }
->```
-▶ `redisTemplate.opsForValue().set(cacheKey, objectMapper.writeValueAsString(founded), 500)`를 통해 `TTL`을 지정하여 저장
->- **`테스트 코드` 작성**
->```java
+```
+
+> > ▶ `redisTemplate.opsForValue().set(cacheKey, objectMapper.writeValueAsString(founded), 500)`를 통해 `TTL`을 지정하여 저장
+>
+> > **`테스트 코드` 작성**
+
+```java
 @Slf4j
 @SpringBootTest
 class BookPracticeServiceTest {
@@ -257,14 +269,17 @@ class BookPracticeServiceTest {
         Assertions.assertThat(foundedBook1.getId()).isEqualTo(foundedBook2.getId());
     }
 }
->```
-![](/assets/images/velog/324858895c141628e1beb0451cafc57ced4bc9d78c3a775d7f2e42a0cdc4ddab.png)
-   ▶ 첫번째 조회 시 `Redis`에 저장되어있지 않으므로, `CACHE MISS` 및 `DB`에서 조회
-▶ 두번째 조회 시 `Redis`에 저장되어 있으므로, `CACHE HIT` 및 `Redis`에서 조회
-  
-  
-  > `성능비교 테스트` 수행
->- **`테스트 시나리오`**
+```
+
+> > ![](/assets/images/velog/324858895c141628e1beb0451cafc57ced4bc9d78c3a775d7f2e42a0cdc4ddab.png)
+> >
+> > ▶ 첫번째 조회 시 `Redis`에 저장되어있지 않으므로, `CACHE MISS` 및 `DB`에서 조회  
+> > ▶ 두번째 조회 시 `Redis`에 저장되어 있으므로, `CACHE HIT` 및 `Redis`에서 조회
+
+> `성능비교 테스트` 수행
+>
+> > **`테스트 시나리오`**
+
 1. Book 객체를 다음과 같은 조건으로 100_000 개 생성합니다.
     1. name 영문 대/소문자 및 숫자로 구성된 12 자이내의 랜덤 문자열
     2. isSoldOut 은 랜덤
@@ -272,8 +287,10 @@ class BookPracticeServiceTest {
 3. 조회 조건은 “name 필드의 문자열이 a 를 하나라도 포함하는 모든 Book 조회” 입니다.
 4. 캐싱 없는 조회와 캐싱을 적용한  조회를 각각 20번씩 수행합니다.
 5. 이후 11번째~20번째 수행 시간의 평균을 비교합니다.
->- **`테스트 유틸 클래스`**
-  >```java
+
+> > **`테스트 유틸 클래스`**
+
+```java
 public class BookDataProvider {
     /**
      * 주어진 횟수만큼 랜덤한 Book 데이터를 생성하는 유틸 메서드.
@@ -306,10 +323,12 @@ public class BookDataProvider {
         return sb.toString();
     }
 }
->```
- >- **`테스트 데이터` 삽입 및 성능 측정 용도의 `클래스`**
-。**`@TestInstance(TestInstance.Lifecycle.PER_CLASS)`** : `@BeforeAll 어노테이션`이 `static 메서드`가 아닌 `메서드`에도 적용 될 수 있도록 설정.
-  >```java
+```
+
+> > **`테스트 데이터` 삽입 및 성능 측정 용도의 `클래스`**  
+> > 。**`@TestInstance(TestInstance.Lifecycle.PER_CLASS)`** : `@BeforeAll 어노테이션`이 `static 메서드`가 아닌 `메서드`에도 적용 될 수 있도록 설정.
+
+```java
 @Slf4j
 @SpringBootTest
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
@@ -366,10 +385,12 @@ public abstract class AbstractBookTest {
         }
     }
 }
->```
->- **`서비스 레이어`의 `메서드` 작성**
-  。각각 `캐싱`을 적용하지 않은 `메서드`와 적용한 `메서드`로 구성
->```java
+```
+
+> > **`서비스 레이어`의 `메서드` 작성**  
+> > 。각각 `캐싱`을 적용하지 않은 `메서드`와 적용한 `메서드`로 구성
+
+```java
 @Slf4j
 @RequiredArgsConstructor
 @Service
@@ -396,9 +417,11 @@ public class BookPerformanceService {
         return books;
     }
 }
->```
- >- **`테스트 코드` 작성**
->```java
+```
+
+> > **`테스트 코드` 작성**
+
+```java
 class BookPerformanceServiceTest extends AbstractBookTest {
     @Autowired
     private BookPerformanceService bookPerformanceService;
@@ -429,16 +452,15 @@ class BookPerformanceServiceTest extends AbstractBookTest {
         });
     }
 }
->```
-。`AbstractBookTest 클래스`의 `List<Book> randomBooks = BookDataProvider.createRandomBooks(1_000_000);`로 횟수 조정
-<span>
-。`10만개` 기준
-`캐시 조회 - 평균 소요 시간 (warm-up 제외)=9.99ms`
-`DB 조회 - 평균 소요 시간 (warm-up 제외)=14.05ms`
-<span>
- 。 `100만개` 기준 
-`캐시 조회 - 평균 소요 시간 (warm-up 제외)=12.09ms`
-  `DB 조회 - 평균 소요 시간 (warm-up 제외)=198.13ms`
-▶ `100만개` 기준 실제 `성능차이`가 발생하고, `캐싱`을 적용 시 `디스크 I/O 빈도`가 감소하여 성능이 더욱 우수한 것을 확인 가능
-  
-  
+```
+
+> > 。`AbstractBookTest 클래스`의 `List<Book> randomBooks = BookDataProvider.createRandomBooks(1_000_000);`로 횟수 조정
+> >
+> > 。`10만개` 기준  
+> > `캐시 조회 - 평균 소요 시간 (warm-up 제외)=9.99ms`  
+> > `DB 조회 - 평균 소요 시간 (warm-up 제외)=14.05ms`
+> >
+> > 。 `100만개` 기준  
+> > `캐시 조회 - 평균 소요 시간 (warm-up 제외)=12.09ms`  
+> > `DB 조회 - 평균 소요 시간 (warm-up 제외)=198.13ms`  
+> > ▶ `100만개` 기준 실제 `성능차이`가 발생하고, `캐싱`을 적용 시 `디스크 I/O 빈도`가 감소하여 성능이 더욱 우수한 것을 확인 가능

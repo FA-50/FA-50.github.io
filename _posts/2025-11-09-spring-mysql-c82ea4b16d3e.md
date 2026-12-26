@@ -13,12 +13,13 @@ image:
   path: /assets/images/velog/161531a89fd974f375ed0b560cd806cb6a9183d90e3bde03def69ac81e5a4ee3.png
 ---
 
->**`MySQL 의존성`**
-。`runtimeOnly 'com.mysql:mysql-connector-j'`
+> **`MySQL 의존성`**  
+> 。`runtimeOnly 'com.mysql:mysql-connector-j'`
 
-> **`application.yml`**
-。비밀번호는 `placeholder`로 지정하여 따로 `Edit Configuration - Environment Variable`에서 `PASSWORD:1234`로 지정
->```yaml
+> **`application.yml`**  
+> 。비밀번호는 `placeholder`로 지정하여 따로 `Edit Configuration - Environment Variable`에서 `PASSWORD:1234`로 지정
+
+```yaml
 spring:
   application:
     name: shopping
@@ -30,14 +31,15 @@ spring:
 # 해당 환경변수는 비밀번호이므로 yml에 저장하면 안되고
 # 따로 Edit Configuration - Environment Variable에서 PASSWORD:1234로 지정
 PASSWORD: 1234
->```
+```
 
 > **`인텔리제이 - Datagrip`과 연동**
-![](/assets/images/velog/161531a89fd974f375ed0b560cd806cb6a9183d90e3bde03def69ac81e5a4ee3.png)
-。`우측 상단 아이콘`을 클릭 후 `Mysql`을 추가 및 `로컬환경`인 경우 다음 설정을 수행
-<span>
-。`host`: `localhost`
- 。`port` : `3306`
- 。`user` : `root`
-  。`Password` : `DB` 생성 시 `Root Password`
-
+>
+> ![](/assets/images/velog/161531a89fd974f375ed0b560cd806cb6a9183d90e3bde03def69ac81e5a4ee3.png)
+>
+> 。`우측 상단 아이콘`을 클릭 후 `Mysql`을 추가 및 `로컬환경`인 경우 다음 설정을 수행
+>
+> 。`host`: `localhost`  
+> 。`port` : `3306`  
+> 。`user` : `root`  
+> 。`Password` : `DB` 생성 시 `Root Password`

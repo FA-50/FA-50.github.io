@@ -14,9 +14,12 @@ image:
 ---
 
 > **`마이크로서비스` : `Member-service`**
->- `의존성 정의`
+>
+> > `의존성 정의`
+
 > `spring-cloud-starter-netflix-eureka-client`
->```yml
+
+```yml
 dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
     implementation 'org.springframework.boot:spring-boot-starter-data-redis'
@@ -39,14 +42,16 @@ dependencyManagement {
         mavenBom 'org.springframework.cloud:spring-cloud-dependencies:2024.0.0'
     }
 }
->```
-▶ `jwt token`을 관리하므로 `JWT` 관련 의존성도 정의
-<br>
->- `application.yml 파일` 정의
-  。`Eureka 서버`에 등록할 `마이크로서비스명칭`과 `Eureka 서버`의 `위치정보`를 지정해야함
-  <span>
-  。`redis`와 `mysql`이 지정됨
->```yml
+```
+
+> ▶ `jwt token`을 관리하므로 `JWT` 관련 의존성도 정의
+>
+> > `application.yml 파일` 정의  
+> > 。`Eureka 서버`에 등록할 `마이크로서비스명칭`과 `Eureka 서버`의 `위치정보`를 지정해야함
+> >
+> > 。`redis`와 `mysql`이 지정됨
+
+```yml
 eureka:
   client:
     serviceUrl:
@@ -81,17 +86,20 @@ jwt:
   expirationRt: 288000
   #  beyondrefreshtokensecretkeybeyondrefreshtokensecretkeybeyondrefreshtokensecretkey
   secretKeyRt: YmV5b25kcmVmcmVzaHRva2Vuc2VjcmV0a2V5YmV5b25kcmVmcmVzaHRva2Vuc2VjcmV0a2V5YmV5b25kcmVmcmVzaHRva2Vuc2VjcmV0a2V5
->```
-。`서버`의 `포트번호` 중복을 방지하기 위해 `server:port:0`으로 지정하여 `Spring`에 의해 임의로 설정되도록 설정
-    ▶ `마이크로서비스`의 `서버포트`가 임의로 지정되더라도 `Eureka Server`에 해당 `서버포트`가 자동으로 등록되므로 `개발자`가 관리할 필요는 없다.
-   <br> 
->- `자바 클래스`에서는 `security`와 관련된 부분을 전부 삭제
-  。이미 `ApiGateway`에서 `앞단`에서 유입되는 `요청`들의 `인증정보`를 모두 처리하므로
-<span>
-  。`파일`의 전처리가 모두 끝난 후 `마이크로서비스` 구동 시 다음처럼 `Eureka Server`에 등록되었음을 `Console`에 지시
-  ![](/assets/images/velog/47134286ab46d0845dc2687fcce0ab2bcfe724f2a2a3a194b2570da3b3e213c8.png)
-![](/assets/images/velog/3c7e33e29c2631f487c1442d1ca86e2abeb21cc31d38e68ea2de3541d2ec07b7.png)
-。 이후 `Postman`으로 `http://localhost:8080/member-service/member/doLogin`으로 `Post`로 전송 시 `마이크로서비스`에서 `Token`을 생성하여 반환
-  ▶ `URL`을 `API-Gateway`에서 `/member-service/**`의 `url 패턴`을 파악 후 `Eureka 서버`를 통해 전송할 `마이크로 서비스` 파악
-▶ `CORS`의 `필터`를 통해 `접두사`를 제거하여 `/member/doLogin`를 `member-service` `마이크로 서비스`로 전달
-  
+```
+
+> > 。`서버`의 `포트번호` 중복을 방지하기 위해 `server:port:0`으로 지정하여 `Spring`에 의해 임의로 설정되도록 설정  
+> > ▶ `마이크로서비스`의 `서버포트`가 임의로 지정되더라도 `Eureka Server`에 해당 `서버포트`가 자동으로 등록되므로 `개발자`가 관리할 필요는 없다.
+>
+> > `자바 클래스`에서는 `security`와 관련된 부분을 전부 삭제  
+> > 。이미 `ApiGateway`에서 `앞단`에서 유입되는 `요청`들의 `인증정보`를 모두 처리하므로
+> >
+> > 。`파일`의 전처리가 모두 끝난 후 `마이크로서비스` 구동 시 다음처럼 `Eureka Server`에 등록되었음을 `Console`에 지시
+> >
+> > ![](/assets/images/velog/47134286ab46d0845dc2687fcce0ab2bcfe724f2a2a3a194b2570da3b3e213c8.png)
+> >
+> > ![](/assets/images/velog/3c7e33e29c2631f487c1442d1ca86e2abeb21cc31d38e68ea2de3541d2ec07b7.png)
+> >
+> > 。 이후 `Postman`으로 `http://localhost:8080/member-service/member/doLogin`으로 `Post`로 전송 시 `마이크로서비스`에서 `Token`을 생성하여 반환  
+> > ▶ `URL`을 `API-Gateway`에서 `/member-service/**`의 `url 패턴`을 파악 후 `Eureka 서버`를 통해 전송할 `마이크로 서비스` 파악  
+> > ▶ `CORS`의 `필터`를 통해 `접두사`를 제거하여 `/member/doLogin`를 `member-service` `마이크로 서비스`로 전달

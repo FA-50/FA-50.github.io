@@ -12,24 +12,28 @@ last_modified_at: 2026-11-30 14:58:00 +0900
 ---
 
 > **`사전 설정`**
-<BR>
->- **`Spring Starter` 정의**
-![](/assets/images/velog/f689dc03a429a8809eed8e9349d104673db5bf9afc378943514470f3a394e00f.png)
-<br>
->- **`JWT 라이브러리`의 `의존성` 정의**
-[jwt.io->libraries](https://www.jwt.io/libraries)
-。`JWT`를 공식적으로 생성할 수 있는 `라이브러리 모음`
-<span>
-  。[jwtk/jjwt](/posts/spring-security-jwt-241f871ae33e/) 사용
-▶ `Spring OAuth` 사용 시 `nimbus-jose-jwt`를 사용하는게 좋다.
->```yml
+>
+> > **`Spring Starter` 정의**
+> >
+> > ![](/assets/images/velog/f689dc03a429a8809eed8e9349d104673db5bf9afc378943514470f3a394e00f.png)
+>
+> > **`JWT 라이브러리`의 `의존성` 정의**  
+> > [jwt.io->libraries](https://www.jwt.io/libraries)  
+> > 。`JWT`를 공식적으로 생성할 수 있는 `라이브러리 모음`
+> >
+> > 。[jwtk/jjwt](/posts/spring-security-jwt-241f871ae33e/) 사용  
+> > ▶ `Spring OAuth` 사용 시 `nimbus-jose-jwt`를 사용하는게 좋다.
+
+```yml
 implementation 'io.jsonwebtoken:jjwt-api:0.13.0'
 runtimeOnly 'io.jsonwebtoken:jjwt-impl:0.13.0'
 runtimeOnly 'io.jsonwebtoken:jjwt-jackson:0.13.0'
->```
->- **`application.yml` 설정**
-。`application.yml`
->```yml
+```
+
+> > **`application.yml` 설정**  
+> > 。`application.yml`
+
+```yml
 spring:
   security:
     oauth2:
@@ -78,18 +82,20 @@ custom:
     validations:
       access: ${ACCESS_TOKEN_TIME}
       refresh: ${REFRESH_TOKEN_TIME}
->```
->- **`JWT 토큰` 생성 시 활용되는 `Secret Key` 정의**
-。해당 `Secret Key`를 기반으로 `RSA 알고리즘` 기반으로 `토큰 서명`을 수행
-  <span>
-。`Key` 설정 시 매우 큰 `Byte`를 가진 `문자열`이어야한다.
-▶  `비대칭키` ( `RS256 , ES256` ) 등은 최소 `2048bit`의 사용을 권장하므로 `KeyPairGenerator`에서 `문자열 key 크기`를 `2048 bit` = `8 Byte`으로 생성하도록 설정.
-<span>
-▶  `레인보우 테이블`에 의해 하나씩 `브루트포스` 되는것을 막고자 `UUID` 2개를 생성 및 조합 후 `Base64`로 `인코딩`한 `문자열`을 `SecretKey`로 설정
-[UUID Generator](https://www.uuidgenerator.net/version7), [Base64 Encoder](https://www.base64encode.org/ko/)
-<span>
-。외부로 탈취되면 안되므로, `application.yml` 내 `placeholder`로 등록하는 `환경변수` ( `.env.dev` )로 저장
->```yml
+```
+
+> > **`JWT 토큰` 생성 시 활용되는 `Secret Key` 정의**  
+> > 。해당 `Secret Key`를 기반으로 `RSA 알고리즘` 기반으로 `토큰 서명`을 수행
+> >
+> > 。`Key` 설정 시 매우 큰 `Byte`를 가진 `문자열`이어야한다.  
+> > ▶  `비대칭키` ( `RS256 , ES256` ) 등은 최소 `2048bit`의 사용을 권장하므로 `KeyPairGenerator`에서 `문자열 key 크기`를 `2048 bit` = `8 Byte`으로 생성하도록 설정.
+> >
+> > ▶  `레인보우 테이블`에 의해 하나씩 `브루트포스` 되는것을 막고자 `UUID` 2개를 생성 및 조합 후 `Base64`로 `인코딩`한 `문자열`을 `SecretKey`로 설정  
+> > [UUID Generator](https://www.uuidgenerator.net/version7), [Base64 Encoder](https://www.base64encode.org/ko/)
+> >
+> > 。외부로 탈취되면 안되므로, `application.yml` 내 `placeholder`로 등록하는 `환경변수` ( `.env.dev` )로 저장
+
+```yml
 # Redis
 REDIS_HOST=localhost
 REDIS_PORT=6379
@@ -111,14 +117,16 @@ GOOGLE_CLIENT_ID=구글계정ID
 GOOGLE_CLIENT_SECRET_KEY=구글SecretKey
 NAVER_CLIENT_ID=네이버계정ID
 NAVER_CLIENT_SECRET_KEY=네이버SecretKey
->```
-。 `UUID` 2개를 `Base64`로 `인코딩`한 `문자열`을 `Key`로 설정
-▶ `어플리케이션`에는 `@Value` 또는 `@ConfiguationProperties`로 가져올 수 있음.
- <br>  
->- **`yml 파일` 내 저장된 `Properties`를 `객체`로 가져오기**
-  。[@ConfigurationProperties](/posts/application-yml-----value-conditionalonproperty-configurationpropertie-5c52740b93ec/)로 설정
-▶ `중첩 클래스` 설정 시 `불변성` 보장 가능
->```java
+```
+
+> > 。 `UUID` 2개를 `Base64`로 `인코딩`한 `문자열`을 `Key`로 설정  
+> > ▶ `어플리케이션`에는 `@Value` 또는 `@ConfiguationProperties`로 가져올 수 있음.
+>
+> > **`yml 파일` 내 저장된 `Properties`를 `객체`로 가져오기**  
+> > 。[@ConfigurationProperties](/posts/application-yml-----value-conditionalonproperty-configurationpropertie-5c52740b93ec/)로 설정  
+> > ▶ `중첩 클래스` 설정 시 `불변성` 보장 가능
+
+```java
 @Getter
 @ConfigurationProperties(prefix = "custom.jwt")
 @RequiredArgsConstructor
@@ -150,9 +158,11 @@ public class JwtProperties {
         private final Long refresh;
     }
 }
->```
->- **`Role` 저장용 `Enum` 정의**
->```java
+```
+
+> > **`Role` 저장용 `Enum` 정의**
+
+```java
 @Getter
 @RequiredArgsConstructor
 public enum UserRole {
@@ -162,12 +172,14 @@ public enum UserRole {
   	EMPTY("EMPTY");
     private final String value;
 }
->```
-。 `EMPTY`는 `Refresh Token`의 `Role` 지정용도
-▶ `Refresh Token`은 `재발급 용도 토큰`으로서 `사용자 정보`를 필요로 하지 않으므로.
-<br>
->- **`도메인` 정의**
->```java
+```
+
+> > 。 `EMPTY`는 `Refresh Token`의 `Role` 지정용도  
+> > ▶ `Refresh Token`은 `재발급 용도 토큰`으로서 `사용자 정보`를 필요로 하지 않으므로.
+>
+> > **`도메인` 정의**
+
+```java
 @Entity
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
@@ -211,16 +223,15 @@ public class Users extends BaseEntity {
         return s2[0];
     }
 }
->```
-。`provider` : ` OAuth Provider명` ( `google`, `naver`, ... )
+```
 
+> > 。`provider` : ` OAuth Provider명` ( `google`, `naver`, ... )
 
-  
-  
-> **초기 `Security Configuration` 정의**
-。`JWT 토큰`을 사용하여 `세션`을 사용하지 않으므로. `CSRF 비허용` 및 [세션 관리 전략 : STATELESS](/posts/spring-security-securityfilterchain-597b65ec641f/) 설정
-▶ 단. 다른 `출처`에서 접속 시 `CORS`는 허용해야한다.
->```java
+> **초기 `Security Configuration` 정의**  
+> 。`JWT 토큰`을 사용하여 `세션`을 사용하지 않으므로. `CSRF 비허용` 및 [세션 관리 전략 : STATELESS](/posts/spring-security-securityfilterchain-597b65ec641f/) 설정  
+> ▶ 단. 다른 `출처`에서 접속 시 `CORS`는 허용해야한다.
+
+```java
 @Configuration
 @RequiredArgsConstructor
 public class SecurityConfig {
@@ -318,33 +329,37 @@ public class SecurityConfig {
         public static final String[] DELETE_ADMIN_AUTHENTICATED = { "/api/admin/**"} ;
     }
 }
->```
-
+```
 
 > **`토큰 발급` 기능 구현**
-<br>
->- **`Refresh / Access Token`을 포함할 수 있는 `DTO` 정의**
->```java
+>
+> > **`Refresh / Access Token`을 포함할 수 있는 `DTO` 정의**
+
+```java
 public record KeyPair(
         String accessToken,
         String refreshToken
 ) {
 }
->```
->- **`토큰`의 `Claims 정보`를 포함하는 `DTO` 정의**
-。`JwtFilter`에서 `AuthenticationToken`을 위한 `UserDetails 구현체` 생성에 필요한 `데이터`를 포함하도록 설정
->```java
+```
+
+> > **`토큰`의 `Claims 정보`를 포함하는 `DTO` 정의**  
+> > 。`JwtFilter`에서 `AuthenticationToken`을 위한 `UserDetails 구현체` 생성에 필요한 `데이터`를 포함하도록 설정
+
+```java
 public record TokenBody(
         Long playerId,
         String email,
         UserRole role
 ) {
 }
->```
->- **`Secret Key` 생성**
-。`application.yml`에 정의된 `Secret Key`를 등록
-▶ `@Configuration Class`를 `의존성 주입` 후 가져옴
->```java
+```
+
+> > **`Secret Key` 생성**  
+> > 。`application.yml`에 정의된 `Secret Key`를 등록  
+> > ▶ `@Configuration Class`를 `의존성 주입` 후 가져옴
+
+```java
 @Slf4j
 @Service
 @RequiredArgsConstructor
@@ -354,11 +369,13 @@ public class TokenProvider {
         return Keys.hmacShaKeyFor(jwtProperties.getSecrets().getAppkey().getBytes());
     }
   	//
->```
->- **`토큰 발급 메서드`**
-。`Jwts 클래스`의 `빌더 패턴`을 활용해서 `토큰`을 `문자열`로 생성 
- ▶ `빌더 패턴`을 통해 `header` / `payload` / `signature` 를 설정하여 `JWT 토큰` 생성
->```java
+```
+
+> > **`토큰 발급 메서드`**  
+> > 。`Jwts 클래스`의 `빌더 패턴`을 활용해서 `토큰`을 `문자열`로 생성  
+> > ▶ `빌더 패턴`을 통해 `header` / `payload` / `signature` 를 설정하여 `JWT 토큰` 생성
+
+```java
 private String issueToken(
             Long id,
             String email,
@@ -377,21 +394,23 @@ private String issueToken(
                 .signWith(getSecretKey())
                 .compact();
     }
->```
-。`payload`에 포함되는 `sub` / `iat` / `exp` 등의 `claims`을 포함
-<span>
-。`Jwts.claim("Key", "Value")` : `Payload` 내 `커스텀 Key : Value`를 추가
-▶ `payload` 내 `"role" : "역할"`로 추가됨
-  <SPAN>
-。`비대칭키 암호화 방식`에서 `Secret Key`를 통해 생성될 `JWT 토큰`의 `서명`을 수행
-▶ [JWT 토큰](/posts/token-jwt-token-45c8dcd24ae7/)
-<br>
->- **[Access Token / Refresh Token](/posts/token-jwt-token-45c8dcd24ae7/) `발급 메서드`**
-。`Refresh Token`은 `갱신 용도 토큰`으로서, 내부 `Payload 정보`가 필요 없다.
-▶ `Access Token`에 비해 많은 정보를 포함하지 않도록 설정.
-<SPAN>
-。각각 `application.yml`에 설정된 `수명시간`을 기준으로 `수명`을 설정
->```java
+```
+
+> > 。`payload`에 포함되는 `sub` / `iat` / `exp` 등의 `claims`을 포함
+> >
+> > 。`Jwts.claim("Key", "Value")` : `Payload` 내 `커스텀 Key : Value`를 추가  
+> > ▶ `payload` 내 `"role" : "역할"`로 추가됨
+> >
+> > 。`비대칭키 암호화 방식`에서 `Secret Key`를 통해 생성될 `JWT 토큰`의 `서명`을 수행  
+> > ▶ [JWT 토큰](/posts/token-jwt-token-45c8dcd24ae7/)
+>
+> > **[Access Token / Refresh Token](/posts/token-jwt-token-45c8dcd24ae7/) `발급 메서드`**  
+> > 。`Refresh Token`은 `갱신 용도 토큰`으로서, 내부 `Payload 정보`가 필요 없다.  
+> > ▶ `Access Token`에 비해 많은 정보를 포함하지 않도록 설정.
+> >
+> > 。각각 `application.yml`에 설정된 `수명시간`을 기준으로 `수명`을 설정
+
+```java
 public KeyPair issueKeyPair(
             Long id,
             String email,
@@ -425,12 +444,14 @@ public KeyPair issueKeyPair(
                 TokenType.REFRESH_TOKEN
         );
     }
->```
-▶ `Refresh Token`은 `식별용도`의 `ID` 외 많은 `정보`를 갖지 않도록 설정.
-<BR>
->- **`토큰 검증` 및 `Claims 추출 메서드` 정의**
-。`JwtParser 객체`를 생성 후 `parseSignedClaims(토큰)`을 통해 `검증`과 `Claims 반환`을 수행
->```java
+```
+
+> > ▶ `Refresh Token`은 `식별용도`의 `ID` 외 많은 `정보`를 갖지 않도록 설정.
+>
+> > **`토큰 검증` 및 `Claims 추출 메서드` 정의**  
+> > 。`JwtParser 객체`를 생성 후 `parseSignedClaims(토큰)`을 통해 `검증`과 `Claims 반환`을 수행
+
+```java
 public boolean validate(String token){
         try {
             Jwts.parser()
@@ -452,38 +473,42 @@ public Jws<Claims> parseClaims(String token){
                 .build()
                 .parseSignedClaims(token);
     }
->```
-▶ 두 `메서드`는 `역할`이 다르지만, 같은 `parseSignedClaims(토큰)`를 공유
-  >- 
->>- **`Jwts.parser().verifyWith(SecretKey객체).build()`** : 
-。`Secret Key`를 기반으로 `JwtParser 객체` 생성
-▶ `parser : 분석기`
-  <br>
->>- **`JwtParser객체.parseSignedClaims(토큰)`** : 
-。`JWT 토큰`이 포함하는 `Jws<Claims>`를 반환하는 `메서드`
-<span>
-。 해당 `로직`을 수행하는 도중 `만료 여부`와 `Secret Key`를 통해 `서명 검증` 등의 `토큰 검증`이 수행
-▶ 주로 `토큰 검증 용도`로 사용
-<br>
->> **`jjwt 라이브러리` 관련 `예외`**
->>- **`JwtException`** : 
-。`JWT 처리 과정`에서 발생하는 모든 `예외`의 `최상위 예외 클래스`
-<br>
->>- **`ExpiredJwtException`** : 
-。`JWT`의 `exp`가 `현재 시간`보다 `이전`인 경우 발생하는 `예외`
-<br>
->>- **`MalformedJwtException`** : 
-。`JWT 형식`이 올바르지 않은 경우 발생하는 `예외`
-▶ `Header.Payload.Signature 구조`가 아닌 경우
-▶ `Base64 디코딩`이 불가능한 경우
-▶ `토큰 문자열`이 손상된 경우
->- <br>
-<br>
->- **`Jws<Claims>`에서 `데이터`를 추출하여 `DTO`로 생성해서 반환하는 `메서드` 작성**
-。위에서 정의한 `parseClaims()`를 통해 `토큰`에서 `Jws<Claims>`를 추출
-<span>
-。`JwtFilter`에 필요한 `데이터`를 포함하는 `DTO`에 `토큰`으로부터 `데이터 추출` 및 입력
->```java
+```
+
+> > ▶ 두 `메서드`는 `역할`이 다르지만, 같은 `parseSignedClaims(토큰)`를 공유
+
+> -
+> >
+> > > **`Jwts.parser().verifyWith(SecretKey객체).build()`** :  
+> > > 。`Secret Key`를 기반으로 `JwtParser 객체` 생성  
+> > > ▶ `parser : 분석기`
+> >
+> > > **`JwtParser객체.parseSignedClaims(토큰)`** :  
+> > > 。`JWT 토큰`이 포함하는 `Jws<Claims>`를 반환하는 `메서드`
+> > >
+> > > 。 해당 `로직`을 수행하는 도중 `만료 여부`와 `Secret Key`를 통해 `서명 검증` 등의 `토큰 검증`이 수행  
+> > > ▶ 주로 `토큰 검증 용도`로 사용
+>
+> > **`jjwt 라이브러리` 관련 `예외`**
+> >
+> > > **`JwtException`** :  
+> > > 。`JWT 처리 과정`에서 발생하는 모든 `예외`의 `최상위 예외 클래스`
+> >
+> > > **`ExpiredJwtException`** :  
+> > > 。`JWT`의 `exp`가 `현재 시간`보다 `이전`인 경우 발생하는 `예외`
+> >
+> > > **`MalformedJwtException`** :  
+> > > 。`JWT 형식`이 올바르지 않은 경우 발생하는 `예외`  
+> > > ▶ `Header.Payload.Signature 구조`가 아닌 경우  
+> > > ▶ `Base64 디코딩`이 불가능한 경우  
+> > > ▶ `토큰 문자열`이 손상된 경우
+>
+> > **`Jws<Claims>`에서 `데이터`를 추출하여 `DTO`로 생성해서 반환하는 `메서드` 작성**  
+> > 。위에서 정의한 `parseClaims()`를 통해 `토큰`에서 `Jws<Claims>`를 추출
+> >
+> > 。`JwtFilter`에 필요한 `데이터`를 포함하는 `DTO`에 `토큰`으로부터 `데이터 추출` 및 입력
+
+```java
 public TokenBody parseJwt(String token){
         Jws<Claims> claimsJws = parseClaims(token);
         Object email = claimsJws.getPayload().get("email");
@@ -494,9 +519,11 @@ public TokenBody parseJwt(String token){
                 (Strings.isNotBlank(role.toString()))? UserRole.valueOf(role.toString()) : UserRole.PLAYER
         );
     }
->```
->- **최종본**
->```java
+```
+
+> > **최종본**
+
+```java
 @Slf4j
 @Service
 @RequiredArgsConstructor
@@ -593,11 +620,4 @@ public class TokenProvider {
         );
     }
 }
->```
-
-
-
-
-
-
-
+```

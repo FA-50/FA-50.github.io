@@ -12,8 +12,10 @@ last_modified_at: 2026-12-17 17:13:49 +0900
 ---
 
 > **`docker-compose.yml` 설정**
->- **`DB` + `Kafka` + `Redis`**
->```yml
+>
+> > **`DB` + `Kafka` + `Redis`**
+
+```yml
 services:
   db:
     image: mysql:8.0
@@ -58,9 +60,11 @@ volumes:
 networks:
   asset:
     driver: bridge
->```
-**`.env`**
->```yml
+```
+
+> > **`.env`**
+
+```yml
 # env 파일 설정
 MYSQL_DATABASE=testdb
 MYSQL_ROOT_PASSWORD=wjd747
@@ -78,11 +82,13 @@ KAFKA_AUTO_CREATE_TOPICS_ENABLE="true"
 KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR=1
 KAFKA_NUM_PARTITIONS=4
 KAFKA_LOG_RETENTION_HOURS=168
->```
-▶ `배포환경`이면 `KAFKA_ADVERTISED_LISTENERS=PLAINTEXT://10.0.0.71:9092`에서 `배포`한 환경의 `IP주소`를 입력
-<br>
->- **`Spring Producer` + `Consumer`**
->```java
+```
+
+> > ▶ `배포환경`이면 `KAFKA_ADVERTISED_LISTENERS=PLAINTEXT://10.0.0.71:9092`에서 `배포`한 환경의 `IP주소`를 입력
+>
+> > **`Spring Producer` + `Consumer`**
+
+```java
 services:
   app:
     build: .
@@ -107,49 +113,54 @@ services:
 networks:
   asset:
     driver: bridge
->```
-
-
+```
 
 > **`Gmail` 설정**
->- **`Google 계정 관리 -> 앱 비밀번호 검색`**
-。`앱 이름` 입력 및 `앱 비밀번호` 입력
-![](/assets/images/velog/534999451f19f9086fa82ba1afc33107f10a008aa8e772fa5b1c70a25dd50907.png)
-![](/assets/images/velog/ef29a663757fdc8533368eb3a45df099917e3f566368854df300373cb17d819a.png)
-。 `16자 문자열` 확인 및 기록
-▶ 이후 `Consumer Server`의 `application.yml`에서 등록
-
-
+>
+> > **`Google 계정 관리 -> 앱 비밀번호 검색`**  
+> > 。`앱 이름` 입력 및 `앱 비밀번호` 입력
+> >
+> > ![](/assets/images/velog/534999451f19f9086fa82ba1afc33107f10a008aa8e772fa5b1c70a25dd50907.png)
+> >
+> > ![](/assets/images/velog/ef29a663757fdc8533368eb3a45df099917e3f566368854df300373cb17d819a.png)
+> >
+> > 。 `16자 문자열` 확인 및 기록  
+> > ▶ 이후 `Consumer Server`의 `application.yml`에서 등록
 
 > **전체 요약**
-![](/assets/images/velog/660fcca3d0fc5aae2e48255b21b8659dfcff57d19483bc729b4c177b3c7af2b1.png)
+>
+> ![](/assets/images/velog/660fcca3d0fc5aae2e48255b21b8659dfcff57d19483bc729b4c177b3c7af2b1.png)
 
-
-
-> **`Redis DB` 구성**
-`Producer DB2` : `토큰 관리`
-<SPAN>
-`Consumer DB3` : `메시지 처리 여부` 관리
+> **`Redis DB` 구성**  
+> `Producer DB2` : `토큰 관리`
+>
+> `Consumer DB3` : `메시지 처리 여부` 관리
 
 > **`Producer 서버` 구성**
->- **`의존성` 정의**
-。`Kafka` 및 `Redis`를 정의
-▶ `Redis`의 경우 `인증 메일`의 `인증` 및 `멱등성`을 보장하는 역할을 수행한다.
->```yml
+>
+> > **`의존성` 정의**  
+> > 。`Kafka` 및 `Redis`를 정의  
+> > ▶ `Redis`의 경우 `인증 메일`의 `인증` 및 `멱등성`을 보장하는 역할을 수행한다.
+
+```yml
 // Kafka
 implementation 'org.springframework.boot:spring-boot-starter-kafka'
 testImplementation 'org.springframework.kafka:spring-kafka-test'
->```
->- **`application.yml` 파일 정의**
->```yml
+```
+
+> > **`application.yml` 파일 정의**
+
+```yml
 mail:
   auth-code-expiration-millis: 300000
   baseUrl: ${SPRING_BASE_URL:localhost:8080}
 kafka:
   bootstrap-servers: ${KAFKA_BASE_URL:localhost:9092}
->```
->- **`Kafka 설정`을 수행하는 `Configuration Class` 정의**
->```java
+```
+
+> > **`Kafka 설정`을 수행하는 `Configuration Class` 정의**
+
+```java
 @Configuration
 public class KafkaConfig {
     @Value("${kafka.bootstrap-servers}")
@@ -169,13 +180,15 @@ public class KafkaConfig {
         return new KafkaTemplate<>(producerFactory());
     }
 }
->```
-。``KafkaTemplate 스프링빈``을 `의존성주입` 및 해당 `Template`를 통해 설정된 `URL`의 `Kafka Broker`의 특정 `Topic`으로 전송하도록 구성 
-<br>
->- **`Redis 설정`을 수행하는 `Configuration Class` 정의**
-。[`RedisTemplate 객체`](/posts/redis-redis----remote-caching---redistemplate-ba21a797a775/)를 통해서 특정 `Redis DB`에 `토큰` 및 `멱등성 키` 등을 저장하도록 설정
-▶ `Redis`는 `이메일 인증 토큰` 보관 및 `멱등성`을 통해 동시에 같은 `이메일 인증 요청`이 여러 번 들어오는 것 방지
->```java
+```
+
+> > 。``KafkaTemplate 스프링빈``을 `의존성주입` 및 해당 `Template`를 통해 설정된 `URL`의 `Kafka Broker`의 특정 `Topic`으로 전송하도록 구성
+>
+> > **`Redis 설정`을 수행하는 `Configuration Class` 정의**  
+> > 。[`RedisTemplate 객체`](/posts/redis-redis----remote-caching---redistemplate-ba21a797a775/)를 통해서 특정 `Redis DB`에 `토큰` 및 `멱등성 키` 등을 저장하도록 설정  
+> > ▶ `Redis`는 `이메일 인증 토큰` 보관 및 `멱등성`을 통해 동시에 같은 `이메일 인증 요청`이 여러 번 들어오는 것 방지
+
+```java
 @Configuration
 @RequiredArgsConstructor
 public class RedisConfiguration {
@@ -197,10 +210,12 @@ public class RedisConfiguration {
         return redisTemplate;
     }
 }
->```
->- **`이메일 화이트리스트` 용 `도메인` 정의**
-。지정된 `이메일`만 등록하는 `화이트리스트` 기능을 구현하는 경우에만 사용하며, 그렇지 않은 경우 유도리 있게 수정해서 사용하기.
->```java
+```
+
+> > **`이메일 화이트리스트` 용 `도메인` 정의**  
+> > 。지정된 `이메일`만 등록하는 `화이트리스트` 기능을 구현하는 경우에만 사용하며, 그렇지 않은 경우 유도리 있게 수정해서 사용하기.
+
+```java
 @Entity
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
@@ -232,11 +247,13 @@ public class EmailWhiteList {
         this.emailStatus = EmailStatus.VERIFIED;
     }
 }
->```
->- **`이메일 인증` 용 `JWT 토큰 발급`을 수행하는 `서비스 메서드` 생성** [JWT 토큰 발급](https://velog.io/@wjdtn747/Spring-Security-SimpleUrlAuthenticationSuccessHandler)
-。해당 `토큰`은 `YML파일` 상에서 `5분` 동안 `유효`하도록 설정됨
-▶ `5분` 내 `인증`을 수행하지 않는 경우, 해당 `토큰`이 `무효`되면서, `재인증`을 수행해야함.
->```java
+```
+
+> > **`이메일 인증` 용 `JWT 토큰 발급`을 수행하는 `서비스 메서드` 생성** [JWT 토큰 발급](https://velog.io/@wjdtn747/Spring-Security-SimpleUrlAuthenticationSuccessHandler)  
+> > 。해당 `토큰`은 `YML파일` 상에서 `5분` 동안 `유효`하도록 설정됨  
+> > ▶ `5분` 내 `인증`을 수행하지 않는 경우, 해당 `토큰`이 `무효`되면서, `재인증`을 수행해야함.
+
+```java
 @Service
 @RequiredArgsConstructor
 public class TokenProvider {
@@ -259,13 +276,15 @@ public class TokenProvider {
     }
     // ...
 }
->```
->- **`이메일` 전송 기능**
-。`requestId` : `멱등성 보장`을 위한 `UUID`
-。`email` : `인증`을 수행할 `이메일`
-。`baseUrl` : `Producer 서버 URL`
-。 `token` : `인증 토큰`
->```java
+```
+
+> > **`이메일` 전송 기능**  
+> > 。`requestId` : `멱등성 보장`을 위한 `UUID`  
+> > 。`email` : `인증`을 수행할 `이메일`  
+> > 。`baseUrl` : `Producer 서버 URL`  
+> > 。 `token` : `인증 토큰`
+
+```java
 public record SendMessageDto(
         UUID requestId,
         String email,
@@ -273,13 +292,15 @@ public record SendMessageDto(
         String token
 ) {
 }
->```
->- **`이메일 서비스` 기능 구현**
-。`검증`을 완료한 후 `이메일 인증 용 토큰 발급` 및 `멱등성 처리`를 수행 후 `Kafka`의 `Topic`(  )으로 `발행`하는 `로직`을 작성
-<SPAN>
-。`@Qualifier("email") RedisTemplate<String, String> redisTemplate`를 통해 `특정 Redis DB`로 설정된  `RedisTemplate 스프링 빈`을 주입받도록 지정
-▶ 여러 `RedisTemplate 스프링빈`을 지정한 경우 활용
->```java
+```
+
+> > **`이메일 서비스` 기능 구현**  
+> > 。`검증`을 완료한 후 `이메일 인증 용 토큰 발급` 및 `멱등성 처리`를 수행 후 `Kafka`의 `Topic`(  )으로 `발행`하는 `로직`을 작성
+> >
+> > 。`@Qualifier("email") RedisTemplate<String, String> redisTemplate`를 통해 `특정 Redis DB`로 설정된  `RedisTemplate 스프링 빈`을 주입받도록 지정  
+> > ▶ 여러 `RedisTemplate 스프링빈`을 지정한 경우 활용
+
+```java
 @Service
 @Transactional(readOnly = true)
 public class EmailService {
@@ -310,12 +331,15 @@ public class EmailService {
         this.kafkaTemplate = kafkaTemplate;
     }
 	// ...
->```
->- **`이메일 서비스`에서 `카프카 발행 메서드` 작성**
+```
+
+> > **`이메일 서비스`에서 `카프카 발행 메서드` 작성**
+
 1. `검증` 수행
 2. `Redis`를 활용해서 `멱등성 검증` 수행
 3. `토큰 발급` 및 `카프카`로 `발행`
->```java	
+
+```java
     @Transactional
     public void checkAvailableEmail(
             String email
@@ -376,27 +400,29 @@ public class EmailService {
             throw new BusinessException(ErrorCode.ISSUE_MESSAGE_FAILED);
         }
     }
->```
+```
+
 **`멱등성 검증 #1`**
 。`인증 토큰`이 이미 `발급`된 경우, 설정된 `수명 : 5분` 동안 `만료` 되기전에는 `재발행`이 불가능하도록 설정
-<SPAN>
+
 **`멱등성 검증 #2`**
 。[redisTemplate.opsForValue().setIfAbsent()](/posts/redis-redis----remote-caching---redistemplate-ba21a797a775/)을 통해 `Redis SET NX 연산`을 사용하여 해당 `Key`에 `데이터`가 존재하지 않을 경우에만 `Value 저장`을 수행하도록 설정
 ▶ `Value`가 실제로 저장되었는지 여부를 지시하는 `Boolean`을 반환
-<span>
+
 。`setIfAbsent()`의 경우 `Redis`에서 `원자적`으로 수행되므로, 오직 `한 요청`에 대해서만 성공하므로, `멱등성`을 보장 시 활용됨
 ▶ `False`를 반환하는 경우, `동시`에 `유입`된 다른 `요청`이 먼저 처리를 수행한 것으로, `발행`을 취소하도록 구성 
-<span>
+
 **`KafkaTemplate 객체`를 통해 `Kafka Broker`의 `topic` ( = `email-validation` )으로 `발행`하도록 구성**
 。`DTO Class` 정의 및 `JSON 문자열`로 변환 후 `KafkaTemplate 객체`를 통해 전송
-<br>
->- **`사용자`가 `이메일 인증 버튼` 클릭을 통해 전송된 `요청`을 통해서 `이메일 인증 완료` 처리하는 `메서드` 작성**
-。`인증 토큰`과 함께 전달된 `요청`에서 `토큰`을 검증 및 `email 정보`를 추출 후 `Redis Key`를 생성
-▶ `토큰`의 `만료` 및 해당 `서버`에서의 `발급 여부`를 검사
-<SPAN>
- 。 해당 `Redis Key`를 통해 `Redis DB`를 조회하여 `Redis Key`로 저장된 `Value`( = `인증 토큰` )이 존재하는지 확인
-▶ 존재하지 않는 경우, 인증을 차단하고 존재 시 인증완료 처리
->```java
+
+> > **`사용자`가 `이메일 인증 버튼` 클릭을 통해 전송된 `요청`을 통해서 `이메일 인증 완료` 처리하는 `메서드` 작성**  
+> > 。`인증 토큰`과 함께 전달된 `요청`에서 `토큰`을 검증 및 `email 정보`를 추출 후 `Redis Key`를 생성  
+> > ▶ `토큰`의 `만료` 및 해당 `서버`에서의 `발급 여부`를 검사
+> >
+> > 。 해당 `Redis Key`를 통해 `Redis DB`를 조회하여 `Redis Key`로 저장된 `Value`( = `인증 토큰` )이 존재하는지 확인  
+> > ▶ 존재하지 않는 경우, 인증을 차단하고 존재 시 인증완료 처리
+
+```java
     @Transactional
     public void verifyToken(String token){
 		// 해당 토큰의 만료 여부와 본 서버에서 발급된 토큰인지 검증
@@ -417,9 +443,11 @@ public class EmailService {
 		//
         founded.switchVerified();
     }
->```
->- **`Controller` 작성**
->```java
+```
+
+> > **`Controller` 작성**
+
+```java
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/api/email")
@@ -448,22 +476,25 @@ public class EmailController implements EmailSwaggerController {
         );
     }
 }
->```
-
-
+```
 
 > **`Consumer 서버` 구성**
->- **`의존성` 정의**       
-。`Spring Kafka` / `Redis` / `Java Mail Sender`에 대해 `의존성` 정의
-![](/assets/images/velog/5e8cd2931cabd50f03d9d017b260f3af5928e991d5e1f35d42fb9096cd773709.png)
->```yml
+>
+> > **`의존성` 정의**  
+> > 。`Spring Kafka` / `Redis` / `Java Mail Sender`에 대해 `의존성` 정의
+> >
+> > ![](/assets/images/velog/5e8cd2931cabd50f03d9d017b260f3af5928e991d5e1f35d42fb9096cd773709.png)
+
+```yml
 implementation 'org.springframework.boot:spring-boot-starter-kafka'
 implementation 'org.springframework.boot:spring-boot-starter-mail'
 implementation 'org.springframework.boot:spring-boot-starter-data-redis'
->```
->- **`application.yml 파일` 설정**
-  。`Producer 서버` : `8080`에서 구동중이므로, `Consumer 서버` : `8081`로 설정.
->```yml
+```
+
+> > **`application.yml 파일` 설정**  
+> > 。`Producer 서버` : `8080`에서 구동중이므로, `Consumer 서버` : `8081`로 설정.
+
+```yml
 spring:
   config:
     import: optional:file:.env.dev[.properties]
@@ -500,8 +531,9 @@ custom:
   redis:
     host: ${REDIS_HOST}
     port: ${REDIS_PORT}
->```
->```yml
+```
+
+```yml
 baseUrl=https://www.big-integer.cloud
 SPRING_BASE_URL=https://www.big-integer.cloud
 GOOGLE_SMTP_PASSWORD=SMTP비밀번호
@@ -511,33 +543,35 @@ GOOGLE_SMTP_PORT=587
 KAFKA_BOOTSTRAP_SERVER=10.0.0.71:9092
 REDIS_HOST=10.0.0.71
 REDIS_PORT=6379
->```
-▶ `.env 파일` 정의 ( `VPC`를 통해 따로 별도의 `EC2 서버` 내 구성한 경우 )
-<SPAN>
-**`spring:mail:host & port`**
-。`이메일 전송`에 활용할 `SMTP 서버`의 `Host 주소` 및 `포트번호` 정의
-▶ `Gmail` 사용 시 `Host 주소` : `smtp.gmail.com` 
-▶ `Gmail`은 `STARTTLS`를 사용하므로, `Port 번호` : `587`
-<SPAN>
-。`username` : `구글 이메일 계정` ( = `발신자 메일` )
-。`password` : `16자` `앱 비밀번호` 입력
-<span>
-**`smtp:auth: true`** : 
-。`STMP 인증` 활성화
-<SPAN>
-**`smtp:starttls:enable: true`** :
-。`TLS 암호화`를 활성화
-▶ `STARTTLS 암호화`를 사용하여, `이메일 전송` 시 `데이터 보안` 강화
-<SPAN>
-**`stmp.connectiontimeout: 5000`**
-。`STMP 서버`와 `연결` 시 `Timeout` 설정 ( `밀리 초` 단위 )
-▶ `timeout: 5000` : `응답 대기` 시 `Timeout` 설정
-▶ `writetimeout: 5000` : `데이터 전송` 시 `Timeout` 설정
-<SPAN>
-。[Kafka 설정](/posts/producer-consumer-------kafkalistener-ea842862a8e8/) : `수동 Commit`을 구성하도록 설정하여 `메시지 처리` 중 `실패 메시지`에 대한 `Commit`을 방지
-<br>
->- **`Mail Configuration 클래스` 정의**
->```java
+```
+
+> > ▶ `.env 파일` 정의 ( `VPC`를 통해 따로 별도의 `EC2 서버` 내 구성한 경우 )
+> >
+> > **`spring:mail:host & port`**  
+> > 。`이메일 전송`에 활용할 `SMTP 서버`의 `Host 주소` 및 `포트번호` 정의  
+> > ▶ `Gmail` 사용 시 `Host 주소` : `smtp.gmail.com`  
+> > ▶ `Gmail`은 `STARTTLS`를 사용하므로, `Port 번호` : `587`
+> >
+> > 。`username` : `구글 이메일 계정` ( = `발신자 메일` )  
+> > 。`password` : `16자` `앱 비밀번호` 입력
+> >
+> > **`smtp:auth: true`** :  
+> > 。`STMP 인증` 활성화
+> >
+> > **`smtp:starttls:enable: true`** :  
+> > 。`TLS 암호화`를 활성화  
+> > ▶ `STARTTLS 암호화`를 사용하여, `이메일 전송` 시 `데이터 보안` 강화
+> >
+> > **`stmp.connectiontimeout: 5000`**  
+> > 。`STMP 서버`와 `연결` 시 `Timeout` 설정 ( `밀리 초` 단위 )  
+> > ▶ `timeout: 5000` : `응답 대기` 시 `Timeout` 설정  
+> > ▶ `writetimeout: 5000` : `데이터 전송` 시 `Timeout` 설정
+> >
+> > 。[Kafka 설정](/posts/producer-consumer-------kafkalistener-ea842862a8e8/) : `수동 Commit`을 구성하도록 설정하여 `메시지 처리` 중 `실패 메시지`에 대한 `Commit`을 방지
+>
+> > **`Mail Configuration 클래스` 정의**
+
+```java
 @Config
 public class MailConfig {
     @Value("${spring.mail.host}")
@@ -565,19 +599,21 @@ public class MailConfig {
         return javaMailSender;
     }
 }
->```
-  > **`JavaMailSender`**
-。`Spring Framework`에서 `이메일`을 전송하기 위해 제공되는 `인터페이스`
-▶ `SMTP 서버` ( = `Gmail`, `Naver` 등 )을 이용해 `이메일 전송 기능`을 `추상화`
-<SPAN>
-。`JavaMailSenderImpl`을 통해 `기본구현체` 생성 및 `SMTP 서버`의 `Host / Port / Username / Password`를 정의 후 `이메일 전송`
-<span>
-。 `JavaMailSender객체.getJavaMailProperties();`를 통해 `추가 속성` 정의
-▶ `프로토콜 설정` / `인증 설정` 등을 수행
-<BR>
->- **`Kafka Configuration 클래스` 정의**
-。[`Kafka Consumer`](/posts/producer-consumer-------kafkalistener-ea842862a8e8/)
->```java
+```
+
+> **`JavaMailSender`**  
+> 。`Spring Framework`에서 `이메일`을 전송하기 위해 제공되는 `인터페이스`  
+> ▶ `SMTP 서버` ( = `Gmail`, `Naver` 등 )을 이용해 `이메일 전송 기능`을 `추상화`
+>
+> 。`JavaMailSenderImpl`을 통해 `기본구현체` 생성 및 `SMTP 서버`의 `Host / Port / Username / Password`를 정의 후 `이메일 전송`
+>
+> 。 `JavaMailSender객체.getJavaMailProperties();`를 통해 `추가 속성` 정의  
+> ▶ `프로토콜 설정` / `인증 설정` 등을 수행
+>
+> > **`Kafka Configuration 클래스` 정의**  
+> > 。[`Kafka Consumer`](/posts/producer-consumer-------kafkalistener-ea842862a8e8/)
+
+```java
 @Configuration
 public class KafkaConfig {
     @Value("${spring.kafka.bootstrap-servers}")
@@ -601,10 +637,12 @@ public class KafkaConfig {
         return listener;
     }
 }
->```
->- **`Redis Configuration 클래스` 정의**
-。`멱등성 키`를 통한 `멱등성` 보장 용도로 활용
->```java
+```
+
+> > **`Redis Configuration 클래스` 정의**  
+> > 。`멱등성 키`를 통한 `멱등성` 보장 용도로 활용
+
+```java
 @Getter
 @Setter
 @ConfigurationProperties(prefix = "custom.redis")
@@ -612,8 +650,9 @@ public class RedisProperties {
     private String host;
     private String port;
 }
->```
->```java
+```
+
+```java
 @Configuration
 @RequiredArgsConstructor
 public class RedisConfig {
@@ -635,10 +674,12 @@ public class RedisConfig {
         return redisTemplate;
     }
 }
->```
->- **구독한 `Kafka Broker`의 `토픽`으로부터 `수신`할 `메세지`의 `데이터`를 정의한 `DTO` 정의**
-  。`Producer 서버`의 `DTO`와 동일
->```java
+```
+
+> > **구독한 `Kafka Broker`의 `토픽`으로부터 `수신`할 `메세지`의 `데이터`를 정의한 `DTO` 정의**  
+> > 。`Producer 서버`의 `DTO`와 동일
+
+```java
 public record SendMessageDto(
         UUID requestId,
         String email,
@@ -646,13 +687,15 @@ public record SendMessageDto(
         String token
 ) {
 }
->```
->- **`Email 서비스` 구현**
-。`@KafkaListener`를 통해 `Kafka Consumer 메서드`를 구현 및 `메세지 수신` 시 `이메일 발송`하도록 구성
-▶ [DLQ](/posts/enable-auto-commit-b4f75e02b028/)를 통해 `메세지 실패 로직` 정의 
-  <SPAN>
-。`Gmail SMTP`를 통한 `Java Mail Sender`를 활용하여 `메일`을 발송하는 `메서드` 정의
->```java
+```
+
+> > **`Email 서비스` 구현**  
+> > 。`@KafkaListener`를 통해 `Kafka Consumer 메서드`를 구현 및 `메세지 수신` 시 `이메일 발송`하도록 구성  
+> > ▶ [DLQ](/posts/enable-auto-commit-b4f75e02b028/)를 통해 `메세지 실패 로직` 정의
+> >
+> > 。`Gmail SMTP`를 통한 `Java Mail Sender`를 활용하여 `메일`을 발송하는 `메서드` 정의
+
+```java
 @Service
 @Transactional
 @RequiredArgsConstructor
@@ -665,10 +708,12 @@ public class EmailService {
     @Value("${spring.mail.username}")
     private static String senderEmail;
 	// ...
->```
->- **`이메일 템플릿 생성 메서드`**
-。`메일 본문`은 `HTML 태그`로 구성
->```java
+```
+
+> > **`이메일 템플릿 생성 메서드`**  
+> > 。`메일 본문`은 `HTML 태그`로 구성
+
+```java
 private MimeMessage createMail(
             SendMessageDto dto
     ) throws MessagingException {
@@ -756,10 +801,12 @@ private MimeMessage createMail(
         }
         return "http://" + normalizedUrl;
     }
->```
->- **`이메일 발송 메서드` 구성**
-。위 `메서드`에서 생성된 `메일`을 `JavaMailSender 객체`를 통해 전송을 수행
->```java
+```
+
+> > **`이메일 발송 메서드` 구성**  
+> > 。위 `메서드`에서 생성된 `메일`을 `JavaMailSender 객체`를 통해 전송을 수행
+
+```java
 // 이메일 발송 메서드
     public void sendSimpleMessage(
             SendMessageDto dto
@@ -772,19 +819,21 @@ private MimeMessage createMail(
             throw new BusinessException(ErrorCode.MAIL_SEND_FAIL);
         }
     }
->```
->- **`이메일 서비스 - Kafka Listener 메서드` 구현**
-。`카프카 브로커`의 `email-validation 토픽`에서 `메시지 수신` 시 작동하는 `메서드` 정의
-<span>
-。`Producer 서버`에서 생성하여 `메시지`에 포함된 `UUID`를 통해 `멱등성 키`를 정의 및 `멱등성`을 보장하도록 구성
-▶ `Redis DB`에 특정 `요청`의 `ID`를 포함한 `멱등성 키`로 `데이터 저장` 및 `재수신` 시 해당 `요청 ID`와 동일한 `멱등성 키`로 저장을 수행하는 경우 차단
-<SPAN>
-。`redisTemplate.opsForValue().setIfAbsent`를 통해 `하루`동안 해당 `요청ID`에 대해 `멱등성` 보장 
-<SPAN>
-。`멱등성`에 문제가 없는 경우 `메일`을 전송 후 `수동 Commit`을 수행
-<span>
-。해당 `로직`을 실행하는 도중 `예외`가 발생하는 경우, `DLQ 토픽`으로 `메시지`를 재전달하여 재처리하도록 구성 
->```java
+```
+
+> > **`이메일 서비스 - Kafka Listener 메서드` 구현**  
+> > 。`카프카 브로커`의 `email-validation 토픽`에서 `메시지 수신` 시 작동하는 `메서드` 정의
+> >
+> > 。`Producer 서버`에서 생성하여 `메시지`에 포함된 `UUID`를 통해 `멱등성 키`를 정의 및 `멱등성`을 보장하도록 구성  
+> > ▶ `Redis DB`에 특정 `요청`의 `ID`를 포함한 `멱등성 키`로 `데이터 저장` 및 `재수신` 시 해당 `요청 ID`와 동일한 `멱등성 키`로 저장을 수행하는 경우 차단
+> >
+> > 。`redisTemplate.opsForValue().setIfAbsent`를 통해 `하루`동안 해당 `요청ID`에 대해 `멱등성` 보장
+> >
+> > 。`멱등성`에 문제가 없는 경우 `메일`을 전송 후 `수동 Commit`을 수행
+> >
+> > 。해당 `로직`을 실행하는 도중 `예외`가 발생하는 경우, `DLQ 토픽`으로 `메시지`를 재전달하여 재처리하도록 구성
+
+```java
 	@KafkaListener(
             topics = "email-validation",
             groupId = "${spring.kafka.consumer.email-topic-group-id}",
@@ -828,10 +877,12 @@ private MimeMessage createMail(
             });
         }
     }
->```
->- **`이메일 서비스 - DLQ 메서드` 구현**
-。`Consumer 메서드`에 `실패 메시지`가 발생하는 경우 [DLQ](/posts/enable-auto-commit-b4f75e02b028/) 담당 `토픽`에 `메시지`를 전달하여 `재처리` 및 `수동 Commit`을 수행
->```java
+```
+
+> > **`이메일 서비스 - DLQ 메서드` 구현**  
+> > 。`Consumer 메서드`에 `실패 메시지`가 발생하는 경우 [DLQ](/posts/enable-auto-commit-b4f75e02b028/) 담당 `토픽`에 `메시지`를 전달하여 `재처리` 및 `수동 Commit`을 수행
+
+```java
 	@KafkaListener(
             topics = "email-topic-dlq",
             groupId = "${spring.kafka.consumer.email-topic-group-id}",
@@ -853,12 +904,4 @@ private MimeMessage createMail(
             throw new BusinessException(ErrorCode.KAFKA_SEND_FAIL);
         }
     }
->```
-
-
-
-
-
-  
-  
-  
+```

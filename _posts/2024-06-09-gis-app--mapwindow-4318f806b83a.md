@@ -15,8 +15,9 @@ image:
   path: /assets/images/velog/e1bccac8e1544a5114101026418b696bdf8d21c5f4fe7bec6978750c285b46b2.png
 ---
 
->관련 지식 정리
--
+> 관련 지식 정리  
+> -
+
 - **OSGeo(Open Source Geospatial Foundation)**
 。geospatial 기술과 data의 협업을 통한 개발을 위한 비영리 단체.
 。오픈소스 GIS와 관련된 컨퍼런스 등 관련 프로젝트에 관한 금전적 , 기술적 지원을 제공하며 대표적인 프로젝트로 QGIS와 GIS 개발을 지원하는 SW 라이브러리인 GDAL이 존재.
@@ -39,21 +40,25 @@ MapWindow
 - 데스크탑 버전의 GIS SW와 C# Library를 포함하는 오픈소스 GIS 개발 프로젝트
 - layer가 추가될 때 자동으로 메인 좌표계(TileMap : 배경맵)에 일치시키는 기능을 지원.
 
-> **MapWindow를 이용한 프로그램 개발**
-실습 #1
--
+> **MapWindow를 이용한 프로그램 개발**  
+> 실습 #1  
+> -
+
 - Map Control과 PostgreSQL에 저장된 공간 데이터와 연동하기!
 - 다음과 같은 네임스페이스를 추가해야함.
+
 ```cs
 using AxMapWinGIS;
 using MapWinGIS;
 ```
+
 - **MapControl** : 
 。지도와 Vector , Raster data를 가시화하는 Control
 。도구상자 - [일반] 우클릭 후 항목 선택 - COM 구성 요소 - Map Control 추가 - Form에 올리기.
 
-> #1 **Map Control에 지도를 표현**
-**Projection(좌표계) , TileProvider(배경맵)**을 설정.
+> #1 **Map Control에 지도를 표현**  
+> **Projection(좌표계) , TileProvider(배경맵)**을 설정.
+
 ```cs
 // 맵 좌표계 설정
 axMap1.Projection = tkMapProjection.PROJECTION_GOOGLE_MERCATOR;
@@ -65,11 +70,13 @@ axMap1.KnownExtents = tkKnownExtents.keSouth_Korea;
 axMap1.CursorMode = tkCursorMode.cmPan;
 ```
 
->#2 **DBMS에서 MapControl에 data를 추가하기.**
+> #2 **DBMS에서 MapControl에 data를 추가하기.**
+
 - **Layer 추가 (AddLayerFromDatabase)**
 맵컨트롤.AddLayerFromDatabase(ConnectionString , SQL , 가시화 여부)
 - **Layer 이름 설정 (set_LayerName)**
 맵컨트롤.set_LayerName(레이어 인덱스, 레이어 이름);
+
 ```cs
 // 레이어 인덱스
 int layerHandle;
@@ -92,10 +99,12 @@ cmd = "select * from link";
             layerHandle = axMap1.AddLayerFromDatabase(strConn, cmd, true);
             axMap1.set_LayerName(layerHandle, "road");
 ```
+
 - Npgsql과 Connection String이 다르다.
 - 이때 배경맵 좌표계는 Google인데 import된 data의 좌표계는 UTM-K이므로 좌표계가 맞지 않는다! 
 => MapControl의 ProjectionMisMatch 이벤트를 
 생성해서 다음 코드를 추가 시 layer의 좌표계가 다르더라도 구글 좌표계로 적절하게 가시화됨.
+
 ```cs
 private void axMap1_ProjectionMismatch(object sender, … e)
  { 
@@ -105,6 +114,7 @@ private void axMap1_ProjectionMismatch(object sender, … e)
 ```
 
 > #3 **획득한 Layer data를 CheckedListBox에 연결하기.**
+
 1. **CheckedListBox에 Layer item 넣기.**
 - **맵컨트롤.get_LayerName(레이어 인덱스)** : 
 레이어 이름을 도출
@@ -114,6 +124,7 @@ CheckedListBox의 항목 수를 return.
 CheckedListBox에 layer를 item으로 추가.
 - **CheckedListBox.SetItemChecked(인덱스, true)**
 실행 시 특정 인덱스의 아이템이 체크된 상태로 실행 / true는 가시화 여부.
+
 ```cs
 // CheckedListBox에 항목 import하기.
 // 끝 항목부터 불러오기
@@ -124,6 +135,7 @@ for(int i = layerHandle; i >= 0; i--)
 chkLayers.Items.Add(axMap1.get_LayerName(i));
 }
 ```
+
 2. **CheckedListBox에 따른 각 Layer 별 가시화 여부 연동하기.**
 - CheckedListBox의 **itemCheck** 이벤트 활성화
 - **ItemCheck 이벤트**
@@ -133,6 +145,7 @@ chkLayers.Items.Add(axMap1.get_LayerName(i));
 - **맵컨트롤.set_LayerVisible(레이어 인덱스 , 가시화여부(T/F))** :
 레이어 가시화 설정.
 - **CheckState.Checked** : 체크박스 체크가 된 상태.
+
 ```cs
 private void chkLayers_ItemCheck(object sender, ItemCheckEventArgs e)
 {
@@ -158,7 +171,8 @@ private void chkLayers_ItemCheck(object sender, ItemCheckEventArgs e)
 }
 ```
 
->#4 **레이어 가시화 순서 제어 코드 추가하기**
+> #4 **레이어 가시화 순서 제어 코드 추가하기**
+
 - 2개의 버튼을 추가하여 가시화 순서를 부여하며 이때 , 맵컨트롤에 레이어가 추가될 때 얻은 인덱스와는 별개임을 인지해야함.
 - **layerHandle** : 
 。Map Control에 layer가 추가된 순서
@@ -174,6 +188,7 @@ private void chkLayers_ItemCheck(object sender, ItemCheckEventArgs e)
 **맵컨트롤.MoveLayerDown(가시화순서)**
 현재 가시화순서에 위치한 layer를 한칸 올리거나 내림.
 => 가시화 순서를 제어.
+
 ```cs
 private void chkLayers_ItemCheck(object sender, ItemCheckEventArgs e)
 {
@@ -228,12 +243,15 @@ private void MoveItemAtChkLayers(int iteminsert)
 }
 ```
 
->#5 **layer의 feature를 선택 후 선택된 feature들의 attribute table을 확인하는 기능 구현.**
+> #5 **layer의 feature를 선택 후 선택된 feature들의 attribute table을 확인하는 기능 구현.**
+
 - ComboBox -> **SelectedIndexChanged** 이벤트 활성화 및 기존 for문에서 다음 구문 입력.
+
 ```cs
 // 콤보박스에 아이템 추가
  cbSelectLayer.Items.Add(axMap1.get_LayerName(i));
 ```
+
 - **맵컨트롤.SendSelectBoxFinal = true** :
 맵 컨트롤의 선택모드 활성화.
 - **맵컨트롤.CursorMode = tkCursorMode.cmSelection** :
@@ -241,6 +259,7 @@ private void MoveItemAtChkLayers(int iteminsert)
 - MapControl -> **SelectBoxFinal** 이벤트 활성화
 
 > **Npgsql**로 import 한 data를 Map Control과 연동
+
 ```cs
 // MapWindow에서 필요한 데이터.
         string strConn2 = "PG:host=localhost port=5432 dbname=geodb2 user=postgres password=wjd747";
@@ -265,6 +284,7 @@ private void dgv_gu_SelectionChanged(object sender, EventArgs e)
        } //DB에서 동 데이터 가져오고 선택된 동만 가져와서 표현하기        
  }
 ```
+
 ```cs
 private void dgv_gu_DoubleClick(object sender, EventArgs e)
 {
@@ -288,36 +308,48 @@ private void dgv_gu_DoubleClick(object sender, EventArgs e)
    }
 ```
 
-> 
 - DataTable로 Binding된 ComboBox에서 선택한 항목에 속하는 특정 Column의 정보 가져오기. 
+
 ```cs
 var gu_row = cbgu.SelectedItem as DataRowView;
 string gu_id = gu_row["gu_id"].ToString();
 ```
+
 - Shape file 생성
 layer의 모든 field를 포함하여 생성됨.
+
 ```cs
 Shapefile shp = 맵컨트롤.get_Shapefile(layerindex);
 ```
+
 - **shapeFile.Labels.Generate("[열이름]",라벨위치 , 가시화여부) : **
 - layer에 라벨 설정.
+
 ```cs
 shapefile.Labels.Generate("[sigungu_nm]", tkLabelPositioning.lpCentroid,true);
 ```
+
 - layer의 특정 field를 선택하기
+
 ```cs
 shapefile.set_ShapeSelected(index,true);
 ```
+
 - 선택된 layer에 대해 Zoom
+
 ```cs
 맵컨트롤.ZoomToLayer(layerIndex)
 ```
+
 - 선택된 layer의 field에 속하는 polygon에 대해 Zoom
+
 ```cs
 맵컨트롤.ZoomToSelected(layerIndex)
 ```
+
 。먼저 shapefile.set_ShapeSelected(index,true);를 통해 선택이 되어야한다.
 - attribute table로 특정 조건을 만족하는 field의 index 가져오기.
+
 ```cs
 string err = "";
 object result = "";
@@ -339,22 +371,30 @@ if (sf.Table.Query(query, ref result , ref err))
 ```
 
 > **Control 과 BindingSource(DataSource) 연결하기**
+
 - **ComboBox**
+
 ```cs
 comboBox.DataSource = bs;
 comboBox.DisplayMember = "Column 이름"
 ```
+
 - **TextBox**
+
 ```cs
 textBox.DataBindings.Add("참조될 프로퍼티명: ex)Text",BindingSource,"참조될 tbl Column명")
 ```
+
 **숫자포맷** 지정 시 다음과 같이 추가한다.
 "N2" : 소수점 2자리까지 표현.
 "C1" : Money(Currency)단위로 소수점 1자리.
+
 ```cs
 textBox.DataBindings.Add("참조될 프로퍼티명: ex)Text",BindingSource,"참조될 tbl Column명",true,DataSourceUpdateMode.Never , "" , "N2")
 ```
+
 - **DataGridView**
+
 ```cs
 dgv.DataSource = bs;
 
@@ -364,27 +404,33 @@ dgv.DataSource = bs;
 ```cs
 axMap1.set_LayerVisible(layerHandle_gu, true);
 ```
+
 - **특정 layer로 확대하기**
  MapControl.**ZoomToLayer**(layerIndex);
+
 ```cs
 private void btnFullExtent_Click(object sender, EventArgs e)
 {
       axMap1.ZoomToLayer(layerCurrent);
 }
 ```
+
 - **특정 layer의 field로 확대하기**
+
 ```cs
 shp_gu.set_ShapeSelected(shapes[0], true);
 axMap1.ZoomToSelected(layerHandle_gu);
 ```
 
 > **Utils , ShapeDrawingOptions : MapControl에 표현되는 Shapefile의 layer 꾸미기**
+
 - **ShapeDrawingOptions opt =shapeFile.DefaultDrawingOptions**
 。opt.LineWidth : 선 굵기
 。opt.FillColor : 색 설정
 。opt.FillTransparency : 투명도 설정
 - **shapeFile.Labels.Generate("[열이름]",라벨위치 , 가시화여부) : **
 - layer에 라벨 설정.
+
 ```cs
 Utils utils = new Utils();
 ShapeDrawingOptions opt;
@@ -396,13 +442,15 @@ opt.FillTransparency = 50;
 sf.Labels.Generate("[column_name]",tkLabelPositioning.lpCentroid , true);
 ```
 
-> **MapControl의 layer에 표현되는 Field 선택해서 AttributeTable에 표현하기.**
--
+> **MapControl의 layer에 표현되는 Field 선택해서 AttributeTable에 표현하기.**  
+> -
+
 - 선택할 버튼을 만들고 다음 구문을 입력.
 。Mapcontrol.**SendSelectBoxFinal** = true
 행동이 MapControl의 SelectBoㅌ에게 반영되도록 하는 기능.
 
 - **마우스 커서를 선택,해제 모드로 설정하기.**
+
 ```cs
 private void btnSelect_Click(object sender, EventArgs e)
         {
@@ -424,6 +472,7 @@ private void btnSelect_Click(object sender, EventArgs e)
 ```
 
 - 마우스로 드래그할 공간범위 설정 및 객체 선택 기능 구현
+
 ```cs
 		private void axMap1_SelectBoxFinal(object sender, _DMapEvents_SelectBoxFinalEvent e)
         {
@@ -475,9 +524,11 @@ private void btnSelect_Click(object sender, EventArgs e)
             }
         }
  ```
+
  - shapefile에서 선택된 객체에 대해 DataGridView로 표현하기.
- > DataTable로 표현하여 DataColumn과 DataRow를 생성 후 DataTable로 넣어서 이를 Dgv로 전달.
- 
+
+> DataTable로 표현하여 DataColumn과 DataRow를 생성 후 DataTable로 넣어서 이를 Dgv로 전달.
+
  ```cs
  private void DisplaySelection(int[] shapes)
         {
@@ -509,10 +560,11 @@ private void btnSelect_Click(object sender, EventArgs e)
             dgv_Select.DataSource = dt;
         }
   ```
-  
-  > 전체적인 완성본
-  
-   요구사항 : 
+
+> 전체적인 완성본
+
+> 요구사항 :
+
 - 해당행의 자식이 하위에 보여진다. (BindingSource 이용)
 - 하위의 행의 속성값이 집계되어 표시된다. (예: 구를 선택하면, 해당 구의 총 면적, 총 인구, 총 동의 갯수 등, 동을 선택하면 해당 동의 총 면적, 총 인구수, 총 집계구 갯수 등)
 - 해당 행이 axMap 캔버스에 보여진다. (예: 동대문구를 선택하면 해당 구가 선택되거나 해당 extent로 확대)
@@ -523,7 +575,7 @@ private void btnSelect_Click(object sender, EventArgs e)
 ![](/assets/images/velog/a980ccb84c6d9a7d1e508fe73aa5b98fb32a9843e5a60f3d5ae37d6f587e3b64.png)
 ![](/assets/images/velog/02ef4a717ade1b41ba3596f7687327834133e0d37839fa8dcfa8199fe253dd78.png)
 
-  
+
   ```cs
 using System;
 using System.Collections.Generic;

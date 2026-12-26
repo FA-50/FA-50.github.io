@@ -13,24 +13,25 @@ image:
   path: /assets/images/velog/340350f3183800248c50361a7f5b76fec994fa04378b8eea43e144d1c4eb87e4.png
 ---
 
->**`secret 변수`를 `환경변수`로 설정하여 이후 `EC2 인스턴스` 내 `환경변수 코드`를 기반으로 `스크립트 파일`을 생성**
-<span>
->。 일반적으로 `application.yml파일`은 `토큰값` 등 민감한 정보를 포함하므로 **`.gitignore`에 등록하여 `git`에 의한 `추적`을 차단하여 `Git Repository`에 등록하지 않는다.**
-▶ `git pull`을 통한 `CI/CD`를 수행 시에도 `application.yml`은 `git`에 의해 추적되지않아서 `CI/CD`가 수행되지않음
-<span>
-。 **`application.yml`의 코드를 `Git Repository`의 [secrets 변수](/posts/github-actions-5f0fc046da3d/)로 등록** 및 `환경변수`로 설정하여 이후 해당 `EC2 인스턴스` 내에서 해당 `환경변수값`을 기반으로 `스크립트파일`을 생성하여 관리
-▶ `application.yml 코드` 내 `토큰값`이 포함되어도 `secrets 변수값`에 등록 시 `외부`로 노출이 안되므로 안전.
+> **`secret 변수`를 `환경변수`로 설정하여 이후 `EC2 인스턴스` 내 `환경변수 코드`를 기반으로 `스크립트 파일`을 생성**
+>
+> 。 일반적으로 `application.yml파일`은 `토큰값` 등 민감한 정보를 포함하므로 **`.gitignore`에 등록하여 `git`에 의한 `추적`을 차단하여 `Git Repository`에 등록하지 않는다.**  
+> ▶ `git pull`을 통한 `CI/CD`를 수행 시에도 `application.yml`은 `git`에 의해 추적되지않아서 `CI/CD`가 수행되지않음
+>
+> 。 **`application.yml`의 코드를 `Git Repository`의 [secrets 변수](/posts/github-actions-5f0fc046da3d/)로 등록** 및 `환경변수`로 설정하여 이후 해당 `EC2 인스턴스` 내에서 해당 `환경변수값`을 기반으로 `스크립트파일`을 생성하여 관리  
+> ▶ `application.yml 코드` 내 `토큰값`이 포함되어도 `secrets 변수값`에 등록 시 `외부`로 노출이 안되므로 안전.
+>
+> > **`application.yml`에 기입된 코드를 `Github`의 `secret 변수`를 등록**  
+> > 。해당 `application.yml` 코드를 수정할 때마다 `secret 변수`도 수정
+> >
+> > ![](/assets/images/velog/340350f3183800248c50361a7f5b76fec994fa04378b8eea43e144d1c4eb87e4.png)
+> >
+> > ![](/assets/images/velog/b0a4ae4d7aef4a75f380484dda49f97007d742102f182903ebd0fa194af46c62.png)
+>
+> > **`워크플로우.yml 파일 작성`**  
+> > 。`secret 변수`를 `환경변수`로서 설정하여 `EC2 인스턴스` 내부에서 기존의 `application.yml`을 삭제 및  해당 `환경변수`에 등록된 코드를 기반으로 `application.yml`을 생성하도록 명령어 작성
 
-
-
-  >- **`application.yml`에 기입된 코드를 `Github`의 `secret 변수`를 등록**
-  。해당 `application.yml` 코드를 수정할 때마다 `secret 변수`도 수정
-  ![](/assets/images/velog/340350f3183800248c50361a7f5b76fec994fa04378b8eea43e144d1c4eb87e4.png)
-  ![](/assets/images/velog/b0a4ae4d7aef4a75f380484dda49f97007d742102f182903ebd0fa194af46c62.png)
-  <br>
-  >- **`워크플로우.yml 파일 작성`**
-  。`secret 변수`를 `환경변수`로서 설정하여 `EC2 인스턴스` 내부에서 기존의 `application.yml`을 삭제 및  해당 `환경변수`에 등록된 코드를 기반으로 `application.yml`을 생성하도록 명령어 작성
->```yml
+```yml
 jobs:
   Deploy1:
     runs-on: ubuntu-latest
@@ -57,6 +58,8 @@ jobs:
             ./gradlew clean build
             sudo fuser -k -n tcp 8080 || true
             nohup java -jar build/libs/*SNAPSHOT.jar > ./output.log 2>&1 & 
->```
-  ![](/assets/images/velog/ff7436abff8ae2ba77c4dd6897c6c2c7d9e21ad7d68cd8bd509229cb7ab0d137.png)
-▶ 이후 `git push`를 수행할 때 마다 `git repository`에 등록된 `secret 변수`의 `코드`를 기반으로 `프로젝트` 내 `application.yml 파일`이 생성
+```
+
+> > ![](/assets/images/velog/ff7436abff8ae2ba77c4dd6897c6c2c7d9e21ad7d68cd8bd509229cb7ab0d137.png)
+> >
+> > ▶ 이후 `git push`를 수행할 때 마다 `git repository`에 등록된 `secret 변수`의 `코드`를 기반으로 `프로젝트` 내 `application.yml 파일`이 생성

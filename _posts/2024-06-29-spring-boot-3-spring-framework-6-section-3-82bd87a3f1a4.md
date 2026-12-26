@@ -40,7 +40,9 @@ public class MarioGame implements GamingConsole {
     public void right(){ System.out.println("go forward"); }
 }
 ```
+
 ▶ `@Bean` Method를 통해 `Spring Bean` instance 생성 시 필요로하는 `GamingConsole` interface를 상속한 Class로서 `@ComponentScan`에 의해 식별되어 Auto-Wiring 되기 위하여 `@Component` 선언하여 `Spring Bean`으로 등록.
+
 ```java
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 import org.springframework.context.annotation.Bean;
@@ -62,6 +64,7 @@ public class App03GamingSpringBean {
     }
 }
 ```
+
 `try(실행 할 코드){성공 시 실행할 코드}catch(Exception e){예외발생 시 실행할 코드}`
 
 
@@ -70,6 +73,7 @@ public class App03GamingSpringBean {
 
 - `SpringContextClass` 에서 선언된 `@Bean game1`를 삭제 
 - `GameRunner class` 앞에 `@Component`라고 선언.
+
 ```java
   // GameRunner.java
 import org.springframework.stereotype.Component;
@@ -86,6 +90,7 @@ public class GameRunner {
     }
 }
 ```
+
 ```java
   // App03GamingSpringBeans.java
 @ComponentScan("com.wjdtn747.rest.webservices.practice.Practice3")
@@ -97,22 +102,22 @@ public class App03GamingSpringBean {
     }
 }
 ```
+
 ▶ `Spring Context`를 포함하는 Class는  `@Configuration` 또는 `@Component`을 포함하는 Configuration class이어야하나, 이미 `@ComponentScan`을 통해 자동으로 `@Component`를 선언한 class를 식별하여 해당 class의 `Spring Bean` instance이 생성되어 등록하므로 필요없다.
+
 > 。 `Spring Context` Class 에서 선언된 `@Bean game1`을 삭제 후 `GameRunner class`와 `MarioGame class` 앞에 각각 `@Component`로 선언
-  <span>
-  。 `Spring Context` Class에서 `@ComponentScan`을 통해 이들 `Spring Bean`이 위치한 경로를 설정 후 class들을 `Spring Bean`으로서 호출 시 `@Component`로 선언된 각각의 class에서 `Spring Bean` Instance를 생성하여 Auto-Wiring.
-▶  해당 `@Bean` 메소드를 통해 `GameRunner` `Spring Bean` Instance를 생성하는 방식에서 해당 `GameRunner` class에 `@Component`를 선언하여 `Spring Bean` instance를 생성하여 활용함으로써 `Spring Context`에 의해 식별되어 종속성이 정의되는 방식으로 설정. 
-<span>
- > ▶ **Spring Context가 Spring Bean을 자동으로 생성 후 Auto-Wiring.**
+>
+> 。 `Spring Context` Class에서 `@ComponentScan`을 통해 이들 `Spring Bean`이 위치한 경로를 설정 후 class들을 `Spring Bean`으로서 호출 시 `@Component`로 선언된 각각의 class에서 `Spring Bean` Instance를 생성하여 Auto-Wiring.  
+> ▶  해당 `@Bean` 메소드를 통해 `GameRunner` `Spring Bean` Instance를 생성하는 방식에서 해당 `GameRunner` class에 `@Component`를 선언하여 `Spring Bean` instance를 생성하여 활용함으로써 `Spring Context`에 의해 식별되어 종속성이 정의되는 방식으로 설정.
+>
+> ▶ **Spring Context가 Spring Bean을 자동으로 생성 후 Auto-Wiring.**
 
-
-            
 <h3> 특정 Spring Context에서 어떤 Spring Bean이 사용되는지 확인하는 방법 </h3>
 
-          
+
 - `Arrays.stream(SpringContext객체.getBeanDefinitionNames()).forEach(System.out::println);`
 `SpringContext객체.getBeanDefinitionNames())`
-         
+
 ```java
   // App03GamingSpringBeans.java
 @ComponentScan("com.wjdtn747.rest.webservices.practice.Practice3")
@@ -126,12 +131,8 @@ public class App03GamingSpringBean {
 
 ```
 
-
-
-
-          
-
 **AutoWiring을 활용한 `Spring Bean` instance 생성방법 예시**
+
 ```java
 package com.wjdtn747.springframework.Injection;
 import org.springframework.beans.factory.annotation.Qualifier;
@@ -175,6 +176,6 @@ public class BusinessCalculationService {
     }
 }
 ```
+
 ![](/assets/images/velog/5d577372ea40ad689ced39911acbd53a5da21d85cffcbdcb6f77e4e3065285c3.png)
  ▶ `@Qualifier`로 AutoWire된 Spring Bean(= `sqlQual` )의 Stream( = Array )의 최댓값을 return.
-

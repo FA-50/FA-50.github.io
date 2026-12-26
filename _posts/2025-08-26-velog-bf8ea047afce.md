@@ -11,17 +11,18 @@ velog_id: b1919ad9-04bc-4b1a-8f7e-b310b9a1a94a
 last_modified_at: 2026-12-20 01:47:42 +0900
 ---
 
->- **버블소트 프로그램 2**
-[백준 온라인 저지 1517번](https://www.acmicpc.net/problem/1517)
-[병합정렬](/posts/velog-8716c8ae0f01/)
->- **문제분석**
-。시간제한 : 1초
-。`N : 500,000`이므로 $O(N^2)$의 `버블정렬`을 사용할 수 없음.
-▶ `병합정렬`에서 `버블정렬`의 `swap`을 카운트
-<br>
->- **코드구현**
+> > **버블소트 프로그램 2**  
+> > [백준 온라인 저지 1517번](https://www.acmicpc.net/problem/1517)  
+> > [병합정렬](/posts/velog-8716c8ae0f01/)
+>
+> > **문제분석**  
+> > 。시간제한 : 1초  
+> > 。`N : 500,000`이므로 $O(N^2)$의 `버블정렬`을 사용할 수 없음.  
+> > ▶ `병합정렬`에서 `버블정렬`의 `swap`을 카운트
+>
+> > **코드구현**
 
->```java
+```java
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.io.IOException;
@@ -73,5 +74,6 @@ public class testcase1 {
 		System.out.println(Sort.count);
 	}
 }
->```
-▶ 오류가 나오는데 이유를 모르겠음.
+```
+
+> > ▶ 오류가 나오는데 이유를 모르겠음.

@@ -11,23 +11,24 @@ velog_id: a3680d4f-ce10-4b57-ba8c-2018f23415f3
 last_modified_at: 2026-11-03 11:53:04 +0900
 ---
 
->- **연결요소의 개수 구하기**
-[백준 온라인 저지 1260번](https://www.acmicpc.net/problem/1260)
-[깊이우선탐색](/posts/dfs-6d5c8afb7a27/)
-[너비우선탐색](/posts/bfs-b575bd2854b6/)
+> > **연결요소의 개수 구하기**  
+> > [백준 온라인 저지 1260번](https://www.acmicpc.net/problem/1260)  
+> > [깊이우선탐색](/posts/dfs-6d5c8afb7a27/)  
+> > [너비우선탐색](/posts/bfs-b575bd2854b6/)
+>
+> > **문제분석**  
+> > 。`노드 수 N = 1,000`  
+> > 。`링크 수 M = 10,000`  
+> > 。`무방향 그래프`
+> >
+> > 。작은번호의 `노드`를 우선 탐색하므로 각 `노드`의 정렬 수행  
+> > ▶ `ArrayList 객체` 정렬 시 `Collections.sort(ArrayList객체)` 사용  
+> > ▶ `Array 객체`는 `Arrays.sort(Array객체)`
+>
+> > **코드 구현**  
+> > 。`DFS` : 재귀함수 구현 / `BFS` : `Queue 자료구조` 이용 구현
 
->- **문제분석**
-。`노드 수 N = 1,000`
-。`링크 수 M = 10,000`
-。`무방향 그래프`
-<SPAN>
-。작은번호의 `노드`를 우선 탐색하므로 각 `노드`의 정렬 수행
-  ▶ `ArrayList 객체` 정렬 시 `Collections.sort(ArrayList객체)` 사용
-  ▶ `Array 객체`는 `Arrays.sort(Array객체)`
- 
-  >- **코드 구현**
- 。`DFS` : 재귀함수 구현 / `BFS` : `Queue 자료구조` 이용 구현
- >```java
+```java
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.io.IOException;
@@ -93,6 +94,7 @@ public class testcase1  {
 		}
 	}
 }
- >```
- 。`BFS`에서 `Queue`에서 `poll`한 `노드`를 통해 `인접리스트`에서 `인접노드`를 `forEach()`한 후 `방문배열`에서 `false`인 경우 `방문배열`에 `true`로 기록하면서 `Queue`에 삽입을 반복
-      ▶ `Queue`가 빌때까지 반복
+```
+
+> > 。`BFS`에서 `Queue`에서 `poll`한 `노드`를 통해 `인접리스트`에서 `인접노드`를 `forEach()`한 후 `방문배열`에서 `false`인 경우 `방문배열`에 `true`로 기록하면서 `Queue`에 삽입을 반복  
+> > ▶ `Queue`가 빌때까지 반복
