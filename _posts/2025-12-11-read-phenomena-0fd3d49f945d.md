@@ -113,12 +113,12 @@ image:
 > > ▶ 단 `팬텀리드` 문제로 인한 새로운 `데이터 추가` 문제는 여전히 존재
 > >
 > > ![](/assets/images/velog/6bc4df94ca78f86899e28038f1793100e9b6aa59494c6c2466030ebd39cefe7e.png)
-
-```sql
-    # 다음 코드를 실행하여 해당 격리수준으로 트랜잭션을 실행
- BEGIN TRANSACTION ISOLATION LEVEL REPEATABLE READ;
-```
-
+> >
+> > ```sql
+> >     # 다음 코드를 실행하여 해당 격리수준으로 트랜잭션을 실행
+> >  BEGIN TRANSACTION ISOLATION LEVEL REPEATABLE READ;
+> > ```
+> >
 > > 。 `Phantom Reads`를 제외한 모든 `Read Phenomena`를 제거  
 > > ▶ 기존 `레코드`에 `Lock`을 설정하여 다른 `트랜잭션`에 의한 `데이터 수정 / 삭제`만 방지하지만 `데이터 삽입`에 대해서는 막지 못하므로,
 > >
@@ -138,27 +138,27 @@ image:
 > > **`직렬화` ( `Serializable` )**  
 > > 。각 `트랜잭션`은 `직렬화`된 방식으로 차례로 실행하여 `동시성`이 제거된 상태의 `격리수준`  
 > > ▶ `금융 환경` 등 `성능`보다 `데이터`의 정확성이 중요한 경우에 사용
-
-```sql
-    # 다음 코드를 실행하여 해당 격리수준으로 트랜잭션을 실행
- BEGIN TRANSACTION ISOLATION LEVEL SERIALIZABLE;
-```
-
+> >
+> > ```sql
+> >     # 다음 코드를 실행하여 해당 격리수준으로 트랜잭션을 실행
+> >  BEGIN TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+> > ```
+> >
 > > 。**가장 높은 `격리수준`으로서 `Read Phenomena`의 발생을 완벽하게 방지**할 수 있으나 `읽기 작업`을 포함한 `트랜잭션`의 `병행실행` 자체를 차단하므로 성능이 제일 안좋음.  
 > > ▶ 따라서 보통의 `DBMS`에서는 `직렬화`를 성능이슈로 인해 `낙관적 락`으로 구현
 >
 > > **`격리수준` 설정**
-
-```sql
-  SELECT @@transaction_isolation;
-  # REAT COMMITTED 설정
-  SET SESSION TRANSACTION ISOLATION LEVEL READ COMMITTED;
-  # REPEATABLE READ 설정
-  SET TRANSACTION ISOLATION LEVEL REPEATABLE READ
-  # SERIALIZABLE 설정
-  SET GLOBAL TRANSACTION ISOLATION LEVEL SERIALIZABLE
-```
-
+> >
+> > ```sql
+> >   SELECT @@transaction_isolation;
+> >   # REAT COMMITTED 설정
+> >   SET SESSION TRANSACTION ISOLATION LEVEL READ COMMITTED;
+> >   # REPEATABLE READ 설정
+> >   SET TRANSACTION ISOLATION LEVEL REPEATABLE READ
+> >   # SERIALIZABLE 설정
+> >   SET GLOBAL TRANSACTION ISOLATION LEVEL SERIALIZABLE
+> > ```
+> >
 > > 。**`SESSION`** : 현재 `DB Connection`에 대해서만 `격리수준` 설정  
 > > 。**`TRANSACTION`** : 다음에 연결될 `DB Connection`에 대해서만 `격리수준` 설정  
 > > 。**`GLOBAL`** : `DB` 전체에 `광역`으로 `격리수준` 설정

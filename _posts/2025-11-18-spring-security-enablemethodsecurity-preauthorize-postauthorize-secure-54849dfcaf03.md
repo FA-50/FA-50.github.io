@@ -25,24 +25,24 @@ last_modified_at: 2026-12-20 03:51:45 +0900
 > 。해당 `Annotation`을 선언하는 경우 `@PreAuthorize` , `@PostAuthorize` , `@Secured` , `@RolesAllowed` 등의 `Method 보안 Annotation`을 선언가능.
 >
 > > **Method 보안 활성화 : `@PreAuthorize`**
-
-```java
-@RestController
-// Method 보안 Annotation를 선언할 수 있도록 @EnableMethodSecurity 선언.
-@EnableMethodSecurity(prePostEnabled = true)
-public class Security_Filter_Chain {
-    private List<Todo> TODOS =   new ArrayList<>(List.of(new Todo("wjdtn1", "UOS"),
-            new Todo("wjdtn2","KHU")));
-    @GetMapping(path="/user/{username}/todos")
-    // Application의 Authentication instance에 "ROLE_USER"의 역할이 존재 및 
-    // 해당 instance의 username과 URL의 PathVariable로 전달되는 username이 일치해야 접근 가능.
-    @PreAuthorize("hasRole('USER') and #username == authentication.name")
-    public List<Todo> returnTodos(@PathVariable String username){
-        return TODOS;
-    }
-}
-```
-
+> >
+> > ```java
+> > @RestController
+> > // Method 보안 Annotation를 선언할 수 있도록 @EnableMethodSecurity 선언.
+> > @EnableMethodSecurity(prePostEnabled = true)
+> > public class Security_Filter_Chain {
+> >     private List<Todo> TODOS =   new ArrayList<>(List.of(new Todo("wjdtn1", "UOS"),
+> >             new Todo("wjdtn2","KHU")));
+> >     @GetMapping(path="/user/{username}/todos")
+> >     // Application의 Authentication instance에 "ROLE_USER"의 역할이 존재 및 
+> >     // 해당 instance의 username과 URL의 PathVariable로 전달되는 username이 일치해야 접근 가능.
+> >     @PreAuthorize("hasRole('USER') and #username == authentication.name")
+> >     public List<Todo> returnTodos(@PathVariable String username){
+> >         return TODOS;
+> >     }
+> > }
+> > ```
+> >
 > > 。`@PreAuthorize`를 사용하기위해 `@EnableMethodSecurity(prePostEnabled = true)`를 선언.
 > >
 > > 。`@PreAuthorize`에 의해 접근수준이 제한된 `Contoller Method`에 접근하기 위해 `SecurityContextHolder`에 저장되어 인증된 현재 로그인된 사용자정보( `credentials`, `principal`, `authorities` )를 포함하는 완전한 **`Authentication instance`의 `authorities`가 `"ROLE_USER"`의 권한을 포함해야하며** **`Authentication instance`의 `principal`의 `username`와 `URL`의 `PathVariable`로 전송된 `username`과 일치**하는 경우  Method에 접근허용.
@@ -71,14 +71,14 @@ public class Security_Filter_Chain {
 > 。`SecurityContextHolder`에 `Authentication 구현체`가 없는 경우 ``AuthenticationCredentialsNotFoundException 예외``가 발생
 >
 > 。`@PreAuthorize`를 사용하기전에 `Web Security @Configuration 클래스`에 `@EnableMethodSecurity(prePostEnabled = true)`를 선언해야함.
-
-```java
-@PreAuthorize("hasRole('USER') and #username == authentication.name")
-    public List<Todo> returnTodos(@PathVariable String username){
-        return TODOS;
-    }
-```
-
+>
+> ```java
+> @PreAuthorize("hasRole('USER') and #username == authentication.name")
+>     public List<Todo> returnTodos(@PathVariable String username){
+>         return TODOS;
+>     }
+> ```
+>
 > ▶  `SecurityContextHolder`에 저장되어 인증된 현재 로그인된 사용자정보( `credentials`, `principal`, `authorities` )를 포함하는 완전한 **`Authentication instance`의 `authorities`가 `"ROLE_USER"`의 권한을 포함해야하며** **`Authentication instance`의 `principal`의 `username`와 `URL`의 `PathVariable`로 전송된 `username`과 일치**하는 경우  Method에 접근허용.
 >
 > > **`@PreAuthorize("#currentId == authentication.principal.id")`**  
@@ -100,14 +100,14 @@ public class Security_Filter_Chain {
 > **`@PostAuthorize(SpEL)`** :  
 > 。Method 실행 후 반환값을 기반으로 접근을 제어하도록 선언하는 `Annotation`  
 > ▶ 주로 반환된 객체를 기반으로 권한을 확인 시 선언하여 활용.
-
-```java
-@PostAuthorize("returnObject.owner == authentication.name")
-public Order getOrder(Long orderId) {
-    return orderService.findById(orderId);
-}
-```
-
+>
+> ```java
+> @PostAuthorize("returnObject.owner == authentication.name")
+> public Order getOrder(Long orderId) {
+>     return orderService.findById(orderId);
+> }
+> ```
+>
 > ▶ Method 실행 후 반환된 `Order` instance의 `Order.owner` field가 현재 `HTTP Request`의 사용자인증정보의 `Autication` instance의 `authentication.name`와 동일한 경우 접근을 허용.
 
 > **`@Secured("ROLE_권한명")`**  

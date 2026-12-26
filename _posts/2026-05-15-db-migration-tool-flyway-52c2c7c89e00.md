@@ -40,11 +40,11 @@ image:
 
 > **`데이터베이스` 생성**  
 > 。`Flyway`가 `형상관리`를 수행할 `Flyway 관리 대상`의 `DB`를 생성
-
-```sql
-DROP DATABASE 데이터베이스명;
-CREATE DATABASE 데이터베이스명 ;
-```
+>
+> ```sql
+> DROP DATABASE 데이터베이스명;
+> CREATE DATABASE 데이터베이스명 ;
+> ```
 
 > **`Flyway 의존성` 설정**  
 > 。`Spring`에서 기본적으로 `Flyway`에 대한 `Starter`를 제공
@@ -56,24 +56,24 @@ CREATE DATABASE 데이터베이스명 ;
 
 > **`application.yml`을 통해 `Auto-Configuration` 설정**  
 > 。`AutoConfiguration`을 통해 해당 `설정`의 `객체`가 `Spring Bean`으로 등록
-
-```yml
-spring:
-  datasource:
-    url: jdbc:mysql://localhost:3306/데이터베이스명
-    username: 유저명
-    driver-class-name: com.mysql.cj.jdbc.Driver
-    password: 비밀번호명
-  jpa:
-    hibernate:
-      ddl-auto: none
-  flyway:
-    enabled: true 
-    locations: classpath:db/migration
-    baseline-on-migrate: false
-    validate-on-migrate: true
-```
-
+>
+> ```yml
+> spring:
+>   datasource:
+>     url: jdbc:mysql://localhost:3306/데이터베이스명
+>     username: 유저명
+>     driver-class-name: com.mysql.cj.jdbc.Driver
+>     password: 비밀번호명
+>   jpa:
+>     hibernate:
+>       ddl-auto: none
+>   flyway:
+>     enabled: true 
+>     locations: classpath:db/migration
+>     baseline-on-migrate: false
+>     validate-on-migrate: true
+> ```
+>
 > > **`JPA` 사용 시 `hibernate`의 `ddl-auto: none` 또는 `validate` 설정**  
 > > 。일반적으로 `운영 환경`에서만 설정하지만, `Flyway`에 의해 `DB Schema 생성`을 주도하기위해 `hibernate`에 의한 `DB Table` 생성 차단
 >
@@ -112,32 +112,32 @@ spring:
 > > > **`DB`를 처음 `Flyway 관리 대상`으로 등록하는 경우**  
 > > > 。간단하게 `baseline-on-migrate: true`로 설정하여 해당 `DB Table Scheme`를 `Baseline`으로서 설정  
 > > > ▶ `false`로 설정하는 경우, 이미 `DB Table`이 존재하는 상태에서 어플리케이션 구동 시 해당 `DB table`의 내용을 정의한 `초기 Migration 파일` 실행함으로써 `충돌` 발생
-
-```yml
-  flyway:
-    enabled: true
-    baseline-on-migrate: true
-    validate-on-migrate: true
-```
+> > >
+> > > ```yml
+> > >   flyway:
+> > >     enabled: true
+> > >     baseline-on-migrate: true
+> > >     validate-on-migrate: true
+> > > ```
 
 > > > **이미 `Migration 파일`이 존재하는 `DB`를 `Flyway 관리 대상`으로 등록하는 경우**
-
-```yml
-V1__create_users.sql
-V2__create_orders.sql
-V3__create_products.sql
-```
-
+> > >
+> > > ```yml
+> > > V1__create_users.sql
+> > > V2__create_orders.sql
+> > > V3__create_products.sql
+> > > ```
+> > >
 > > > ▶ `V3 버전`까지의 `Migration 파일`이 존재하는 경우
-
-```yml
-  flyway:
-    enabled: true
-    baseline-on-migrate: true
-  	baseline-version: 3
-    validate-on-migrate: true
-```
-
+> > >
+> > > ```yml
+> > >   flyway:
+> > >     enabled: true
+> > >     baseline-on-migrate: true
+> > >   	baseline-version: 3
+> > >     validate-on-migrate: true
+> > > ```
+> > >
 > > > 。`baseline-version: 3`으로 현재 `DB 버전`을 명시적으로 지정  
 > > > ▶ 어플리케이션 구동 시 해당 `V3` 이전 `마이그레이션 파일`은 실행되지않고, `V4` 이후 `마이그레이션 파일`만 실행됨
 >
@@ -231,12 +231,12 @@ create table `boards`(
 > > **`U` ( Undo Migration )**  
 > > 。특정 `Versioned Migration`을 수동으로 `UNDO`하기 위한 `파일`임을 표시하는 `접두사`  
 > > ▶ `V Migration`의 `Rollback 용도`로서 활용
-
-```
-V2__add_email_column.sql // email 컬럼 추가
-U2__remove_email_column.sql // email 컬럼 삭제
-```
-
+> >
+> > ```
+> > V2__add_email_column.sql // email 컬럼 추가
+> > U2__remove_email_column.sql // email 컬럼 삭제
+> > ```
+> >
 > > 。일반적으로 활용되지는 않는다.
 > >
 > > **`Version`** :  
@@ -261,24 +261,24 @@ U2__remove_email_column.sql // email 컬럼 삭제
 > > ▶ `Flyway`에 의해 관리될 `DB` 생성
 >
 > > **`application.yml`에서 `Flyway` 관련 설정 수행**
-
-```yaml
-spring:
-  datasource:
-    url: jdbc:mysql://localhost:3304/demo-flyway
-    username: root
-    driver-class-name: com.mysql.cj.jdbc.Driver
-    password: wjd747
-  jpa:
-    hibernate:
-      ddl-auto: none
-  flyway:
-    enabled: true
-    locations: classpath:db/migration
-    baseline-on-migrate: false
-    validate-on-migrate: true
-```
-
+> >
+> > ```yaml
+> > spring:
+> >   datasource:
+> >     url: jdbc:mysql://localhost:3304/demo-flyway
+> >     username: root
+> >     driver-class-name: com.mysql.cj.jdbc.Driver
+> >     password: wjd747
+> >   jpa:
+> >     hibernate:
+> >       ddl-auto: none
+> >   flyway:
+> >     enabled: true
+> >     locations: classpath:db/migration
+> >     baseline-on-migrate: false
+> >     validate-on-migrate: true
+> > ```
+> >
 > > 。초기 설정이므로, `baseline-on-migrate: false`를 설정  
 > > ▶ `DB`를 `flyway 관리대상`으로 `편입` 시에만 `true`로 설정
 > >
@@ -294,18 +294,18 @@ spring:
 > > ▶ `Migration 파일`을 정의하지 않았으므로, 식별되지 않았으며 `DB`에 자동으로 `flyway_schema_history 테이블`이 생성되며 `Flyway 관리대상`으로 등록
 >
 > > **`DB Entity` 생성 및 해당 `Entity 설정`을 기반으로 `JPA Buddy`를 활용하여  `Migration 파일` 생성**
-
-```java
-@Entity
-public class Post {
-	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private int id;
-	//
-	private String title;
-}
-```
-
+> >
+> > ```java
+> > @Entity
+> > public class Post {
+> > 	@Id
+> > 	@GeneratedValue(strategy = GenerationType.IDENTITY)
+> > 	private int id;
+> > 	//
+> > 	private String title;
+> > }
+> > ```
+> >
 > > ![](/assets/images/velog/10f2c9eb07801e7b1ff05fb604aeecdd9d8289739bcd2f98a2d0d9abc4c92a46.png)
 > >
 > > 。`Intellij`의 `좌측 ... -> Persistence`를 선택
@@ -336,20 +336,20 @@ public class Post {
 > > ▶ `Flyway`는 해당 `테이블`을 참조하여 `어플리케이션 실행` 시 `V1` 까지의 `Migration 파일`을 실행하지 않고, `V2` 부터의 `Migration 파일`을 실행
 >
 > > **`Entity 클래스` 수정 후 `Migration 파일` 생성**
-
-```java
-@Entity
-public class Post {
-	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private int id;
-	//
-	private String title;
-	//
-	private String content;
-}
-```
-
+> >
+> > ```java
+> > @Entity
+> > public class Post {
+> > 	@Id
+> > 	@GeneratedValue(strategy = GenerationType.IDENTITY)
+> > 	private int id;
+> > 	//
+> > 	private String title;
+> > 	//
+> > 	private String content;
+> > }
+> > ```
+> >
 > > ▶ `content 필드` 추가
 > >
 > > ![](/assets/images/velog/2ffb0f447d77d078aba4340df2a715e810e0a6eb185f3d5709bd658122102aee.png)
@@ -377,66 +377,66 @@ public class Post {
 > **`Flyway` 적용 시 `테스트 환경`은 `H2 DB`로 `Hibernate`에 의해 `테이블`을 생성하도록 설정해도됨.**
 >
 > > **`application.yml` : `운영`**
-
-```yml
-spring:
-  config:
-    import: optional:file:.env.development[.properties]
-  data:
-    redis:
-      host: ${redisHost}
-      port: ${redisPort}
-  datasource:
-    username: ${dbUserName}
-    password: ${dbPassword}
-    url: jdbc:mysql://localhost:3306/${dbName}
-    driver-class-name: com.mysql.cj.jdbc.Driver
-    hikari:
-      maximum-pool-size: 5
-      minimum-idle: 1
-  jpa:
-    hibernate:
-      ddl-auto: none
-    show-sql: true
-    properties:
-      hibernate:
-        dialect: org.hibernate.dialect.MySQLDialect
-        format_sql: true
-  flyway:
-    enabled: true
-    validate-on-migrate: true
-    baseline-on-migrate: false
-```
+> >
+> > ```yml
+> > spring:
+> >   config:
+> >     import: optional:file:.env.development[.properties]
+> >   data:
+> >     redis:
+> >       host: ${redisHost}
+> >       port: ${redisPort}
+> >   datasource:
+> >     username: ${dbUserName}
+> >     password: ${dbPassword}
+> >     url: jdbc:mysql://localhost:3306/${dbName}
+> >     driver-class-name: com.mysql.cj.jdbc.Driver
+> >     hikari:
+> >       maximum-pool-size: 5
+> >       minimum-idle: 1
+> >   jpa:
+> >     hibernate:
+> >       ddl-auto: none
+> >     show-sql: true
+> >     properties:
+> >       hibernate:
+> >         dialect: org.hibernate.dialect.MySQLDialect
+> >         format_sql: true
+> >   flyway:
+> >     enabled: true
+> >     validate-on-migrate: true
+> >     baseline-on-migrate: false
+> > ```
 
 > > **`application-test.yml` : `@ActiveProfiles`**
-
-```yml
-spring:
-  config:
-    import: optional:file:.env.development[.properties]
-  data:
-    redis:
-      host: ${redisHost}
-      port: ${redisPort}
-  sql:
-    init:
-      mode: always
-  datasource:
-    url: jdbc:h2:mem:testdb;MODE=MySQL;NON_KEYWORDS=USER;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
-    username: sa
-    password:
-    driver-class-name: org.h2.Driver
-  jpa:
-    defer-datasource-initialization: true
-    hibernate:
-      ddl-auto: create-drop
-    show-sql: true
-    properties:
-      hibernate:
-        dialect: org.hibernate.dialect.MySQLDialect
-        format_sql: true
-  flyway:
-    enabled: false
-```
-
+> >
+> > ```yml
+> > spring:
+> >   config:
+> >     import: optional:file:.env.development[.properties]
+> >   data:
+> >     redis:
+> >       host: ${redisHost}
+> >       port: ${redisPort}
+> >   sql:
+> >     init:
+> >       mode: always
+> >   datasource:
+> >     url: jdbc:h2:mem:testdb;MODE=MySQL;NON_KEYWORDS=USER;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+> >     username: sa
+> >     password:
+> >     driver-class-name: org.h2.Driver
+> >   jpa:
+> >     defer-datasource-initialization: true
+> >     hibernate:
+> >       ddl-auto: create-drop
+> >     show-sql: true
+> >     properties:
+> >       hibernate:
+> >         dialect: org.hibernate.dialect.MySQLDialect
+> >         format_sql: true
+> >   flyway:
+> >     enabled: false
+> > ```
+> >
 > > ▶ `마이그레이션 파일`이 `MySQL기반` 이므로, `MySQLDialect`로 설정

@@ -240,60 +240,60 @@ ex ) `원본 데이터 차원 : 20차원`인 경우, 기존 `특성`들을 조�
 > > **실습데이터 구축**
 > >
 > > ![](/assets/images/velog/da9bac65a8e0a671f8d464790ecb715a49856363c288e340a6c52d0955dfccd2.png)
-
-```python
-from sklearn.datasets import make_blobs
-import matplotlib.pyplot as plt
-# 실습용 데이터셋 생성하기
-x, y = make_blobs(n_features=10,
-                  n_samples=1000,
-                  centers=5,
-                  random_state=2023,
-                  cluster_std=1)
-plt.scatter(x[:, 0], x[:, 1], c=y)
-plt.show()
-```
+> >
+> > ```python
+> > from sklearn.datasets import make_blobs
+> > import matplotlib.pyplot as plt
+> > # 실습용 데이터셋 생성하기
+> > x, y = make_blobs(n_features=10,
+> >                   n_samples=1000,
+> >                   centers=5,
+> >                   random_state=2023,
+> >                   cluster_std=1)
+> > plt.scatter(x[:, 0], x[:, 1], c=y)
+> > plt.show()
+> > ```
 
 > > **`데이터 표준화`**
-
-```python
-from sklearn.preprocessing import StandardScaler
-x = StandardScaler().fit_transform(x)
-```
+> >
+> > ```python
+> > from sklearn.preprocessing import StandardScaler
+> > x = StandardScaler().fit_transform(x)
+> > ```
 
 > > **`PCA` 수행**  
 > > 。`10 차원`의 `데이터`에서 `4차원`으로 압축된 `PCA 주성분` 도출
-
-```python
-import pandas as pd
-from sklearn.decomposition import PCA
-pca = PCA(n_components=4)
-reduced_data = pca.fit_transform(x)
-df = pd.DataFrame(reduced_data)
-print(df.head())
-```
+> >
+> > ```python
+> > import pandas as pd
+> > from sklearn.decomposition import PCA
+> > pca = PCA(n_components=4)
+> > reduced_data = pca.fit_transform(x)
+> > df = pd.DataFrame(reduced_data)
+> > print(df.head())
+> > ```
 
 > > **각 `주성분벡터`의 `기여율` 확인**
-
-```python
-print(pca.explained_variance_ratio_)
-print(pca.explained_variance_ratio_.cumsum())
-```
-
+> >
+> > ```python
+> > print(pca.explained_variance_ratio_)
+> > print(pca.explained_variance_ratio_.cumsum())
+> > ```
+> >
 > > ![](/assets/images/velog/858c075472116640fcee610c62add213d57698764cd6549a2ed3324b240ac5ec.png)
 > >
 > > ▶ 2개 `PCA 벡터`만으로 전체 `분산`의 약 `75%`를 설명 가능
 >
 > > **`차원축소` 결과 확인**  
 > > 。`PCA`는 `설명분산`이 큰 순서대로 `주성분`을 생성하므로 보통 `PCA1`, `PCA2`의 `산점도`로 `시각화`
-
-```python
-import matplotlib.pyplot as plt
-import seaborn as sns
-sns.scatterplot(data=df, x=0, y=1, hue=y)
-plt.show()
-```
-
+> >
+> > ```python
+> > import matplotlib.pyplot as plt
+> > import seaborn as sns
+> > sns.scatterplot(data=df, x=0, y=1, hue=y)
+> > plt.show()
+> > ```
+> >
 > > ![](/assets/images/velog/c4c2142f19e32ac541e2a55b56b6c8cde06651e55c585002c76ad67feb519766.png)
 
 > **`t-분산 확률적 이웃 임베딩` ( `t-SNE` : t-Distributed Stochastic Neighbor Embedding )**
@@ -320,70 +320,70 @@ plt.show()
 > **`t-SNE` 코드구현**
 >
 > > **실습데이터 구축**
-
-```python
-import matplotlib.pyplot as plt
-from sklearn.datasets import make_blobs
-x, y = make_blobs(n_features=10,
-                  n_samples=100,
-                  centers=3,
-                  random_state=42,
-                  cluster_std=2)
-plt.scatter(x[:, 0], x[:, 1], c=y)
-plt.show()
-```
-
+> >
+> > ```python
+> > import matplotlib.pyplot as plt
+> > from sklearn.datasets import make_blobs
+> > x, y = make_blobs(n_features=10,
+> >                   n_samples=100,
+> >                   centers=3,
+> >                   random_state=42,
+> >                   cluster_std=2)
+> > plt.scatter(x[:, 0], x[:, 1], c=y)
+> > plt.show()
+> > ```
+> >
 > > ![](/assets/images/velog/9beafe2783ebdc69a064b6428d3725fbbb1117221b4d222a098d474874743ada.png)
 >
 > > **`2차원 t-SNE` 시각화**
-
-```python
-import pandas as pd
-from sklearn.manifold import TSNE
-tsne_np = TSNE(n_components=2, random_state=1).fit_transform(x)
-tsne_df = pd.DataFrame(tsne_np, columns=['component 0', 'component 1'])
-  # 시각화를 위한 클래스 배정
-tsne_df['target'] = y
-tsne_df_0 = tsne_df[tsne_df['target']==0]
-tsne_df_1 = tsne_df[tsne_df['target']==1]
-tsne_df_2 = tsne_df[tsne_df['target']==2]
-```
-
-```python
-plt.figure()
-import seaborn as sns
-sns.scatterplot(data=tsne_df_0, x='component 0', y='component 1', label=0)
-sns.scatterplot(data=tsne_df_1, x='component 0', y='component 1', label=1)
-sns.scatterplot(data=tsne_df_2, x='component 0', y='component 1', label=2)
-plt.show()
-```
-
+> >
+> > ```python
+> > import pandas as pd
+> > from sklearn.manifold import TSNE
+> > tsne_np = TSNE(n_components=2, random_state=1).fit_transform(x)
+> > tsne_df = pd.DataFrame(tsne_np, columns=['component 0', 'component 1'])
+> >   # 시각화를 위한 클래스 배정
+> > tsne_df['target'] = y
+> > tsne_df_0 = tsne_df[tsne_df['target']==0]
+> > tsne_df_1 = tsne_df[tsne_df['target']==1]
+> > tsne_df_2 = tsne_df[tsne_df['target']==2]
+> > ```
+> >
+> > ```python
+> > plt.figure()
+> > import seaborn as sns
+> > sns.scatterplot(data=tsne_df_0, x='component 0', y='component 1', label=0)
+> > sns.scatterplot(data=tsne_df_1, x='component 0', y='component 1', label=1)
+> > sns.scatterplot(data=tsne_df_2, x='component 0', y='component 1', label=2)
+> > plt.show()
+> > ```
+> >
 > > ![](/assets/images/velog/d34173a47c7949b90ecd1b259d1b6a9bec567c310d258513b87ed8ae562aa016.png)
 >
 > > **`3차원 t-SNE` 시각화**
-
-```python
-import pandas as pd
-from sklearn.manifold import TSNE
-tsne_np = TSNE(n_components=3, random_state=15).fit_transform(x)
-tsne_pd = pd.DataFrame(tsne_np, columns=['component 0', 'component 1', 'component 2'])
-tsne_pd['target'] = y
-tsne_df_0 = tsne_pd[tsne_pd['target']==0]
-tsne_df_1 = tsne_pd[tsne_pd['target']==1]
-tsne_df_2 = tsne_pd[tsne_pd['target']==2]
-```
-
-```python
-import matplotlib.pyplot as plt
-fig = plt.figure(figsize=(9,6))
-ax = fig.add_subplot(111, projection='3d')
-ax.scatter(tsne_df_0['component 0'],tsne_df_0['component 1'],tsne_df_0['component 2'], label=0)
-ax.scatter(tsne_df_1['component 0'],tsne_df_1['component 1'],tsne_df_1['component 2'], label=1)
-ax.scatter(tsne_df_2['component 0'],tsne_df_2['component 1'],tsne_df_2['component 2'], label=2)
-ax.set_xlabel('component 0')
-ax.set_ylabel('component 1')
-ax.set_zlabel('component 2')
-plt.show()
-```
-
+> >
+> > ```python
+> > import pandas as pd
+> > from sklearn.manifold import TSNE
+> > tsne_np = TSNE(n_components=3, random_state=15).fit_transform(x)
+> > tsne_pd = pd.DataFrame(tsne_np, columns=['component 0', 'component 1', 'component 2'])
+> > tsne_pd['target'] = y
+> > tsne_df_0 = tsne_pd[tsne_pd['target']==0]
+> > tsne_df_1 = tsne_pd[tsne_pd['target']==1]
+> > tsne_df_2 = tsne_pd[tsne_pd['target']==2]
+> > ```
+> >
+> > ```python
+> > import matplotlib.pyplot as plt
+> > fig = plt.figure(figsize=(9,6))
+> > ax = fig.add_subplot(111, projection='3d')
+> > ax.scatter(tsne_df_0['component 0'],tsne_df_0['component 1'],tsne_df_0['component 2'], label=0)
+> > ax.scatter(tsne_df_1['component 0'],tsne_df_1['component 1'],tsne_df_1['component 2'], label=1)
+> > ax.scatter(tsne_df_2['component 0'],tsne_df_2['component 1'],tsne_df_2['component 2'], label=2)
+> > ax.set_xlabel('component 0')
+> > ax.set_ylabel('component 1')
+> > ax.set_zlabel('component 2')
+> > plt.show()
+> > ```
+> >
 > > ![](/assets/images/velog/fb95271d214523ebaac5e10a4eec6e6a6728b2e65739a14729e8f35b93ed8e43.png)

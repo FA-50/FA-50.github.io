@@ -24,13 +24,13 @@ image:
 > > 。System.Collections namespace에서 정의된 class  
 > > 。다른 type의 data를 저장할 수 있다.  
 > > 。값형식을 참조형식으로 변환(**boxing**) , 참조형식을 값형식으로 변환(**unboxing**)이 이뤄진다. -> 비효율적
-
-```c
-ArrayList ml1 = new ArrayList();
-ml.Add(3); // boxing
-ml.Add("k");
-foreach(var v in ml /*unboxing*/ ) { Console.WriteLine(v); }
-```
+> >
+> > ```c
+> > ArrayList ml1 = new ArrayList();
+> > ml.Add(3); // boxing
+> > ml.Add("k");
+> > foreach(var v in ml /*unboxing*/ ) { Console.WriteLine(v); }
+> > ```
 
 - **List<>** :
 。System.Collections.Generic에서 정의된 class.

@@ -30,15 +30,15 @@ image:
 > 。```import ol from '../v10.3.1-package/dist/ol.js'``` 가 사전에 HTML 파일에 ```<script src="">```로서  import되어야 한다.
 > >
 > > > **View의 생성자 옵션**
-
-```javascript
-var view = new ol.View({
-	projections: 'EPSG:32643',
-	center: [342926.187301568, 3117461.3200207334],
-  zoom: 20,
-})
-```
-
+> > >
+> > > ```javascript
+> > > var view = new ol.View({
+> > > 	projections: 'EPSG:32643',
+> > > 	center: [342926.187301568, 3117461.3200207334],
+> > >   zoom: 20,
+> > > })
+> > > ```
+> > >
 > > > > **```center```** : ```center:[경도,위도]```  
 > > > > 。```View``` 객체의 Map에서 시작 시 표현될 초기 중심좌표
 > > >
@@ -65,24 +65,24 @@ var view = new ol.View({
 > > > > > 서로 다른 기준타원체 간 Datum변환 기능 및 좌표계간 상호변환 기능을 포함하는 ```js``` 라이브러리.  
 > > > > > 。```jquery``` :  
 > > > > > HTML의 요소들을 쉽게 조작하고 편리하게 사용할 수 있게 만든 라이브러리로 ```js```를 미리 작성
-
-```html
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/proj4js/2.4.4/proj4.js"></script>
-  <script src="webjars/jquery/3.6.0/jquery.min.js"></script>
-```
-
+> > > > >
+> > > > > ```html
+> > > > >   <script src="https://cdnjs.cloudflare.com/ajax/libs/proj4js/2.4.4/proj4.js"></script>
+> > > > >   <script src="webjars/jquery/3.6.0/jquery.min.js"></script>
+> > > > > ```
+> > > > >
 > > > > > ▶ 해당 구문을 html의 ```<header>``` 태그 내에 정의하여 ```<body>```태그 내에서 ```<script>```로 연결된 ```js``` 파일에서 사용되도록 설정.
 > > > > >
 > > > > > 。이후 [epsg.io](https://epsg.io/)에서 사용할 좌표계의 정보를 ```proj4js``` 코드로 복사 및 ```js```파일 내에 정의하여 해당 불러온 좌표계 정보를 ```View```에 정의한다.
-
-```javascript
-proj4.defs("EPSG:32643","+proj=utm +zone=43 +datum=WGS84 +units=m +no_defs +type=crs");
-var view = new ol.View({
-  projection : 'EPSG:32643',
-  center : [0,0],
-  zoom : 10,
-})
-```
+> > > > >
+> > > > > ```javascript
+> > > > > proj4.defs("EPSG:32643","+proj=utm +zone=43 +datum=WGS84 +units=m +no_defs +type=crs");
+> > > > > var view = new ol.View({
+> > > > >   projection : 'EPSG:32643',
+> > > > >   center : [0,0],
+> > > > >   zoom : 10,
+> > > > > })
+> > > > > ```
 
 > > > **View 메소드**  
 > > > 。주로 **```map객체.getView().메소드()```** 를 통해 **map과 interaction시 활용**.
@@ -258,12 +258,12 @@ map1.getView().fit(extent,{duration:500})
 > > > > 。```ol.source```에 미리 OSM이 구현되있으므로, 사용이 편리하다.
 > > > >
 > > > > > 예시
-
-```javascript
-var TileOSM = new new ol.layer.Tile({
-  source: new ol.source.OSM()
-});
-```
+> > > > >
+> > > > > ```javascript
+> > > > > var TileOSM = new new ol.layer.Tile({
+> > > > >   source: new ol.source.OSM()
+> > > > > });
+> > > > > ```
 
 > > > > **ol.source.XYZ()** [ol/source/XYZ](https://openlayers.org/en/latest/apidoc/module-ol_source_XYZ-XYZ.html)  
 > > > > ```new ol.source.XYZ({})```  
@@ -271,12 +271,12 @@ var TileOSM = new new ol.layer.Tile({
 > > > > ▶ 해당 URL은 XYZ format으로 정의된 URL의 Template 형식으로 설정됨.  
 > > > > 。```x```=0 , ```y```=0 이 TopLeft인 Google grid 형식을 따른다.  
 > > > > ▶ ```x```=0 , ```y```=0 이 BottomLeft인 경우의 TMS 형식은 URL Template에서 placeholder를 ```{-y}```로 설정.
-
-```javascript
-    new ol.source.XYZ({
-   url : 'https://api.vworld.kr/req/wmts/1.0.0/{key}/Base/{z}/{y}/{x}.png' })
-```
-
+> > > >
+> > > > ```javascript
+> > > >     new ol.source.XYZ({
+> > > >    url : 'https://api.vworld.kr/req/wmts/1.0.0/{key}/Base/{z}/{y}/{x}.png' })
+> > > > ```
+> > > >
 > > > > 。url template는 다음과 같으며 ```{x}, {y}, {z}```의 placeholder를 반드시 포함해야한다.
 > > >
 > > > > **ol.source.ImageStatic()** [ol/source/ImageStatic](https://openlayers.org/en/latest/apidoc/module-ol_source_ImageStatic-Static.html)  
@@ -339,16 +339,16 @@ var TileOSM = new new ol.layer.Tile({
 
 > > > > > 예시  
 > > > > > 。해당 코드는 geoserver로부터 받는다.
-
-```javascript
-var TileWMS = new ol.layer.Tile({
-  source: new ol.source.TileWMS({
-    url: 'http:localhost:8080/geosercer/store/wms',
-    params:{'LAYERS':'store:layer','TILED':true},
-    serverType:'geoserver',
-  })
-})
-```
+> > > > >
+> > > > > ```javascript
+> > > > > var TileWMS = new ol.layer.Tile({
+> > > > >   source: new ol.source.TileWMS({
+> > > > >     url: 'http:localhost:8080/geosercer/store/wms',
+> > > > >     params:{'LAYERS':'store:layer','TILED':true},
+> > > > >     serverType:'geoserver',
+> > > > >   })
+> > > > > })
+> > > > > ```
 
 > > > > **ol.source.ImageWMS()** [ol/source/ImageWMS](https://openlayers.org/en/latest/apidoc/module-ol_source_ImageWMS-ImageWMS.html)  
 > > > > ```new ol.source.ImageWMS()```  
@@ -357,17 +357,17 @@ var TileWMS = new ol.layer.Tile({
 > > > >
 > > > > > 예시  
 > > > > > 。해당 코드는 geoserver로부터 받는다.
-
-```javascript
-var chak_1_land_layer = new ol.layer.Image({
-  source: new ol.source.ImageWMS({
-    url:'http:localhost:8080/geosercer/store/wms',
-    params:{'LAYERS':'store:layer'},
-    serverType:'geoserver',
-    crossOrigin:'anonymous',
-  })
-})
-```
+> > > > >
+> > > > > ```javascript
+> > > > > var chak_1_land_layer = new ol.layer.Image({
+> > > > >   source: new ol.source.ImageWMS({
+> > > > >     url:'http:localhost:8080/geosercer/store/wms',
+> > > > >     params:{'LAYERS':'store:layer'},
+> > > > >     serverType:'geoserver',
+> > > > >     crossOrigin:'anonymous',
+> > > > >   })
+> > > > > })
+> > > > > ```
 
 > > > > > **`TileWMS` , `ImageWMS`의 메소드** :  
 > > > > > **`getFeatureInfoUrl(coordinate, resolution, projection, params)`**  : [ol/source/ImageWMS](https://openlayers.org/en/latest/apidoc/module-ol_source_ImageWMS-ImageWMS.html#getFeatureInfoUrl)  
@@ -577,10 +577,10 @@ var chak_1_land_layer = new ol.layer.Image({
 > > **ol.control.defaults.defaults()** [ol/control/defaults](https://openlayers.org/en/latest/apidoc/module-ol_control_defaults.html)  
 > > ```new ol.control.defaults.defaults(옵션)```  
 > > 。기본적으로 ```Map```에 포함되어있는 ```control```들의 집합.
-
-```javascript
-ol.control.defaults.defaults().extend([new RotateNorthControl()])
-```
+> >
+> > ```javascript
+> > ol.control.defaults.defaults().extend([new RotateNorthControl()])
+> > ```
 
 > > ```.extends([Control 함수])```를 통해 defaults 객체에 새로운 control을 추가.
 
@@ -617,28 +617,28 @@ var map = new ol.Map({
 > > > > 。해당 ```Control```의 style을 수행할 css class 이름을 설정.
 > >
 > > > **사용례**
-
-```javascript
-class RotateNorthControl extends ol.control.Control {
-  constructor(opt_options) {
-    const options = opt_options || {};
-    const button = document.createElement('button');
-    button.innerHTML = 'N';
-    const element = document.createElement('div');
-    element.className = 'rotate-north ol-unselectable ol-control';
-    element.appendChild(button);
-    super({
-      element: element,
-      target: options.target,
-    });
-    button.addEventListener('click', this.handleRotateNorth.bind(this), false);
-    button.addEventListener('touchstart', this.handleRotateNorth.bind(this),false);
-  }
-  handleRotateNorth() {
-    this.getMap().getView().setRotation(0);
-  }
-}
-```
+> > >
+> > > ```javascript
+> > > class RotateNorthControl extends ol.control.Control {
+> > >   constructor(opt_options) {
+> > >     const options = opt_options || {};
+> > >     const button = document.createElement('button');
+> > >     button.innerHTML = 'N';
+> > >     const element = document.createElement('div');
+> > >     element.className = 'rotate-north ol-unselectable ol-control';
+> > >     element.appendChild(button);
+> > >     super({
+> > >       element: element,
+> > >       target: options.target,
+> > >     });
+> > >     button.addEventListener('click', this.handleRotateNorth.bind(this), false);
+> > >     button.addEventListener('touchstart', this.handleRotateNorth.bind(this),false);
+> > >   }
+> > >   handleRotateNorth() {
+> > >     this.getMap().getView().setRotation(0);
+> > >   }
+> > > }
+> > > ```
 
 > **Web GIS 서비스 표준 종류** : `OGC Web Service`  
 > 。`OGC`에서 제정한 서비스표준으로서 Web상에서 Geospatial data를 효과적으로 공유 및 활용하기 위해 구분됨.  
@@ -699,73 +699,73 @@ class RotateNorthControl extends ol.control.Control {
 > >
 > > > **openlayers 공홈에서 관련 라이브러리 다운로드 후 html문서에 경로 설정**  
 > > > [Openlayers library 다운로드 경로](https://openlayers.org/download/)
-
-```
-<link rel="stylesheet" href="../v10.3.1-package/ol.css" type="type/css">
-<script src="../v10.3.1-package/dist/ol.js"></script>
-```
-
+> > >
+> > > ```
+> > > <link rel="stylesheet" href="../v10.3.1-package/ol.css" type="type/css">
+> > > <script src="../v10.3.1-package/dist/ol.js"></script>
+> > > ```
+> > >
 > > > ▶ 다음 다운로드된 `js`, `css` 코드를 html 문서의 header에 포함시킨다.
-
-```javascript
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="../v10.3.1-package/ol.css">
-  <script src="../v10.3.1-package/dist/ol.js"></script>
-  <link rel="stylesheet" href="./style.css">
-  <title>Project1</title>
-</head>
-<body>
-  <h1>OpenLayers Map</h1>
-  <div id="map" class="map"></div>
-  <script src="./main.js"></script>
-</body>
-</html>
-```
+> > >
+> > > ```javascript
+> > > <!DOCTYPE html>
+> > > <html lang="ko">
+> > > <head>
+> > >   <meta charset="UTF-8">
+> > >   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+> > >   <link rel="stylesheet" href="../v10.3.1-package/ol.css">
+> > >   <script src="../v10.3.1-package/dist/ol.js"></script>
+> > >   <link rel="stylesheet" href="./style.css">
+> > >   <title>Project1</title>
+> > > </head>
+> > > <body>
+> > >   <h1>OpenLayers Map</h1>
+> > >   <div id="map" class="map"></div>
+> > >   <script src="./main.js"></script>
+> > > </body>
+> > > </html>
+> > > ```
 
 > > **css 페이지 작성**
-
-```css
-.map{
-  width:100%;
-  height:600px;  
-}
-```
+> >
+> > ```css
+> > .map{
+> >   width:100%;
+> >   height:600px;  
+> > }
+> > ```
 
 > > **js 페이지 작성하기**
-
-```javascript
-var view = new ol.View({
-  projection : 'EPSG:4326',
-  center : [127.05994054600626, 37.58400223316397],
-  zoom : 10,
-})
-var OSMBaseMap = new ol.layer.Tile({
-  source: new ol.source.OSM()
-})
-var layerArray = [OSMBaseMap]
-var map = new ol.Map({
-  target : 'map',
-  layers : layerArray,
-  view : view,
-})
-```
-
+> >
+> > ```javascript
+> > var view = new ol.View({
+> >   projection : 'EPSG:4326',
+> >   center : [127.05994054600626, 37.58400223316397],
+> >   zoom : 10,
+> > })
+> > var OSMBaseMap = new ol.layer.Tile({
+> >   source: new ol.source.OSM()
+> > })
+> > var layerArray = [OSMBaseMap]
+> > var map = new ol.Map({
+> >   target : 'map',
+> >   layers : layerArray,
+> >   view : view,
+> > })
+> > ```
+> >
 > > > **```View``` 객체 생성하기** [ol/view](https://openlayers.org/en/latest/apidoc/module-ol_View-View.html)  
 > > > 。```View```를 생성하는 이유? : layer를 ```new ol.layer.Tile({})```를 통해 여러개를 불러올때, 해당 코드를 중복작성 시 길이가 길어지면서 복잡해지는 등의 불필요한 코드의 반복(```WET```)를 방지하기위해 ```View```를 생성.  
 > > > 。```EPSG:4326```의 경우 경도,위도 좌표를 사용하므로 ```center``` 설정 시 해당 좌표값으로 설정한다.
-
-```javascript
-var view = new ol.View({
-  projection : 'EPSG:3857',
-  center : [14144152.655679686, 4520798.25980481],
-  zoom : 17,
-})
-```
-
+> > >
+> > > ```javascript
+> > > var view = new ol.View({
+> > >   projection : 'EPSG:3857',
+> > >   center : [14144152.655679686, 4520798.25980481],
+> > >   zoom : 17,
+> > > })
+> > > ```
+> > >
 > > > .
 > > >
 > > > > **```center``` 지정을 위해 중심좌표 찾기**  
@@ -782,14 +782,14 @@ var view = new ol.View({
 > > > 。bing, mapbox, OpenStreetMap, Stamen , Vworld에서 제공하는 basemap이 존재.  
 > > > **OSM WMTS 지도 가져오기** [ol/source/osm](https://openlayers.org/en/latest/apidoc/module-ol_source_OSM-OSM.html)  
 > > > 。```ol.source```에 미리 ```OSM```이 함수로서 구현되있으므로, 사용이 편리하다.
-
-```javascript
-var OSMBaseMap = new ol.layer.Tile({
-  source: new ol.source.OSM(),
-  zIndex:0, 
-})
-```
-
+> > >
+> > > ```javascript
+> > > var OSMBaseMap = new ol.layer.Tile({
+> > >   source: new ol.source.OSM(),
+> > >   zIndex:0, 
+> > > })
+> > > ```
+> > >
 > > > 。```zIndex=0``` :  최하단에서 표현하기 위해 값이 가장 작아야한다.
 > > >
 > > > > ```source```로서 ```OSM```으로 배경지도 구축. 그러나 국내 서비스용 지도로 사용이 어렵다.
@@ -799,40 +799,40 @@ var OSMBaseMap = new ol.layer.Tile({
 > > >
 > > > > **Layer 객체 생성**  
 > > > > 。Vworld BaseMap(기본지도)를 정의한 XYZ객체를 Layer source로 담을 Layer 객체 생성.
-
-```javascript
-var vworldBaseMap = new ol.layer.Tile({
-  source : new ol.source.XYZ({ url : "https://api.vworld.kr/req/wmts/1.0.0/{키}/Base/{z}/{y}/{x}.png" }),
-  properties : {name:'base-vworld-base'},
-  minZoom:5,
-  maxZoom:19,
-  zIndex:2, # 최상단에서 표현하기 위해 가장 값이 커야함.
-  preload:Infinity,
-})
-```
+> > > >
+> > > > ```javascript
+> > > > var vworldBaseMap = new ol.layer.Tile({
+> > > >   source : new ol.source.XYZ({ url : "https://api.vworld.kr/req/wmts/1.0.0/{키}/Base/{z}/{y}/{x}.png" }),
+> > > >   properties : {name:'base-vworld-base'},
+> > > >   minZoom:5,
+> > > >   maxZoom:19,
+> > > >   zIndex:2, # 최상단에서 표현하기 위해 가장 값이 커야함.
+> > > >   preload:Infinity,
+> > > > })
+> > > > ```
 
 > > > > **View 생성**  
 > > > > 。Vworld 의 WMTS Base Map을 표현하도록 ```EPSG:3857```로 설정하여 표현한다.
-
-```javascript
-var view = new ol.View({
-  projection : 'EPSG:3857',
-  center : [14144152.655679686, 4520798.25980481],
-  zoom : 17,
-})
-```
-
+> > > >
+> > > > ```javascript
+> > > > var view = new ol.View({
+> > > >   projection : 'EPSG:3857',
+> > > >   center : [14144152.655679686, 4520798.25980481],
+> > > >   zoom : 17,
+> > > > })
+> > > > ```
+> > > >
 > > > > ![](/assets/images/velog/c3afa363552ef5e1b5ed8ea17b05439e6b159eeb54d181d06505062279115fd7.png)
 > > > >
 > > > > > **VWorld 지도** :  
 > > > > > 。공간정보진흥원에서 제공하는 서비스 및 OSM보다 국내 지리에 특화.  
 > > > > > 。API서비스를 통해 URL 형태로 배경지도를 제공하여 OpenLayers와 호환성이 좋다.  
 > > > > > 。**기본지도(```Base```)** , **백지도**(```white``` : 일반지도의 흑백 ) , **야간지도**(```midnight``` : 어두운 배색을 사용해 야간 가시성을 높임 ) , **위성지도**(```Satellite``` : 실사지도 ) , **하이브리드 지도**(```Hybrid``` : 도로, 지명만을 강조한 확장용 지도 ) 가 존재.
-
-```
-    https://api.vworld.kr/req/wmts/1.0.0/{key}/{layer}/{tileMatrix}/{tileRow}/{tileCol}.{tileType}
-```
-
+> > > > >
+> > > > > ```
+> > > > >     https://api.vworld.kr/req/wmts/1.0.0/{key}/{layer}/{tileMatrix}/{tileRow}/{tileCol}.{tileType}
+> > > > > ```
+> > > > >
 > > > > > ex) https://api.vworld.kr/req/wmts/1.0.0/{key}/Base/11/793/1746.png  
 > > > > > 。인증키를 사용하여 해당 요청 URL을 서버에 전송 시 ```WMTS```를 통해 고품질 배경지도 제공.
 > > > >
@@ -855,78 +855,78 @@ var view = new ol.View({
 > > > > **범위를 설정하여 Static image을 ```source```로 생성.**  
 > > > > 。Image Layer의 ```source```를 ```new ol.source.imagestatic()```으로 생성한다.  
 > > > > 。범위는 검사페이지 console을 통해 ```map객체.getView().calculateExtent()```를 통해 획득.
-
-```javascript
-var imageSource1 = new ol.source.ImageStatic({
-  attribution:'<b>uosmark</b>',
-  url:'uos.png',
-  imageExtent:[14144002.881334957, 4520678.599875599, 14144302.430024415, 4520917.919734022],
-})
-```
-
+> > > >
+> > > > ```javascript
+> > > > var imageSource1 = new ol.source.ImageStatic({
+> > > >   attribution:'<b>uosmark</b>',
+> > > >   url:'uos.png',
+> > > >   imageExtent:[14144002.881334957, 4520678.599875599, 14144302.430024415, 4520917.919734022],
+> > > > })
+> > > > ```
+> > > >
 > > > > 。해당 image source는 View의 좌표계를 기준으로 표현된다.  
 > > > > 。```imageExtent:map객체.getView().calculateExtent()```로 설정 시 해당 map 객체의 View의 초기 zoon level에 따른 extent로 image크기가 설정됨.
 > > >
 > > > > **해당 ImageStatic source를 갖는 Layer 객체 생성**  
 > > > > 。Layer 객체를 ```new ol.layer.Image()```으로 생성.
-
-```javascript
-var uosImageLayer = new ol.layer.Image({
-  source : imageSource1,
-  properties : {name : 'uos-image'},
-  zIndex:4
-})
-```
-
+> > > >
+> > > > ```javascript
+> > > > var uosImageLayer = new ol.layer.Image({
+> > > >   source : imageSource1,
+> > > >   properties : {name : 'uos-image'},
+> > > >   zIndex:4
+> > > > })
+> > > > ```
+> > > >
 > > > > ![](/assets/images/velog/412b253f9b86ca8163e8f2b5bf214949eefe40a39b69c8d6f2176518dda0cd8f.png)
 > >
 > > > **image 삽입2 : 좌표를 기반으로 image를 vector data로 Vector Layer로서 지도에 삽입.**  
 > > > 。**해당 방식으로 설정 시 static이 아닌, map의 scale 대비 image 크기도 비례하여 변화**
 > > >
 > > > > **```Icon``` 객체를 image로서 포함한 ```Style``` 객체 생성**
-
-```javascript
-var Style1 = new ol.style.Style({
-  image : new ol.style.Icon({
-    anchor : [0.5,0.5],
-    scale : 0.3,
-    src:'kuh.png',
-  })
-})
-```
-
+> > > >
+> > > > ```javascript
+> > > > var Style1 = new ol.style.Style({
+> > > >   image : new ol.style.Icon({
+> > > >     anchor : [0.5,0.5],
+> > > >     scale : 0.3,
+> > > >     src:'kuh.png',
+> > > >   })
+> > > > })
+> > > > ```
+> > > >
 > > > > 。```Icon```객체의 ```anchor```은 default값으로 설정.  
 > > > > ▶ scale는 원본 이미지 대비 0.3 비율을 유지한다.
 > > >
 > > > > **```Style```객체를 style로서 포함한 ```Feature```객체 생성**  
 > > > > 。```geometry```은 ```geom``` 객체를 생성하여 정의.  
 > > > > 。생성자함수를 통해 ```geometry```를 정의 후 ```Feature``` 객체를 생성하여 ```Feature객체.setStyle(Style객체)```를 통해 Feature의 Style을 지정.
-
-```javascript
-var Feature1 = new ol.Feature({
-  geometry : new ol.geom.Point([14143381.781341175, 4522514.565585259])
-})
-Feature1.setStyle(Style1)
-```
+> > > >
+> > > > ```javascript
+> > > > var Feature1 = new ol.Feature({
+> > > >   geometry : new ol.geom.Point([14143381.781341175, 4522514.565585259])
+> > > > })
+> > > > Feature1.setStyle(Style1)
+> > > > ```
 
 > > > > **```Feature```객체를 feature로서 포함한 vectorSource 객체 생성.**  
 > > > > 。해당 ```ol.source.Vector()``` 객체는 feature 객체를 collection로서 input됨.
-
-```javascript
-var vectorSource1 = new ol.source.Vector({
-  features:[Feature1]
-})
-```
+> > > >
+> > > > ```javascript
+> > > > var vectorSource1 = new ol.source.Vector({
+> > > >   features:[Feature1]
+> > > > })
+> > > > ```
 
 > > > > **VectorSource 객체를 포함하는 Vector layer 생성하기.**
-
-```javascript
-var vectorLayer = new ol.layer.Vector({
-  source : vectorSource1,
-  zIndex:6
-})
-```
-
+> > > >
+> > > > ```javascript
+> > > > var vectorLayer = new ol.layer.Vector({
+> > > >   source : vectorSource1,
+> > > >   zIndex:6
+> > > > })
+> > > > ```
+> > > >
 > > > > 。이후 해당 layer 객체를 map객체에 input하여 지도에 이미지를 삽입
 > > > >
 > > > > ![](/assets/images/velog/92f52c58d5e337797a447134b112bcf533615f19ae248560724b01a1599a655c.png)
@@ -936,16 +936,16 @@ var vectorLayer = new ol.layer.Vector({
 > > > ```var layerArray = [OSMBaseMap,vworldBaseMap,uosImageLayer]```
 > >
 > > > **```map```객체 정의하기**
-
-```javascript
-var map1 = new ol.Map({
-  target : 'map',
-  layers : layerArray,
-  view : view,
-})
-map1.addLayer(kuhImageLayer)
-```
-
+> > >
+> > > ```javascript
+> > > var map1 = new ol.Map({
+> > >   target : 'map',
+> > >   layers : layerArray,
+> > >   view : view,
+> > > })
+> > > map1.addLayer(kuhImageLayer)
+> > > ```
+> > >
 > > > 。```target``` 속성은 ```html```의 tag element의 id로 지정한다.  
 > > > 。```map객체.addLayer(layer객체)```를 통해 image layer 객체를 넣어서 활용할 수 있다.
 
@@ -954,83 +954,83 @@ map1.addLayer(kuhImageLayer)
 > >
 > > > **```EPSG:4326```으로 정의된 View 생성.**  
 > > > 。```geojson.io```에서 좌표가 경도,위도로 반환되므로 ```EPSG:4326``` 설정.
-
-```javascript
-var view = new ol.View({
-  projection : 'EPSG:4326',
-  center : [127.05909661903263, 37.582873772672315],
-  zoom : 17,
-})
-```
+> > >
+> > > ```javascript
+> > > var view = new ol.View({
+> > >   projection : 'EPSG:4326',
+> > >   center : [127.05909661903263, 37.582873772672315],
+> > >   zoom : 17,
+> > > })
+> > > ```
 
 > > > **geojson.io에서 vector data 생성** [geojson](https://geojson.io/#map=2/0/20)  
 > > > 。해당 사이트에서 point, line, polygon으로 vector data를 생성 시 GeoJson 형식으로 반환.
 > > >
 > > > ![](/assets/images/velog/e8c977305f35c691afecd9e34fdf81383d87f59738afb9a9bad76d309f37dcc5.png)
-
-```javascript
-var inputJSON1 = {
-  "type": "FeatureCollection",
-  "features": [
-    {
-      "type": "Feature",
-      "properties": {},
-      "geometry": {
-        "coordinates": [
-          [
-            [
-              127.05861695288485,
-              37.597111785899926
-            ],
-            [
-              127.05188713679712,
-              37.59654780418309
-            ],
-            [
-              127.05936111523914,
-              37.583703245308925
-            ],
-            [
-              127.05861695288485,
-              37.597111785899926
-            ]
-          ]
-        ],
-        "type": "Polygon"
-      }
-    }
-  ]
-}
-```
-
+> > >
+> > > ```javascript
+> > > var inputJSON1 = {
+> > >   "type": "FeatureCollection",
+> > >   "features": [
+> > >     {
+> > >       "type": "Feature",
+> > >       "properties": {},
+> > >       "geometry": {
+> > >         "coordinates": [
+> > >           [
+> > >             [
+> > >               127.05861695288485,
+> > >               37.597111785899926
+> > >             ],
+> > >             [
+> > >               127.05188713679712,
+> > >               37.59654780418309
+> > >             ],
+> > >             [
+> > >               127.05936111523914,
+> > >               37.583703245308925
+> > >             ],
+> > >             [
+> > >               127.05861695288485,
+> > >               37.597111785899926
+> > >             ]
+> > >           ]
+> > >         ],
+> > >         "type": "Polygon"
+> > >       }
+> > >     }
+> > >   ]
+> > > }
+> > > ```
+> > >
 > > > 。다음 polygon이 해당 GeoJson 형식으로 반환됨.
 > >
 > > > **GeoJSON 형식 객체를 feature로 생성 후 VectorSource 생성하여 VectorLayer로 표현하여 Map 객체에 포함.**  
 > > > 。OpenLayers의 map에 GeoJSON 객체를 Vector Source로서 표현.
-
-```javascript
-var vectorSource = new ol.source.Vector({
-  features : [ (new ol.format.GeoJSON().readFeature(inputJSON1)) ] 
-})
-var vectorLayer1 = new ol.layer.Vector({
-  source : vectorSource1,
-  zIndex : 3,
-  style : new ol.style.Style({
-    stroke : new ol.style.Stroke({
-      color : '#ff0000',
-      width : 5,
-      lineDash : [5,10]
-    })
-  })
-})
-var map1 = new ol.Map({
-  target : 'map',
-  layers : [OSMBaseMap],
-  view : view,
-})
-map1.addLayer(vectorLayer1)
-```
-
+> > >
+> > > ```javascript
+> > > var vectorSource = new ol.source.Vector({
+> > >   features : [ (new ol.format.GeoJSON().readFeature(inputJSON1)) ] 
+> > > })
+> > > var vectorLayer1 = new ol.layer.Vector({
+> > >   source : vectorSource1,
+> > >   zIndex : 3,
+> > >   style : new ol.style.Style({
+> > >     stroke : new ol.style.Stroke({
+> > >       color : '#ff0000',
+> > >       width : 5,
+> > >       lineDash : [5,10]
+> > >     })
+> > >   })
+> > > })
+> > > var map1 = new ol.Map({
+> > >   target : 'map',
+> > >   layers : [OSMBaseMap],
+> > >   view : view,
+> > > })
+> > > map1.addLayer(vectorLayer1)
+> > > ```
+> > >
 > > > 。Vector layer 생성 시 Vector line (stroke)에 대해서 style을 ```ol.style.Style``` 객체를 생성하여 디자인을 지정.
 > >
 > > > ![](/assets/images/velog/b204752213fee4a4906d4a9c1b6e9f5cb934edc4a0c1c7baf5d1af4110766679.png)
@@ -1051,12 +1051,12 @@ map1.addLayer(vectorLayer1)
 > > > > ```GeoJSONFormat객체.readFeature(GeoJSON 데이터,opt_options)```  
 > > > > 。GeoJSON 객체를 전달 받아 GeoJSON format으로 `Feature` 객체를 생성.  
 > > > > ▶ 생성한 `Feature`는 `Source`에 `Source객체.addFeature(Feature객체)`로 전달.
-
-```javascript
-   var feature1 = (new ol.format.GeoJSON()).readFeature(GeoJsonObj)
-   vectorSource.addFeature(feature1)
-```
-
+> > > >
+> > > > ```javascript
+> > > >    var feature1 = (new ol.format.GeoJSON()).readFeature(GeoJsonObj)
+> > > >    vectorSource.addFeature(feature1)
+> > > > ```
+> > > >
 > > > > .
 > > >
 > > > > **GeoJSON**  
@@ -1079,14 +1079,14 @@ map1.addLayer(vectorLayer1)
 > > > >
 > > > > > **```"properties"```** :  
 > > > > > 。특정 Feature에 대한 메타데이터를 담는 속성.
-
-```json
-"properties": {
-  "name": "Park",
-  "area": 150
-}
-```
-
+> > > > >
+> > > > > ```json
+> > > > > "properties": {
+> > > > >   "name": "Park",
+> > > > >   "area": 150
+> > > > > }
+> > > > > ```
+> > > > >
 > > > > > .
 > > > >
 > > > > > **```"geometry"```** :  
@@ -1101,32 +1101,32 @@ map1.addLayer(vectorLayer1)
 > > > > **```.geojson``` 확장자의 geojson 파일을 생성하여 해당 GeoJSON의 코드를 저장 및 js파일에 vector layer로서 불러오기.**  
 > > > > 。해당 geojson 파일의 URL을 이용하여 Vector source의 ```url``` , ```format``` 속성을 이용하여 불러온다.  
 > > > > ▶ 해당 기법을 이용하여 REST API와 활용이 가능.
-
-```javascript
-var extSource = new ol.source.Vector({
-  format : new ol.format.GeoJSON(),
-  url : './geom.geojson',
-})
-```
-
+> > > >
+> > > > ```javascript
+> > > > var extSource = new ol.source.Vector({
+> > > >   format : new ol.format.GeoJSON(),
+> > > >   url : './geom.geojson',
+> > > > })
+> > > > ```
+> > > >
 > > > > 。이후 위 과정처럼 다음 vector layer 생성 및 map 객체에 추가하는 과정을 거칠 경우 다음처럼 복수의 feature가 반영되게 된다.
-
-```javascript
-var extLayer = new ol.layer.Vector({
-  source : extSource,
-  zIndex : 3,
-  style : new ol.style.Style({
-    stroke : new ol.style.Stroke({
-      color : '#ff0000',
-      width : 5,
-      lineDash : [5,10]
-    }),
-  fill : new ol.style.Fill({
-    color : 'rgba(142,226,136,0.6)'
-  })
-}) 
-map1.addLayer(extLayer)
-```
+> > > >
+> > > > ```javascript
+> > > > var extLayer = new ol.layer.Vector({
+> > > >   source : extSource,
+> > > >   zIndex : 3,
+> > > >   style : new ol.style.Style({
+> > > >     stroke : new ol.style.Stroke({
+> > > >       color : '#ff0000',
+> > > >       width : 5,
+> > > >       lineDash : [5,10]
+> > > >     }),
+> > > >   fill : new ol.style.Fill({
+> > > >     color : 'rgba(142,226,136,0.6)'
+> > > >   })
+> > > > }) 
+> > > > map1.addLayer(extLayer)
+> > > > ```
 
 > > > > ```rgba(142,226,136,0.6)```에서 마지막 parameter는 투명과 관련.
 > > > >
@@ -1138,14 +1138,14 @@ map1.addLayer(extLayer)
 > > > > **각 GeoJSON 파일 내 ```"features"```에 포함된 각각의 ```feature``` 객체의 ```"properties"``` 속성에 구분할 metadata를 설정하기.**
 > > > >
 > > > > ![](/assets/images/velog/ed9ec0aaf598533f883b4cfb6ef9e5d26d770456dfb9df7a0e0e49c66250ff0e.png)
-
-```javascript
-var vectorSource = new ol.source.Vector({
-  format : new ol.format.GeoJSON(),
-  url:'./practice.geojson'
-})
-```
-
+> > > >
+> > > > ```javascript
+> > > > var vectorSource = new ol.source.Vector({
+> > > >   format : new ol.format.GeoJSON(),
+> > > >   url:'./practice.geojson'
+> > > > })
+> > > > ```
+> > > >
 > > > > 。이후 해당 geojson을 Vector layer로서 import하여 map1 객체에 추가한 후 크롬 브라우저의 검사페이지에서 다음 구문을 입력 시  
 > > > > ```map객체.getLayers().array_[해당 layer index].getSource().getFeatures()[feature의 index].getProperties().KEY객체```
 
@@ -1157,79 +1157,79 @@ ex) ```map1.getLayers().array_[1].getSource().getFeatures()[5].getProperties().p
 > > > > **loop를 돌면서 feature를 매개변수로서 input 시 feature의 metadata에 따라 style을 지정하는 함수 생성.**  
 > > > > 。해당 함수는 특정 feature에 따른 ```ol.style.Style```객체를 생성하여 return하는 함수.  
 > > > > **```feature.getProperties().key객체```** : 지정 시 해당 feature 객체의 ```"properties"```에서 정의된 해당 key의 value를 return.
-
-```javascript
-var vectorLayer = new ol.layer.Vector({
-  source:vectorSource,
-  zIndex:5 ,
-  style : function(feature){
-    if(feature.getProperties().prop=='polygon_khu'){
-      return new ol.style.Style({
-        fill : new ol.style.Fill({
-          color: '#ff8080'
-        }),
-        stroke : new ol.style.Stroke({
-          color:'#000000',
-          width:3
-        })
-      })
-    } else if (feature.getProperties().prop=='polygon_hufs'){
-      return new ol.style.Style({
-        fill : new ol.style.Fill({
-          color: 'rgba(142,226,136,0.6)',
-        }),
-        stroke : new ol.style.Stroke({
-          color:'#000000',
-          width:3
-        })
-      })
-    } else if (feature.getProperties().prop=='polygon_uos'){
-      return new ol.style.Style({
-        fill : new ol.style.Fill({
-          color: '#ff0000',
-        }),
-        stroke : new ol.style.Stroke({
-          color:'#000000',
-          width:3
-        })
-      })
-    } else{}
-  }
-})
-```
-
+> > > >
+> > > > ```javascript
+> > > > var vectorLayer = new ol.layer.Vector({
+> > > >   source:vectorSource,
+> > > >   zIndex:5 ,
+> > > >   style : function(feature){
+> > > >     if(feature.getProperties().prop=='polygon_khu'){
+> > > >       return new ol.style.Style({
+> > > >         fill : new ol.style.Fill({
+> > > >           color: '#ff8080'
+> > > >         }),
+> > > >         stroke : new ol.style.Stroke({
+> > > >           color:'#000000',
+> > > >           width:3
+> > > >         })
+> > > >       })
+> > > >     } else if (feature.getProperties().prop=='polygon_hufs'){
+> > > >       return new ol.style.Style({
+> > > >         fill : new ol.style.Fill({
+> > > >           color: 'rgba(142,226,136,0.6)',
+> > > >         }),
+> > > >         stroke : new ol.style.Stroke({
+> > > >           color:'#000000',
+> > > >           width:3
+> > > >         })
+> > > >       })
+> > > >     } else if (feature.getProperties().prop=='polygon_uos'){
+> > > >       return new ol.style.Style({
+> > > >         fill : new ol.style.Fill({
+> > > >           color: '#ff0000',
+> > > >         }),
+> > > >         stroke : new ol.style.Stroke({
+> > > >           color:'#000000',
+> > > >           width:3
+> > > >         })
+> > > >       })
+> > > >     } else{}
+> > > >   }
+> > > > })
+> > > > ```
+> > > >
 > > > > ![](/assets/images/velog/398a8d450eaac22f482f9097c1e40f2dbb653247b8a2a2ceb58cf23e5906f869.png)
 
 > **HeatMap(열원지도) Layer 객체 시각화하기** [ol/layer/Heatmap](https://openlayers.org/en/latest/apidoc/module-ol_layer_Heatmap-Heatmap.html)  
 > 。Vector data(```point```)를 heatmap으로 표현하는 layer.
 > >
 > > > **```.geojson```파일로 Vector Source 생성 후 Heatmap Layer 생성하기.**
-
-```javascript
-var heatmapSource = new ol.source.Vector({
-  format : new ol.format.GeoJSON(),
-  url : './hospit_posi.geojson'
-})
-var heatmapLayer = new ol.layer.Heatmap({
-  source : heatmapSource,
-  zIndex : 4,
-})
-map1.addLayer(heatmapLayer)
-```
-
+> > >
+> > > ```javascript
+> > > var heatmapSource = new ol.source.Vector({
+> > >   format : new ol.format.GeoJSON(),
+> > >   url : './hospit_posi.geojson'
+> > > })
+> > > var heatmapLayer = new ol.layer.Heatmap({
+> > >   source : heatmapSource,
+> > >   zIndex : 4,
+> > > })
+> > > map1.addLayer(heatmapLayer)
+> > > ```
+> > >
 > > > ![](/assets/images/velog/c64de4a146de38b65afd3750ba1ae29b36d280b100fa1c9e5221d610dffb7c98.png)
 > > >
 > > > 。다음처럼 지도상에 열원지도로 도출되며 해당 데이터를 Vector data로 추가하여 표현 시 다음처럼 도출됨을 확인 가능.
-
-```javascript
-var heatmapLayer = new ol.layer.Heatmap({
-  source : heatmapSource,
-  zIndex : 4,
-  blur : 20,
-  gradient : ['#ffffff','#ffbfbf','#ff8080','#ff4040','#ff0000']
-})
-```
-
+> > >
+> > > ```javascript
+> > > var heatmapLayer = new ol.layer.Heatmap({
+> > >   source : heatmapSource,
+> > >   zIndex : 4,
+> > >   blur : 20,
+> > >   gradient : ['#ffffff','#ffbfbf','#ff8080','#ff4040','#ff0000']
+> > > })
+> > > ```
+> > >
 > > > 。다음처럼 추가적으로 속성을 추가하여 다음처럼 heatmap의 표현을 수행 가능.
 > > >
 > > > ![](/assets/images/velog/3f487173fe8a07708283863fd8a06894c09246f9d3239f738526aac57bfaaa3b.png)
@@ -1241,15 +1241,15 @@ var heatmapLayer = new ol.layer.Heatmap({
 >
 > > **Graticule Layer 객체 생성하기.**  
 > > 。```view```의 Projection이 ```EPSG:4326```으로 설정된 ```Map```객체를 이용하여 Graticule Layer 객체를 생성.
-
-```javascript
-var gridmapLayer = new ol.layer.Graticule({
-  map:map1,
-  showLabels:true,
-  zIndex:4
-})
-```
-
+> >
+> > ```javascript
+> > var gridmapLayer = new ol.layer.Graticule({
+> >   map:map1,
+> >   showLabels:true,
+> >   zIndex:4
+> > })
+> > ```
+> >
 > > 。html에 표현되고있는 해당 ```map``` 객체에 graticule을 설정하는 방식이므로, 다른 layer처럼 별도의 메소드로 따로 map 객체에 넣을 필요는 없음.
 > >
 > > ![](/assets/images/velog/d381686cdd18d8aede9f407ec819a766904e2c87749ae4d692e56b7299cdece5.png)
@@ -1289,15 +1289,15 @@ var gridmapLayer = new ol.layer.Graticule({
 > > 。```dragbox객체.getGeometry()``` : dragbox기능을 통해 드래그한 범위의 Geometry 객체 return.
 > >
 > > > **활용코드**
-
-```javascript
-var dragBox = new ol.interaction.DragBox({})
-dragBox.on('boxstart',function(evt){
-  console.log('DragBox active')
-})
-map1.addInteraction(dragBox)
-```
-
+> > >
+> > > ```javascript
+> > > var dragBox = new ol.interaction.DragBox({})
+> > > dragBox.on('boxstart',function(evt){
+> > >   console.log('DragBox active')
+> > > })
+> > > map1.addInteraction(dragBox)
+> > > ```
+> > >
 > > > ![](/assets/images/velog/a6e58ddb47ffb88493a947c90e8bd13a8f2e8c480086b3f50eabb4de719c49bd.png)
 > > >
 > > > 。다음처럼 ```DragBox``` Interaction이 시작되면서 트리거함수 ```function(evt)```에 정의된 기능이 시작됨.
@@ -1306,15 +1306,15 @@ map1.addInteraction(dragBox)
 > > > 。```DragBox``` 객체 정의 후 드래그 한 후 검사페이지-console 창에 ```DragBox객체.getGeometry().getExtent()```를 입력 시 드래그 한 범위만큼의  [minX, minY, maxX, maxY] 좌표가 도출.
 > > >
 > > > ![](/assets/images/velog/ff8b7fd8392eb0b7a58f4322e4277bb3a9aad569fda60d47a3b746bdbc1f0696.png)
-
-```javascript
-dragBox.on('boxend',function(evt){
-  console.log('DargBox ended');
-  var extent = dragBox.getGeometry().getExtent();
-  map1.getView().fit(extent,{duration:500})
-})
-```
-
+> > >
+> > > ```javascript
+> > > dragBox.on('boxend',function(evt){
+> > >   console.log('DargBox ended');
+> > >   var extent = dragBox.getGeometry().getExtent();
+> > >   map1.getView().fit(extent,{duration:500})
+> > > })
+> > > ```
+> > >
 > > > 。다음처럼 추가적으로 ```boxend``` fire를 정의하여 ```DragBox객체.getGeometry().getExtent()```을 통해 드래그 한 범위를 도출한 후 ```map객체.getView().fit(드래그범위,option)```을 정의.  
 > > > ▶ ```View객체.fit(geometry범위, option)``` 메소드 활용.  
 > > > ▶ 해당 메소드의 ```duration``` 옵션 정의 시 전환 애니메이션이 부드럽게 설정.
@@ -1342,45 +1342,45 @@ dragBox.on('boxend',function(evt){
 > > > **활용코드**
 > > >
 > > > > **vector source 및 vector layer 정의**
-
-```javascript
-var dragSource = new ol.source.Vector()
-var dragLayer = new ol.layer.Vector({
-  source : dragSource,
-  zIndex:3,
-  style : function(feature){
-    if(feature.getProperties().prop=='polygon_khu'){
-      return new ol.style.Style({
-        fill : new ol.style.Fill({
-          color: '#ff8080'
-        }),
-        stroke : new ol.style.Stroke({
-          color:'#000000',
-          width:3
-        })
-      })
-    }
-  }
-})
-map1.addLayer(dragLayer)
-```
-
+> > > >
+> > > > ```javascript
+> > > > var dragSource = new ol.source.Vector()
+> > > > var dragLayer = new ol.layer.Vector({
+> > > >   source : dragSource,
+> > > >   zIndex:3,
+> > > >   style : function(feature){
+> > > >     if(feature.getProperties().prop=='polygon_khu'){
+> > > >       return new ol.style.Style({
+> > > >         fill : new ol.style.Fill({
+> > > >           color: '#ff8080'
+> > > >         }),
+> > > >         stroke : new ol.style.Stroke({
+> > > >           color:'#000000',
+> > > >           width:3
+> > > >         })
+> > > >       })
+> > > >     }
+> > > >   }
+> > > > })
+> > > > map1.addLayer(dragLayer)
+> > > > ```
+> > > >
 > > > > 。vector layer에 style을 지정하여 추가될 vector data에 대한 styling을 수행할 수 있다.
 > > >
 > > > > **DragAndDrop 객체 정의**  
 > > > > 。**fire**를 통해 vector feature 추가 시 메세지가 나오도록 설정하기.
-
-```javascript
-var dragnDrop = new ol.interaction.DragAndDrop({
-  formatConstructors:[ol.format.GeoJSON],
-  source:dragSource,
-})
-dragnDrop.on('addfeatures', function(evt){
-  alert('feature added')
-})
-map1.addInteraction(dragnDrop)
-```
-
+> > > >
+> > > > ```javascript
+> > > > var dragnDrop = new ol.interaction.DragAndDrop({
+> > > >   formatConstructors:[ol.format.GeoJSON],
+> > > >   source:dragSource,
+> > > > })
+> > > > dragnDrop.on('addfeatures', function(evt){
+> > > >   alert('feature added')
+> > > > })
+> > > > map1.addInteraction(dragnDrop)
+> > > > ```
+> > > >
 > > > > ![](/assets/images/velog/ca255b4069bd7736cc6c573aab1d9778f5de41eaed70d8f3693aaa20432381ff.png)
 > > > >
 > > > > 。이후 ```.geojson``` 확장자의 파일을 map의 viewport에 드래그 시 다음처럼 vector data가 추가되는것을 확인 가능.  
@@ -1415,54 +1415,54 @@ map1.addInteraction(dragnDrop)
 > > > **활용코드**
 > > >
 > > > > **vector source 및 vector layer 정의**
-
-```javascript
-var drawSource = new ol.source.Vector()
-var drawLayer = new ol.layer.Vector({
-  source:drawSource,
-  zIndex:4,
-  style : new ol.style.Style({
-    stroke : new ol.style.Stroke({
-      color : '#ff0000',
-      width : 5,
-      lineDash : [5,10]
-    }),
-  fill : new ol.style.Fill({
-    color : 'rgba(142,226,136,0.6)'
-  })
-})
-})
-map1.addLayer(drawLayer)
-```
+> > > >
+> > > > ```javascript
+> > > > var drawSource = new ol.source.Vector()
+> > > > var drawLayer = new ol.layer.Vector({
+> > > >   source:drawSource,
+> > > >   zIndex:4,
+> > > >   style : new ol.style.Style({
+> > > >     stroke : new ol.style.Stroke({
+> > > >       color : '#ff0000',
+> > > >       width : 5,
+> > > >       lineDash : [5,10]
+> > > >     }),
+> > > >   fill : new ol.style.Fill({
+> > > >     color : 'rgba(142,226,136,0.6)'
+> > > >   })
+> > > > })
+> > > > })
+> > > > map1.addLayer(drawLayer)
+> > > > ```
 
 > > > > **Draw 객체 정의**
-
-```javascript
-var draw = new ol.interaction.Draw({
-  source : drawSource,
-  type : 'LineString',
-  minPoints : 4
-})
-map1.addInteraction(draw)
-```
-
+> > > >
+> > > > ```javascript
+> > > > var draw = new ol.interaction.Draw({
+> > > >   source : drawSource,
+> > > >   type : 'LineString',
+> > > >   minPoints : 4
+> > > > })
+> > > > map1.addInteraction(draw)
+> > > > ```
+> > > >
 > > > > ![](/assets/images/velog/cddbb1132d768d8942749aa23b283b4b75e874ba3a2481138f1c31561ae57884.png)
 > > > >
 > > > > 。다음처럼 map상에 ```LineString``` feature 이 추가됨을 확인 가능.  
 > > > > 。 ```minPoints:4```이므로 , 최소 4개점을 지정해야 ```Linestring``` feature 이 정의됨.
 > > >
 > > > > **freehand mode 설정**
-
-```javascript
-var draw = new ol.interaction.Draw({
-  source : drawSource,
-  type : 'Polygon',
-  minPoints : 3,
-  freehand:true,
-})
-map1.addInteraction(draw)
-```
-
+> > > >
+> > > > ```javascript
+> > > > var draw = new ol.interaction.Draw({
+> > > >   source : drawSource,
+> > > >   type : 'Polygon',
+> > > >   minPoints : 3,
+> > > >   freehand:true,
+> > > > })
+> > > > map1.addInteraction(draw)
+> > > > ```
+> > > >
 > > > > ![](/assets/images/velog/a143eafd421eaadffd5c03f6a7f6e85759c698fc2b9a42f7d5c051127a6f0ac5.png)
 > > > >
 > > > > 。```freehand:true``` 설정 시 다음처럼 직선이 아닌 임의의 곡선으로 그려서 ```Linestring``` 및 ```Polygon``` feature 생성이 가능.
@@ -1471,27 +1471,27 @@ map1.addInteraction(draw)
 > > > > 。fire ```drawend``` 정의.  
 > > > > 。```source객체.clear()``` 메소드 사용.  
 > > > > ▶ source의 모든 feature 삭제.
-
-```javascript
-draw.on('drawend',function(evt){
-  drawSource.clear();
-})
-```
-
+> > > >
+> > > > ```javascript
+> > > > draw.on('drawend',function(evt){
+> > > >   drawSource.clear();
+> > > > })
+> > > > ```
+> > > >
 > > > > 。다음 fire를 정의할 경우, polygon을 그린 후 다음 polygon을 그렸을 때 기존의 polygon이 삭제됨.
 > > >
 > > > > **그려진 Geometry의 좌표값 얻기.**  
 > > > > 。```evt.feature.getGeometry().getCoordinates()``` 를 통해 좌표값 획득 가능.  
 > > > > ▶ 그려진 ```Feature``` 객체의 ```Geometry``` 객체의 ```getCoordinate()``` 메소드를 통해 좌표값 획득.
-
-```javascript
-draw.on('drawend',function(evt){
-  drawSource.clear();
-  var coord = evt.feature.getGeometry().getCoordinates()
-  console.log(coord)
-})
-```
-
+> > > >
+> > > > ```javascript
+> > > > draw.on('drawend',function(evt){
+> > > >   drawSource.clear();
+> > > >   var coord = evt.feature.getGeometry().getCoordinates()
+> > > >   console.log(coord)
+> > > > })
+> > > > ```
+> > > >
 > > > > ![](/assets/images/velog/72d7d45d96c35a0e4bb2a8f10a8cbb37b27cb7068aac28e7b21dea284d5d7546.png)
 > > > >
 > > > > 。해당 Polygon feature는 총 226개의 point로 정의되어있음.
@@ -1504,87 +1504,87 @@ draw.on('drawend',function(evt){
 > > > **코드 정의**
 > >
 > > > **css 코드**
-
-```css
-.map{
-  width:100%;
-  height:600px;  
-}
-.rotate-north {
-  top: 65px;
-  left: .5em;
-}
-.ol-touch .rotate-north {
-  top: 80px;
-}
-```
-
+> > >
+> > > ```css
+> > > .map{
+> > >   width:100%;
+> > >   height:600px;  
+> > > }
+> > > .rotate-north {
+> > >   top: 65px;
+> > >   left: .5em;
+> > > }
+> > > .ol-touch .rotate-north {
+> > >   top: 80px;
+> > > }
+> > > ```
+> > >
 > > > 。map이 회전한 상태로 초기 설정 지정.
 > >
 > > > **JS 코드**
-
-```javascript
-class RotateNorthControl extends ol.control.Control {
-  constructor(opt_options) {
-    const options = opt_options || {};
-    const button = document.createElement('button');
-    button.innerHTML = 'N';
-    const element = document.createElement('div');
-    element.className = 'rotate-north ol-unselectable ol-control';
-    element.appendChild(button);
-    super({
-      element: element,
-      target: options.target,
-    });
-    button.addEventListener('click', this.handleRotateNorth.bind(this), false);
-    button.addEventListener('touchstart', this.handleRotateNorth.bind(this),false);
-  }
-  handleRotateNorth() {
-    this.getMap().getView().setRotation(0);
-  }
-}
-var View = new ol.View({
-  center: [0, 0],
-  projection:'EPSG:4326',
-  zoom: 17,
-  rotation: 1,
-})
-var OSMBaseLayer = new ol.layer.Tile({
-  source:new ol.source.OSM(),
-  zIndex:1
-})
-var map1 = new ol.Map({
-  controls: ol.control.defaults.defaults().extend([new RotateNorthControl()]),
-  layers: [OSMBaseLayer],
-  target: 'map',
-  view: View
-});
-```
-
+> > >
+> > > ```javascript
+> > > class RotateNorthControl extends ol.control.Control {
+> > >   constructor(opt_options) {
+> > >     const options = opt_options || {};
+> > >     const button = document.createElement('button');
+> > >     button.innerHTML = 'N';
+> > >     const element = document.createElement('div');
+> > >     element.className = 'rotate-north ol-unselectable ol-control';
+> > >     element.appendChild(button);
+> > >     super({
+> > >       element: element,
+> > >       target: options.target,
+> > >     });
+> > >     button.addEventListener('click', this.handleRotateNorth.bind(this), false);
+> > >     button.addEventListener('touchstart', this.handleRotateNorth.bind(this),false);
+> > >   }
+> > >   handleRotateNorth() {
+> > >     this.getMap().getView().setRotation(0);
+> > >   }
+> > > }
+> > > var View = new ol.View({
+> > >   center: [0, 0],
+> > >   projection:'EPSG:4326',
+> > >   zoom: 17,
+> > >   rotation: 1,
+> > > })
+> > > var OSMBaseLayer = new ol.layer.Tile({
+> > >   source:new ol.source.OSM(),
+> > >   zIndex:1
+> > > })
+> > > var map1 = new ol.Map({
+> > >   controls: ol.control.defaults.defaults().extend([new RotateNorthControl()]),
+> > >   layers: [OSMBaseLayer],
+> > >   target: 'map',
+> > >   view: View
+> > > });
+> > > ```
+> > >
 > > > > **class 해석** : 해당 class는 ```ol.control.Control```을 상속받음.
-
-```javascript
-class RotateNorthControl extends ol.control.Control {
-  constructor(opt_options) {
-    const options = opt_options || {};
-    const button = document.createElement('button');
-    button.innerHTML = 'N';
-    const element = document.createElement('div');
-    element.className = 'rotate-north ol-unselectable ol-control';
-    element.appendChild(button);
-    super({
-      element: element,
-      target: options.target,
-    });
-    button.addEventListener('click', this.handleRotateNorth.bind(this), false);
-    button.addEventListener('touchstart', this.handleRotateNorth.bind(this),false);
-  }
-  handleRotateNorth() {
-    this.getMap().getView().setRotation(0);
-  }
-}
-```
-
+> > > >
+> > > > ```javascript
+> > > > class RotateNorthControl extends ol.control.Control {
+> > > >   constructor(opt_options) {
+> > > >     const options = opt_options || {};
+> > > >     const button = document.createElement('button');
+> > > >     button.innerHTML = 'N';
+> > > >     const element = document.createElement('div');
+> > > >     element.className = 'rotate-north ol-unselectable ol-control';
+> > > >     element.appendChild(button);
+> > > >     super({
+> > > >       element: element,
+> > > >       target: options.target,
+> > > >     });
+> > > >     button.addEventListener('click', this.handleRotateNorth.bind(this), false);
+> > > >     button.addEventListener('touchstart', this.handleRotateNorth.bind(this),false);
+> > > >   }
+> > > >   handleRotateNorth() {
+> > > >     this.getMap().getView().setRotation(0);
+> > > >   }
+> > > > }
+> > > > ```
+> > > >
 > > > > 。DOM : HTML요소를 JavaScript 객체처럼 조작할 수 있는 Model
 > > > >
 > > > > 。```const options = opt_options || {};``` : opt_options가 ```false```값( null, undefined, false, 0, NaN, 빈 문자열("") )인 경우, 오른쪽 return.
@@ -1595,25 +1595,25 @@ class RotateNorthControl extends ol.control.Control {
 > > > >
 > > > > 。```DOM요소.className = "문자열"``` : HTML 요소 객체의 class 이름 지정.  
 > > > > ▶ css를 통해 styling시 사용.
-
-```javascript
-handleRotateNorth() {
-    this.getMap().getView().setRotation(0);
-  }
-}
-```
-
+> > > >
+> > > > ```javascript
+> > > > handleRotateNorth() {
+> > > >     this.getMap().getView().setRotation(0);
+> > > >   }
+> > > > }
+> > > > ```
+> > > >
 > > > > 。해당 ```Map``` 객체에서 View 객체를 가져온 후 rotation을 0으로 설정(=진북으로 설정)하는 함수
 > > > >
 > > > > 。```element.appendChild(button)``` : DOM tree 상에서 DOM요소인 element의 하위요소로 DOM요소 button을 추가
-
-```javascript
-super({
-      element: element,
-      target: options.target,
-    });
-```
-
+> > > >
+> > > > ```javascript
+> > > > super({
+> > > >       element: element,
+> > > >       target: options.target,
+> > > >     });
+> > > > ```
+> > > >
 > > > > 。```super()``` : Javascript에서 부모 class( **```ol.control.Control```** )의 생성자를 호출하여 해당 ```생성자옵션```에 인수를 전달.  
 > > > > 。해당 super는 부모 class 생성자에 DOM요소를 인수로 전달.  
 > > > > 。**```ol.control.Control```**의 생선자 옵션은 ```element, target ,className```이 존재.
@@ -1629,133 +1629,133 @@ super({
 > > **해당 코드를 이용하여 버튼을 누르면 Draw 기능이 작동되도록 설정하기.**
 > >
 > > > **draw 기능 먼저 구현.**
-
-```javascript
-var drawSource = new ol.source.Vector({})
-var drawLayer = new ol.layer.Vector({
-  source:drawSource,
-  zIndex:4,
-})
-map1.addLayer(drawLayer)
-var draw = new ol.interaction.Draw({
-  source : drawSource,
-  type : 'LineString',
-})
-```
+> > >
+> > > ```javascript
+> > > var drawSource = new ol.source.Vector({})
+> > > var drawLayer = new ol.layer.Vector({
+> > >   source:drawSource,
+> > >   zIndex:4,
+> > > })
+> > > map1.addLayer(drawLayer)
+> > > var draw = new ol.interaction.Draw({
+> > >   source : drawSource,
+> > >   type : 'LineString',
+> > > })
+> > > ```
 
 > > > **함수 내 ```addInteraction``` 구현하기.**  
 > > > 。```DOM요소.addEventListener('click', 함수, false)``` 에 사용되는 함수 내부에 구현.
-
-```javascript
-handleRotateNorth() {
-    this.getMap().getView().setRotation(0);
-    map1.addInteraction(draw)
-  }
-}
-```
-
+> > >
+> > > ```javascript
+> > > handleRotateNorth() {
+> > >     this.getMap().getView().setRotation(0);
+> > >     map1.addInteraction(draw)
+> > >   }
+> > > }
+> > > ```
+> > >
 > > > ![](/assets/images/velog/1f8800f2ebe46723852a0df137c1c81661177594dbea433a55f969d46135a275.png)
 > > >
 > > > 。버튼을 누르면 ```map1.addInteraction(draw)```에 의해 draw 기능이 실행됨.
 >
 > > **`GeoServer`에서 데이터를 가져올때 CORS 오류 발생 시**  
 > > 。`C:\Program Files (x86)\GeoServer\webapps\geoserver\WEB-INF\web.xml`에 다음 내용을 추가.
-
-```xml
-<filter>
-    <filter-name>cross-origin</filter-name>
-    <filter-class>org.eclipse.jetty.servlets.CrossOriginFilter</filter-class>
-    <init-param>
-        <param-name>allowedOrigins</param-name>
-        <param-value>*</param-value> <!-- 모든 도메인 허용 -->
-    </init-param>
-    <init-param>
-        <param-name>allowedMethods</param-name>
-        <param-value>GET,POST,PUT,DELETE,OPTIONS</param-value>
-    </init-param>
-    <init-param>
-        <param-name>allowedHeaders</param-name>
-        <param-value>Content-Type</param-value>
-    </init-param>
-</filter>
-<filter-mapping>
-    <filter-name>cross-origin</filter-name>
-    <url-pattern>/*</url-pattern>
-</filter-mapping>
-```
+> >
+> > ```xml
+> > <filter>
+> >     <filter-name>cross-origin</filter-name>
+> >     <filter-class>org.eclipse.jetty.servlets.CrossOriginFilter</filter-class>
+> >     <init-param>
+> >         <param-name>allowedOrigins</param-name>
+> >         <param-value>*</param-value> <!-- 모든 도메인 허용 -->
+> >     </init-param>
+> >     <init-param>
+> >         <param-name>allowedMethods</param-name>
+> >         <param-value>GET,POST,PUT,DELETE,OPTIONS</param-value>
+> >     </init-param>
+> >     <init-param>
+> >         <param-name>allowedHeaders</param-name>
+> >         <param-value>Content-Type</param-value>
+> >     </init-param>
+> > </filter>
+> > <filter-mapping>
+> >     <filter-name>cross-origin</filter-name>
+> >     <url-pattern>/*</url-pattern>
+> > </filter-mapping>
+> > ```
 
 > **`React` & `Openlayers` 연동 ** [Context 분리 참고](https://github.com/sbjang123456/react-context-openlayer)  
 > 。`npm install ol`을 통해 OpenLayers Dependency를 정의
-
-```javascript
-import React ,{useContext} from 'react'
-export const MapContext = React.createContext({});
-export const useMapContext = ()=>{
-  return useContext(MapContext)
-}
-```
-
+>
+> ```javascript
+> import React ,{useContext} from 'react'
+> export const MapContext = React.createContext({});
+> export const useMapContext = ()=>{
+>   return useContext(MapContext)
+> }
+> ```
+>
 > ▶ `Openlayers`의 `Map` 객체를 `Global State`로서 관리하기 위한 `Context` 생성.
-
-```jsx
-import React, { useEffect,useState, useReducer} from 'react';
-import 'ol/ol.css';
-import { Map, View } from 'ol';
-import { Tile } from 'ol/layer';
-import { XYZ } from 'ol/source'
-import '../css/all4runner.css'
-import { MapContext } from '../Context/MapContext'
-import { Graticule ,Vector as VectorLayer} from 'ol/layer'
-const MapComponent = ({children})=>{
-  const [map,setMap]= useState()
-  // state update 함수 => useReducer 적용용도
-  const reducer = (state,action)=>{
-    switch(action.type){
-      case "returnmap":
-        console.log(map)
-        return map
-        // graticule 설정정
-      case "setgraticule":
-        const gridMapLayer = new Graticule({
-          map:map,
-          showLabels:true,
-          zIndex:4
-        });
-      default:
-        return undefined;
-    }
-  }
-  // useReducer State 비동기 해결용용
-  const [mapstate, mapdispatch]=useReducer(reducer,undefined)
-  // 구조분해로 받기
-  useEffect(() => {
-    const Mapinstance = new Map({
-      target: 'map',  // 하위 요소 중 id 가 map 인 element가 있어야함.
-      layers: [
-          new Tile({
-            source : new XYZ({ 
-              url : "https://api.vworld.kr/req/wmts/1.0.0/45C98863-0CE9-39F9-881C-ED4E6DB5B3EE/Base/{z}/{y}/{x}.png" }),
-            zIndex:0
-        })
-      ],
-      view: new View({
-        projection : 'EPSG:4326',
-        center: [127.05994054600626, 37.58400223316397],  // 맵의 초기 위치
-        zoom: 10,  // 초기 줌 레벨
-      }),
-    })
-    setMap(Mapinstance)
-    mapdispatch({type:"setgraticule"})
-    return () => Mapinstance.setTarget(undefined)
-  }, []);
-  return (
-  <MapContext.Provider value={{mapstate,mapdispatch}}>
-    {children}
-  </MapContext.Provider>
-  )};
-export default MapComponent;
-```
-
+>
+> ```jsx
+> import React, { useEffect,useState, useReducer} from 'react';
+> import 'ol/ol.css';
+> import { Map, View } from 'ol';
+> import { Tile } from 'ol/layer';
+> import { XYZ } from 'ol/source'
+> import '../css/all4runner.css'
+> import { MapContext } from '../Context/MapContext'
+> import { Graticule ,Vector as VectorLayer} from 'ol/layer'
+> const MapComponent = ({children})=>{
+>   const [map,setMap]= useState()
+>   // state update 함수 => useReducer 적용용도
+>   const reducer = (state,action)=>{
+>     switch(action.type){
+>       case "returnmap":
+>         console.log(map)
+>         return map
+>         // graticule 설정정
+>       case "setgraticule":
+>         const gridMapLayer = new Graticule({
+>           map:map,
+>           showLabels:true,
+>           zIndex:4
+>         });
+>       default:
+>         return undefined;
+>     }
+>   }
+>   // useReducer State 비동기 해결용용
+>   const [mapstate, mapdispatch]=useReducer(reducer,undefined)
+>   // 구조분해로 받기
+>   useEffect(() => {
+>     const Mapinstance = new Map({
+>       target: 'map',  // 하위 요소 중 id 가 map 인 element가 있어야함.
+>       layers: [
+>           new Tile({
+>             source : new XYZ({ 
+>               url : "https://api.vworld.kr/req/wmts/1.0.0/45C98863-0CE9-39F9-881C-ED4E6DB5B3EE/Base/{z}/{y}/{x}.png" }),
+>             zIndex:0
+>         })
+>       ],
+>       view: new View({
+>         projection : 'EPSG:4326',
+>         center: [127.05994054600626, 37.58400223316397],  // 맵의 초기 위치
+>         zoom: 10,  // 초기 줌 레벨
+>       }),
+>     })
+>     setMap(Mapinstance)
+>     mapdispatch({type:"setgraticule"})
+>     return () => Mapinstance.setTarget(undefined)
+>   }, []);
+>   return (
+>   <MapContext.Provider value={{mapstate,mapdispatch}}>
+>     {children}
+>   </MapContext.Provider>
+>   )};
+> export default MapComponent;
+> ```
+>
 > 。`useState()`를 활용한 비동기적 `State` 관리가 아닌, `useReducer()` 함수를 이용해 **동기적으로 `map` 객체를 Context로 전달하는 역할을 수행**.  
 > ▶ `useState()`가 비동기적으로 동작함으로 인해 발생됐던 문제들을 해결.  
 > (ex. 자식 Component쪽에서는 `undefined`로 전달받는다.)  

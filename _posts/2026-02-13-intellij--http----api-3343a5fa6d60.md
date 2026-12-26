@@ -22,19 +22,19 @@ image:
 > ![](/assets/images/velog/9de213daab4a43e4ce93a44e28144cff8969a8e97f45999cf934e6ef05fad222.png)
 >
 > 。`HTTP Method` / `API주소` ( `PathVariable / QueryString`을 포함 ) / `Content-Type`을 다음 양식으로 설정 후 전송
-
-```java
-### 변수 지정
-@host = http://localhost:8080
-@token = abc123
-@name = wjdtn
-@id = id1
-### GET 작성
-GET {{host}}/c01/03?name={{name}}&id={{id}}
-Content-Type: application/json
-Authorization: Bearer {{token}}
-```
-
+>
+> ```java
+> ### 변수 지정
+> @host = http://localhost:8080
+> @token = abc123
+> @name = wjdtn
+> @id = id1
+> ### GET 작성
+> GET {{host}}/c01/03?name={{name}}&id={{id}}
+> Content-Type: application/json
+> Authorization: Bearer {{token}}
+> ```
+>
 > ![](/assets/images/velog/a5810b82434c43dd1db05dda1f04888a8dfff912cb5723ca10f68e945d535c3c.png)
 >
 > ▶ 이후 왼쪽 `버튼`을 눌러서 `API 호출` 시  다음처럼 `API 결과`가 도출됨을 확인가능

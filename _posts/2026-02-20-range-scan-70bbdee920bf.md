@@ -30,40 +30,40 @@ last_modified_at: 2026-04-14 08:43:59 +0900
 > > [Data Grip에서 Query Plan 조회](/posts/explain-6dcb361a2a8f/)
 > >
 > > ![](/assets/images/velog/cc201ceba4ce58e2bfc7392f6873ca5a18bc970b2ea22daaecddba8ebb8f4afe.png)
-
-```sql
-	use portfolio;
-	EXPLAIN ANALYZE
-    select
-        o1_0.id,
-        o1_0.created_at,
-        o1_0.member_id,
-        o1_0.order_date,
-        o1_0.order_number,
-        o1_0.status,
-        o1_0.total_amount,
-        o1_0.updated_at
-    from
-        ch3_orders o1_0
-    where
-        o1_0.order_date>='2023-01-01T00:00'
-        and o1_0.status='COMPLETED'
-        and o1_0.total_amount>=500
-    order by
-        o1_0.order_date desc
-    limit
-        100;
-```
-
+> >
+> > ```sql
+> > 	use portfolio;
+> > 	EXPLAIN ANALYZE
+> >     select
+> >         o1_0.id,
+> >         o1_0.created_at,
+> >         o1_0.member_id,
+> >         o1_0.order_date,
+> >         o1_0.order_number,
+> >         o1_0.status,
+> >         o1_0.total_amount,
+> >         o1_0.updated_at
+> >     from
+> >         ch3_orders o1_0
+> >     where
+> >         o1_0.order_date>='2023-01-01T00:00'
+> >         and o1_0.status='COMPLETED'
+> >         and o1_0.total_amount>=500
+> >     order by
+> >         o1_0.order_date desc
+> >     limit
+> >         100;
+> > ```
+> >
 > > 。다음 `쿼리`를 실행하여 `쿼리플랜 비교결과` 도출 시 다음 결과가 도출
-
-```
--> Limit: 100 row(s)  (cost=50413 rows=100) (actual time=395..395 rows=100 loops=1)
-    -> Sort: o1_0.order_date DESC, limit input to 100 row(s) per chunk  (cost=50413 rows=497640) (actual time=395..395 rows=100 loops=1)
-        -> Filter: ((o1_0.`status` = 'COMPLETED') and (o1_0.order_date >= TIMESTAMP'2023-01-01 00:00:00') and (o1_0.total_amount >= 500))  (cost=50413 rows=497640) (actual time=0.436..364 rows=125000 loops=1)
-            -> Table scan on o1_0  (cost=50413 rows=497640) (actual time=0.424..285 rows=500000 loops=1)
-```
-
+> >
+> > ```
+> > -> Limit: 100 row(s)  (cost=50413 rows=100) (actual time=395..395 rows=100 loops=1)
+> >     -> Sort: o1_0.order_date DESC, limit input to 100 row(s) per chunk  (cost=50413 rows=497640) (actual time=395..395 rows=100 loops=1)
+> >         -> Filter: ((o1_0.`status` = 'COMPLETED') and (o1_0.order_date >= TIMESTAMP'2023-01-01 00:00:00') and (o1_0.total_amount >= 500))  (cost=50413 rows=497640) (actual time=0.436..364 rows=125000 loops=1)
+> >             -> Table scan on o1_0  (cost=50413 rows=497640) (actual time=0.424..285 rows=500000 loops=1)
+> > ```
+> >
 > > 。 `쿼리플랜`의 `아래 -> 위` : `SELECT -> WHERE -> DESC -> limit`  
 > > ▶ `전체 테이블 레코드`( = `497640` ) 조회 후 `WHERE`로 `필터링` 수행  
 > > ▶ 조회 시 총 `395 ms` 소요
@@ -79,12 +79,12 @@ last_modified_at: 2026-04-14 08:43:59 +0900
 >
 > > **`복합 인덱스` 생성**  
 > > 。`WHERE 조건`으로 설정된 `컬럼`들에 대해 `복합 인덱스`를 설정하여 해당 `조건`에 따라 효율적으로 `정렬`하도록 설정하여 성능향상시키기
-
-```SQL
-ALTER TABLE ch3_orders 
-ADD INDEX orderdate_and_totalamount_and_status_idx_to_ch3orders (order_date desc, total_amount, status);
-```
-
+> >
+> > ```SQL
+> > ALTER TABLE ch3_orders 
+> > ADD INDEX orderdate_and_totalamount_and_status_idx_to_ch3orders (order_date desc, total_amount, status);
+> > ```
+> >
 > > 。[복합 인덱스](/posts/velog-f8d61656277e/) 지정 시 `카디널리티`가 가장 높은 `컬럼`의 순서로 설정
 > >
 > > **`order_date 컬럼`**  
@@ -103,22 +103,22 @@ ADD INDEX orderdate_and_totalamount_and_status_idx_to_ch3orders (order_date desc
 > >
 > > 。`인덱스`를 활용하여 `RANGE SCAN`으로 변화 및 `RANGE SCAN`으로서 선별된 `테이블 데이터` ( = `497640 -> 248820` )만 조회  
 > > ▶ 단 `Cost`( `50413 -> 51041` )으로 비슷하지만, **`전체 테이블 레코드` 조회가 아닌 `적은 범위`의 `테이블 레코드`만 선별 및 조회하여 성능을 증진**
-
-```sql
-o1_0.order_date>='2023-01-01T00:00'
-and o1_0.status='COMPLETED'
-and o1_0.total_amount>=500
-```
-
+> >
+> > ```sql
+> > o1_0.order_date>='2023-01-01T00:00'
+> > and o1_0.status='COMPLETED'
+> > and o1_0.total_amount>=500
+> > ```
+> >
 > > ▶ 다음 조건에 해당하는 `데이터 수 = 248820`
-
-```
--> Limit: 100 row(s)  (cost=51442 rows=100) (actual time=1.02..1.03 rows=100 loops=1)
-    -> Index range scan on o1_0 using orderdate_and_totalamount_and_status_idx_to_ch3orders over (order_date <= '2023-01-01 00:00:00.000000'), 
-       with index condition: ((o1_0.`status` = 'COMPLETED') and (o1_0.order_date >= TIMESTAMP'2023-01-01 00:00:00') and (o1_0.total_amount >= 500))  
-      (cost=51442 rows=248820) (actual time=0.917..0.93 rows=100 loops=1)
-```
-
+> >
+> > ```
+> > -> Limit: 100 row(s)  (cost=51442 rows=100) (actual time=1.02..1.03 rows=100 loops=1)
+> >     -> Index range scan on o1_0 using orderdate_and_totalamount_and_status_idx_to_ch3orders over (order_date <= '2023-01-01 00:00:00.000000'), 
+> >        with index condition: ((o1_0.`status` = 'COMPLETED') and (o1_0.order_date >= TIMESTAMP'2023-01-01 00:00:00') and (o1_0.total_amount >= 500))  
+> >       (cost=51442 rows=248820) (actual time=0.917..0.93 rows=100 loops=1)
+> > ```
+> >
 > > 。 `FULL TABLE SCAN`이 아닌 `WHERE 조건`에 해당하는 일부 `범위 데이터`만 `RANGE SCAN`하므로 **불필요한 `Record`에 대한 접근을 감소하고** 기존 `395 ms`에서 `1.02 ms`로 단축  
 > > ▶ 이미 `조회` 시점에서 `필터링`이 수행되어 추가적으로 `필터링`을 수행하지 않는다.
 > >

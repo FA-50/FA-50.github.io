@@ -192,12 +192,12 @@ style: function (feature) {
 > > > > **Marker 관련 Event**  
 > > > > 。**`Marker객체.on('fire',callback함수)`** 를 통해 `Openlayers`의 Fire 처럼 설정.  
 > > > > ▶ Marker 생성자의 option에서 `draggable:true`가 설정되어야한다.
-
-```javascript
-      Marker객체.on('dragstart',function(evt){
-      	console.log(evt)
-      })
-```
+> > > >
+> > > > ```javascript
+> > > >       Marker객체.on('dragstart',function(evt){
+> > > >       	console.log(evt)
+> > > >       })
+> > > > ```
 
 > > > > **fire**
 > > > >
@@ -286,14 +286,14 @@ style: function (feature) {
 > > > > ▶ 원본(`leaflet.css`)의 `.leaflet-popup-content-wrapper` css 코드
 > > > >
 > > > > 。추가적으로 다음 css코드를 추가하여 기존의 `leaflet.css`에서 정의된 코드를 수정.
-
-```css
-.leaflet-popup-content-wrapper{
-      color:blue;
-      background-color : coral;
-    }
-```
-
+> > > >
+> > > > ```css
+> > > > .leaflet-popup-content-wrapper{
+> > > >       color:blue;
+> > > >       background-color : coral;
+> > > >     }
+> > > > ```
+> > > >
 > > > > ![](/assets/images/velog/ccad1e80e0a329007b2a5a79a7667bfb83881f172b3d1aa3b203d0064eb2c823.png)
 > > > >
 > > > > 。다음처럼 디자인이 수정됨.
@@ -323,46 +323,46 @@ style: function (feature) {
 > > > 。다운로드 후 html 파일에 import.
 > >
 > > > **html 설정**
-
-```html
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-  <link rel="stylesheet" href="./leaflet/leaflet.css">
-  <script src="./leaflet/leaflet.js"></script>
-  <style>
-    #map{
-      width : 100%;
-      height : 90vh;
-    }
-  </style>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Leaflet</title>
-</head>
-<body>
-  <div id="map"></div>
-  <script src="index.js"></script>
-</body>
-</html>
-```
-
+> > >
+> > > ```html
+> > > <!DOCTYPE html>
+> > > <html lang="ko">
+> > > <head>
+> > >   <link rel="stylesheet" href="./leaflet/leaflet.css">
+> > >   <script src="./leaflet/leaflet.js"></script>
+> > >   <style>
+> > >     #map{
+> > >       width : 100%;
+> > >       height : 90vh;
+> > >     }
+> > >   </style>
+> > >   <meta charset="UTF-8">
+> > >   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+> > >   <title>Leaflet</title>
+> > > </head>
+> > > <body>
+> > >   <div id="map"></div>
+> > >   <script src="index.js"></script>
+> > > </body>
+> > > </html>
+> > > ```
+> > >
 > > > 。leaflet의 `js` , `css` 파일을 HTML의 header로 포함.
 > >
 > > > **JS 설정**
-
-```javascript
-var map = leaflet.map('map').setView([37, 127], 10);
-leaflet.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-}).addTo(map);
-var dragMarker = leaflet.marker([37, 127],{
-  title:"this is marker",
-  draggable : true,
-})
-dragMarker.addTo(map).bindPopup('A pretty CSS popup.<br> Easily customizable.').openPopup()
-```
-
+> > >
+> > > ```javascript
+> > > var map = leaflet.map('map').setView([37, 127], 10);
+> > > leaflet.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+> > >     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+> > > }).addTo(map);
+> > > var dragMarker = leaflet.marker([37, 127],{
+> > >   title:"this is marker",
+> > >   draggable : true,
+> > > })
+> > > dragMarker.addTo(map).bindPopup('A pretty CSS popup.<br> Easily customizable.').openPopup()
+> > > ```
+> > >
 > > > ![](/assets/images/velog/479b41aced8ac597b93f11fe20bbdc945f01de08d27d87c3a5fdf5a89265452b.png)
 > > >
 > > > ▶ `js`의 간단한 코드로도 다음처럼 `Map`과 `Pop up marker`를 불러올 수 있다.
@@ -371,58 +371,58 @@ dragMarker.addTo(map).bindPopup('A pretty CSS popup.<br> Easily customizable.').
 > > 。`leaflet`의 `Map`상에 polygon을 overlay하는 역할을 수행
 > >
 > > > **Polygon 추가** : [Polygon](https://leafletjs.com/reference.html#polygon)
-
-```javascript
-var latlngs = [[37, -109.05],[41, -109.03],[41, -102.05],[37, -102.04]];
-var polygon = leaflet.polygon(latlngs, {color: 'red',fillColor:'yellow'}).addTo(map);
-map.fitBounds(polygon.getBounds());
-```
-
+> > >
+> > > ```javascript
+> > > var latlngs = [[37, -109.05],[41, -109.03],[41, -102.05],[37, -102.04]];
+> > > var polygon = leaflet.polygon(latlngs, {color: 'red',fillColor:'yellow'}).addTo(map);
+> > > map.fitBounds(polygon.getBounds());
+> > > ```
+> > >
 > > > ![](/assets/images/velog/f82bb4389867c286dbdd9ab622db5b916e823c2b5a4b59e3850a97641af73fcd.png)
 >
 > > **Marker 추가하기**
 > >
 > > > **Custom Icon 객체 정의**
-
-```javascript
-var custIcon = leaflet.icon({
-  iconUrl: './kuh.png',
-  iconSize: [38, 95],
-  iconAnchor: [22, 94],
-  popupAnchor: [-3, -76]
-});
-```
-
+> > >
+> > > ```javascript
+> > > var custIcon = leaflet.icon({
+> > >   iconUrl: './kuh.png',
+> > >   iconSize: [38, 95],
+> > >   iconAnchor: [22, 94],
+> > >   popupAnchor: [-3, -76]
+> > > });
+> > > ```
+> > >
 > > > ▶ 해당 Icon 객체는 Marker객체의 생성자옵션 `icon`에 설정.
 > >
 > > > **Marker 객체 생성 및 Map에 추가**
-
-```javascript
-var dragMarker = leaflet.marker([37, 127],{
-  title:"this is marker",
-  draggable : true,
-  icon : custIcon,
-})
-dragMarker.addTo(map).bindPopup('텍스트').openPopup()
-```
-
+> > >
+> > > ```javascript
+> > > var dragMarker = leaflet.marker([37, 127],{
+> > >   title:"this is marker",
+> > >   draggable : true,
+> > >   icon : custIcon,
+> > > })
+> > > dragMarker.addTo(map).bindPopup('텍스트').openPopup()
+> > > ```
+> > >
 > > > 。dragging이 되는 marker 객체를 생성 및 pop up 표시가 가능
 > > >
 > > > ![](/assets/images/velog/18cb74b0ac5e9ab3a5351eecf0c7fc15810814b9f3414c8a128fa225d30cb5d8.png)
 > >
 > > > **Marker event 추가**
-
-```javascript
-dragMarker.on('dragstart',function(evt){
-  console.log('drag start')
-  console.log(evt)
-})
-dragMarker.on('dragend',function(evt){
-  console.log('drag end')
-  console.log(evt)
-})
-```
-
+> > >
+> > > ```javascript
+> > > dragMarker.on('dragstart',function(evt){
+> > >   console.log('drag start')
+> > >   console.log(evt)
+> > > })
+> > > dragMarker.on('dragend',function(evt){
+> > >   console.log('drag end')
+> > >   console.log(evt)
+> > > })
+> > > ```
+> > >
 > > > 。사전에 Marker의 생성자 option에서 `draggable:true`가 설정되어야한다.
 > > >
 > > > ![](/assets/images/velog/dae45382884bdde4bbdcf05fde9685265fef4050da8fb48db18e46d663655100.png)
@@ -494,11 +494,11 @@ var geoJSONdata = {
  .
 
 > > > **geoJSON 데이터를 Layer로서 추가하기**
-
-```javascript
-leaflet.geoJSON(geoJSONdata,{}).addTo(map)
-```
-
+> > >
+> > > ```javascript
+> > > leaflet.geoJSON(geoJSONdata,{}).addTo(map)
+> > > ```
+> > >
 > > > ![](/assets/images/velog/d119ad8c390f2ebcc5e6e00328e797f8090f6801bf4905d82276f4bfb86a9658.png)
 > > >
 > > > ▶ `geoJson` 객체를 배열로 전달해도 인식하여 layer로 생성이 가능.

@@ -31,10 +31,11 @@ image:
   [REST API - Endpoint](/posts/rest-api-67eb56b84d9c/)
 <br>
 >- **`Spring MVC`의 `HandlerMapping`에 의해  더 구체적인 `URL 패턴`에 우선적으로 `경로 매칭`이 수행됨**
->```java
-@GetMapping("/user/{id}")
-@GetMapping("/user/me")
->```
+> >
+> > ```java
+> > @GetMapping("/user/{id}")
+> > @GetMapping("/user/me")
+> > ```
 。`/user/me` 전송 시 아래 `Controller`가 먼저 수신
   ▶ `me`를 `{id}`로 간주하기 전 `정적 경로`인 `/user/me`로 먼저 전달
   
@@ -54,18 +55,18 @@ image:
  >```
  >- **`클래스 레벨`에 선언하는 경우 `API`의 `URL Pattern`의 `prefix`를 지정**
   。 `클래스`에 `@RequestMapping("/api/users")` 선언 시 `Controller`에 `@GetMapping("/1")`을 선언하는 경우 해당 `Controller`로 `/api/users/1`의 `HTTP 요청`이 `라우팅`
->```java
-@RestController
-@RequestMapping("/members")
-public class MemberController {
-	private final MemberService memberservice;
-	// localhost:8080/members/로 요청 시 해당 컨트롤러로 매핑
-	@PostMapping("/")
-	@ResponseStatus(HttpStatus.CREATED)
-	public void create(@Valid @RequestBody MemberCreateRequest request) {
-  				//
-	}
->```
+> ```java
+> @RestController
+> @RequestMapping("/members")
+> public class MemberController {
+> 	private final MemberService memberservice;
+> 	// localhost:8080/members/로 요청 시 해당 컨트롤러로 매핑
+> 	@PostMapping("/")
+> 	@ResponseStatus(HttpStatus.CREATED)
+> 	public void create(@Valid @RequestBody MemberCreateRequest request) {
+>   				//
+> 	}
+> ```
 
 > **`@GetMapping(path="url")`**
 。```@RequestMapping(path="url", method = RequestMethod.GET)```와 동일 기능을 수행하는 `어노테이션`
@@ -137,18 +138,18 @@ public class UserCreateRequest {
 	}
 }
  >```
->```java
-@RestController
-@RequiredArgsConstructor
-public class AnnotationController {
-	AnnotationRepository annotationRepository;
-  // REST API 역할의 Controller
-	@PostMapping("/annotation/user")
-	public void create(@RequestBody UserCreateRequest request) {
-		System.out.println(request.getAge());
-	}
-}
->```
+> ```java
+> @RestController
+> @RequiredArgsConstructor
+> public class AnnotationController {
+> 	AnnotationRepository annotationRepository;
+>   // REST API 역할의 Controller
+> 	@PostMapping("/annotation/user")
+> 	public void create(@RequestBody UserCreateRequest request) {
+> 		System.out.println(request.getAge());
+> 	}
+> }
+> ```
 ![](/assets/images/velog/d466769b2ab8704841cfc29df99e7a5a6d8c3a8d8334e4edf8313cf3c945c92f.png)
 
   
@@ -165,19 +166,19 @@ public class AnnotationController {
     <SPAN>
 。`Controller Method`에서 `Response` 용도의 `DTO`의 일반 `POJO`를 반환값으로 설정 및 `@ResponseBody`를 선언 시 `Jackson`에 의해 `JSON`으로 `직렬화`되어 `HTTP Response Body`에 포함
       ▶ **`Response` 용도의 `DTO`는 `getter`를 포함해야한다.**
->```java
-// @ResponseBody : 이미 @RestController에 포함
-@RestController
-public class CourseController {
-    @GetMapping( path="/courses")
-    public List<Course> retrieveAllCourses() {
-        return Arrays.asList(
-                new Course(1,"Learn AWS","wjdtn1"),
-                new Course(1,"Learn DevOps","wjdtn2")
-        );
-    }
-}
->```
+> ```java
+> // @ResponseBody : 이미 @RestController에 포함
+> @RestController
+> public class CourseController {
+>     @GetMapping( path="/courses")
+>     public List<Course> retrieveAllCourses() {
+>         return Arrays.asList(
+>                 new Course(1,"Learn AWS","wjdtn1"),
+>                 new Course(1,"Learn DevOps","wjdtn2")
+>         );
+>     }
+> }
+> ```
  ![](/assets/images/velog/4d8392b5b33f6485e4c3e470917611f122771e27e42c77fde5c3950549d57b49.png)
 ▶ 반환된 `DTO 객체`가 `@ReponseBody`에 의해 `JSON`으로 `직렬화`되어 `브라우저`로 전달됨 
 <br>
@@ -205,16 +206,16 @@ URL 패턴에 포함된 매개변수를 수신하는 어노테이션
 。`URL 패턴` 상 `Query Parameter`를 `Controller Method`의 매개변수로 `Binding`
       <span>
 。`@RequestParam`는 `GET`의 `Query Parameter` 뿐만 아니라, `POST` method를 통해 전달되는 `Form Data`도 전달 받을 수 있다.
->```java
-@Controller
-public class gotoLoginPage {
-    @RequestMapping("/login")
-    public String gotoLoginPage(@RequestParam String name, ModelMap model) {
-        model.put("name",name);
-        return "login"; 
-    }
-}
->```
+> ```java
+> @Controller
+> public class gotoLoginPage {
+>     @RequestMapping("/login")
+>     public String gotoLoginPage(@RequestParam String name, ModelMap model) {
+>         model.put("name",name);
+>         return "login"; 
+>     }
+> }
+> ```
   。`URL 패턴` : `/login?name=wjdtn747`일 경우,
 ▶ 매개변수에 `@RequestParam String name` 설정 시 URL의 `Query Parameter`의 `name`과 `mapping`
 >- **`@RequestParam(required = true)`** 
@@ -237,11 +238,11 @@ public class gotoLoginPage {
 > **```@PathVariable```** : 
         。`@RestController`의 `Controller`에 요청되는 `REST API URL`에 포함된 `Path Variable`을 `Controller Method`의 매개변수로 Mapping.
 > ```java
-@GetMapping( path = "/courses/path-variable/{name}")
-    public Course getCourse(@PathVariable String name) {
-        // /{name} : Path Variable => 변수는 {}로 구분.
-        return new Course(1,name,"wjdtn1");
-    }
+> @GetMapping( path = "/courses/path-variable/{name}")
+>     public Course getCourse(@PathVariable String name) {
+>         // /{name} : Path Variable => 변수는 {}로 구분.
+>         return new Course(1,name,"wjdtn1");
+>     }
 > ```
   。 `Controller`에 등록하는 `URL 패턴`의 `Path Parameter` 부분은 `{PathVariable명}`으로 지정. 
    ▶ `매개변수명칭`과 `URL 패턴`의 `{PathVariable명}`을 통일
@@ -266,13 +267,13 @@ public class gotoLoginPage {
 <span>
 。`인자`로 `HttpStatus객체`( `org.springframework.http.HttpStatus` )의 `Status Code 프로퍼티`를 설정 시 `404`가 반환된다.
 ▶ **```@ResponseStatus(code= HttpStatus.NOT_FOUND)```**
->```java
-@PostMapping("/users")
-	@ResponseStatus(HttpStatus.CREATED)
-	public void createUser(@RequestBody User user) {
-		// 코드 
-	}
->```
+> ```java
+> @PostMapping("/users")
+> 	@ResponseStatus(HttpStatus.CREATED)
+> 	public void createUser(@RequestBody User user) {
+> 		// 코드 
+> 	}
+> ```
   
   
 > **`@ModelAttribute`**
@@ -284,23 +285,24 @@ public class gotoLoginPage {
   <span>
     。`바인딩`을 위해 `필드명`은 `QueryString명`과 동일해야한다.
     ▶ `localhost:8080/page-4?name=이름&password=비밀번호` 로 전달 시 해당 `POJO 객체`로 `바인딩`되어 `객체` 생성
->```java
-	@Data
-    @NoArgsConstructor
-    class SignInForm{
-        private String name;
-        private String password;
-    }
->```
+> ```java
+> 	@Data
+>     @NoArgsConstructor
+>     class SignInForm{
+>         private String name;
+>         private String password;
+>     }
+> ```
+>
 >- **`@Controller`**
   。`HTTP Request` 전달 시 `빈 POJO 객체` 생성 후 `Query String`을 `Setter`를 통해 `필드`로 설정한 `POJO 객체`를 `Controller`의 `매개변수`로 전달 
->```java
-	@GetMapping("/page-4")
-    public String showPage4(
-           @ModelAttribute SignInForm signInForm
-    ){
-        System.out.println(signInForm.name);
-        return "model_test";
-    }
->```  
+> ```java
+> 	@GetMapping("/page-4")
+>     public String showPage4(
+>            @ModelAttribute SignInForm signInForm
+>     ){
+>         System.out.println(signInForm.name);
+>         return "model_test";
+>     }
+> ```  
   

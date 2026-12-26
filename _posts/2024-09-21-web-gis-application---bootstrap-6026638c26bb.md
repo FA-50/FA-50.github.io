@@ -31,28 +31,28 @@ image:
 > > > 。```<body>```태그 하단에 ```<script>```를 통해 js파일을 HTML에 불러와서 사용.  
 > > > 。단점 : bootstrap에서 해당 css, js파일을 업데이트 시 일일이 갱신해야한다.  
 > > > => bootstrap 사이트에서 다운로드후 서버파일에 각각의 js, css 폴더에 저장을 권장.
-
-```html
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-```
-
+> > >
+> > > ```html
+> > >   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+> > > ```
+> > >
 > > > 。```<link>```는 Bootstrap의 css파일로 연결.
-
-```html
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
-```
-
+> > >
+> > > ```html
+> > >   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+> > > ```
+> > >
 > > > 。```<script>```는 Bootstrap의 js파일로 연결.
-
-```html
-<head>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-  <title>Bootstrap</title>
-</head>
-<body>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
-</body>
-```
+> > >
+> > > ```html
+> > > <head>
+> > >   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+> > >   <title>Bootstrap</title>
+> > > </head>
+> > > <body>
+> > >   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+> > > </body>
+> > > ```
 
 > > **bootstrap 색상 종류**  
 > > 。 **`primary`** : 파랑  
@@ -101,60 +101,60 @@ image:
 > >
 > > > **```<table class="table">```**  
 > > > 。```class="table"```선언 시 다음 디자인을 제공.
-
-```html
-  <head>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-  <title>Bootstrap</title>
-</head>
-<body>
-  <div class="container">
-    this is container
-    <table class="table">
-      <h1>테이블입니다.</h1>
-      <caption>캡션입니다.</caption>
-      <thead>
-        <tr>
-          <th scope="col">첫번째</th>
-          <th scope="col">두번째</th>
-          <th scope="col">세번째</th>
-          <th scope="col">네번째</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <th scope="row">첫째</th>
-          <td>1</td>
-          <td>2</td>
-          <td>3</td>
-        </tr>
-        <tr>
-          <th scope="row">둘째</th>
-          <td>4</td>
-          <td>5</td>
-          <td>6</td>
-        </tr>
-        <tr>
-          <th scope="row">셋째</th>
-          <td>7</td>
-          <td>8</td>
-          <td>9</td>
-        </tr>
-      </tbody>
-      <tfoot>
-        <tr>
-          <th scope="row">마지막</th>
-          <td>10</td>
-          <td>11</td>
-          <td>12</td>
-        </tr>
-      </tfoot>
-    </table>
-  </div>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
-</body>
-```
-
+> > >
+> > > ```html
+> > >   <head>
+> > >   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+> > >   <title>Bootstrap</title>
+> > > </head>
+> > > <body>
+> > >   <div class="container">
+> > >     this is container
+> > >     <table class="table">
+> > >       <h1>테이블입니다.</h1>
+> > >       <caption>캡션입니다.</caption>
+> > >       <thead>
+> > >         <tr>
+> > >           <th scope="col">첫번째</th>
+> > >           <th scope="col">두번째</th>
+> > >           <th scope="col">세번째</th>
+> > >           <th scope="col">네번째</th>
+> > >         </tr>
+> > >       </thead>
+> > >       <tbody>
+> > >         <tr>
+> > >           <th scope="row">첫째</th>
+> > >           <td>1</td>
+> > >           <td>2</td>
+> > >           <td>3</td>
+> > >         </tr>
+> > >         <tr>
+> > >           <th scope="row">둘째</th>
+> > >           <td>4</td>
+> > >           <td>5</td>
+> > >           <td>6</td>
+> > >         </tr>
+> > >         <tr>
+> > >           <th scope="row">셋째</th>
+> > >           <td>7</td>
+> > >           <td>8</td>
+> > >           <td>9</td>
+> > >         </tr>
+> > >       </tbody>
+> > >       <tfoot>
+> > >         <tr>
+> > >           <th scope="row">마지막</th>
+> > >           <td>10</td>
+> > >           <td>11</td>
+> > >           <td>12</td>
+> > >         </tr>
+> > >       </tfoot>
+> > >     </table>
+> > >   </div>
+> > >   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+> > > </body>
+> > > ```
+> > >
 > > > ![](/assets/images/velog/9366017ae4c045c96130c96c8765d7bb1b7f257ab2fe628befebba5d4c5ddcd6.png)
 > > >
 > > > ex. 생성 예시  
@@ -167,22 +167,22 @@ image:
 > **Bootstrap의 Navigation bar 관련**  
 > 。`Navbar` : 웹사이트의 메뉴, 탐색링크를 표시하는데 사용.  
 > 。[navbar 관련 bootstrap 사이트](https://getbootstrap.com/docs/5.3/components/navbar/)
-
-```html
-<nav class="navbar navbar-expand-md navbar-dark bg-light mb-3 p-1">
-    <a class="navbar-brand m-1" href="https://velog.io/@wjdtn747/posts">wjdtn747</a>
-    <div class="collapse navbar-collapse">
-        <ul class="navbar-nav">
-            <li class="nav-item"><a class="nav-link" href="/login">Home</a></li>
-            <li class="nav-item"><a class="nav-link" href="/list-todo">Todos</a></li>
-        </ul>
-    </div>
-    <ul class="navbar-nav">
-        <li class="nav-item"><a class="nav-link" href="/logout">Logout</a></li>
-    </ul>
-</nav>
-```
-
+>
+> ```html
+> <nav class="navbar navbar-expand-md navbar-dark bg-light mb-3 p-1">
+>     <a class="navbar-brand m-1" href="https://velog.io/@wjdtn747/posts">wjdtn747</a>
+>     <div class="collapse navbar-collapse">
+>         <ul class="navbar-nav">
+>             <li class="nav-item"><a class="nav-link" href="/login">Home</a></li>
+>             <li class="nav-item"><a class="nav-link" href="/list-todo">Todos</a></li>
+>         </ul>
+>     </div>
+>     <ul class="navbar-nav">
+>         <li class="nav-item"><a class="nav-link" href="/logout">Logout</a></li>
+>     </ul>
+> </nav>
+> ```
+>
 > > **`navbar`관련 CSS class**
 > >
 > > > **`class="nav"`**  
@@ -193,22 +193,22 @@ image:
 > > > 。`tab` , `menu` , `button group` 등 다양한 navigation 요소를 styling시 활용.  
 > > > 。 **`flex-column` class를 추가 정의할 경우 세로정렬**  
 > > > ▶ `class="nav flex-column"`
-
-```html
-<div className="container">
-        <nav className="navbar navbar-expand-md bg-dark navbar-dark">
-          <ul className="navbar-nav ">
-            <li className="nav-item">
-              <a className="nav-link" href="https://velog.io/@wjdtn747/">wjdtn747</a>
-            </li>
-            <li className="nav-item">
-              <a className="nav-link" href="/login">Login</a>
-            </li>
-          </ul>
-        </nav>
-      </div>
-```
-
+> > >
+> > > ```html
+> > > <div className="container">
+> > >         <nav className="navbar navbar-expand-md bg-dark navbar-dark">
+> > >           <ul className="navbar-nav ">
+> > >             <li className="nav-item">
+> > >               <a className="nav-link" href="https://velog.io/@wjdtn747/">wjdtn747</a>
+> > >             </li>
+> > >             <li className="nav-item">
+> > >               <a className="nav-link" href="/login">Login</a>
+> > >             </li>
+> > >           </ul>
+> > >         </nav>
+> > >       </div>
+> > > ```
+> > >
 > > > ![](/assets/images/velog/e0c98bee93bdf0b3383cf4f8a1966a2fc392dc7a26b79356867f51da2e0b79ee.png)
 > > >
 > > > ![](/assets/images/velog/109ece4c35e667db2358c056d84e3437995a38fc157a55f4299c42203224e4eb.png)
@@ -287,11 +287,11 @@ image:
 > > > > 。```bg-color``` , ```navbar-color```를 임의 색상으로 지정한 후 ```<nav>```태그 내에 ```style``` 속성으로 CSS코드를 지정하여 다음처럼 ```style="background-color:해쉬태그 !important;"```를 정의하여 색상을 지정.  
 > > > > 。```!important``` : 다른 css class의 속성을 overwrite할때 선언하여 사용.  
 > > > > 。ex)
-
-```html
-<nav class="navbar navbar-light" style="background-color: #e3f2fd !important;">
-```
-
+> > > >
+> > > > ```html
+> > > > <nav class="navbar navbar-light" style="background-color: #e3f2fd !important;">
+> > > > ```
+> > > >
 > > > > 。 설정을 영구적으로 적용해야할 경우, `CSS` 파일의 class의 css코드 자체를 수정.  
 > > > > ▶ 보통 동일 Class명의 CSS를 작성하여 Overwrite하는 방식으로 사용.
 > > >
@@ -357,14 +357,14 @@ image:
 >
 > > **```<div role="alert">```** : 경고창  
 > > 。[alert 관련 bootsrap 사이트](https://getbootstrap.kr/docs/5.0/components/alerts/)
-
-```html
-  <div class="alert alert-warning alert-dismissible fade show" role="alert">
-  <strong>Holy guacamole!</strong> You should check in on some of those fields below.
-  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-</div>
-```
-
+> >
+> > ```html
+> >   <div class="alert alert-warning alert-dismissible fade show" role="alert">
+> >   <strong>Holy guacamole!</strong> You should check in on some of those fields below.
+> >   <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+> > </div>
+> > ```
+> >
 > > ![](/assets/images/velog/a1570758369c4bf5f2189107e7563d9f4735b75978ef5d098f71357985071dd1.png)
 > >
 > > 。```<div class="container">``` 내부에 배치한 경우. ```width```가 자동으로 맞춰짐.
@@ -384,22 +384,22 @@ image:
 > > > 1개 row에서 4개의 column을 같은 width를 가지는 grid system으로 설정 시 $\frac{최대\ 그리드\ column\ 갯수}{설정할\ column의\ 갯수}$로 지정.  
 > > > => 12 / 4 = 3이므로. ```<div class='col-3'>```으로 설정.  
 > > > 。두 칸을 사용하고 싶은 경우, ```<class='col-6'>```로 설정.
-
-```html
- <div class="container">
-    <div class="row">
-      <div class="col-3">
-        <div class="row">
-          <div class="col-6">1열의 1열</div>
-          <div class="col-6">1열의 2열</div>
-        </div>
-      </div>
-      <div class="col-3">2/4열</div>
-      <div class="col-6">4/4열</div>
-    </div>
-  </div>
-```
-
+> > >
+> > > ```html
+> > >  <div class="container">
+> > >     <div class="row">
+> > >       <div class="col-3">
+> > >         <div class="row">
+> > >           <div class="col-6">1열의 1열</div>
+> > >           <div class="col-6">1열의 2열</div>
+> > >         </div>
+> > >       </div>
+> > >       <div class="col-3">2/4열</div>
+> > >       <div class="col-6">4/4열</div>
+> > >     </div>
+> > >   </div>
+> > > ```
+> > >
 > > > ![](/assets/images/velog/6b0a247fc560a67c52fd09bba3794d76bad73e7205a2c46d1f066624e8ffbd0d.png)
 > > >
 > > > 。1,2열의 경우 container의 width 에서 분할될 12개 column을 4로 나눈 공간 3만큼 할당!  
@@ -410,12 +410,12 @@ image:
 > > > ```offset-숫자``` 속성 이용 시 , 정의한 숫자 만큼 빈 공간을 제공.  
 > > > 。 column간 구분을 할때 사용됨.  
 > > > ex) 2개 열을 구분할 공간 생성 시
-
-```html
-  <div class="col-5.5">1열의 1열</div>
-  <div class="col-5.5 offset-1">1열의 2열</div>
-```
-
+> > >
+> > > ```html
+> > >   <div class="col-5.5">1열의 1열</div>
+> > >   <div class="col-5.5 offset-1">1열의 2열</div>
+> > > ```
+> > >
 > > > 。grid의 총 12개 열 중 11열은 ```col```에게 , 1열은 ```offset```으로 할당.
 > >
 > > > 하지만, Page의 크기를 축소할 경우, row column이 재배치되는것이 아닌 계속 column간 width를 유지를 한다. => **반응형 중단점( Grid Option )** 사용.
@@ -442,20 +442,20 @@ image:
 > > > ▶ `import { Container, Row, Col } from 'react-bootstrap';`를 통해 `react-bootstrap`에서 `<Container>`, `<Row>` , `<Col>`을 import한 후 해당 속성내에 정의하여 활용한다.
 > > >
 > > > 。1개 Row당 12개 Column을 분할.
-
-```jsx
-return (
-    <Container>
-      <Row>
-        <Col xs={3} md={3} lg={3}><ControlPane/></Col>
-        <Col xs={9} md={9} lg={9}>
-          <div ref={mapRef}  // React에서 OpenLayers가 맵을 렌더링할 DOM 요소를 참조
-          className="map"/>
-        </Col>
-      </Row>
-    </Container>
-  );
-```
+> > >
+> > > ```jsx
+> > > return (
+> > >     <Container>
+> > >       <Row>
+> > >         <Col xs={3} md={3} lg={3}><ControlPane/></Col>
+> > >         <Col xs={9} md={9} lg={9}>
+> > >           <div ref={mapRef}  // React에서 OpenLayers가 맵을 렌더링할 DOM 요소를 참조
+> > >           className="map"/>
+> > >         </Col>
+> > >       </Row>
+> > >     </Container>
+> > >   );
+> > > ```
 
 > > > **`xs={Column숫자}`** : 모바일 설정용도  
 > > > **`md={Column숫자}`** : 태블릿 설정용도  
@@ -468,18 +468,18 @@ return (
 > > **활용 례**
 > > >
 > > > > 활용례 1
-
-```html
-  <div class="row">
-    <div class="col-lg-6 col-sm-12 col-md-12">
-      <p>내용1</p>
-    </div>
-    <div class="col-lg-6 col-sm-12 col-md-12">
-      <p>내용2</p>
-    </div>
-  </div>
-```
-
+> > > >
+> > > > ```html
+> > > >   <div class="row">
+> > > >     <div class="col-lg-6 col-sm-12 col-md-12">
+> > > >       <p>내용1</p>
+> > > >     </div>
+> > > >     <div class="col-lg-6 col-sm-12 col-md-12">
+> > > >       <p>내용2</p>
+> > > >     </div>
+> > > >   </div>
+> > > > ```
+> > > >
 > > > > 。`lg`(`lg` $\ge$ 992px) 까지는 $\frac{12}{2}=6$으로 인해 2개 열을 유지  
 > > > > 。`sm, md` (`sm`$\ge$ 576px , `md` $\ge$ 768px )까지는 $\frac{12}{1}=12$를 통해 1개 column 유지.
 > > > >
@@ -488,17 +488,17 @@ return (
 > > > > ![](/assets/images/velog/a71df44055f3fd52fa8fe15529f6677ab753def0284d525bc44faed0e1b7cf8e.png)
 > > >
 > > > > 활용례 2
-
-```html
- <div class="container">
-    <div class="row">
-      <div class="col-sm-12 col-md-3 col-lg-3">1/4열</div>
-      <div class="col-sm-12 col-md-3 col-lg-3">2/4열</div>
-      <div class="col-sm-12 col-md-6 col-lg-6">4/4열</div>
-    </div>
-  </div>
-```
-
+> > > >
+> > > > ```html
+> > > >  <div class="container">
+> > > >     <div class="row">
+> > > >       <div class="col-sm-12 col-md-3 col-lg-3">1/4열</div>
+> > > >       <div class="col-sm-12 col-md-3 col-lg-3">2/4열</div>
+> > > >       <div class="col-sm-12 col-md-6 col-lg-6">4/4열</div>
+> > > >     </div>
+> > > >   </div>
+> > > > ```
+> > > >
 > > > > ![](/assets/images/velog/b5dade1c2504553c7fcc2a1dd1d784812f2b62fcf64c6fff8665f03cb89dcf7f.png)
 > > > >
 > > > > 。페이지의 크기를 조정 시 3개의 column 요소들이 **중단점(```md의 경우 : 768px```)**까지 동일한 width를 유지하면서 축소하다가 column 요소들이 재배열됨.
@@ -508,35 +508,35 @@ return (
 > > 。```<div class="row">``` 지정 시 요소를 inline 형식으로 width가 여유가 있을 경우, 자식요소를 한 row로 배치가 가능하지만, ```<div class="form-row">```로 지정 시 요소를 block 형식으로 width가 여유가 있어도 다음 행으로 이동.
 > >
 > > > **text 실습 1.**
-
-```html
-<div class="container">
-    <div class="row">
-      <div class="col-4">
-        <h1>실습하기.</h1>
-      </div>
-      <div class="col-8">
-        <form>
-          <div class="form-row">
-            <div class="form-group col-6" >
-              <label for="id1">textfield1</label>
-              <input type="text" class="form-control" name="textfield1" id="id1">
-            </div>
-            <div class="form-group col-6" >
-              <label for="id2">textfield2</label>
-              <input type="text" class="form-control" name="textfield2" id="id2">
-            </div>
-            <div class="form-group col-4">
-              <label for="id3">textarea1</label>
-              <textarea class="form-control" name="textarea1" id="id3" cols="40" rows="5"></textarea>
-            </div>
-          </div>
-        </form>
-      </div>
-    </div>
-  </div>
-```
-
+> > >
+> > > ```html
+> > > <div class="container">
+> > >     <div class="row">
+> > >       <div class="col-4">
+> > >         <h1>실습하기.</h1>
+> > >       </div>
+> > >       <div class="col-8">
+> > >         <form>
+> > >           <div class="form-row">
+> > >             <div class="form-group col-6" >
+> > >               <label for="id1">textfield1</label>
+> > >               <input type="text" class="form-control" name="textfield1" id="id1">
+> > >             </div>
+> > >             <div class="form-group col-6" >
+> > >               <label for="id2">textfield2</label>
+> > >               <input type="text" class="form-control" name="textfield2" id="id2">
+> > >             </div>
+> > >             <div class="form-group col-4">
+> > >               <label for="id3">textarea1</label>
+> > >               <textarea class="form-control" name="textarea1" id="id3" cols="40" rows="5"></textarea>
+> > >             </div>
+> > >           </div>
+> > >         </form>
+> > >       </div>
+> > >     </div>
+> > >   </div>
+> > > ```
+> > >
 > > > ![](/assets/images/velog/91d59e4bd09964bf363d377d7a633dc07cc146c0d47cce468ac2c93237bfcd7b.png)
 > > >
 > > > 。일반적으로 ```<form>``` 태그 내부에 ```<div class="form-row">``` 태그 생성후 ```form-row``` 내부에 ```<div class="form-group">```을 선언하여 해당 태그 내에 ```input``` 요소들을 선언.  
@@ -573,64 +573,64 @@ return (
 > > 。```form-control```
 > >
 > > > **drop-down**
-
-```html
-  <div class="form-row">
-            <div class="form-group col-6">
-              <label for="shopping">선택하세용</label>
-              <select id="shopping" multiple class="form-control">
-                <optgroup label="1-3">
-                  <option value="1" selected>1</option>
-                  <option value="2">2</option>
-                  <option value="3">3</option>
-                </optgroup>
-                <optgroup label="4-6">
-                  <option value="4">4</option>
-                  <option value="5">5</option>
-                  <option value="6">6</option>
-                </optgroup>
-                <optgroup label="7-9">
-                  <option value="7">7</option>
-                  <option value="8">8</option>
-                  <option value="9">9</option>
-                </optgroup>
-              </select>
-            </div>
-          </div>
-```
-
+> > >
+> > > ```html
+> > >   <div class="form-row">
+> > >             <div class="form-group col-6">
+> > >               <label for="shopping">선택하세용</label>
+> > >               <select id="shopping" multiple class="form-control">
+> > >                 <optgroup label="1-3">
+> > >                   <option value="1" selected>1</option>
+> > >                   <option value="2">2</option>
+> > >                   <option value="3">3</option>
+> > >                 </optgroup>
+> > >                 <optgroup label="4-6">
+> > >                   <option value="4">4</option>
+> > >                   <option value="5">5</option>
+> > >                   <option value="6">6</option>
+> > >                 </optgroup>
+> > >                 <optgroup label="7-9">
+> > >                   <option value="7">7</option>
+> > >                   <option value="8">8</option>
+> > >                   <option value="9">9</option>
+> > >                 </optgroup>
+> > >               </select>
+> > >             </div>
+> > >           </div>
+> > > ```
+> > >
 > > > ![](/assets/images/velog/8ffc7a31ae6ccf14105fc013526818f66274ff71b09cf579b70a20b93c971fc8.png)
 > > >
 > > > 。```<select>```에 ```class="form-control"```을 지정.
 > >
 > > > **radio**  
 > > > 。라디오는 따로 정의된 class 존재 X
-
-```html
-  <div class="form-row">
-            <div class="form-group col-12">
-              <p>라디오선택</p>
-              <div class="row">
-                <div class="col-3">
-                  <input type="radio" id="id4" name="rad" checked>
-                  <label for="id4">라디오1</label>
-                </div>
-                <div class="col-3">
-                  <input type="radio" id="id5" name="rad">
-                  <label for="id5">라디오2</label><br>
-                </div>
-                <div class="col-3">
-                  <input type="radio" id="id6" name="rad">
-                  <label for="id6">라디오3</label><br>
-                </div>
-                <div class="col-3">
-                  <input type="radio" id="id7" name="rad">
-                  <label for="id7">라디오4</label><br>
-                </div>
-              </div>
-            </div>
-          </div>
-```
+> > >
+> > > ```html
+> > >   <div class="form-row">
+> > >             <div class="form-group col-12">
+> > >               <p>라디오선택</p>
+> > >               <div class="row">
+> > >                 <div class="col-3">
+> > >                   <input type="radio" id="id4" name="rad" checked>
+> > >                   <label for="id4">라디오1</label>
+> > >                 </div>
+> > >                 <div class="col-3">
+> > >                   <input type="radio" id="id5" name="rad">
+> > >                   <label for="id5">라디오2</label><br>
+> > >                 </div>
+> > >                 <div class="col-3">
+> > >                   <input type="radio" id="id6" name="rad">
+> > >                   <label for="id6">라디오3</label><br>
+> > >                 </div>
+> > >                 <div class="col-3">
+> > >                   <input type="radio" id="id7" name="rad">
+> > >                   <label for="id7">라디오4</label><br>
+> > >                 </div>
+> > >               </div>
+> > >             </div>
+> > >           </div>
+> > > ```
 
 > > **floating text field , button 실습**  
 > > 。```class="form-floating"```를 사용하여 ```<label>```태그의 내용을 입력필드 위에 표현.  
@@ -638,11 +638,11 @@ return (
 > > 요소의 상단의 여백의 정도를 설정.  
 > > ```margin-left``` , ```margin-right``` , ```margin-bottom``` 등으로 조정이 가능.  
 > > ex)
-
-```html
-    <div class="container" style="margin-top:10px">
-```
-
+> >
+> > ```html
+> >     <div class="container" style="margin-top:10px">
+> > ```
+> >
 > > 。**```class="mb-숫자"```** :  
 > > 요소의 하단의 여백의 정도를 설정 (1, 2, 3, 4)
 
@@ -699,13 +699,13 @@ return (
 > > > > > 。 **```btn-dark```** : 검정
 >
 > > **form의 테두리 생성하기**.
-
-```html
-        <div style="border: 3px solid black;border-radius: 5px;padding:10px">
-        form요소
-        </div>
-```
-
+> >
+> > ```html
+> >         <div style="border: 3px solid black;border-radius: 5px;padding:10px">
+> >         form요소
+> >         </div>
+> > ```
+> >
 > > ![](/assets/images/velog/1dd6d94c21cc5864d66d8d600db20fb4f4de6713c00416a81e55262b96cb2cf8.png)
 >
 > > **점보트론(Jumbotron)** :  
@@ -768,7 +768,7 @@ return (
 > > **modal 띄우는 방법**  
 > > 。```<a>```, ```<button>``` , 다른 element 등에 ```data-toggle=""```, ```data-target="#modal id"``` 속성을 설정하여 modal을 띄우거나, JS로 띄움.  
 > > 。```<Button>``` 태그 요소에 **```data-toggle="modal"```** , ```data-target="#<div class="modal">의id"``` 속성을 설정.
-
-```html
-<button type="button" class="btn btn-dark btn-block" type="submit"  data-toggle="modal" data-target="#exampleModal" style="margin-top:10px;margin-left:-10px;">Submit</button>
-```
+> >
+> > ```html
+> > <button type="button" class="btn btn-dark btn-block" type="submit"  data-toggle="modal" data-target="#exampleModal" style="margin-top:10px;margin-left:-10px;">Submit</button>
+> > ```

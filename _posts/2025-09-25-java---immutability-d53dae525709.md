@@ -80,31 +80,31 @@ last_modified_at: 2026-12-19 14:57:02 +0900
 > > 。 `생성자`를 통해 `변수`에 값을 전달하여 `불변객체`를 생성 시 이후 내부 `불변변수` 수정이 불가능  
 > > ▶ `불변객체`의 `상태` 변경 시 `새 객체`를 생성하여 `재할당`하는 방식으로 방식으로 변경해야한다.  
 > > ▶ `상태변경`시 마다 새 `객체`를 생성하지만 수명이 짧으므로 `GC`의 청소대상이 되기 쉽다.
-
-```java
- // 불변객체
-class Money{
-	private final int amount; // 인스턴스 변수에 final 선언 
-	public Money(int amount){
-		this.amount = amount;
-	}
-}
-// 선언
-final Money m = new Money(2000);
-```
-
+> >
+> > ```java
+> >  // 불변객체
+> > class Money{
+> > 	private final int amount; // 인스턴스 변수에 final 선언 
+> > 	public Money(int amount){
+> > 		this.amount = amount;
+> > 	}
+> > }
+> > // 선언
+> > final Money m = new Money(2000);
+> > ```
+> >
 > > > **`Java`에서 `변수`에 `final`을 선언 시 `불변성`을 보장할 수 없는 이유**  
 > > > 。`final`은 선언된 `변수` , `객체참조변수`에 선언 시 `값`의 `재할당`을 금지하는 기능을 수행.
 > > >
 > > > 。`자료구조 객체` ( `Map` , `Set` 등 )의 경우 `값`을 변경하는게 아닌 `객체.add(데이터)`로 `객체`에 요소를 추가하므로 `final`에 의해 `불변성`을 보장받을 수 없음  
 > > > ▶ **`자료구조객체.of(값)`**을 통해 `불변성`을 보장하는 `자료구조 객체`를 생성
-
-```java
-final Set<Integer> Set1 = new HashSet<Integer>();
-Set<Integer> Set2 = Set.of(1, 2);
-Set1.add(3); // 불변객체가 아니므로 데이터 삽입 수행됨
-Set2.add(3); // 불변객체에 데이터를 넣으려고 시도했으므로 오류 발생
-```
+> > >
+> > > ```java
+> > > final Set<Integer> Set1 = new HashSet<Integer>();
+> > > Set<Integer> Set2 = Set.of(1, 2);
+> > > Set1.add(3); // 불변객체가 아니므로 데이터 삽입 수행됨
+> > > Set2.add(3); // 불변객체에 데이터를 넣으려고 시도했으므로 오류 발생
+> > > ```
 
 > **`final` 키워드** :  
 > 。`변수` , `method` , `class`에 선언하여 활용
@@ -162,40 +162,40 @@ Set2.add(3); // 불변객체에 데이터를 넣으려고 시도했으므로 오
 > 。 `불변객체`의 특성 이용  
 > ▶ `값 수정` 성공 시 `수정된 값`을 `생성자`로 전달하여 생성한 `새 객체`로 업데이트  
 > ▶ `예외`가 발생하여 `값 수정` 실패 시 `기존 객체`를 그대로 유지
-
-```java
-// 불변객체
-class Money{
-	private final int amount; 
-	public Money(int amount){
-		this.amount = amount;
-	}
-	public int amount(){
-		return amount;
-	}
-	public Money minus(int targetAmount){
-		if ( this.amount < targetAmount ) throw new IllegalArgumentException("잔액부족");
-		return new Money(this.amount - targetAmount);
-	}
-	@Override
-	public String toString() {
-		return "Money{" + "amount=" + amount + '}';
-	}
-}
-public class atomicity {
-	public static void main(String[] args) {
-		Money m2 = new Money(10_000);
-		try {
-            // 성공 시 새 객체로 업데이트
-			m2 = m2.minus(20_000);
-		} catch(IllegalArgumentException e){
-			System.out.println(e.getMessage());
-		}
-		System.out.println(m2.amount());
-	}
-}
-```
-
+>
+> ```java
+> // 불변객체
+> class Money{
+> 	private final int amount; 
+> 	public Money(int amount){
+> 		this.amount = amount;
+> 	}
+> 	public int amount(){
+> 		return amount;
+> 	}
+> 	public Money minus(int targetAmount){
+> 		if ( this.amount < targetAmount ) throw new IllegalArgumentException("잔액부족");
+> 		return new Money(this.amount - targetAmount);
+> 	}
+> 	@Override
+> 	public String toString() {
+> 		return "Money{" + "amount=" + amount + '}';
+> 	}
+> }
+> public class atomicity {
+> 	public static void main(String[] args) {
+> 		Money m2 = new Money(10_000);
+> 		try {
+>             // 성공 시 새 객체로 업데이트
+> 			m2 = m2.minus(20_000);
+> 		} catch(IllegalArgumentException e){
+> 			System.out.println(e.getMessage());
+> 		}
+> 		System.out.println(m2.amount());
+> 	}
+> }
+> ```
+>
 > 。 case 2 : `Money m2` : `10_000 - 20_000 = -10_000`으로 `예외`가 발생되어 `새 객체`로 업데이트되지 않았으므로 `기존 객체` 유지  
 > ▶ `원자성` 보장
 >
@@ -207,44 +207,44 @@ public class atomicity {
 > 。`Map`의 `Key Type`을 `불변객체`의 `클래스`로 지정 시 안전한 동작을 보장  
 > ▶ `Class객체`는 `equals()`를 통해 `객체`의 `인스턴스변수`를 비교 후 동일여부를 판단하므로  **`Class객체`의 `인스턴스변수`를 수정하여 `상태변경` 시 `동일 객체`가 아니게 되므로 조회가 불가능.**  
 > ▶ `불변객체`로 지정 시 내부 `인스턴스변수`를 변경하는 `상태변경` 자체를 금지하므로 `동일 객체`로 판단할 수 있게하여 안전하게 사용이 가능하다.
-
-```java
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Objects;
-// Map<K,V>에서 Key Type으로 불변 클래스
-class Key{
-	private final int id1; // 불변변수
-	private final int id2; // 불변변수
-	public Key(int id1, int id2) {
-		this.id1 = id1;
-		this.id2 = id2;
-	}
-	@Override
-	public int hashCode() {
-    	// 객체 내 인스턴스변수값을 int의 해시값으로 만든 후 return
-    	// Hash 자료구조 에서 객체 비교 수행 시 해당 해시값으로 비교
-		return Objects.hash(id1,id2);
-	}
-	@Override
-	public boolean equals(Object obj) {
-		// 객체 메모리주소값 동일한 경우 true 반환
-		if ( this == obj ) return true;
-		if ( obj instanceof Key k ) // obj가 Key 클래스의 객체인지 확인 후 Key 클래스로 캐스팅
-			// 객체의 내부 불변변수가 동일한 경우 true 반환
-			return this.id1 == k.id1 && this.id2 == k.id2;
-		// 위 조건을 만족하지 못한 경우 false 반환
-		return false;
-	}
-}
-public class ImmutableMap {
-	public static void main(String[] args) {
-		Map<Key,String> map = new HashMap<Key,String>();
-		map.put(new Key(1,1), "lee");
-		System.out.println(map.get(new Key(1,1))); // lee 출력
-	}
-}
-```
+>
+> ```java
+> import java.util.HashMap;
+> import java.util.Map;
+> import java.util.Objects;
+> // Map<K,V>에서 Key Type으로 불변 클래스
+> class Key{
+> 	private final int id1; // 불변변수
+> 	private final int id2; // 불변변수
+> 	public Key(int id1, int id2) {
+> 		this.id1 = id1;
+> 		this.id2 = id2;
+> 	}
+> 	@Override
+> 	public int hashCode() {
+>     	// 객체 내 인스턴스변수값을 int의 해시값으로 만든 후 return
+>     	// Hash 자료구조 에서 객체 비교 수행 시 해당 해시값으로 비교
+> 		return Objects.hash(id1,id2);
+> 	}
+> 	@Override
+> 	public boolean equals(Object obj) {
+> 		// 객체 메모리주소값 동일한 경우 true 반환
+> 		if ( this == obj ) return true;
+> 		if ( obj instanceof Key k ) // obj가 Key 클래스의 객체인지 확인 후 Key 클래스로 캐스팅
+> 			// 객체의 내부 불변변수가 동일한 경우 true 반환
+> 			return this.id1 == k.id1 && this.id2 == k.id2;
+> 		// 위 조건을 만족하지 못한 경우 false 반환
+> 		return false;
+> 	}
+> }
+> public class ImmutableMap {
+> 	public static void main(String[] args) {
+> 		Map<Key,String> map = new HashMap<Key,String>();
+> 		map.put(new Key(1,1), "lee");
+> 		System.out.println(map.get(new Key(1,1))); // lee 출력
+> 	}
+> }
+> ```
 
 > **6. `Garbage Collector`의 성능을 증진**
 >

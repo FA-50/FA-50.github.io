@@ -53,38 +53,38 @@ image:
 > > > 。`CRA`로 react project 생성 시 `public` 폴더에 생성됨.
 > > >
 > > > 。`Desktop`에 `PWA` 생성 시 `512x512`의 icon, `Mobile`에 `PWA` 생성 시 `192x192`의 icon을 필요로 한다.
-
-```json
-{
-  "short_name":"Photobucket",
-  "name" : "Photobucket Incorporation",
-  "description" : "A PWA which enables you to share photos with friends",
-  "icons":[{
-      "src":"./assets/icons/icon_512.png",
-      "type":"image/png",
-      "sizes":"512x512"
-    },{
-      "src":"./assets/icons/icon_192.png",
-      "type":"image/png",
-      "sizes":"192x192"
-  }],
-  "screenshots" : [{
-    "src":"./assets/icons/screenshot.png",
-    "type":"image/png",
-    "sizes":"4480x2160",
-    "form_factor":"wide"
-  },{
-    "src":"./assets/icons/screenshot_mobile.jpg",
-    "type":"image/jpg",
-    "sizes":"542x1390",
-    "form_factor":"narrow"
-  }],
-  "start_url":"../index.html",
-  "scope" : "/",
-  "display" : "standalone",
-  "background_color" : "#3367D6"
-}
-```
+> > >
+> > > ```json
+> > > {
+> > >   "short_name":"Photobucket",
+> > >   "name" : "Photobucket Incorporation",
+> > >   "description" : "A PWA which enables you to share photos with friends",
+> > >   "icons":[{
+> > >       "src":"./assets/icons/icon_512.png",
+> > >       "type":"image/png",
+> > >       "sizes":"512x512"
+> > >     },{
+> > >       "src":"./assets/icons/icon_192.png",
+> > >       "type":"image/png",
+> > >       "sizes":"192x192"
+> > >   }],
+> > >   "screenshots" : [{
+> > >     "src":"./assets/icons/screenshot.png",
+> > >     "type":"image/png",
+> > >     "sizes":"4480x2160",
+> > >     "form_factor":"wide"
+> > >   },{
+> > >     "src":"./assets/icons/screenshot_mobile.jpg",
+> > >     "type":"image/jpg",
+> > >     "sizes":"542x1390",
+> > >     "form_factor":"narrow"
+> > >   }],
+> > >   "start_url":"../index.html",
+> > >   "scope" : "/",
+> > >   "display" : "standalone",
+> > >   "background_color" : "#3367D6"
+> > > }
+> > > ```
 
 > > > **`<link rel="manifest" href="./public/manifest.json">`**  
 > > > 。 `index.html`의 `<head>`태그 내부에 `manifest.json`을 연결.
@@ -235,19 +235,19 @@ image:
 > > > >
 > > > > **```DOM요소.addEventListener('이벤트', callback 함수(evt), false)```**  
 > > > > 。지정한 유형의 이벤트를 DOM요소가 수신할 때마다 호출할 함수를 설정
-
-```javascript
-   //service_worker.js
-self.addEventListener('install', function(evt){
-  console.log("service worker is installed", evt)
-})
-self.addEventListener('activate', function(evt){
-  console.log("service worker is activated", evt)
-})
-self.addEventListener('fetch', function(evt){
-  console.log(evt)
-})
-```
+> > > >
+> > > > ```javascript
+> > > >    //service_worker.js
+> > > > self.addEventListener('install', function(evt){
+> > > >   console.log("service worker is installed", evt)
+> > > > })
+> > > > self.addEventListener('activate', function(evt){
+> > > >   console.log("service worker is activated", evt)
+> > > > })
+> > > > self.addEventListener('fetch', function(evt){
+> > > >   console.log(evt)
+> > > > })
+> > > > ```
 
 > > > -
 > > >
@@ -443,17 +443,17 @@ function installalert(){
 > > > **Web application 상에 이미지 데이터를 첨부하는 기능 구현**
 > > >
 > > > > **`Map`상에 데이터를 추가할 버튼 `UI` 생성**
-
-```html
-<!-- Logged -->
-  <div id="logged" style="display:none">
-    <div id="map"></div>
-    <button class="btn btn-success" type="submit" style="border-radius:50%; position:absolute; right:10px; bottom:40px" data-bs-toggle="modal" data-bs-target="#addModal">
-      <i class="fa-solid fa-house"></i>
-    </button>
-  </div>
-```
-
+> > > >
+> > > > ```html
+> > > > <!-- Logged -->
+> > > >   <div id="logged" style="display:none">
+> > > >     <div id="map"></div>
+> > > >     <button class="btn btn-success" type="submit" style="border-radius:50%; position:absolute; right:10px; bottom:40px" data-bs-toggle="modal" data-bs-target="#addModal">
+> > > >       <i class="fa-solid fa-house"></i>
+> > > >     </button>
+> > > >   </div>
+> > > > ```
+> > > >
 > > > > 。`<button>`에 `data-bs-toggle="modal" data-bs-target="#addModal"`를 지정.  
 > > > > ▶ `data-toggle="modal"` 는 작동하지 않는다.
 > > > >
@@ -464,46 +464,46 @@ function installalert(){
 > > >
 > > > > **`bootstrap`의 `modal`을 활용하여 사진을 첨부하는 기능 정의.**  
 > > > > 。`modal`의 `<body>`에 파일을 첨부하는 `<input type="file">`과 이미지파일 첨부 시 해당 이미지를 미리보기로 제공하기위해 `<canvas>` 를 추가.
-
-```javascript
-<!-- Modal -->
-  <div class="modal fade" id="addModal" tabindex="-1" role="dialog" aria-labelledby="addModalLabel" aria-hidden="true">
-    <div class="modal-dialog" role="document">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title" id="addModalLabel">사진 첨부하기</h5>
-          </button>
-        </div>
-        <div class="modal-body">
-          <label for="addtext1">Edit about Photo</label>
-          <input type="text" id="addtext1" name="addtext1">
-          <hr>
-          <input type="file" name="addfile1" accept="image/*" onchange="addingtoCanvas(this)" capture>
-          <hr>
-          <canvas id="capturedImg" width="240px" height="320px"></canvas>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-          <button type="button" class="btn btn-primary" onclick="getLocation()">Submit</button>
-        </div>
-      </div>
-    </div>
-```
-
+> > > >
+> > > > ```javascript
+> > > > <!-- Modal -->
+> > > >   <div class="modal fade" id="addModal" tabindex="-1" role="dialog" aria-labelledby="addModalLabel" aria-hidden="true">
+> > > >     <div class="modal-dialog" role="document">
+> > > >       <div class="modal-content">
+> > > >         <div class="modal-header">
+> > > >           <h5 class="modal-title" id="addModalLabel">사진 첨부하기</h5>
+> > > >           </button>
+> > > >         </div>
+> > > >         <div class="modal-body">
+> > > >           <label for="addtext1">Edit about Photo</label>
+> > > >           <input type="text" id="addtext1" name="addtext1">
+> > > >           <hr>
+> > > >           <input type="file" name="addfile1" accept="image/*" onchange="addingtoCanvas(this)" capture>
+> > > >           <hr>
+> > > >           <canvas id="capturedImg" width="240px" height="320px"></canvas>
+> > > >         </div>
+> > > >         <div class="modal-footer">
+> > > >           <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+> > > >           <button type="button" class="btn btn-primary" onclick="getLocation()">Submit</button>
+> > > >         </div>
+> > > >       </div>
+> > > >     </div>
+> > > > ```
+> > > >
 > > > > `<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>`  
 > > > > 。`data-bs-dismiss="modal"` 로 설정 시 Close 기능이 활성화됨.
-
-```javascript
-<div class="modal-body">
-          <label for="addtext1">Edit about Photo</label>
-          <input type="text" id="addtext1" name="addtext1">
-          <hr>
-          <input type="file" name="addfile1" accept="image/*" onchange="addingtoCanvas(this)" capture>
-          <hr>
-          <canvas id="capturedImg" width="240px" height="320px"></canvas>
-</div>
-```
-
+> > > >
+> > > > ```javascript
+> > > > <div class="modal-body">
+> > > >           <label for="addtext1">Edit about Photo</label>
+> > > >           <input type="text" id="addtext1" name="addtext1">
+> > > >           <hr>
+> > > >           <input type="file" name="addfile1" accept="image/*" onchange="addingtoCanvas(this)" capture>
+> > > >           <hr>
+> > > >           <canvas id="capturedImg" width="240px" height="320px"></canvas>
+> > > > </div>
+> > > > ```
+> > > >
 > > > > 。`<input onchange="콜백함수(this)">` : 입력값 변화 시 `this`를 통해 입력된 데이터(`File`)가 `js`의 `callback함수`로 전달 후 실행.
 > > > >
 > > > > ![](/assets/images/velog/1a02669ce0fa1ad45464748c8495ad074e91e2f376682f739293ebce0ad7325e.png)
@@ -512,31 +512,31 @@ function installalert(){
 > > >
 > > > > **이미지 첨부 기능 관련 함수 구현하기**  
 > > > > 。이미지 첨부 시 HTML의 `modal`에서 정의한 `<canvas>`에서 첨부한 이미지를 미리보기로 제공.
-
-```javascript
- // func.js
-var canvas = document.getElementById('capturedImg')
-// input을 통해 입력력된 value를 매개변수로 받는다
-function addingtoCanvas(file){
-  var render = new FileReader()
-  // Image File의 load가 완료된 경우 onload 이벤트를 통해 첨부할 Image를 html <canvas>에 표현.
-  render.onload = ( evt )=>{
-    // 이미지 객체 생성
-    var img =  new Image()
-    // File load가 완료되었을때의 data를 첨부된 image file의 source를 지정.
-    img.src = evt.target.result
-    // image의 Load가 완료될 경우 onload 이벤트 호출.
-    img.onload = ()=>{
-      // html <canvas>에 표현할 2D Context 객체 생성 및 img 객체에 Load된 Image를 canvas에 표현
-      var ctx = canvas.getContext('2d')
-      ctx.drawImage(img,0,0,240,320)
-    }    
-  }
-  // html <input type="file">을 통해 첨부된 파일을 Resource URL로 return하여 반환.
-  return render.readAsDataURL(file.files[0])
-}
-```
-
+> > > >
+> > > > ```javascript
+> > > >  // func.js
+> > > > var canvas = document.getElementById('capturedImg')
+> > > > // input을 통해 입력력된 value를 매개변수로 받는다
+> > > > function addingtoCanvas(file){
+> > > >   var render = new FileReader()
+> > > >   // Image File의 load가 완료된 경우 onload 이벤트를 통해 첨부할 Image를 html <canvas>에 표현.
+> > > >   render.onload = ( evt )=>{
+> > > >     // 이미지 객체 생성
+> > > >     var img =  new Image()
+> > > >     // File load가 완료되었을때의 data를 첨부된 image file의 source를 지정.
+> > > >     img.src = evt.target.result
+> > > >     // image의 Load가 완료될 경우 onload 이벤트 호출.
+> > > >     img.onload = ()=>{
+> > > >       // html <canvas>에 표현할 2D Context 객체 생성 및 img 객체에 Load된 Image를 canvas에 표현
+> > > >       var ctx = canvas.getContext('2d')
+> > > >       ctx.drawImage(img,0,0,240,320)
+> > > >     }    
+> > > >   }
+> > > >   // html <input type="file">을 통해 첨부된 파일을 Resource URL로 return하여 반환.
+> > > >   return render.readAsDataURL(file.files[0])
+> > > > }
+> > > > ```
+> > > >
 > > > > [관련 기능](/posts/web-gis-application---javascript-adbbfb7p-bca81735869b/)  
 > > > > `event객체.target.result` : File에서 Read된 data를 image 객체의 result로 지정.  
 > > > > ▶ 아래사진처럼 File에 첨부된 이미지를 `Base64`로 encoding된 `Resource URL`로 반환하여 `img` 객체의 `src`로 지정하여 `img`객체의 이미지 설정.
@@ -556,54 +556,54 @@ function addingtoCanvas(file){
 > > > > 。`navigator.geolocation` 객체 이용 [navigator.geolocation 객체](/posts/web-gis-application---javascript-adbbfb7p-bca81735869b/)
 > > > >
 > > > > 。 `Modal`의 `<button>`의 `onclick=""`을 통해 `POST`기능을 구현한 함수를 설정.
-
-```html
-<button type="button" class="btn btn-primary" onclick="getLocation()">Submit</button>
-```
-
+> > > >
+> > > > ```html
+> > > > <button type="button" class="btn btn-primary" onclick="getLocation()">Submit</button>
+> > > > ```
+> > > >
 > > > > 。`Modal`의 `<div class="modal-body">` 내부에 현재 기기의 위경도 좌표를 지시하는 `<div>` 생성
-
-```html
-<div id="position_info" style="padding:10px"></div>
-```
-
+> > > >
+> > > > ```html
+> > > > <div id="position_info" style="padding:10px"></div>
+> > > > ```
+> > > >
 > > > > 。사용자 위치정보 획득 및 지시하는 함수 구현하기.
-
-```javascript
-                   // func.js
-var userLocation
-var Recall = true     // 재요청 여부
-function getLocation(){
-// 위경도 좌표 정보 요청
-  navigator.geolocation.getCurrentPosition(showLocation,failLocation)
-// Success Callback : 매개변수 position을 통해 위 경도 정보 제공 및 데이터 전송.
-  function showLocation(position){
-    var lat = position.coords.latitude
-    var long = position.coords.longitude
-    // modal창 body 내부에 현재 위경도 정보 지시
-    document.getElementById('position_info').innerHTML="<p>"+"current position : "+lat+" , "+long+"</p>"
-    document.getElementById('position_info').style.color = "green" 
-    // 전송할 위,경도 데이터를 JSON Format으로 생성.
-    userLocation = {
-      longitude : long,
-      latitude : lat
-    }
-    // 위치정보가 성공적으로 획득 시 Recall 변수를 false로 설정하여 재획득하지 않도록함.
-    Recall = false
-  }
-// Error Callback : 매개변수 error
-  function failLocation(err){
-    document.getElementById('position_info').innerHTML="<p>"+err.message+" : Turn On your GPS"+"</p>"
-    document.getElementById('position_info').style.color = "red" 
-    userLocation = undefined
-    if (Recall){
-      // 위치정보 획득 실패 시 재요청.
-      navigator.geolocation.getCurrentPosition(showLocation,failLocation)
-    }
-  }
-}
-```
-
+> > > >
+> > > > ```javascript
+> > > >                    // func.js
+> > > > var userLocation
+> > > > var Recall = true     // 재요청 여부
+> > > > function getLocation(){
+> > > > // 위경도 좌표 정보 요청
+> > > >   navigator.geolocation.getCurrentPosition(showLocation,failLocation)
+> > > > // Success Callback : 매개변수 position을 통해 위 경도 정보 제공 및 데이터 전송.
+> > > >   function showLocation(position){
+> > > >     var lat = position.coords.latitude
+> > > >     var long = position.coords.longitude
+> > > >     // modal창 body 내부에 현재 위경도 정보 지시
+> > > >     document.getElementById('position_info').innerHTML="<p>"+"current position : "+lat+" , "+long+"</p>"
+> > > >     document.getElementById('position_info').style.color = "green" 
+> > > >     // 전송할 위,경도 데이터를 JSON Format으로 생성.
+> > > >     userLocation = {
+> > > >       longitude : long,
+> > > >       latitude : lat
+> > > >     }
+> > > >     // 위치정보가 성공적으로 획득 시 Recall 변수를 false로 설정하여 재획득하지 않도록함.
+> > > >     Recall = false
+> > > >   }
+> > > > // Error Callback : 매개변수 error
+> > > >   function failLocation(err){
+> > > >     document.getElementById('position_info').innerHTML="<p>"+err.message+" : Turn On your GPS"+"</p>"
+> > > >     document.getElementById('position_info').style.color = "red" 
+> > > >     userLocation = undefined
+> > > >     if (Recall){
+> > > >       // 위치정보 획득 실패 시 재요청.
+> > > >       navigator.geolocation.getCurrentPosition(showLocation,failLocation)
+> > > >     }
+> > > >   }
+> > > > }
+> > > > ```
+> > > >
 > > > > 。`navigator.geolocation.getCurrentPosition(Success Callback, Error Callback, option)` : 현재 User Device의 위치를 검색.
 > > > >
 > > > > ![](/assets/images/velog/d07ae83bcefe8d9810ab14dfe58a7a62969a8d8d5720ceab482e6401e26248fd.png)

@@ -34,36 +34,36 @@ image:
 > > ![](/assets/images/velog/1632322042aaea8999429c13282567f6a1a0d1820f38f13552241c684b769f83.png)
 > >
 > > 。 `PostegreSQL` , `MySQL` 등의 각각 다른 `DB`들에 대해 `DAO` 역할을 수행하는 `Class 구현체`들을 `Spring`에서는 **`추상화`를 통해 공통된 `PSA 인터페이스`를 구현하도록하여 하나로 묶어서 동일한 `method`**로 `구현체`를 다룰 수 있도록한다.
-
-```java
-// PSA 인터페이스
-interface jdbcConnector{
-    void getConnection();
-}
-@Repository
-class OracleJdbcConnector implements jdbcConnector{
-    @Override
-    public void getConnection(){}
-}
-@Repository
-class SQLiteJdbcConnector implements jdbcConnector{
-    @Override
-    public void getConnection(){}
-}
-@Repository
-class MariaDBJdbcConnector implements jdbcConnector{
-    @Override
-    public void getConnection(){}
-}
-@Service
-public class DbClient {
-    private final jdbcConnector connector;
-    public DbClient(jdbcConnector connector){
-        this.connector = connector;
-    }
-}
-```
-
+> >
+> > ```java
+> > // PSA 인터페이스
+> > interface jdbcConnector{
+> >     void getConnection();
+> > }
+> > @Repository
+> > class OracleJdbcConnector implements jdbcConnector{
+> >     @Override
+> >     public void getConnection(){}
+> > }
+> > @Repository
+> > class SQLiteJdbcConnector implements jdbcConnector{
+> >     @Override
+> >     public void getConnection(){}
+> > }
+> > @Repository
+> > class MariaDBJdbcConnector implements jdbcConnector{
+> >     @Override
+> >     public void getConnection(){}
+> > }
+> > @Service
+> > public class DbClient {
+> >     private final jdbcConnector connector;
+> >     public DbClient(jdbcConnector connector){
+> >         this.connector = connector;
+> >     }
+> > }
+> > ```
+> >
 > > 。단. 위 코드의 문제점으로 `DbClient`에서 `생성자 주입` 시 적합한 `Spring Bean`을 찾을 수 없는 오류가 발생.
 > >
 > > ![](/assets/images/velog/1df98623ee15160ee810107bb01522f32e6a812d9bdd6603181f308307a8e731.png)
@@ -81,68 +81,68 @@ public class DbClient {
 > ▶  중간에 `팩토리 클래스` 역할의 `Configuration Class`를 정의 및 내부에서  `applications.yml`에서 사전에 정의한 `값`에 따라 `Spring Bean`의 `등록여부`를 결정하는 `@Bean Method` 정의
 >
 > > **`application.yml` 설정**
-
-```yml
-spring:
-  application:
-    name: Springpractice
-db:
-  select: maridb
-```
-
+> >
+> > ```yml
+> > spring:
+> >   application:
+> >     name: Springpractice
+> > db:
+> >   select: maridb
+> > ```
+> >
 > > ▶ `db.select`에 `maridb`이라는 `값` 부여
 >
 > > **``팩토리클래스` 정의 후 `@ConditionalOnProperty`를 통해 `의존성`주입**  
 > > 。`@Bean method`를 포함하므로 `Configuration Class`로 선언  
 > > 。`application.yml`에 정의된 `변수값`에 따라 `구현체`를 자동으로 선택
-
-```java
-// PSA 인터페이스
-interface jdbcConnector{
-    void getConnection();
-}
-@Repository
-class OracleJdbcConnector implements jdbcConnector{
-    @Override
-    public void getConnection(){}
-}
-@Repository
-class SQLiteJdbcConnector implements jdbcConnector{
-    @Override
-    public void getConnection(){}
-}
-@Repository
-class MariaDBJdbcConnector implements jdbcConnector{
-    @Override
-    public void getConnection(){}
-}
-@Configuration
-class DBConnectorSelectFactory {
-    @Bean
-    @ConditionalOnProperty(prefix = "db", name = "select", havingValue = "maridb")
-    public MariaDBJdbcConnector mariaDBJdbcConnector(){
-        return new MariaDBJdbcConnector();
-    }
-    @Bean
-    @ConditionalOnProperty(prefix = "db", name = "select", havingValue = "sqlite")
-    public SQLiteJdbcConnector sQLiteJdbcConnector(){
-        return new SQLiteJdbcConnector();
-    }
-    @Bean
-    @ConditionalOnProperty(prefix = "db", name = "select", havingValue = "oracle")
-    public OracleJdbcConnector oracleJdbcConnector(){
-        return new OracleJdbcConnector();
-    }
-}
-@Service
-public class DbClient {
-    private final jdbcConnector connector;
-    public DbClient(jdbcConnector connector){
-        this.connector = connector;
-    }
-}
-```
-
+> >
+> > ```java
+> > // PSA 인터페이스
+> > interface jdbcConnector{
+> >     void getConnection();
+> > }
+> > @Repository
+> > class OracleJdbcConnector implements jdbcConnector{
+> >     @Override
+> >     public void getConnection(){}
+> > }
+> > @Repository
+> > class SQLiteJdbcConnector implements jdbcConnector{
+> >     @Override
+> >     public void getConnection(){}
+> > }
+> > @Repository
+> > class MariaDBJdbcConnector implements jdbcConnector{
+> >     @Override
+> >     public void getConnection(){}
+> > }
+> > @Configuration
+> > class DBConnectorSelectFactory {
+> >     @Bean
+> >     @ConditionalOnProperty(prefix = "db", name = "select", havingValue = "maridb")
+> >     public MariaDBJdbcConnector mariaDBJdbcConnector(){
+> >         return new MariaDBJdbcConnector();
+> >     }
+> >     @Bean
+> >     @ConditionalOnProperty(prefix = "db", name = "select", havingValue = "sqlite")
+> >     public SQLiteJdbcConnector sQLiteJdbcConnector(){
+> >         return new SQLiteJdbcConnector();
+> >     }
+> >     @Bean
+> >     @ConditionalOnProperty(prefix = "db", name = "select", havingValue = "oracle")
+> >     public OracleJdbcConnector oracleJdbcConnector(){
+> >         return new OracleJdbcConnector();
+> >     }
+> > }
+> > @Service
+> > public class DbClient {
+> >     private final jdbcConnector connector;
+> >     public DbClient(jdbcConnector connector){
+> >         this.connector = connector;
+> >     }
+> > }
+> > ```
+> >
 > > 。`팩토리 클래스` 역할의 `DBConnectorSelectFactory`에 의해 `application.yml`에 설정된 값 ( `db.select=maridb` )에 따라서 `DbClient`의 `connector`에는 `MariaDBJdbcConnector`이 주입됨.  
 > > ▶ `application.yml`의 `db.select` 값에 따라서 해당하는 `Spring Bean`이 등록되어 `의존성 주입`
 > >
@@ -151,21 +151,21 @@ public class DbClient {
 > > **번외 : `팩토리클래스` 정의 후 `@Value`를 통해 `의존성` 주입**  
 > > 。`SpringEL` 방식을 통해 `applications.properties`에 정의된 `변수값`을 읽어와서 해당 값을 기반으로 `Spring Bean`을 등록하여 주입  
 > > ▶ `@Value`를 선언한 `field`는 `final`을 선언하지 못하므로  중간에 읽어온 값을 `null`로 설정하면 작동을 못하므로 `@ConditionalOnProperty` 방식에 비해 비추천
-
-```java
- @Configuration
- public class DBConnectorSelectFactory {
- 	@Value("${db.select}")
- 	private String select;
- 	public DBConnector dbConnector() {
-         // select = null; 살인코드
- 		if ("maridb".equalsIgnoreCase(select)) {
- 			return new MariaDBJdbcConnector();
- 		} else if ("sqlite".equalsIgnoreCase(select)) {
- 			return new SQLiteJdbcConnector();
- 		} else {
- 			throw new IllegalArgumentException("Unknown DB select value: " + select);
- 		}
- 	}
- }
-```
+> >
+> > ```java
+> >  @Configuration
+> >  public class DBConnectorSelectFactory {
+> >  	@Value("${db.select}")
+> >  	private String select;
+> >  	public DBConnector dbConnector() {
+> >          // select = null; 살인코드
+> >  		if ("maridb".equalsIgnoreCase(select)) {
+> >  			return new MariaDBJdbcConnector();
+> >  		} else if ("sqlite".equalsIgnoreCase(select)) {
+> >  			return new SQLiteJdbcConnector();
+> >  		} else {
+> >  			throw new IllegalArgumentException("Unknown DB select value: " + select);
+> >  		}
+> >  	}
+> >  }
+> > ```

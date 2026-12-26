@@ -27,12 +27,12 @@ image:
 >
 > > **[AWS CLI 설치](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html)**  
 > > `리눅스`의 경우 `unzip`을 따로 설치
-
-```
-sudo apt update
-sudo apt install unzip -y
-```
-
+> >
+> > ```
+> > sudo apt update
+> > sudo apt install unzip -y
+> > ```
+> >
 > > 。설치 후 `aws --version`을 통해 설치여부 확인
 > >
 > > ![](/assets/images/velog/8f4e9809bb1f02f4fcf75dd8394a0aa660757e8b905c1656f68232a1153b26ce.png)
@@ -43,13 +43,13 @@ sudo apt install unzip -y
 > > **`aws configure 명령어`를 통해 `AWS CLI`에 `AWS Access Key` 등록**
 > >
 > > ![](/assets/images/velog/2ad9f01e60d59fe93b0ba5c9375ef696189930b7e6c5c738b35233bdd1f08009.png)
-
-```
-  aws configure
-  AccessKey입력
-  SecretAccessKey입력
-  리전명입력
-```
+> >
+> > ```
+> >   aws configure
+> >   AccessKey입력
+> >   SecretAccessKey입력
+> >   리전명입력
+> > ```
 
 > > **등록한 `AWS Access Key`를 통해 `AWS CLI`로 `AWS 서비스` 호출**  
 > > 。`aws iam list-users`를 통해 `AWS 계정` 내 `IAM User` 조회

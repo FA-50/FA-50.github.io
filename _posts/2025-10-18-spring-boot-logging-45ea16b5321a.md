@@ -14,11 +14,11 @@ last_modified_at: 2026-12-20 17:37:49 +0900
 > > **Log Level 설정**  
 > > **`logging.level.SourceRoot상package경로 = loglevel`**  
 > > 。`SourceRoot` 기준 package상에 존재하는 모든 Class를 Application 실행 시 해당 `log level`( `info`, `debug` 등 )로서 console에 logging하도록 설정.
-
-```java
-logging.level.com.wjdtn747.rest.webservices.practice2 = debug
-```
-
+> >
+> > ```java
+> > logging.level.com.wjdtn747.rest.webservices.practice2 = debug
+> > ```
+> >
 > > ▶`com.wjdtn747.rest.webservices.practice2`의 package상의 모든 Class를 `debug` log level으로 console에 logging.
 
 특정경로의 package를 `debug` log level에서 logging하기.
@@ -39,12 +39,12 @@ logging.level.org.springframework=debug
 > >
 > > > **`DispatcherServletAutoConfiguration` class**  
 > > > 。`Maven` Dependency의 `spring-boot-autoconfigure-3.2.5.jar` 내 web - servlet 경로에 존재하며 , 해당 Class 내에서 AutoConfiguration의 사용이 설정되는 시점에 관한 설정을 확인
-
-```java
-@ConditionalOnClass(ServletRequest.class)
-@ConditionalOnWebApplication(type = Type.SERVLET)
-```
-
+> > >
+> > > ```java
+> > > @ConditionalOnClass(ServletRequest.class)
+> > > @ConditionalOnWebApplication(type = Type.SERVLET)
+> > > ```
+> > >
 > > > 。위 구문을 통해 해당 Class는 Web application 또는 REST API를 위해 사용설정이 됨과 동시에 class path에 DispatcherServlet이라는 기능이 존재 시 Auto Configuration되는것을 확인이 가능  
 > > > ▶ 해당 기능은 이미 `spring-boot-starter-web` starter에서 포함하므로, 따로 설정하지 않아도 Auto-Configuration이 이루어집니다.
 > >

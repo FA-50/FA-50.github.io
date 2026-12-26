@@ -200,92 +200,92 @@ image:
 > > > > > ▶ Style 적용이 안되는 경우, Layer의 좌표계를 다시 설정하여 `공간 좌표 체계`에서 `데이터로부터 계산하기`와 `원본 영역으로부터 계산하기`를 재설정하기.
 > > > >
 > > > > > **SLD 코드 해석**
-
-```xml
-      <FeatureTypeStyle>
-        <Rule>
-          <Title>&lt; 2M</Title>
-          <ogc:Filter>
-            <ogc:PropertyIsLessThan>
-             <ogc:PropertyName>PERSONS</ogc:PropertyName>
-             <ogc:Literal>2000000</ogc:Literal>
-            </ogc:PropertyIsLessThan>
-          </ogc:Filter>
-          <PolygonSymbolizer>
-             <Fill>
-                <!-- CssParameters allowed are fill (the color) and fill-opacity -->
-                <CssParameter name="fill">#4DFF4D</CssParameter>
-                <CssParameter name="fill-opacity">0.7</CssParameter>
-             </Fill>     
-          </PolygonSymbolizer>
-        </Rule>
-        <Rule>
-          <Title>2M - 4M</Title>
-          <ogc:Filter>
-            <ogc:PropertyIsBetween>
-              <ogc:PropertyName>PERSONS</ogc:PropertyName>
-              <ogc:LowerBoundary>
-                <ogc:Literal>2000000</ogc:Literal>
-              </ogc:LowerBoundary>
-              <ogc:UpperBoundary>
-                <ogc:Literal>4000000</ogc:Literal>
-              </ogc:UpperBoundary>
-            </ogc:PropertyIsBetween>
-          </ogc:Filter>
-          <PolygonSymbolizer>
-             <Fill>
-                <!-- CssParameters allowed are fill (the color) and fill-opacity -->
-                <CssParameter name="fill">#FF4D4D</CssParameter>
-                <CssParameter name="fill-opacity">0.7</CssParameter>
-             </Fill>     
-          </PolygonSymbolizer>
-        </Rule>
-        <Rule>
-          <Title>&gt; 4M</Title>
-          <!-- like a linesymbolizer but with a fill too -->
-          <ogc:Filter>
-            <ogc:PropertyIsGreaterThan>
-             <ogc:PropertyName>PERSONS</ogc:PropertyName>
-             <ogc:Literal>4000000</ogc:Literal>
-            </ogc:PropertyIsGreaterThan>
-          </ogc:Filter>
-          <PolygonSymbolizer>
-             <Fill>
-                <!-- CssParameters allowed are fill (the color) and fill-opacity -->
-                <CssParameter name="fill">#4D4DFF</CssParameter>
-                <CssParameter name="fill-opacity">0.7</CssParameter>
-             </Fill>     
-          </PolygonSymbolizer>
-        </Rule>
-        <Rule>
-          <Title>Boundary</Title>
-          <LineSymbolizer>
-            <Stroke>
-              <CssParameter name="stroke-width">0.2</CssParameter>
-            </Stroke>
-          </LineSymbolizer>
-          <TextSymbolizer>
-            <Label>
-              <ogc:PropertyName>STATE_ABBR</ogc:PropertyName>
-            </Label>
-            <Font>
-              <CssParameter name="font-family">Times New Roman</CssParameter>
-              <CssParameter name="font-style">Normal</CssParameter>
-              <CssParameter name="font-size">14</CssParameter>
-            </Font>
-            <LabelPlacement>
-              <PointPlacement>
-                <AnchorPoint>
-                  <AnchorPointX>0.5</AnchorPointX>
-                  <AnchorPointY>0.5</AnchorPointY>
-                </AnchorPoint>
-              </PointPlacement>
-            </LabelPlacement>
-          </TextSymbolizer>
-        </Rule>
-     </FeatureTypeStyle>
-```
-
+> > > > >
+> > > > > ```xml
+> > > > >       <FeatureTypeStyle>
+> > > > >         <Rule>
+> > > > >           <Title>&lt; 2M</Title>
+> > > > >           <ogc:Filter>
+> > > > >             <ogc:PropertyIsLessThan>
+> > > > >              <ogc:PropertyName>PERSONS</ogc:PropertyName>
+> > > > >              <ogc:Literal>2000000</ogc:Literal>
+> > > > >             </ogc:PropertyIsLessThan>
+> > > > >           </ogc:Filter>
+> > > > >           <PolygonSymbolizer>
+> > > > >              <Fill>
+> > > > >                 <!-- CssParameters allowed are fill (the color) and fill-opacity -->
+> > > > >                 <CssParameter name="fill">#4DFF4D</CssParameter>
+> > > > >                 <CssParameter name="fill-opacity">0.7</CssParameter>
+> > > > >              </Fill>     
+> > > > >           </PolygonSymbolizer>
+> > > > >         </Rule>
+> > > > >         <Rule>
+> > > > >           <Title>2M - 4M</Title>
+> > > > >           <ogc:Filter>
+> > > > >             <ogc:PropertyIsBetween>
+> > > > >               <ogc:PropertyName>PERSONS</ogc:PropertyName>
+> > > > >               <ogc:LowerBoundary>
+> > > > >                 <ogc:Literal>2000000</ogc:Literal>
+> > > > >               </ogc:LowerBoundary>
+> > > > >               <ogc:UpperBoundary>
+> > > > >                 <ogc:Literal>4000000</ogc:Literal>
+> > > > >               </ogc:UpperBoundary>
+> > > > >             </ogc:PropertyIsBetween>
+> > > > >           </ogc:Filter>
+> > > > >           <PolygonSymbolizer>
+> > > > >              <Fill>
+> > > > >                 <!-- CssParameters allowed are fill (the color) and fill-opacity -->
+> > > > >                 <CssParameter name="fill">#FF4D4D</CssParameter>
+> > > > >                 <CssParameter name="fill-opacity">0.7</CssParameter>
+> > > > >              </Fill>     
+> > > > >           </PolygonSymbolizer>
+> > > > >         </Rule>
+> > > > >         <Rule>
+> > > > >           <Title>&gt; 4M</Title>
+> > > > >           <!-- like a linesymbolizer but with a fill too -->
+> > > > >           <ogc:Filter>
+> > > > >             <ogc:PropertyIsGreaterThan>
+> > > > >              <ogc:PropertyName>PERSONS</ogc:PropertyName>
+> > > > >              <ogc:Literal>4000000</ogc:Literal>
+> > > > >             </ogc:PropertyIsGreaterThan>
+> > > > >           </ogc:Filter>
+> > > > >           <PolygonSymbolizer>
+> > > > >              <Fill>
+> > > > >                 <!-- CssParameters allowed are fill (the color) and fill-opacity -->
+> > > > >                 <CssParameter name="fill">#4D4DFF</CssParameter>
+> > > > >                 <CssParameter name="fill-opacity">0.7</CssParameter>
+> > > > >              </Fill>     
+> > > > >           </PolygonSymbolizer>
+> > > > >         </Rule>
+> > > > >         <Rule>
+> > > > >           <Title>Boundary</Title>
+> > > > >           <LineSymbolizer>
+> > > > >             <Stroke>
+> > > > >               <CssParameter name="stroke-width">0.2</CssParameter>
+> > > > >             </Stroke>
+> > > > >           </LineSymbolizer>
+> > > > >           <TextSymbolizer>
+> > > > >             <Label>
+> > > > >               <ogc:PropertyName>STATE_ABBR</ogc:PropertyName>
+> > > > >             </Label>
+> > > > >             <Font>
+> > > > >               <CssParameter name="font-family">Times New Roman</CssParameter>
+> > > > >               <CssParameter name="font-style">Normal</CssParameter>
+> > > > >               <CssParameter name="font-size">14</CssParameter>
+> > > > >             </Font>
+> > > > >             <LabelPlacement>
+> > > > >               <PointPlacement>
+> > > > >                 <AnchorPoint>
+> > > > >                   <AnchorPointX>0.5</AnchorPointX>
+> > > > >                   <AnchorPointY>0.5</AnchorPointY>
+> > > > >                 </AnchorPoint>
+> > > > >               </PointPlacement>
+> > > > >             </LabelPlacement>
+> > > > >           </TextSymbolizer>
+> > > > >         </Rule>
+> > > > >      </FeatureTypeStyle>
+> > > > > ```
+> > > > >
 > > > > > > **`<FeatureTypeStyle>`** :  
 > > > > > > 。Style은 여러개의 `<Rule>`를 포함할 수 있다.
 > > > > > >
@@ -299,20 +299,20 @@ image:
 > > > > > > 。각 type에 따라서 `<PointSymbolizer>` , `<PolygonSymbolizer>` 등으로 구분됨.
 > > > > > >
 > > > > > > > **`<PolygonSymbolizer>`** : [PolygonSymbolizer](https://docs.geoserver.org/main/en/user/styling/sld/reference/polygonsymbolizer.html)
-
-```xml
-<PolygonSymbolizer>
-            <Fill>
-              <CssParameter name="fill">#ffff00
-              </CssParameter>
-            </Fill>
-            <Stroke>
-              <CssParameter name="stroke">#000000</CssParameter>
-              <CssParameter name="stroke-width">0.5</CssParameter>
-            </Stroke>
-</PolygonSymbolizer>
-```
-
+> > > > > > >
+> > > > > > > ```xml
+> > > > > > > <PolygonSymbolizer>
+> > > > > > >             <Fill>
+> > > > > > >               <CssParameter name="fill">#ffff00
+> > > > > > >               </CssParameter>
+> > > > > > >             </Fill>
+> > > > > > >             <Stroke>
+> > > > > > >               <CssParameter name="stroke">#000000</CssParameter>
+> > > > > > >               <CssParameter name="stroke-width">0.5</CssParameter>
+> > > > > > >             </Stroke>
+> > > > > > > </PolygonSymbolizer>
+> > > > > > > ```
+> > > > > > >
 > > > > > > > 。`<Fill>` : Polygon의 색상을 지정.  
 > > > > > > > 。`<Stroke>` : Line의 색상 및 너비를 지정.  
 > > > > > > > ▶ `<CssParameter>`를 이용하여 hexcode(ex.#0099cc)를 통해 Polygon의 색상을 지정.
@@ -322,37 +322,37 @@ image:
 > > > > > > > **`<ogc:PropertyName>`** : 값 범위를 설정할 특정 Field를 지정.
 > > > > > > >
 > > > > > > > 。**`<ogc:PropertyIsLessThan>`** : Field값이 특정 값 미만일때 해당 `<Rule>`의 style을 지정.
-
-```xml
-<ogc:PropertyIsLessThan>
-             <ogc:PropertyName>PERSONS</ogc:PropertyName>
-             <ogc:Literal>2000000</ogc:Literal>
-</ogc:PropertyIsLessThan>
-```
-
+> > > > > > >
+> > > > > > > ```xml
+> > > > > > > <ogc:PropertyIsLessThan>
+> > > > > > >              <ogc:PropertyName>PERSONS</ogc:PropertyName>
+> > > > > > >              <ogc:Literal>2000000</ogc:Literal>
+> > > > > > > </ogc:PropertyIsLessThan>
+> > > > > > > ```
+> > > > > > >
 > > > > > > > 。**`<ogc:PropertyIsBetween>`** : Field값이 복수의 특정 값 사이일때 해당 `<Rule>`의 style을 지정.
-
-```xml
-<ogc:PropertyIsBetween>
-              <ogc:PropertyName>PERSONS</ogc:PropertyName>
-              <ogc:LowerBoundary>
-                <ogc:Literal>2000000</ogc:Literal>
-              </ogc:LowerBoundary>
-              <ogc:UpperBoundary>
-                <ogc:Literal>4000000</ogc:Literal>
-              </ogc:UpperBoundary>
-</ogc:PropertyIsBetween>
-```
-
+> > > > > > >
+> > > > > > > ```xml
+> > > > > > > <ogc:PropertyIsBetween>
+> > > > > > >               <ogc:PropertyName>PERSONS</ogc:PropertyName>
+> > > > > > >               <ogc:LowerBoundary>
+> > > > > > >                 <ogc:Literal>2000000</ogc:Literal>
+> > > > > > >               </ogc:LowerBoundary>
+> > > > > > >               <ogc:UpperBoundary>
+> > > > > > >                 <ogc:Literal>4000000</ogc:Literal>
+> > > > > > >               </ogc:UpperBoundary>
+> > > > > > > </ogc:PropertyIsBetween>
+> > > > > > > ```
+> > > > > > >
 > > > > > > > 。**`<ogc:PropertyIsGreaterThan>`** : Field값이 특정 값 이상일때 해당 `<Rule>`의 style을 지정.
-
-```xml
-<ogc:PropertyIsGreaterThan>
-             <ogc:PropertyName>PERSONS</ogc:PropertyName>
-             <ogc:Literal>4000000</ogc:Literal>
-</ogc:PropertyIsGreaterThan>
-```
-
+> > > > > > >
+> > > > > > > ```xml
+> > > > > > > <ogc:PropertyIsGreaterThan>
+> > > > > > >              <ogc:PropertyName>PERSONS</ogc:PropertyName>
+> > > > > > >              <ogc:Literal>4000000</ogc:Literal>
+> > > > > > > </ogc:PropertyIsGreaterThan>
+> > > > > > > ```
+> > > > > > >
 > > > > > > > 。`<ogc:PropertyIsGreaterThanOrEqualTo>` : Field값이 특정 값과 같거나 이상일때 해당 `<Rule>`의 style을 지정.
 
 > **geoserver 설치 및 서버구동**  
@@ -499,43 +499,43 @@ image:
 > > **GeoServer를 통해 제공된 WMS Map Layer를 `OpenLayers`를 통해 표현하기**
 > >
 > > > **`GeoServer`의 `레이어 미리보기`에서 레이어를 `OpenLayers` 포맷으로 추출 후 URL을 추출.**
-
-```url
-          http://localhost:8080/geoserver/company/wms?
-          service=WMS&version=1.1.0&request=GetMap&layers=company%3AIndian_States&
-          bbox=68.18624899229724%2C6.755952899606655%2C97.41529266802229%2C37.078268059623326&
-          width=740&height=768&srs=EPSG%3A4326&styles=&format=application/openlayers
-```
-
+> > >
+> > > ```url
+> > >           http://localhost:8080/geoserver/company/wms?
+> > >           service=WMS&version=1.1.0&request=GetMap&layers=company%3AIndian_States&
+> > >           bbox=68.18624899229724%2C6.755952899606655%2C97.41529266802229%2C37.078268059623326&
+> > >           width=740&height=768&srs=EPSG%3A4326&styles=&format=application/openlayers
+> > > ```
+> > >
 > > > 。 다음처럼 URL에서 해당 WMS의 정보를 확인할 수 있다.  
 > > > `%3A` : `:`를 의미 . ▶ `company:Indian_States`  
 > > > `%2F` : `/`를 의미.
 > >
 > > > **WMS Layer를 `TileWMS` source로 받아서 Tile layer 생성** (**```TileWMS```**)  
 > > > 。WMS Layer를 TileWMS source로 생성.
-
-```javascript
-var tileSource = new ol.source.TileWMS({
-  url:'http://localhost:8080/geoserver/company/wms',
-  params:{
-    'FORMAT': 'image/png',   
-    'LAYERS':'company:Indian_States',
-    'VERSION': '1.1.0'
-  },
-  serverType:'geoserver',
-})
-```
-
+> > >
+> > > ```javascript
+> > > var tileSource = new ol.source.TileWMS({
+> > >   url:'http://localhost:8080/geoserver/company/wms',
+> > >   params:{
+> > >     'FORMAT': 'image/png',   
+> > >     'LAYERS':'company:Indian_States',
+> > >     'VERSION': '1.1.0'
+> > >   },
+> > >   serverType:'geoserver',
+> > > })
+> > > ```
+> > >
 > > > 。이후 Tile Layer를 생성하여 map에 표현
-
-```javascript
-var tileLayer = new ol.layer.Tile({
-  source:tileSource,
-  zIndex:2,
-})
-map1.addLayer(tileLayer)
-```
-
+> > >
+> > > ```javascript
+> > > var tileLayer = new ol.layer.Tile({
+> > >   source:tileSource,
+> > >   zIndex:2,
+> > > })
+> > > map1.addLayer(tileLayer)
+> > > ```
+> > >
 > > > ![](/assets/images/velog/2b3a803345d16d1465a432dbe4c69b89587e5f2ad7a5d4e69ad2af59c97f40b3.png)
 > > >
 > > > 。`WMS` 사용 시 브라우저의 `Map` 상에서 이동 및 scale 조정 시 그에 맞게 일일이 `WMS Server`에서 Tile을 생성하여 return.  
@@ -543,20 +543,20 @@ map1.addLayer(tileLayer)
 > > > ▶ 큰 용량의 Tile Map은 `WMS`를 사용하는게 좋다.
 > >
 > > > **WMS Layer를 `ImageWMS` source로 받아서 Image layer 생성** (**```ImageWMS```**)
-
-```javascript
-var imageSource = new ol.source.ImageWMS({
-  url : 'http://localhost:8080/geoserver/company/wms',
-  params : { 'LAYERS':'company:Indian_States' },
-  serverType : 'geoserver'
-})
-var imageLayer = new ol.layer.Image({
-  source : imageSource,
-  zIndex : 2,
-})
-map1.addLayer(imageLayer)
-```
-
+> > >
+> > > ```javascript
+> > > var imageSource = new ol.source.ImageWMS({
+> > >   url : 'http://localhost:8080/geoserver/company/wms',
+> > >   params : { 'LAYERS':'company:Indian_States' },
+> > >   serverType : 'geoserver'
+> > > })
+> > > var imageLayer = new ol.layer.Image({
+> > >   source : imageSource,
+> > >   zIndex : 2,
+> > > })
+> > > map1.addLayer(imageLayer)
+> > > ```
+> > >
 > > > ![](/assets/images/velog/1300bd9815d3c215fea691a8e29487d6c9a42fc789bb6f5436ed44e673f84eb6.png)
 > > >
 > > > ▶ `TileWMS`에 비해 Image를 하나의 파일로 제공하므로 부하가 크기에 오래 걸린다.
@@ -600,20 +600,20 @@ map1.addLayer(imageLayer)
 > > > > > 。WMS Map Layer의 이름을 지정.
 > >
 > > > **`map객체.on('fire옵션',트리거 함수)`를 이용하여 `GetFeatureInfo Request URL`을 생성하는 Map interaction 생성하기.**
-
-```javascript
-map1.on('click',function(evt){
-  var ViewResolution = View.getResolution();
-  // map1의 View 객체의 해상도를 return.
-  var ClickedCoordinates = evt.coordinate;
-  // Map 상의 click한 지점의 좌표를 return.
-  var projection = 'EPSG:4326';
-  var params = {'INFO_FORMAT':'application/json','QUERY_LAYERS':'company:Indian_States'}
-  var url = imageSource.getFeatureInfoUrl(ClickedCoordinates,ViewResolution,projection,params);
-  console.log(url);
-})
-```
-
+> > >
+> > > ```javascript
+> > > map1.on('click',function(evt){
+> > >   var ViewResolution = View.getResolution();
+> > >   // map1의 View 객체의 해상도를 return.
+> > >   var ClickedCoordinates = evt.coordinate;
+> > >   // Map 상의 click한 지점의 좌표를 return.
+> > >   var projection = 'EPSG:4326';
+> > >   var params = {'INFO_FORMAT':'application/json','QUERY_LAYERS':'company:Indian_States'}
+> > >   var url = imageSource.getFeatureInfoUrl(ClickedCoordinates,ViewResolution,projection,params);
+> > >   console.log(url);
+> > > })
+> > > ```
+> > >
 > > > `imageSource` : WMS Layer(`company:Indian_States`)를 `imageWMS`로 생성한 Layer 객체.
 > > >
 > > > ![](/assets/images/velog/8f8479407cbc0e5fc6c40a959e0617b761582294c5b0f446c5ff15c0d7b157d4.png)
@@ -626,63 +626,63 @@ map1.on('click',function(evt){
 > >
 > > > **생성한 `GetFeatureInfo Request URL`을 통해 `GeoJSON`을 얻은 후 Vector Layer 생성하기.**  
 > > > 。`ol.source.Vector({format:ol.format.GeoJSON(), url:url})`을 통해 URL을 통해 얻은 GeoJSON으로 Vector source를 생성한다.
-
-```javascript
-map1.on('click',function(evt){
-  var ViewResolution = View.getResolution();
-  // map1의 View 객체의 해상도를 return.
-  var ClickedCoordinates = evt.coordinate;
-  // Map 상의 click한 지점의 좌표를 return.
-  var projection = 'EPSG:4326';
-  var params = {'INFO_FORMAT':'application/json','QUERY_LAYERS':'company:Indian_States'}
-  var url = imageSource.getFeatureInfoUrl(ClickedCoordinates,ViewResolution,projection,params);
-  var vectorSource = new ol.source.Vector({
-    format: new ol.format.GeoJSON(),
-    url:url,
-  })
-  var vectorLayer = new ol.layer.Vector({
-    source:vectorSource,
-    style: new ol.style.Style({
-      fill:new ol.style.Fill({
-        color:'##ff0000'
-      })
-    }),
-    zIndex:3
-  })
-  map1.addLayer(vectorLayer)
-})
-```
-
+> > >
+> > > ```javascript
+> > > map1.on('click',function(evt){
+> > >   var ViewResolution = View.getResolution();
+> > >   // map1의 View 객체의 해상도를 return.
+> > >   var ClickedCoordinates = evt.coordinate;
+> > >   // Map 상의 click한 지점의 좌표를 return.
+> > >   var projection = 'EPSG:4326';
+> > >   var params = {'INFO_FORMAT':'application/json','QUERY_LAYERS':'company:Indian_States'}
+> > >   var url = imageSource.getFeatureInfoUrl(ClickedCoordinates,ViewResolution,projection,params);
+> > >   var vectorSource = new ol.source.Vector({
+> > >     format: new ol.format.GeoJSON(),
+> > >     url:url,
+> > >   })
+> > >   var vectorLayer = new ol.layer.Vector({
+> > >     source:vectorSource,
+> > >     style: new ol.style.Style({
+> > >       fill:new ol.style.Fill({
+> > >         color:'##ff0000'
+> > >       })
+> > >     }),
+> > >     zIndex:3
+> > >   })
+> > >   map1.addLayer(vectorLayer)
+> > > })
+> > > ```
+> > >
 > > > ![](/assets/images/velog/38468d74488bc5585154522f42833aaf44a9a9a42d1521fb815692ce0c745655.png)
 > >
 > > > **`Jquery`를 이용해 `GetFeatureInfo Request URL`의 속성정보(`Properties`) 표현하기**  
 > > > **`jquery cdn`** : html header에 다음 코드를 기입.
-
-```html
-<script
-  src="https://code.jquery.com/jquery-3.7.1.js"
-  integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4="
-  crossorigin="anonymous"></script>`
-```
-
+> > >
+> > > ```html
+> > > <script
+> > >   src="https://code.jquery.com/jquery-3.7.1.js"
+> > >   integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4="
+> > >   crossorigin="anonymous"></script>`
+> > > ```
+> > >
 > > > 。이후 `Jquery`의 `$.getJSON()`메소드를 이용하여 다음 코드를 작성.
-
-```javascript
-$.getJSON(url,function(data){
-    var arrofFeatures = data.features;
-    // data : JSON 객체
-    // arrofFeatures : data에서 Features 객체를 배열로 추출
-    if (arrofFeatures.length > 0){
-      var propertiesObj = arrofFeatures[0].properties;
-    // propertiesObj :  Feature객체에서 properties 객체를 배열로 추출.
-    console.log('state_name : ' + propertiesObj['st_nm'])
-    // properties 객체는 dictionary 형식이므로, key를 통해 value를 참조.
-    } else {
-      console.log('click on map')
-    }
-  })
-```
-
+> > >
+> > > ```javascript
+> > > $.getJSON(url,function(data){
+> > >     var arrofFeatures = data.features;
+> > >     // data : JSON 객체
+> > >     // arrofFeatures : data에서 Features 객체를 배열로 추출
+> > >     if (arrofFeatures.length > 0){
+> > >       var propertiesObj = arrofFeatures[0].properties;
+> > >     // propertiesObj :  Feature객체에서 properties 객체를 배열로 추출.
+> > >     console.log('state_name : ' + propertiesObj['st_nm'])
+> > >     // properties 객체는 dictionary 형식이므로, key를 통해 value를 참조.
+> > >     } else {
+> > >       console.log('click on map')
+> > >     }
+> > >   })
+> > > ```
+> > >
 > > > ![](/assets/images/velog/0fdfc72b65f4ee6b8a0faf3bb7353b99f16437162954a28fce2428a68633625e.png)
 > > >
 > > > 。`Map`의 특정 지역을 click 시 `GetFeatureInfo Request URL`을 통해 반환된 해당 지역의 `GeoJSON`에서 다음처럼 `properties` 정보를 추출하여 콘솔에 표기.  
@@ -736,31 +736,31 @@ map1.addLayer(WFSLayer)
 > > > **`ol.loadingstrategy`** [ol/loadingstrategy](https://openlayers.org/en/latest/apidoc/module-ol_loadingstrategy.html)  
 > > > 。`GeoServer`는 `WFS`를 통해 layer를 `GET` 또는 `FETCH`할 경우, 항상 layer의 전체 범위의 `Feature`를 포함한 `GeoJSON`을 전달.  
 > > > ▶ `zoomlevel`을 높여서 **`Map`의 `Viewport` 내부에서 표현되는 범위에서의 `Feature`만을 포함**한 GeoJSON을 `GET` 또는 `FETCH`하면서 loading 속도를 높인다.
-
-```javascript
-url: function(extent){
-    console.log(extent);
-    return 'http://localhost:8080/geoserver/company/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=company%3Adistrict&srsname=EPSG:4326
-    &bbox=' + extent.join(",") + ',EPSG:4326&outputFormat=application%2Fjson';
-}
-```
-
+> > >
+> > > ```javascript
+> > > url: function(extent){
+> > >     console.log(extent);
+> > >     return 'http://localhost:8080/geoserver/company/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=company%3Adistrict&srsname=EPSG:4326
+> > >     &bbox=' + extent.join(",") + ',EPSG:4326&outputFormat=application%2Fjson';
+> > > }
+> > > ```
+> > >
 > > > 。다음처럼 `url` 부분에 `function(extent)`를 정의한 후 `WFS` layer의 `url`에 다음 구문을 추가  
 > > > `&srsname=EPSG:4326&bbox=' + extent.join(",") + ',EPSG:4326`  
 > > > ▶ `extent`는 해당 html element (`viewport`)의 `[minX, minY, maxX, maxY]`를 반환.  
 > > > ▶ 좌표계 기준 `EPSG:4326` 및 `bbox`로 정의된 해당 영역에 대해서만 `WFS` url을 통해 GeoJSON을 전달받음.
-
-```javascript
-var WFSSource = new ol.source.Vector({
-  format: new ol.format.GeoJSON(),
-  url: function(extent){
-    console.log(extent);
-    return 'http://localhost:8080/geoserver/company/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=company%3Adistrict&srsname=EPSG:4326&bbox=' + extent.join(",") + ',EPSG:4326&outputFormat=application%2Fjson';
-   },
-   strategy : ol.loadingstrategy.bbox
-})
-```
-
+> > >
+> > > ```javascript
+> > > var WFSSource = new ol.source.Vector({
+> > >   format: new ol.format.GeoJSON(),
+> > >   url: function(extent){
+> > >     console.log(extent);
+> > >     return 'http://localhost:8080/geoserver/company/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=company%3Adistrict&srsname=EPSG:4326&bbox=' + extent.join(",") + ',EPSG:4326&outputFormat=application%2Fjson';
+> > >    },
+> > >    strategy : ol.loadingstrategy.bbox
+> > > })
+> > > ```
+> > >
 > > > 。해당 함수를 이용해 정의할 경우 `ol.source.Vector()`의 생성자에 `strategy:ol.loading.strategy.bbox`를 추가 정의.  
 > > > ▶ `strategy`는 `ol.loadingstrategy.all`을 통해 전체범위의 GeoJSON를 `FETCH`하는 방식이 default이지만, 최적화를 위해 `bbox`를 정의하여 `strategy`를 `ol.loadingstrategy.bbox`로 정의하여 해당 `viewport` 범위에 대해서만 GeoJSON을 `FETCH`.
 > > >

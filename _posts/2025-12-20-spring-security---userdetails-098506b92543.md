@@ -25,72 +25,73 @@ last_modified_at: 2026-11-10 16:29:20 +0900
 >- **`UserDetails 구현체`의 `템플릿` 역할의 `인터페이스` 정의**
  。해당 `UserDetails 구현체`가 수행할 동작을 정의
 ▶ `인증`이 끝난 후 `어플리케이션`에서 활용할 `사용자 정보`를 포함해야하므로, `Password`는 제외
->```java
-public interface CurrentUser {
-	UUID getId();
-  	String getEmail();
-	UserRole getRole();
-}
->```
+> ```java
+> public interface CurrentUser {
+> 	UUID getId();
+>   	String getEmail();
+> 	UserRole getRole();
+> }
+> ```
+>
 >- **`UserDetails 구현체 클래스` 정의**
 。해당 ``UserDetail 구현체``는 `Controller`에서 `@AuthenticationPrincipal`에 의해 주입되서 활용됨 
 <span>
 。`UserDetails 인터페이스` 구현 시 `getUsername()`, `getPassword()`만 구현
->```java
-@Getter
-@Accessors(chain = true)
-public class CurrentUser implements UserDetails {
-    @Setter
-    private Long id;
-    private String email;
-    private String name;
-    private String nickName;
-    @Setter
-    private Role role;
-    private Map<String, Object> attributes;
-    @Override
-    public Collection<? extends GrantedAuthority> getAuthorities() {
-        return List.of(
-                new SimpleGrantedAuthority("ROLE_" + this.role.name())
-        );
-    }
-    @Builder
-    private CurrentUser(
-            String email,
-            String nickName
-    ){
-        this.email = email;
-        this.nickName = nickName;
-        this.name = nickName;
-    }
-    public static CurrentUser from(Users user){
-        if(user == null) throw new CustomException(ErrorCode.USER_NOT_FOUND, "계정이 없어 UserDetails의 생성이 불가능합니다.");
-        return CurrentUser.builder()
-                .nickName(user.getNickname())
-                .email(user.getEmail())
-                .build()
-                .setId(user.getUserId())
-                .setRole(user.getRole());
-    }
-}
->```
+> ```java
+> @Getter
+> @Accessors(chain = true)
+> public class CurrentUser implements UserDetails {
+>     @Setter
+>     private Long id;
+>     private String email;
+>     private String name;
+>     private String nickName;
+>     @Setter
+>     private Role role;
+>     private Map<String, Object> attributes;
+>     @Override
+>     public Collection<? extends GrantedAuthority> getAuthorities() {
+>         return List.of(
+>                 new SimpleGrantedAuthority("ROLE_" + this.role.name())
+>         );
+>     }
+>     @Builder
+>     private CurrentUser(
+>             String email,
+>             String nickName
+>     ){
+>         this.email = email;
+>         this.nickName = nickName;
+>         this.name = nickName;
+>     }
+>     public static CurrentUser from(Users user){
+>         if(user == null) throw new CustomException(ErrorCode.USER_NOT_FOUND, "계정이 없어 UserDetails의 생성이 불가능합니다.");
+>         return CurrentUser.builder()
+>                 .nickName(user.getNickname())
+>                 .email(user.getEmail())
+>                 .build()
+>                 .setId(user.getUserId())
+>                 .setRole(user.getRole());
+>     }
+> }
+> ```
 。`new SimpleGrantedAuthority("ROLE_" + role.name())`를 통해 `로그인`한 `사용자`의 `역할`을 정의하여 `권한` 설정하도록 설정하기.
 ▶ 이후 `서비스 레이어 방어로직` 또는 `auth.requestMatchers(SecurityPath.ADMIN).hasRole("ADMIN");` 등을 통한 `권한 검증` 시 활용
 
 > **이후 `JWT 필터`를 통해 `JWT 토큰`으로 인증 후 `@AuthenticationPrincipal`를 통해 `인증`돤 `Authentication 구현체`는 `DefaultCurrentUser`가 아닌, `CurrentUser`로 주입**
 。해당 `JWT 토큰`은 `인증`이 끝난 경우 `CurrentUser` 정보를 저장하여 `SecurityContextHolder` 내 보관됨 
->```java
-@RestController
-@RequestMapping("/api/profiles")
-public class ProfileController {
-    @GetMapping("/me")
-    public ResponseEntity<?> getMyProfile(@AuthenticationPrincipal CurrentUser currentUser) {
-  //
-        UUID userId = currentUser.getId();
-        String email = currentUser.getEmail();
-        //
-        return ResponseEntity.ok("유저 ID: " + userId + ", 이메일: " + email);
-    }
-}
->```
+> ```java
+> @RestController
+> @RequestMapping("/api/profiles")
+> public class ProfileController {
+>     @GetMapping("/me")
+>     public ResponseEntity<?> getMyProfile(@AuthenticationPrincipal CurrentUser currentUser) {
+>   //
+>         UUID userId = currentUser.getId();
+>         String email = currentUser.getEmail();
+>         //
+>         return ResponseEntity.ok("유저 ID: " + userId + ", 이메일: " + email);
+>     }
+> }
+> ```
   

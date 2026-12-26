@@ -36,29 +36,29 @@ image:
 > > 。`객체`에서 선언된 `field`의 값이 `null`인 경우 해당 `field`는 제외
 
 > **`Controller`에서 다음처럼 선언된 `객체`를 반환하는 경우**
-
-```java
-@Getter
-@AllArgsConstructor
-public class ApiResult<T> {
-	@JsonProperty("statuscode")
-	private String code;
-	@JsonIgnore
-	private String message;	
-    @JsonInclude(JsonInclude.Include.NON_NULL)
-	private T data;
-	public static ApiResult<Void> ok(){
-		return ApiResult.of("ok","성공",null);
-	}
-	public static <T> ApiResult<T> ok(T data){
-		return ApiResult.of("ok","성공",data);
-	}
-	public static <T> ApiResult<T> of(String code, String message, T data){
-		return new ApiResult<>(code,message,data);
-	}
-}
-```
-
+>
+> ```java
+> @Getter
+> @AllArgsConstructor
+> public class ApiResult<T> {
+> 	@JsonProperty("statuscode")
+> 	private String code;
+> 	@JsonIgnore
+> 	private String message;	
+>     @JsonInclude(JsonInclude.Include.NON_NULL)
+> 	private T data;
+> 	public static ApiResult<Void> ok(){
+> 		return ApiResult.of("ok","성공",null);
+> 	}
+> 	public static <T> ApiResult<T> ok(T data){
+> 		return ApiResult.of("ok","성공",data);
+> 	}
+> 	public static <T> ApiResult<T> of(String code, String message, T data){
+> 		return new ApiResult<>(code,message,data);
+> 	}
+> }
+> ```
+>
 > ![](/assets/images/velog/ffdd75ff7f25bf3eee734572d3d874da2c8254981772266f14b86449a29cedae.png)
 >
 > 。`@JsonProperty("statuscode")` 가 선언된 `field`는 `JSON`에서 `statuscode`라는 `key`로 출력

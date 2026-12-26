@@ -20,13 +20,13 @@ image:
 >
 > > **`Dockerfile` 생성**  
 > > 。`Spring` Project 폴더 내부에 `Dockerfile` 생성 후 양식에 맞춰서 내용을 작성.
-
-```
-FROM openjdk:18.0-slim
-COPY build/libs/*.jar app.jar
-EXPOSE 7070
-ENTRYPOINT ["java","-jar","/app.jar"]
-```
+> >
+> > ```
+> > FROM openjdk:18.0-slim
+> > COPY build/libs/*.jar app.jar
+> > EXPOSE 7070
+> > ENTRYPOINT ["java","-jar","/app.jar"]
+> > ```
 
 > > **JAR 파일 생성**  
 > > 。`Intellij`의 `gradle` 환경에서는 우측 `Gradle` - `Execute Gradle Task` - `gradle bootJar`를 입력하여 JAR파일을 생성.
@@ -48,26 +48,26 @@ ENTRYPOINT ["java","-jar","/app.jar"]
 > > ▶ `docker image list` 입력 시 해당 `Docker` 계정에 정의된 `Docker Image`의 목록이 등장.
 >
 > > **`docker-compose.yml`을 정의하여 `Docker`에 `Postgres` Image 생성하기**
-
-```
-version: "3.8"
-services:
-  postgres:
-    image: postgres:15
-    container_name: postgres-db
-    ports:
-      - "5432:5432"
-    environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: wjd747   
-      POSTGRES_DB: WebProgramming
-    volumes:
-      - postgres-data:/var/lib/postgresql/data
-    restart: always
-volumes:
-  postgres-data:
-```
-
+> >
+> > ```
+> > version: "3.8"
+> > services:
+> >   postgres:
+> >     image: postgres:15
+> >     container_name: postgres-db
+> >     ports:
+> >       - "5432:5432"
+> >     environment:
+> >       POSTGRES_USER: postgres
+> >       POSTGRES_PASSWORD: wjd747   
+> >       POSTGRES_DB: WebProgramming
+> >     volumes:
+> >       - postgres-data:/var/lib/postgresql/data
+> >     restart: always
+> > volumes:
+> >   postgres-data:
+> > ```
+> >
 > > 。
 >
 > > **`Docker Image`를 Container로서 실행**  
@@ -87,22 +87,22 @@ volumes:
 >
 > > **`Dockerfile` 생성**  
 > > 。`Spring` Project 폴더 내부에 `Dockerfile` 생성 후 양식에 맞춰서 내용을 작성.
-
-```
-# JAR Build 단계
-FROM gradle:7.6.0-jdk17 AS build
-WORKDIR /home/app
-COPY --chown=gradle:gradle . /home/app
-RUN ./gradlew build -x test
-# -------------------------
-# Build 단계에서 생성된 JAR을 이용
-FROM openjdk:18.0-slim
-VOLUME /tmp
-EXPOSE 8080
-COPY --from=build /home/app/build/libs/*.jar app.jar
-ENTRYPOINT ["sh", "-c", "java -jar /app.jar"]  
-```
-
+> >
+> > ```
+> > # JAR Build 단계
+> > FROM gradle:7.6.0-jdk17 AS build
+> > WORKDIR /home/app
+> > COPY --chown=gradle:gradle . /home/app
+> > RUN ./gradlew build -x test
+> > # -------------------------
+> > # Build 단계에서 생성된 JAR을 이용
+> > FROM openjdk:18.0-slim
+> > VOLUME /tmp
+> > EXPOSE 8080
+> > COPY --from=build /home/app/build/libs/*.jar app.jar
+> > ENTRYPOINT ["sh", "-c", "java -jar /app.jar"]  
+> > ```
+> >
 > > ▶ `Local Machine` 환경에서 구축된 `JAR` 파일을 활용하지 않고도 `Docker Image`를 Build할 수 있다.
 >
 > > **`Docker Image` Build 하기**  

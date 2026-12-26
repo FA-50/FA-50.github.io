@@ -21,15 +21,15 @@ image:
 > > 。`파일`을 읽어서 `DataFrame 객체`로 반환
 > >
 > > 。`df`가 변경 시 다시 `재복원`을 위해 `original = df.copy()`를 활용해 원본을 저장.
-
-```python
-import pandas as pd
-urlcsv = 'https://raw.githubusercontent.com/Soyoung-Yoon/data_01/main/youtube_rank.csv'
-df = pd.read_csv(urlcsv)
-original = df.copy()
-print(type(df))
-```
-
+> >
+> > ```python
+> > import pandas as pd
+> > urlcsv = 'https://raw.githubusercontent.com/Soyoung-Yoon/data_01/main/youtube_rank.csv'
+> > df = pd.read_csv(urlcsv)
+> > original = df.copy()
+> > print(type(df))
+> > ```
+> >
 > > 。`DataFrame` 생성 시 `Column` 별로 `dtype`이 자동으로 결정되므로 추가적으로 `dtype`을 바르게 변경해야함.  
 > > ▶ `숫자`는 `int,float` , 나머지는 `object`로 결정  
 > > ▶ `DataFrame`의 특정 `Series`의 `dtype` 변경 시 `df객체['열이름'].astype['dtype명']` 입력
@@ -108,39 +108,39 @@ print(type(df))
 > >
 > > 。`datetime +- timedelta = datetime`  
 > > 。`datetime - datetime = timedelta`
-
-```python
-s = pd.Series([20211130, 20211205])
-date['오늘'] = pd.to_datetime(s,format = '%Y%m%d')
-date['내일'] = date['오늘'] + pd.Timedelta(days=1)
-date['어제'] = date['오늘'] - pd.Timedelta(days=1)
-date['일수'] = date['내일'] - date['어제']
-print(date.head())
-```
-
+> >
+> > ```python
+> > s = pd.Series([20211130, 20211205])
+> > date['오늘'] = pd.to_datetime(s,format = '%Y%m%d')
+> > date['내일'] = date['오늘'] + pd.Timedelta(days=1)
+> > date['어제'] = date['오늘'] - pd.Timedelta(days=1)
+> > date['일수'] = date['내일'] - date['어제']
+> > print(date.head())
+> > ```
+> >
 > > ![](/assets/images/velog/fd68fb129d4324a0b1d15c91f4acdc25c9c63c06cc82dfabbb69feba186fbbc3.png)
 >
 > > **`Timedelta`로 `시간 / 분 / 초` 도출하기**
-
-```python
-temp = pd.DataFrame()
-s1 = pd.Series(["07:30:45", "20:15:12", "35:20:19"])
-s2 = pd.Series(["07:30:50", "20:21:40", "38:11:08"])
-temp['시간1'] = pd.to_timedelta(s1)
-temp['시간2'] = pd.to_timedelta(s2)
-temp['차이'] = temp['시간2'] - temp['시간1']
-temp['합계'] = temp['시간2'] + temp['시간1']
-temp['days'] = temp['합계'].dt.days
-temp['seconds'] = temp['합계'].dt.seconds
-```
-
-```python
-temp['시간'] = temp['seconds'] // 3600
-temp['분'] = temp['seconds'] % 3600 // 60
-temp['초'] = temp['seconds'] // 60
-print(temp[['합계','시간','분','초']])
-```
-
+> >
+> > ```python
+> > temp = pd.DataFrame()
+> > s1 = pd.Series(["07:30:45", "20:15:12", "35:20:19"])
+> > s2 = pd.Series(["07:30:50", "20:21:40", "38:11:08"])
+> > temp['시간1'] = pd.to_timedelta(s1)
+> > temp['시간2'] = pd.to_timedelta(s2)
+> > temp['차이'] = temp['시간2'] - temp['시간1']
+> > temp['합계'] = temp['시간2'] + temp['시간1']
+> > temp['days'] = temp['합계'].dt.days
+> > temp['seconds'] = temp['합계'].dt.seconds
+> > ```
+> >
+> > ```python
+> > temp['시간'] = temp['seconds'] // 3600
+> > temp['분'] = temp['seconds'] % 3600 // 60
+> > temp['초'] = temp['seconds'] // 60
+> > print(temp[['합계','시간','분','초']])
+> > ```
+> >
 > > ![](/assets/images/velog/2b8e4f224f66842976edadbc530539538ed061b613563baa5e982c0871fdb9a8.png)
 
 > **`데이터` 변경**
@@ -152,12 +152,12 @@ print(temp[['합계','시간','분','초']])
 > > ![](/assets/images/velog/6a71f584ec360f5c975190c2be90eb11ea55b0cf631d642add480834531dac43.png)
 > >
 > > ▶ `Series` 내 데이터 : `5140만`을 `51400000`으로 변경
-
-```python
-df['subscriber'] = df['subscriber'].replace('만','0000',regex=True).astype(int)
-print(df['subscriber'].head(3))
-```
-
+> >
+> > ```python
+> > df['subscriber'] = df['subscriber'].replace('만','0000',regex=True).astype(int)
+> > print(df['subscriber'].head(3))
+> > ```
+> >
 > > ▶ 다음처럼 `데이터 변경` 후 `dtype` 변경 수행 가능
 > >
 > > 。**`Series객체.replace(["변경대상1", "변경대상2",...], ["변경내용1", "변경내용2", ...])`**  
@@ -189,25 +189,25 @@ print(df['subscriber'].head(3))
 > > ▶ `javascript`의 `map`과 비슷한 함수
 > >
 > > 。선언된 함수 또는 람다식으로 선언 가능.
-
-```python
-S객체.apply(lambda x : x[0])
-```
-
-```python
-df['인허가일자'] = df['인허가일자'].apply(lambda x :
-                         x * 100 + 1 if len(str(x)) == 6
-                         else x * 10000 + 101 if len(str(x)) == 4
-                         else x
-)
-```
-
-```python
-  def split_name(name):
-  return pd.Series(name.split(" ",1))
-  dataframe[['first','last']] = dataframe['열'].apply(split_name)
-  dataframe[['first','last']] = dataframe['열'].apply(lambda x: split_name(x))
-```
+> >
+> > ```python
+> > S객체.apply(lambda x : x[0])
+> > ```
+> >
+> > ```python
+> > df['인허가일자'] = df['인허가일자'].apply(lambda x :
+> >                          x * 100 + 1 if len(str(x)) == 6
+> >                          else x * 10000 + 101 if len(str(x)) == 4
+> >                          else x
+> > )
+> > ```
+> >
+> > ```python
+> >   def split_name(name):
+> >   return pd.Series(name.split(" ",1))
+> >   dataframe[['first','last']] = dataframe['열'].apply(split_name)
+> >   dataframe[['first','last']] = dataframe['열'].apply(lambda x: split_name(x))
+> > ```
 
 > **`정렬 메서드`**
 >

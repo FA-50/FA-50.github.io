@@ -48,30 +48,30 @@ last_modified_at: 2026-12-19 05:21:32 +0900
 > > > > > **`spring-boot-configuration-processor`**  
 > > > > > 。`Spring Boot`에서 `@ConfigurationProperties`가 선언된 Class를 자동으로 문서화를 수행하고 `IDE`에서 자동완성기능을 제공하는 Library.  
 > > > > > ▶ `META-INF/spring-configuration-metadata.json` 파일을 생성하여 문서를 자동화.
-
-```xml
-<dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-configuration-processor</artifactId>
-</dependency>
-```
+> > > > >
+> > > > > ```xml
+> > > > > <dependency>
+> > > > >             <groupId>org.springframework.boot</groupId>
+> > > > >             <artifactId>spring-boot-configuration-processor</artifactId>
+> > > > > </dependency>
+> > > > > ```
 
 > > > > > **`spring-boot-starter-oauth2-resource-server`**  
 > > > > > 。`Spring Boot Application`을 `Spring Security`와 통합하여 `OAuth 2.0 Resource Server`로 설정하는 Library.  
 > > > > > 。`Maven`
-
-```xml
-<dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-oauth2-resource-server</artifactId>
-</dependency>
-```
-
+> > > > >
+> > > > > ```xml
+> > > > > <dependency>
+> > > > >             <groupId>org.springframework.boot</groupId>
+> > > > >             <artifactId>spring-boot-starter-oauth2-resource-server</artifactId>
+> > > > > </dependency>
+> > > > > ```
+> > > > >
 > > > > > 。`Gradle`
-
-```gradle
-implementation 'org.springframework.boot:spring-boot-starter-oauth2-resource-server'
-```
+> > > > >
+> > > > > ```gradle
+> > > > > implementation 'org.springframework.boot:spring-boot-starter-oauth2-resource-server'
+> > > > > ```
 
 > > > > > **`OAuth 2.0 Resource Server`** :  
 > > > > > 。**`OAuth2.0 Authentication`을 기반으로 `Authenticated`된 사용자에 대해서만 접근할 수 있도록 보호된 `API`를 제공하는 Server**.  
@@ -107,18 +107,18 @@ implementation 'org.springframework.boot:spring-boot-starter-oauth2-resource-ser
 > > > > 。`Public Key`를 `JWK`로 제공 시 여러 서버간 `Public Key`를 쉽게 공유 및 갱신이 가능.
 > >
 > > > **`JWK` 구조**
-
-```json
-{
-  "kty": "RSA",
-  "kid": "1234abcd",
-  "use": "sig",
-  "alg": "RS256",
-  "n": "modulus_in_base64url",
-  "e": "exponent_in_base64url"
-}
-```
-
+> > >
+> > > ```json
+> > > {
+> > >   "kty": "RSA",
+> > >   "kid": "1234abcd",
+> > >   "use": "sig",
+> > >   "alg": "RS256",
+> > >   "n": "modulus_in_base64url",
+> > >   "e": "exponent_in_base64url"
+> > > }
+> > > ```
+> > >
 > > > > **`kty` ( Key Type )** :  
 > > > > 。`Public Key`의 Type을 지정 ( ex. `RSA`, `EC` )  
 > > > > ▶ `Public Key`의 알고리즘 식별 시 필요
@@ -160,52 +160,52 @@ implementation 'org.springframework.boot:spring-boot-starter-oauth2-resource-ser
 > > ▶ `JWT`를 `Decryption` 및 검증하는 용도로 활용되므로, `JWK URI`에서 `Pulbic Key`를 가져와서 `Decrypt`를 수행하는 `JwtDecoder Instance`를 생성하여 반환.
 > >
 > > 。해당 `@Bean jwtDecoder() Method`를 통해 `JwtDecoder` instance를 생성 후 `Spring Context`에 저장하며 `Spring Security`는 `OAuth2.0 Resource Server`로 동작 시 `JWT Token`을 자동으로 검증하지만, 기본 설정으로 `JWT`를 검증하는 `JWK Set`을 알 수 없으므로, `auth server`에서 제공하는 공개키인 `JWK Set`를 통해 비대칭키인 `JWT`의 서명을 검증.
-
-```java
-// JwtSecurityConfiguration.java
-import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
-import org.springframework.security.config.Customizer;
-import org.springframework.security.config.annotation.web.builders.HttpSecurity;
-import org.springframework.security.config.http.SessionCreationPolicy;
-import org.springframework.security.oauth2.jwt.JwtDecoder;
-import org.springframework.security.oauth2.jwt.NimbusJwtDecoder;
-import org.springframework.security.web.SecurityFilterChain;
-@Configuration
-public class JwtSecurityConfiguration {
-    @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        // 모든 HTTP Request에 대해 인증된 사용자만 접근가능하도록 접근권한을 부여.
-        return http.authorizeHttpRequests((auth)->{
-                    auth.anyRequest().authenticated();
-                })
-                // HTTP Basic Authentication 활성화
-                .httpBasic(Customizer.withDefaults())
-                // Session Policy를 Session 비활성화로 설정.
-                .sessionManagement((session)->{
-                    session.sessionCreationPolicy(SessionCreationPolicy.STATELESS);
-                })
-                // CSRF 비활성화
-                .csrf((csrf)->{
-                    csrf.disable();
-                })
-            	// Oauth2.0 Resource Server를 통해 HTTP Request의 Authentication Header에 포함된
-                // JWT Token을 커스텀 JWT Decoder를 통해 Decrypt 및 검증을 수행.
-                .oauth2ResourceServer(oauth2 -> oauth2
-                        .jwt(jwt -> jwt
-            					// 커스텀 Decoder를 통해 생성된 JwtDecoder Instance를 활용.
-                                .decoder(jwtDecoder()) 
-                        ))
-                // HttpSecurity Instance를 생성
-         		// → SecurityFilterChain instance로서 return.
-                .build();
-    }
-    @Bean
-    public JwtDecoder jwtDecoder() {
-        return NimbusJwtDecoder.withJwkSetUri("https://auth-server-url/.well-known/jwks.json").build();
-    }
-}
-```
+> >
+> > ```java
+> > // JwtSecurityConfiguration.java
+> > import org.springframework.context.annotation.Bean;
+> > import org.springframework.context.annotation.Configuration;
+> > import org.springframework.security.config.Customizer;
+> > import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+> > import org.springframework.security.config.http.SessionCreationPolicy;
+> > import org.springframework.security.oauth2.jwt.JwtDecoder;
+> > import org.springframework.security.oauth2.jwt.NimbusJwtDecoder;
+> > import org.springframework.security.web.SecurityFilterChain;
+> > @Configuration
+> > public class JwtSecurityConfiguration {
+> >     @Bean
+> >     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+> >         // 모든 HTTP Request에 대해 인증된 사용자만 접근가능하도록 접근권한을 부여.
+> >         return http.authorizeHttpRequests((auth)->{
+> >                     auth.anyRequest().authenticated();
+> >                 })
+> >                 // HTTP Basic Authentication 활성화
+> >                 .httpBasic(Customizer.withDefaults())
+> >                 // Session Policy를 Session 비활성화로 설정.
+> >                 .sessionManagement((session)->{
+> >                     session.sessionCreationPolicy(SessionCreationPolicy.STATELESS);
+> >                 })
+> >                 // CSRF 비활성화
+> >                 .csrf((csrf)->{
+> >                     csrf.disable();
+> >                 })
+> >             	// Oauth2.0 Resource Server를 통해 HTTP Request의 Authentication Header에 포함된
+> >                 // JWT Token을 커스텀 JWT Decoder를 통해 Decrypt 및 검증을 수행.
+> >                 .oauth2ResourceServer(oauth2 -> oauth2
+> >                         .jwt(jwt -> jwt
+> >             					// 커스텀 Decoder를 통해 생성된 JwtDecoder Instance를 활용.
+> >                                 .decoder(jwtDecoder()) 
+> >                         ))
+> >                 // HttpSecurity Instance를 생성
+> >          		// → SecurityFilterChain instance로서 return.
+> >                 .build();
+> >     }
+> >     @Bean
+> >     public JwtDecoder jwtDecoder() {
+> >         return NimbusJwtDecoder.withJwkSetUri("https://auth-server-url/.well-known/jwks.json").build();
+> >     }
+> > }
+> > ```
 
 > > **`JWT` 검증을 수행하기위한 `RSA` 기반의 `RSA Public Key`, `RSA Private Key`를 생성 및 해당 `RSA Public Key`를 기반으로 `JWT`를 `Descrypt`하는 `JWT Decoder @Bean Method` 구축하기**
 > >
@@ -215,46 +215,46 @@ public class JwtSecurityConfiguration {
 > > >
 > > > 。`@Configuration`이 선언된 `Configuration Class`에 `Key Pair` instance를 생성하여 반환하는 `@Bean Method` 정의.  
 > > > ▶ `@Bean`를 선언하여 `Spring`에 의해 `KeyPair`을 필요로하는 `Method`의 매개변수로 자동으로 `Auto Wiring`.
-
-```java
-import java.security.KeyPair;
-import java.security.KeyPairGenerator;
-import java.security.NoSuchAlgorithmException;
-	@Bean
-    public KeyPair generateKeyPair() throws NoSuchAlgorithmException {
-    	// RSA 알고리즘을 사용한 KeyPairGenerator instance 생성
-        KeyPairGenerator keyPairGenerator =  KeyPairGenerator.getInstance("RSA");
-    	// 2048 bit의 키 크기 설정
-        keyPairGenerator.initialize(2048);
-    	// KeyPair instance 생성
-        return keyPairGenerator.generateKeyPair();
-    }
-```
-
+> > >
+> > > ```java
+> > > import java.security.KeyPair;
+> > > import java.security.KeyPairGenerator;
+> > > import java.security.NoSuchAlgorithmException;
+> > > 	@Bean
+> > >     public KeyPair generateKeyPair() throws NoSuchAlgorithmException {
+> > >     	// RSA 알고리즘을 사용한 KeyPairGenerator instance 생성
+> > >         KeyPairGenerator keyPairGenerator =  KeyPairGenerator.getInstance("RSA");
+> > >     	// 2048 bit의 키 크기 설정
+> > >         keyPairGenerator.initialize(2048);
+> > >     	// KeyPair instance 생성
+> > >         return keyPairGenerator.generateKeyPair();
+> > >     }
+> > > ```
+> > >
 > > > 。 `RSA` 암호화 알고리즘으로 생성된 `2048 bit` 크기의 `Public Key`, `Private Key`를 포함한 `KeyPair` instance가 생성되어 `Spring Bean`으로 return.
 > >
 > > > **`RSA` 암호화 알고리즘으로 생성된 `KeyPair` instance를 이용하여 `RSAKey` instance 생성**  
 > > > 。 `Nimbus JOSE+JWT` 라이브러리를 활용하여 `RSAKey` instance 생성.  
 > > > 。`RSAKey` instance에 `RSA` 암호화 알고리즘의 `Private Key`, `Public Key`, `Key ID`를 정의 및 생성하여 return하는 `@Bean Method`를 생성.  
 > > > 。`UUID.randomUUID().toString()` : 중복되지않는 랜덤한 `UUID`를 문자열로서 생성.
-
-```java
-import java.security.interfaces.RSAPublicKey;
-import java.util.UUID;
-// KeyPair을 return하는 @Bean Method로부터 Auto Wiring되어 전달됨.
-    @Bean
-    public RSAKey generateRSAKey(KeyPair keyPair){
-        return new RSAKey
-  				// RSAKey KeyPair객체의 Public Key instance를 RSAPublicKey로 casting하여 설정.
-                .Builder((RSAPublicKey)keyPair.getPublic())
-  				// RSAKey KeyPair객체의 Private Key instance를 RSAPrivateKey로 casting하여 설정.
-                .privateKey((RSAPrivateKey)keyPair.getPrivate())
-  				// 중복되지않는 UUID를 통한 kid를 지정.
-                .keyID(UUID.randomUUID().toString())
-                .build();
-    }
-```
-
+> > >
+> > > ```java
+> > > import java.security.interfaces.RSAPublicKey;
+> > > import java.util.UUID;
+> > > // KeyPair을 return하는 @Bean Method로부터 Auto Wiring되어 전달됨.
+> > >     @Bean
+> > >     public RSAKey generateRSAKey(KeyPair keyPair){
+> > >         return new RSAKey
+> > >   				// RSAKey KeyPair객체의 Public Key instance를 RSAPublicKey로 casting하여 설정.
+> > >                 .Builder((RSAPublicKey)keyPair.getPublic())
+> > >   				// RSAKey KeyPair객체의 Private Key instance를 RSAPrivateKey로 casting하여 설정.
+> > >                 .privateKey((RSAPrivateKey)keyPair.getPrivate())
+> > >   				// 중복되지않는 UUID를 통한 kid를 지정.
+> > >                 .keyID(UUID.randomUUID().toString())
+> > >                 .build();
+> > >     }
+> > > ```
+> > >
 > > > 。`RSA` 암호화 알고리즘으로 생성한 `KeyPair` 객체의 `PublicKey`와 `PrivateKey`를 `RSAKey` instance를 새로 생성 및 `casting` 후 적용한 `RSAKey` instance 생성.  
 > > > ▶ `JWKSet` instance에 여러개의 `Public Key`를 정의하고자 `keyID` 지정.
 > >
@@ -264,41 +264,41 @@ import java.util.UUID;
 > > >
 > > > 。`JWKSet` instance로 `JWKSource` instance 생성 시 `JWKSource Interface`의 instance를 생성 및 `Abstract Method get()`를 상속하여 `JWKSelector.select(JWKSet객체)`를 return하도록 구현.  
 > > > ▶ `Abstract Method get()`은 `JWKSet`으로부터 `JWKSelector`를 통해 특정조건에 부합하는 `JWK`를 선택하여 `List<JWK>`로 반환.
-
-```java
-	// RSAKey를 return하는 @Bean Method로부터 매개변수로 AutoWiring.
-	@Bean
-    public JWKSource generateJWKSource(RSAKey rsaKey){
-        // RSAKey instance를 활용하여 JWKSet instance 생성
-        JWKSet jwkSet = new JWKSet(rsaKey);
-        // JWKSource Interface의 instance 생성
-        JWKSource jwkSource = new JWKSource(){
-            // 생성자에서 JWKSource의 Abstract Method를 상속 및 구현
-            @Override // 원본 Interface에서 상속의 명시적 표현
-            public List<JWK> get(JWKSelector jwkSelector, SecurityContext securityContext) throws KeySourceException {
-                // JWKSet instance로부터 JWKSelector를 통해 특정조건에 부합하는 JWK를 List<JWK>로 반환.
-                return jwkSelector.select(jwkSet);
-            }
-        };
-        return jwkSource;
-    }
-```
+> > >
+> > > ```java
+> > > 	// RSAKey를 return하는 @Bean Method로부터 매개변수로 AutoWiring.
+> > > 	@Bean
+> > >     public JWKSource generateJWKSource(RSAKey rsaKey){
+> > >         // RSAKey instance를 활용하여 JWKSet instance 생성
+> > >         JWKSet jwkSet = new JWKSet(rsaKey);
+> > >         // JWKSource Interface의 instance 생성
+> > >         JWKSource jwkSource = new JWKSource(){
+> > >             // 생성자에서 JWKSource의 Abstract Method를 상속 및 구현
+> > >             @Override // 원본 Interface에서 상속의 명시적 표현
+> > >             public List<JWK> get(JWKSelector jwkSelector, SecurityContext securityContext) throws KeySourceException {
+> > >                 // JWKSet instance로부터 JWKSelector를 통해 특정조건에 부합하는 JWK를 List<JWK>로 반환.
+> > >                 return jwkSelector.select(jwkSet);
+> > >             }
+> > >         };
+> > >         return jwkSource;
+> > >     }
+> > > ```
 
 > > -
 > > >
 > > > > 람다식을 활용한 간단한 표현
-
-```java
-// RSAKey를 return하는 @Bean Method로부터 매개변수로 AutoWiring.
-    @Bean
-    public JWKSource<SecurityContext> generateJWKSource(RSAKey rsaKey){
-        // RSAKey instance를 활용하여 JWKSet instance 생성
-        JWKSet jwkSet = new JWKSet(rsaKey);
-        // JWKSet의 특정조건에 부합하는 List<JWK>를 반환하는 get() Abstract Method가
-        // 상속되어 구현된 JWKSource Interface의 instance 생성.
-        return ((jwkSelector, securityContext) -> jwkSelector.select(jwkSet));
-    }
-```
+> > > >
+> > > > ```java
+> > > > // RSAKey를 return하는 @Bean Method로부터 매개변수로 AutoWiring.
+> > > >     @Bean
+> > > >     public JWKSource<SecurityContext> generateJWKSource(RSAKey rsaKey){
+> > > >         // RSAKey instance를 활용하여 JWKSet instance 생성
+> > > >         JWKSet jwkSet = new JWKSet(rsaKey);
+> > > >         // JWKSet의 특정조건에 부합하는 List<JWK>를 반환하는 get() Abstract Method가
+> > > >         // 상속되어 구현된 JWKSource Interface의 instance 생성.
+> > > >         return ((jwkSelector, securityContext) -> jwkSelector.select(jwkSet));
+> > > >     }
+> > > > ```
 
 > > > > **`Interface`는 `abstract method`만을 포함하며 `Interface`를 상속 시 `Interface` 내부의 메소드를 모두 구현해야한다.**
 > > > >
@@ -309,15 +309,15 @@ import java.util.UUID;
 > > >
 > > > 。**`NimbusJwtDecoder.withPublicKey(RSAPublicKey객체)`** :  
 > > > `RSA` 암호화 알고리즘을 사용하는 `JWT`의 `Decrypt` 및 `Signature`의 유효성 검증을 수행하는 `NimbusJwtDecoder instance`를 특정 `RSAPublicKey` instance를 활용하여 생성하는 Method.
-
-```java
-// RSAKey instance를 return하는 @Bean Method로부터 매개변수로 AutoWiring. 
-    @Bean
-    public JwtDecoder jwtDecoder(RSAKey rsaKey) throws JOSEException {
-        return NimbusJwtDecoder.withPublicKey(rsaKey.toRSAPublicKey()).build();
-    }
-```
-
+> > >
+> > > ```java
+> > > // RSAKey instance를 return하는 @Bean Method로부터 매개변수로 AutoWiring. 
+> > >     @Bean
+> > >     public JwtDecoder jwtDecoder(RSAKey rsaKey) throws JOSEException {
+> > >         return NimbusJwtDecoder.withPublicKey(rsaKey.toRSAPublicKey()).build();
+> > >     }
+> > > ```
+> > >
 > > > ▶ `NimbusJwtDecoder.build()`를 통해 `NimbusJwtDecoder` instance를 `JwtDecoder`의 instance로서 생성하여 반환.
 
 > **`OpenSSL`** :  
@@ -333,20 +333,20 @@ import java.util.UUID;
 > > > **`HTTP Basic Authentication`을 통한 `HTTP Request`가 전달하는 `Authentication` 정보 확인하기**  
 > > > 。 `Controller Method`의 매개변수에 `Authentication` interface의 instance를 정의하여 Client에서 전송된 `HTTP Request`의 `HTTP Basic Authentication` 정보를 확인.  
 > > > ▶ 사전에 `AuthenticationManager객체.authenticate(Authentication객체)`에 의해 사용자인증정보의 검증이 완료되어 `principal`, ``authorities``, `credentials` 정보를 포함한 `Authentication` instance가 매개변수로 전달됨.
-
-```java
-import org.springframework.security.core.Authentication;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RestController;
-@RestController
-public class JwtAuthenticationResource {
-    @PostMapping("/authenticate")
-    public Authentication authenticate(Authentication authentication){
-        return authentication;
-    }
-}
-```
-
+> > >
+> > > ```java
+> > > import org.springframework.security.core.Authentication;
+> > > import org.springframework.web.bind.annotation.PostMapping;
+> > > import org.springframework.web.bind.annotation.RestController;
+> > > @RestController
+> > > public class JwtAuthenticationResource {
+> > >     @PostMapping("/authenticate")
+> > >     public Authentication authenticate(Authentication authentication){
+> > >         return authentication;
+> > >     }
+> > > }
+> > > ```
+> > >
 > > > ![](/assets/images/velog/44f4c9dd70bfc936742b6518fb9368eb70ee816069d17f67da2b00ed972f7ff4.png)
 > >
 > > > `Authentication` interface의 instance를 통해 `HTTP Basic Authentication`를 포함하여 `HTTP Request`로서 전송한 `Client`의 권한( `"authority"` ) , 인증여부 ( `"authenticated"` ) , Client의 ID ( `"username"` )를 알 수 있다.
@@ -359,15 +359,15 @@ public class JwtAuthenticationResource {
 > > > > 。`HTTP Request`의 `Authentication Header`에 포함된 사용자 인증정보를 `Controller Method`의 매개변수로 사전에 `AuthenticationManager객체.authenticate(Authentication객체)`에 의해 사용자인증정보가 검증되어 `principal`, ``authorities``, `credentials` 정보를 포함한 `Authentication` instance로서 mapping되어 전달됨.
 > > > >
 > > > > > **`SecurityContextHolder` , `SecurityContext` , `Authentication` 관계**
-
-```
-SecurityContextHolder
-   └── SecurityContext (보안 컨텍스트)
-         └── Authentication (인증 정보)
-               ├── Principal (사용자 정보)
-               ├── Credentials (비밀번호, JWT 등)
-               └── Authorities (권한 정보)
-```
+> > > > >
+> > > > > ```
+> > > > > SecurityContextHolder
+> > > > >    └── SecurityContext (보안 컨텍스트)
+> > > > >          └── Authentication (인증 정보)
+> > > > >                ├── Principal (사용자 정보)
+> > > > >                ├── Credentials (비밀번호, JWT 등)
+> > > > >                └── Authorities (권한 정보)
+> > > > > ```
 
 > > > > **Spring `Authentication` instance 구성**
 > > > >
@@ -401,60 +401,60 @@ SecurityContextHolder
 > > > ▶ 해당 커스텀 Claim 생성 시 `JWT`내 `Payload`에서 `"scope" : "ROLE_ADMIN ROLE_DEVELOPER"`로 생성.
 > > >
 > > > ![](/assets/images/velog/d97d76ecdeb4974f4d060c06465d1b343b99d3a74255c67c92901e9f7a3759ef.png)
-
-```java
-import org.springframework.security.core.Authentication;
-import org.springframework.security.oauth2.jwt.JwtClaimsSet;
-import org.springframework.security.oauth2.jwt.JwtEncoder;
-import org.springframework.security.oauth2.jwt.JwtEncoderParameters;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RestController;
-import java.time.Instant;
-import java.util.stream.Collectors;
-@RestController
-public class JwtAuthenticationResource {
-    // JwtEncoder instance를 생성하여 return하는 @Bean Method로 부터 Dependency Injection.
-    private JwtEncoder jwtEncoder;
-    public JwtAuthenticationResource(JwtEncoder jwtEncoder) {
-        this.jwtEncoder = jwtEncoder;
-    }
-    // API 호출 시 HTTP Request의 HTTP Basic Authentication 정보를 활용해
-    // JWT Token을 생성 후 Record instance에 포함하여 HTTP Response로 반환.
-    @PostMapping("/authenticate")
-    public JwtResponse authenticate(Authentication authentication) {
-        return new JwtResponse(createToken(authentication));
-    }
-    // JWT Token을 생성하는 Method
-    private String createToken(Authentication authentication){
-        var claims = JwtClaimsSet.builder()
-                // 발급자 이름 정의
-                .issuer("self")
-                // 발급시간 현재시점으로 설정
-                .issuedAt(Instant.now())
-                // 만료시간 30분 설정
-                .expiresAt(Instant.now().plusSeconds(60*30))
-                // 사용자 ID
-                .subject(authentication.getName())
-                // HTTP Basic Authentication에 포함된 authority 정보를 하나의 문자열로 합쳐서 반환 시
-                // 커스텀 Claim의 값으로 설정하여 권한 목적의 Claim 생성
-                .claim("scope",createScope(authentication))
-                .build();
-        // Dependency Injection된 JwtEncoder instance를 활용해
-        // JwtClaimSet instance를 포함하여 JWT를 생성하여 반환.
-        return jwtEncoder.encode(JwtEncoderParameters.from(claims)).getTokenValue();
-    }
-    // HTTP Basic Authentication에 포함된 authority 정보를 하나의 문자열로 합쳐서 반환하는 Method.
-    private String createScope(Authentication authentication) {
-        return authentication.getAuthorities().stream()
-                .map(a->a.getAuthority())
-                // Stream 요소를 " "의 구분자로 하나의 문자열로 합쳐서 반환.
-                .collect(Collectors.joining(" "));
-    }
-}
-// JWT Token을 포함하는 Template 역할의 Record
-record JwtResponse(String token){};
-```
-
+> > >
+> > > ```java
+> > > import org.springframework.security.core.Authentication;
+> > > import org.springframework.security.oauth2.jwt.JwtClaimsSet;
+> > > import org.springframework.security.oauth2.jwt.JwtEncoder;
+> > > import org.springframework.security.oauth2.jwt.JwtEncoderParameters;
+> > > import org.springframework.web.bind.annotation.PostMapping;
+> > > import org.springframework.web.bind.annotation.RestController;
+> > > import java.time.Instant;
+> > > import java.util.stream.Collectors;
+> > > @RestController
+> > > public class JwtAuthenticationResource {
+> > >     // JwtEncoder instance를 생성하여 return하는 @Bean Method로 부터 Dependency Injection.
+> > >     private JwtEncoder jwtEncoder;
+> > >     public JwtAuthenticationResource(JwtEncoder jwtEncoder) {
+> > >         this.jwtEncoder = jwtEncoder;
+> > >     }
+> > >     // API 호출 시 HTTP Request의 HTTP Basic Authentication 정보를 활용해
+> > >     // JWT Token을 생성 후 Record instance에 포함하여 HTTP Response로 반환.
+> > >     @PostMapping("/authenticate")
+> > >     public JwtResponse authenticate(Authentication authentication) {
+> > >         return new JwtResponse(createToken(authentication));
+> > >     }
+> > >     // JWT Token을 생성하는 Method
+> > >     private String createToken(Authentication authentication){
+> > >         var claims = JwtClaimsSet.builder()
+> > >                 // 발급자 이름 정의
+> > >                 .issuer("self")
+> > >                 // 발급시간 현재시점으로 설정
+> > >                 .issuedAt(Instant.now())
+> > >                 // 만료시간 30분 설정
+> > >                 .expiresAt(Instant.now().plusSeconds(60*30))
+> > >                 // 사용자 ID
+> > >                 .subject(authentication.getName())
+> > >                 // HTTP Basic Authentication에 포함된 authority 정보를 하나의 문자열로 합쳐서 반환 시
+> > >                 // 커스텀 Claim의 값으로 설정하여 권한 목적의 Claim 생성
+> > >                 .claim("scope",createScope(authentication))
+> > >                 .build();
+> > >         // Dependency Injection된 JwtEncoder instance를 활용해
+> > >         // JwtClaimSet instance를 포함하여 JWT를 생성하여 반환.
+> > >         return jwtEncoder.encode(JwtEncoderParameters.from(claims)).getTokenValue();
+> > >     }
+> > >     // HTTP Basic Authentication에 포함된 authority 정보를 하나의 문자열로 합쳐서 반환하는 Method.
+> > >     private String createScope(Authentication authentication) {
+> > >         return authentication.getAuthorities().stream()
+> > >                 .map(a->a.getAuthority())
+> > >                 // Stream 요소를 " "의 구분자로 하나의 문자열로 합쳐서 반환.
+> > >                 .collect(Collectors.joining(" "));
+> > >     }
+> > > }
+> > > // JWT Token을 포함하는 Template 역할의 Record
+> > > record JwtResponse(String token){};
+> > > ```
+> > >
 > > > ![](/assets/images/velog/b6029eda90bd871d03701f76b99a6689c2c83f1d65888baa292a2320dc69eee9.png)
 > > >
 > > > 。 해당 `Controller Method`의 `API`로 `HTTP Basic Authentication`을 포함한 `HTTP Request`를 전달하여 호출 시 `HTTP Basic Authentication`를 기반으로 생성된 `JWT`를 `Record` ( = `JwtResponse` )의 `token` field에 포함하여 `HTTP Response`로 반환.
@@ -480,13 +480,13 @@ record JwtResponse(String token){};
 > > > > > 。`kid` : ( Key ID ) : key의 식별자 ( 제외 가능. )
 > > > >
 > > > > > **`JoseHeader` Method**
-
-```java
-  JoseHeader.withAlgorithm(SignatureAlgorithm.RS256)
-        .type("JWT") // JWT 타입 지정
-        .keyId("my-key-id") // 키 ID 설정 (옵션)
-        .build();
-```
+> > > > >
+> > > > > ```java
+> > > > >   JoseHeader.withAlgorithm(SignatureAlgorithm.RS256)
+> > > > >         .type("JWT") // JWT 타입 지정
+> > > > >         .keyId("my-key-id") // 키 ID 설정 (옵션)
+> > > > >         .build();
+> > > > > ```
 
 > > > > 。**`JoseHeader.withAlgorithm(Signature알고리즘 객체)`** : 특정 `Signature Algorithm` (`alg`) instance를 지정한 `JoseHeader` instance 생성.
 > > > >
@@ -532,12 +532,12 @@ record JwtResponse(String token){};
      ex) `Google OAuth Server` 
 
 > > **`OAuth` 관련 의존성 추가**
-
-```gradle
-implementation 'org.springframework.boot:spring-boot-starter-web'
-implementation 'org.springframework.boot:spring-boot-starter-oauth2-client' 
-```
-
+> >
+> > ```gradle
+> > implementation 'org.springframework.boot:spring-boot-starter-web'
+> > implementation 'org.springframework.boot:spring-boot-starter-oauth2-client' 
+> > ```
+> >
 > > 。`OAuth2 Client` , `Spring Web` 추가.
 >
 > > **Application의 Test를 위한 `Google` 개발자 자격증명 생성**
@@ -573,27 +573,27 @@ implementation 'org.springframework.boot:spring-boot-starter-oauth2-client'
 >
 > > **`Spring Application`에 생성한 `OAuth Client` 계정 등록하기**  
 > > 。`application.properties`에서 다음 구문을 기입하여 위 과정에서 생성한 `OAuth Client`를 등록.
-
-```
-spring.security.oauth2.client.registration.google.client-id=OAuth클라이언트ID
-spring.security.oauth2.client.registration.google.client-secret=OAuth클라이언트Secret
-```
+> >
+> > ```
+> > spring.security.oauth2.client.registration.google.client-id=OAuth클라이언트ID
+> > spring.security.oauth2.client.registration.google.client-secret=OAuth클라이언트Secret
+> > ```
 
 > > **`Spring Application`에서 로그인이 수행 될 경우 접근될 기본 Resource 생성**
-
-```java
-import org.springframework.security.core.Authentication;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RestController;
-@RestController
-public class BasicResource {
-    @GetMapping("/")
-    public Authentication home(Authentication authentication) {
-        return authentication;
-    }
-}
-```
-
+> >
+> > ```java
+> > import org.springframework.security.core.Authentication;
+> > import org.springframework.web.bind.annotation.GetMapping;
+> > import org.springframework.web.bind.annotation.RestController;
+> > @RestController
+> > public class BasicResource {
+> >     @GetMapping("/")
+> >     public Authentication home(Authentication authentication) {
+> >         return authentication;
+> >     }
+> > }
+> > ```
+> >
 > > ▶`localhost:8080/` 접속 시 `HTTP Request`의 `Authentication Header`의 `Authentication` instance가 `AuthenticationManager`을 통해 인증을 거친 후  `principal, authorities, credentials` 정보를 return.
 
                       [Spring Security 인증원리](/posts/spring-boot-3-spring-framework-6-section-18-spring-security-ea6a550635d8/)
@@ -602,17 +602,17 @@ public class BasicResource {
 > > 。`@Configuration Class`에서 `HttpSecurity` instance의 Configuration을 수행 후 `SecurityFilterChain` instance를 return하는 `@Bean Method`를 생성.  
 > > ▶ 해당 `HttpSecurity객체.oauth2Login(Customizer.withDefaults())`를 설정하여 `Spring Security`에서 `Oauth 2.0` 로그인 기능을 활성화.  
 > > ▶ 다음 설정을 끝낸 후 `localhost:8080/login` 접속 시 해당 API를 보호하기위해 등록된 `OAuth2 Provider` ( ex. `Google` )에 의해 로그인옵션이 자동으로 표시됨.
-
-```java
-@Configuration
-public class JwtSecurityConfiguration {
-    @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        return http.oauth2Login(Customizer.withDefaults()).build();
-    }   
-}
-```
-
+> >
+> > ```java
+> > @Configuration
+> > public class JwtSecurityConfiguration {
+> >     @Bean
+> >     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+> >         return http.oauth2Login(Customizer.withDefaults()).build();
+> >     }   
+> > }
+> > ```
+> >
 > > ![](/assets/images/velog/3752c6bff9a58dd0abb4db7e36af97730dce6bbbe50be691f206c922de7e9b87.png)
 > >
 > > ![](/assets/images/velog/9d8b7cfde0232b940703bb67515c985b7325ccb3d54c5796f8d5ca8e7f722651.png)

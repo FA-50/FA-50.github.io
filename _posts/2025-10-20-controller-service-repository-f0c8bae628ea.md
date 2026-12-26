@@ -84,27 +84,27 @@ image:
 > > ![](/assets/images/velog/a30bb209483cd1faa2d93ef5d63b3dfd8b5b835330bf986a54ee7be601f1a261.png)
 > >
 > > **`인터페이스`**
-
-```java
-public interface MemberService {
-	void createMember(MemberCreateRequest memberCreateRequest);
-}
-```
+> >
+> > ```java
+> > public interface MemberService {
+> > 	void createMember(MemberCreateRequest memberCreateRequest);
+> > }
+> > ```
 
 > > **`구현 @Service 클래스`**
-
-```java
-@RequiredArgsConstructor
-@Service
-public class MemberServiceImpl implements MemberService {
-	private final MemberRepository memberRepository;
-	@Override
-	@Transactional
-	public void createMember(MemberCreateRequest request){
-		//
-	}
-}
-```
+> >
+> > ```java
+> > @RequiredArgsConstructor
+> > @Service
+> > public class MemberServiceImpl implements MemberService {
+> > 	private final MemberRepository memberRepository;
+> > 	@Override
+> > 	@Transactional
+> > 	public void createMember(MemberCreateRequest request){
+> > 		//
+> > 	}
+> > }
+> > ```
 
 > **`Repository Layer`**  
 > 。`DB`와의 `상호작용`을 담당하는 `Repository Class`  
@@ -125,56 +125,56 @@ public class MemberServiceImpl implements MemberService {
 > `패키지`별로 구분
 >
 > > **`Controller`**
-
-```java
-@Controller
-@ResponseBody
-public class CourseController {
-	private CourseService courseService;
-	// 요청, 응답 역할을 수행하는 Controller
-	// 가장 고수준으로서 Service를 의존
-	@RequestMapping("/add-course")
-	public void addCourse(){
-		// Service에 정의된 Business Logic 수행
-		courseService.insertCourses();	
-	}
-}
-```
+> >
+> > ```java
+> > @Controller
+> > @ResponseBody
+> > public class CourseController {
+> > 	private CourseService courseService;
+> > 	// 요청, 응답 역할을 수행하는 Controller
+> > 	// 가장 고수준으로서 Service를 의존
+> > 	@RequestMapping("/add-course")
+> > 	public void addCourse(){
+> > 		// Service에 정의된 Business Logic 수행
+> > 		courseService.insertCourses();	
+> > 	}
+> > }
+> > ```
 
 > > **`Service`**
-
-```java
-// Business Logic 을 수행하는 Service 클래스
-// 저수준인 Repository 클래스 의존
-@Service
-@RequiredArgsConstructor
-public class CourseService {
-	private CourseRepository courseRepository;
-	public void insertCourses(){
-		// Repository를 통해 DB에 접근
-		courseRepository.insert(1,"수학");
-		courseRepository.insert(2,"영어");
-	}
-}
-```
+> >
+> > ```java
+> > // Business Logic 을 수행하는 Service 클래스
+> > // 저수준인 Repository 클래스 의존
+> > @Service
+> > @RequiredArgsConstructor
+> > public class CourseService {
+> > 	private CourseRepository courseRepository;
+> > 	public void insertCourses(){
+> > 		// Repository를 통해 DB에 접근
+> > 		courseRepository.insert(1,"수학");
+> > 		courseRepository.insert(2,"영어");
+> > 	}
+> > }
+> > ```
 
 > > **`Repository`**
-
-```java
-// DB와 상호작용하는 Repository 클래스
-// 가장 저수준이므로 의존하는 계층이 없다
-@Repository
-public class CourseRepository {
-	JdbcTemplate jdbcTemplate; // JdbcTemplate 구현체 의존성주입
-	private String insert_sql = """
-		insert into course_table values(?,?);
-		""";
-	public  CourseRepository(JdbcTemplate jdbcTemplate) {
-		this.jdbcTemplate = jdbcTemplate;
-	}
-	// JDBC를 통해 DB랑 상호작용
-	public void insert(int courseId, String courseName){
-		jdbcTemplate.update(insert_sql, courseId,  courseName);
-	}
-}
-```
+> >
+> > ```java
+> > // DB와 상호작용하는 Repository 클래스
+> > // 가장 저수준이므로 의존하는 계층이 없다
+> > @Repository
+> > public class CourseRepository {
+> > 	JdbcTemplate jdbcTemplate; // JdbcTemplate 구현체 의존성주입
+> > 	private String insert_sql = """
+> > 		insert into course_table values(?,?);
+> > 		""";
+> > 	public  CourseRepository(JdbcTemplate jdbcTemplate) {
+> > 		this.jdbcTemplate = jdbcTemplate;
+> > 	}
+> > 	// JDBC를 통해 DB랑 상호작용
+> > 	public void insert(int courseId, String courseName){
+> > 		jdbcTemplate.update(insert_sql, courseId,  courseName);
+> > 	}
+> > }
+> > ```

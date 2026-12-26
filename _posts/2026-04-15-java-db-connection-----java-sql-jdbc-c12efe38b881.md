@@ -32,27 +32,27 @@ last_modified_at: 2026-12-07 14:02:50 +0900
 > ▶ `언어`에서 자동으로 닫는게 지원하더라도 명시적으로 작성하는게 좋다.
 >
 > 。`Connection -> PreparedStatement -> ResultSet` 순으로 생성 시 작업 후 **반드시 역순으로 `자원 해제`**
-
-```java
-		try (Connection conn = ConnectionUtil
-			.ConnectionDriver
-			.getConnection(
-				ConnectionUtil
-					.DatabaseType.MySql
-			)
-		){
-			Statement stmt = conn.createStatement();
-			// SQL 문을 실행
-			stmt.execute(memberTableDdl);
-			stmt.execute(productTableDdl);
-//
-			// Statement 를 반드시 닫아야한다.
-			stmt.close();
-		} catch ( Exception e ){
-			e.printStackTrace();
-		}
-```
-
+>
+> ```java
+> 		try (Connection conn = ConnectionUtil
+> 			.ConnectionDriver
+> 			.getConnection(
+> 				ConnectionUtil
+> 					.DatabaseType.MySql
+> 			)
+> 		){
+> 			Statement stmt = conn.createStatement();
+> 			// SQL 문을 실행
+> 			stmt.execute(memberTableDdl);
+> 			stmt.execute(productTableDdl);
+> //
+> 			// Statement 를 반드시 닫아야한다.
+> 			stmt.close();
+> 		} catch ( Exception e ){
+> 			e.printStackTrace();
+> 		}
+> ```
+>
 > 。`Statement객체 -> Connection 객체` 순으로 `종료`  
 > ▶ `Connection객체`는 `try ~ with문`에 의해 종료
 
@@ -77,21 +77,21 @@ last_modified_at: 2026-12-07 14:02:50 +0900
 >
 > 。`DB Connection`을 즉석에서 생성 시 [TCP 3-way Transaction](/posts/tcp---3-way-4-way-hand-shaking-bab281cd5e6f/)에 의해 `연결`되어 생성되므로 `시간`이 많이 소요  
 > ▶ [Connection Pool](https://velog.io/@wjdtn747/Connection-Pool-Hikari-Connection-Pool)을 통해 사전에 `DB Connection`을 생성 및 `유휴 상태`로 준비하여 제공하는 방식을 많이 사용.
-
-```java
-DriverManager.getConnection(
-     "jdbc:mysql://localhost:3306/,
-     "wjdtn747",
-     "wjd747"
-);
-```
+>
+> ```java
+> DriverManager.getConnection(
+>      "jdbc:mysql://localhost:3306/,
+>      "wjdtn747",
+>      "wjd747"
+> );
+> ```
 
 > **`Statement / PreparedStatement`**
-
-```java
-PreparedStatement pstmt = conn.prepareStatement("SQL문"); 
-```
-
+>
+> ```java
+> PreparedStatement pstmt = conn.prepareStatement("SQL문"); 
+> ```
+>
 > 。`Connection객체`를 활용하여 `SQL`을 실행하는 `DAO 객체`  
 > ▶ `Statement`와 `PreparedStatement`의 차이는 `SQL Injection` 방지 용도의 `컴파일 수행 여부` 차이
 >
@@ -113,46 +113,46 @@ PreparedStatement pstmt = conn.prepareStatement("SQL문");
 >
 > > **`pstmt.setString(인덱스, "매개변수")`**  
 > > 。`PreparedStatement 객체 생성자`로 전달한 `SQL문`의 `?`에 `바인딩`할 `매개변수`를 정의
-
-```java
-	PreparedStatement pstmt = connection.prepareStatement(
-				"""
-				SELECT *
-				FROM `members`
-				WHERE email = ? 
-				AND password = ?;	
-			"""
-			);
-			pstmt.setString(1,"wjdtn747@naver.com");
-			pstmt.setString(2,"123");
-```
+> >
+> > ```java
+> > 	PreparedStatement pstmt = connection.prepareStatement(
+> > 				"""
+> > 				SELECT *
+> > 				FROM `members`
+> > 				WHERE email = ? 
+> > 				AND password = ?;	
+> > 			"""
+> > 			);
+> > 			pstmt.setString(1,"wjdtn747@naver.com");
+> > 			pstmt.setString(2,"123");
+> > ```
 
 > > **`pstmt.executeQuery()`** :  
 > > 。`preparedStatement 객체`의 `SQL문 : SELECT`를 통한 `조회 결과`를 `ResultSet객체`로 반환
-
-```java
-ResultSet foundedResultsSet = pstmt.executeQuery();
-```
+> >
+> > ```java
+> > ResultSet foundedResultsSet = pstmt.executeQuery();
+> > ```
 
 > > **`pstmt.execute()`**  
 > > 。`DDL / DML` 등의 `SQL` 실행 시 사용하는 가장 `범용적인` `SQL문` 실행 `메서드`  
 > > ▶ 결과가 `ResultSet`이면 `true`, 아닌 경우 `false`로 반환
-
-```java
- boolean executeResult = pstmt.execute(); // boolean 반환 성공 & 실패 여부
-			if (!executeResult) {
-				int affectedRowCounter = stmt.getUpdateCount();
-				System.out.println("affected : " + affectedRowCounter);
-			}
-```
+> >
+> > ```java
+> >  boolean executeResult = pstmt.execute(); // boolean 반환 성공 & 실패 여부
+> > 			if (!executeResult) {
+> > 				int affectedRowCounter = stmt.getUpdateCount();
+> > 				System.out.println("affected : " + affectedRowCounter);
+> > 			}
+> > ```
 
 > > **`pstmt.executeUpate()`**  
 > > 。`INSERT / UPDATE / DELETE` 등의 `DML` 수행 시 사용하는 `SQL문` 실행 `메서드`  
 > > ▶ 영향 받은 `행의 수`를 `int`로서 반환
-
-```java
-int affectedRowCount = pstmt.executeUpdate();
-```
+> >
+> > ```java
+> > int affectedRowCount = pstmt.executeUpdate();
+> > ```
 
 > **`ResultSet`**  
 > 。`PreparedStatement`를 통해 `DB`에서 `조회`한 `결과`를 저장하는 `객체`  
@@ -161,14 +161,14 @@ int affectedRowCount = pstmt.executeUpdate();
 > 。`PreparedStatement객체.executeQuery();` 을 통해 생성
 >
 > 。`ResultSet객체.close()`를 수행 시 해당 `ResultSet객체`에 대한 `Connection`이 종료되었으므로 다시 조회가 불가능.
-
-```java
-ResultSet rs = pstmt.executeQuery();
-while(rs.next()) {
-    System.out.println(rs.getString("name"));
-}
-```
-
+>
+> ```java
+> ResultSet rs = pstmt.executeQuery();
+> while(rs.next()) {
+>     System.out.println(rs.getString("name"));
+> }
+> ```
+>
 > 。`ResultSet객체`의 `getter 메서드`로 `필드명 / 인덱스`를 통해 조회된 `데이터`를 확인할 수 있음.
 >
 > > **`RS객체.next()`**  
@@ -183,69 +183,69 @@ while(rs.next()) {
 > >
 > > 。`ResultSet 객체`에서 `데이터`를 조회 시 `Object Type`으로 가져오는 특징이 존재  
 > > ▶ `getInt() / getString() / getLong() / ...` 등의 `Data Type`의 `메서드`를 활용하여  `Type Casting`을 수행
-
-```java
- while(resultSet.next()){
-				// 컬럼명으로 해당 행의 데이터 조회
-				long id = resultSet.getLong("id");
-				String name = resultSet.getString("name");
-				int price = resultSet.getInt("price");
-				int stock = resultSet.getInt("stock");
-				System.out.println("%d / %s / %d / %d".formatted(id,name,price,stock));
-			}
-			resultSet.close();
-```
+> >
+> > ```java
+> >  while(resultSet.next()){
+> > 				// 컬럼명으로 해당 행의 데이터 조회
+> > 				long id = resultSet.getLong("id");
+> > 				String name = resultSet.getString("name");
+> > 				int price = resultSet.getInt("price");
+> > 				int stock = resultSet.getInt("stock");
+> > 				System.out.println("%d / %s / %d / %d".formatted(id,name,price,stock));
+> > 			}
+> > 			resultSet.close();
+> > ```
 
 > **`JDBC`를 통해 `MySQL`의 `DB Connection 객체` 생성하기**
 >
 > > **`SQL`을 통해 `DBMS 초기화`**
-
-```sql
-# DB 생성
-DROP DATABASE IF EXISTS jdbc_shop;
-CREATE DATABASE jdbc_shop;
-# 유저생성
-drop user if exists `kf16`;
-CREATE USER `kf16`@`%`
-IDENTIFIED BY 'wjd747';
-# 권한부여
-GRANT
-    ALL PRIVILEGES
-ON
-    *.*
-TO
-    `kf16`@`%`;
-FLUSH PRIVILEGES;
-```
+> >
+> > ```sql
+> > # DB 생성
+> > DROP DATABASE IF EXISTS jdbc_shop;
+> > CREATE DATABASE jdbc_shop;
+> > # 유저생성
+> > drop user if exists `kf16`;
+> > CREATE USER `kf16`@`%`
+> > IDENTIFIED BY 'wjd747';
+> > # 권한부여
+> > GRANT
+> >     ALL PRIVILEGES
+> > ON
+> >     *.*
+> > TO
+> >     `kf16`@`%`;
+> > FLUSH PRIVILEGES;
+> > ```
 
 > > **`MySQL` `의존성` 정의**  
 > > 。[MavenRepository](https://mvnrepository.com/)에서 `주소`를 확인 후 `build.gradle`에 `의존성 정의`
-
-```java
-implementation 'com.mysql:mysql-connector-j:9.6.0'
-```
+> >
+> > ```java
+> > implementation 'com.mysql:mysql-connector-j:9.6.0'
+> > ```
 
 > > **`JAVA`에서 `MySQL`과 `DB Connection` 정의**  
 > > 。`jdbc:mysql://localhost:3306/jdbc_shop` : `MySQL DB` 내 `DB : jdbc_shop` 정의
 > >
 > > 。[try ~ with](/posts/java-error-exception-checked-unchecked-custom-exception-14c2951e5675/)문을 통해 `Connection 객체` 자동 `자원해제`하도록 설정  
 > > ▶ 추가적으로 `Connection.close()`를 정의할 필요가 없음.
-
-```java
-		final String PORT = "3306";
-		final String URL =  "jdbc:mysql://localhost:%s/jdbc_shop".formatted(PORT); // MySQL 내부 jdbc_shop DB에 연결
-		final String USER = "kf16";
-		final String PASSWORD = "wjd747";
-		try(
-			Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);
-			){
-			System.out.printf("Drivername %s", connection.getMetaData().getDriverName());
-			System.out.println();
-			System.out.printf("used url", connection.getMetaData().getURL());
-		}catch(Exception e){
-			System.out.println("DB Connection Failed");
-		}
-```
+> >
+> > ```java
+> > 		final String PORT = "3306";
+> > 		final String URL =  "jdbc:mysql://localhost:%s/jdbc_shop".formatted(PORT); // MySQL 내부 jdbc_shop DB에 연결
+> > 		final String USER = "kf16";
+> > 		final String PASSWORD = "wjd747";
+> > 		try(
+> > 			Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);
+> > 			){
+> > 			System.out.printf("Drivername %s", connection.getMetaData().getDriverName());
+> > 			System.out.println();
+> > 			System.out.printf("used url", connection.getMetaData().getURL());
+> > 		}catch(Exception e){
+> > 			System.out.println("DB Connection Failed");
+> > 		}
+> > ```
 
 > > **`DB Connection 객체`의 생성 용도의 `Util 클래스` 정의**  
 > > 。다양한 `DBMS`를 `추상화` 함으로써 `코드 수정` 없이 `DB 교체`가 가능하도록 설계
@@ -257,47 +257,47 @@ implementation 'com.mysql:mysql-connector-j:9.6.0'
 > >
 > > 。`정적 중첩 클래스`를 통해 입력된 `Enum Type`에 따른 `DBMS`에 해당하는 `Connection 객체`를 반환  
 > > ▶ `Boiler plate Code` 최소화
-
-```java
-public abstract class ConnectionUtil {
-	public enum DatabaseType {
-		H2("jdbc:h2:mem:test_db", "sa", ""),
-		MySql("jdbc:mysql://localhost:3306/jdbc_shop", "kf16", "wjd747");
-		private final String URL;
-		private final String USER;
-		private final String PASSWORD;
-		DatabaseType(String URL, String USER, String PASSWORD) {
-			this.URL = URL;
-			this.USER = USER;
-			this.PASSWORD = PASSWORD;
-		}
-	}
-	public static abstract class ConnectionDriver{
-		public static Connection getConnection(DatabaseType databaseType) throws SQLException {
-			try {
-				return DriverManager.getConnection(
-					databaseType.URL,
-					databaseType.USER,
-					databaseType.PASSWORD);
-			}catch(Exception e){
-				throw new RuntimeException(e);
-			}
-		}
-	}
-}
-```
-
-```java
-		try (Connection mysqlConnection = ConnectionUtil
-			.ConnectionDriver
-			.getConnection(
-			ConnectionUtil.DatabaseType.MySql
-				)
-		){
-			System.out.printf("Drivername %s", mysqlConnection.getMetaData().getDriverName());
-		} catch (Exception e){
-			throw new RuntimeException(e);
-		}
-```
-
+> >
+> > ```java
+> > public abstract class ConnectionUtil {
+> > 	public enum DatabaseType {
+> > 		H2("jdbc:h2:mem:test_db", "sa", ""),
+> > 		MySql("jdbc:mysql://localhost:3306/jdbc_shop", "kf16", "wjd747");
+> > 		private final String URL;
+> > 		private final String USER;
+> > 		private final String PASSWORD;
+> > 		DatabaseType(String URL, String USER, String PASSWORD) {
+> > 			this.URL = URL;
+> > 			this.USER = USER;
+> > 			this.PASSWORD = PASSWORD;
+> > 		}
+> > 	}
+> > 	public static abstract class ConnectionDriver{
+> > 		public static Connection getConnection(DatabaseType databaseType) throws SQLException {
+> > 			try {
+> > 				return DriverManager.getConnection(
+> > 					databaseType.URL,
+> > 					databaseType.USER,
+> > 					databaseType.PASSWORD);
+> > 			}catch(Exception e){
+> > 				throw new RuntimeException(e);
+> > 			}
+> > 		}
+> > 	}
+> > }
+> > ```
+> >
+> > ```java
+> > 		try (Connection mysqlConnection = ConnectionUtil
+> > 			.ConnectionDriver
+> > 			.getConnection(
+> > 			ConnectionUtil.DatabaseType.MySql
+> > 				)
+> > 		){
+> > 			System.out.printf("Drivername %s", mysqlConnection.getMetaData().getDriverName());
+> > 		} catch (Exception e){
+> > 			throw new RuntimeException(e);
+> > 		}
+> > ```
+> >
 > > ▶ 다음처럼 `try ~ with 문`을 통해 필요한 `DBMS`의 `Enum`을 전달하여 알맞은 `DB Connection`을 반환받을 수 있음.

@@ -83,20 +83,20 @@ image:
 > >
 > > 。**`filterChain.doFilter(request, response);`**  
 > > ▶ `필터체인` 내 다음 `필터`로 전달하는 `메서드`
-
-```java
-public class JwtAuthenticationFilter extends OncePerRequestFilter {
-    @Override
-    protected void doFilterInternal(
-            HttpServletRequest request,
-            HttpServletResponse response,
-            FilterChain filterChain
-    ) throws ServletException, IOException {
-//		필터체인 내 다음 필터로 전송
-		filterChain.doFilter(request, response);
-    }
-}
-```
+> >
+> > ```java
+> > public class JwtAuthenticationFilter extends OncePerRequestFilter {
+> >     @Override
+> >     protected void doFilterInternal(
+> >             HttpServletRequest request,
+> >             HttpServletResponse response,
+> >             FilterChain filterChain
+> >     ) throws ServletException, IOException {
+> > //		필터체인 내 다음 필터로 전송
+> > 		filterChain.doFilter(request, response);
+> >     }
+> > }
+> > ```
 
 > **`SecurityFilterChain`** : [Security Filter Chain](/posts/spring-security-securityfilterchain-597b65ec641f/)  
 > 。**```Spring Security```에서 제공하는 보안 filter 모음 역할의 `Interface`**.  

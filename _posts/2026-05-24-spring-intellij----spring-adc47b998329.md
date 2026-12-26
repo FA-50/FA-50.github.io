@@ -15,15 +15,15 @@ image:
 
 > **`환경변수` 설정하는 방법**  
 > 。`application.yml`의 `property placeholder` ( `${환경변수명}` )에 해당하는 `환경변수`에 `값`을 입력하는 방법
-
-```yml
-spring:
-  datasource:
-    driver-class-name: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://localhost:3306/bblog
-    username: ${userDbId}
-    password: ${userDbPw}
-```
+>
+> ```yml
+> spring:
+>   datasource:
+>     driver-class-name: com.mysql.cj.jdbc.Driver
+>     url: jdbc:mysql://localhost:3306/bblog
+>     username: ${userDbId}
+>     password: ${userDbPw}
+> ```
 
 > **`환경변수`를 일일이 입력하기**  
 > 。다수의 `환경변수`를 적용하는 경우 후술할 `.env파일`을 사용

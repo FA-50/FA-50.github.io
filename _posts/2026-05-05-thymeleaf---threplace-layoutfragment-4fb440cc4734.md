@@ -26,49 +26,49 @@ last_modified_at: 2026-12-15 21:57:24 +0900
 > **`layout:fragment="식별명"`**  
 > 。`<main>`에서 설정하여 공통적인 `레이아웃` ( = `틀` )을 구축하고, `페이지`마다 변화하는 `Fragment`만 `상속`을 통해 교체하는 기능  
 > ▶ 전체 `공통 페이지 레이아웃`( `header + content + footer` )에서 `부모 layout:fragment 영역`에 `자식 layout:fragment`의 내용을 동적으로 삽입
-
-```yml
-implementation 'nz.net.ultraq.thymeleaf:thymeleaf-layout-dialect:4.0.1'
-```
-
+>
+> ```yml
+> implementation 'nz.net.ultraq.thymeleaf:thymeleaf-layout-dialect:4.0.1'
+> ```
+>
 > ▶ `layout:fragment`를 사용하기 위한 `의존성`
 >
 > > **`layout.html` ( 부모 페이지 )**  
 > > 。전체 `공통 페이지 레이아웃` 정의 용도  
 > > ▶ `공통요소 : <header>, <footer>`의 `Fragment`는 `th:replace`를 통해 가져오고, `변동요소 : <main >`
-
-```html
-<header th:replace="~{fragments/header :: header}"></header>
-<!---->
-<main layout:fragment="content"></main>
-<!---->
-<footer th:replace="~{fragments/footer :: footer}"></footer>
-```
-
+> >
+> > ```html
+> > <header th:replace="~{fragments/header :: header}"></header>
+> > <!---->
+> > <main layout:fragment="content"></main>
+> > <!---->
+> > <footer th:replace="~{fragments/footer :: footer}"></footer>
+> > ```
+> >
 > > ▶ `<main layout:fragment="content"></main> 영역`은 `페이지 교체` 시마다 `자식 layout:fragment 내용`이 동적으로 삽입
 >
 > > **`home.html` ( 자식 페이지 )**  
 > > 。`View Resolver`에 의해 `home.html`이 식별된 경우, `layout.html` ( = `~{layout/layout}` )의 `부모 <main layout:fragment="content">`에 해당 `<div layout:fragment="content">` 내용을 삽입하여 렌더링.
-
-```html
-<html layout:decorate="~{layout/layout}">
-<!---->
-<div layout:fragment="content">
-    홈 화면
-</div>
-<!---->
-</html>
-```
+> >
+> > ```html
+> > <html layout:decorate="~{layout/layout}">
+> > <!---->
+> > <div layout:fragment="content">
+> >     홈 화면
+> > </div>
+> > <!---->
+> > </html>
+> > ```
 
 > > **`Java`에서 호출하는 경우**
-
-```java
-@GetMapping("/home")
-public String home() {
-    return "home";
-}
-```
-
+> >
+> > ```java
+> > @GetMapping("/home")
+> > public String home() {
+> >     return "home";
+> > }
+> > ```
+> >
 > > ▶ `View Resolver`에 의해 `home.html`이 참조되는 경우 해당 `layout.html`을 기반으로 `home.html`의 `<div layout:fragment="content"> 내용`이 삽입되어 `렌더링`
 
 > **`th:fragment ="조각명"`**  
@@ -84,17 +84,17 @@ public String home() {
 > > 。선언된 `태그`는 `Fragment` 역할을 수행하며 이후 `th:replace`에 의해 호출되어 교체
 >
 > > **`header.html`**
-
-```html
-<header th:fragment="header">
-    <h1>My Site</h1>
-</header>
-```
+> >
+> > ```html
+> > <header th:fragment="header">
+> >     <h1>My Site</h1>
+> > </header>
+> > ```
 
 > > **`layout.html`**
-
-```html
-<header th:replace="~{fragments/header :: header}"></header>
-```
-
+> >
+> > ```html
+> > <header th:replace="~{fragments/header :: header}"></header>
+> > ```
+> >
 > > ▶ `header.html`의 `th:fragment="header"`에 해당하는 `fragment`로 교체

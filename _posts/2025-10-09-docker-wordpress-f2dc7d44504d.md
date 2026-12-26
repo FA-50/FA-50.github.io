@@ -40,134 +40,134 @@ image:
 > ▶ `Wordpress 환경변수`는 `mysql 컨테이너`에서 설정한 `컨테이너명`과 `환경변수`와 동일하게 설정
 >
 > > **`도커컨테이너`를 직접 생성하여 `인프라` 구축하기**
-
-```yaml
-# wp 네트워크를 생성한다. 
-docker network create wp -d bridge
-# mysql data를 저장할 볼륨을 생성한다. 
-docker volume create mysql_data
-# mysql 데이터베이스를 wp 네트워크에 구성한다. 
-# MYSQL_DATABASE 옵션은 DB를 생성하는 옵션 
-# MYSQL_ROOT_PASSWORD 옵션 root에 대한 패스워드 옵션
-# `-v mysql_data:/var/lib/mysql`은 데이터를 저장하는 경로다.
-# 네트워크는 wp에 구성한다. 
-docker run -d --name mysql_db \
-            -e MYSQL_DATABASE=wordpress \
-            -e MYSQL_ROOT_PASSWORD=test1234 \
-            -v mysql_data:/var/lib/mysql \
-            --network wp \
-            --cpus="1.0" \
-            --memory="1g" \
-              mysql:latest
-# wordpress를 wp 네트워크에 구성한다. 
-# WORDPRESS_DB_NAME 옵션은 사용할 DB 이름을 명시
-# WORDPRESS_DB_HOST 옵션은 사용할 mysql 서버에 대한 도메인을 명시
-# WORDPRESS_DB_USER: DB 접속에 사용할 유저
-# WORDPRESS_DB_PASSWORD: DB 접속에 사용할 패스워드 
-# 호스트의 $(pwd)/wordpress 경로와 컨테이너의 /var/www/html 경로를 연결한다. 
-# 네트워크는 wp에 배치한다.
-docker run -d -p 80:80 \
-             --name wp \
-             -e WORDPRESS_DB_NAME=wordpress \
-             -e WORDPRESS_DB_HOST=mysql_db \
-             -e WORDPRESS_DB_USER=root \
-             -e WORDPRESS_DB_PASSWORD=test1234 \
-             -v $(pwd)/wordpress:/var/www/html \
-             --network wp \
-             --cpus="1.0" \
-             --memory="1g" \
-             wordpress:latest
-```
-
+> >
+> > ```yaml
+> > # wp 네트워크를 생성한다. 
+> > docker network create wp -d bridge
+> > # mysql data를 저장할 볼륨을 생성한다. 
+> > docker volume create mysql_data
+> > # mysql 데이터베이스를 wp 네트워크에 구성한다. 
+> > # MYSQL_DATABASE 옵션은 DB를 생성하는 옵션 
+> > # MYSQL_ROOT_PASSWORD 옵션 root에 대한 패스워드 옵션
+> > # `-v mysql_data:/var/lib/mysql`은 데이터를 저장하는 경로다.
+> > # 네트워크는 wp에 구성한다. 
+> > docker run -d --name mysql_db \
+> >             -e MYSQL_DATABASE=wordpress \
+> >             -e MYSQL_ROOT_PASSWORD=test1234 \
+> >             -v mysql_data:/var/lib/mysql \
+> >             --network wp \
+> >             --cpus="1.0" \
+> >             --memory="1g" \
+> >               mysql:latest
+> > # wordpress를 wp 네트워크에 구성한다. 
+> > # WORDPRESS_DB_NAME 옵션은 사용할 DB 이름을 명시
+> > # WORDPRESS_DB_HOST 옵션은 사용할 mysql 서버에 대한 도메인을 명시
+> > # WORDPRESS_DB_USER: DB 접속에 사용할 유저
+> > # WORDPRESS_DB_PASSWORD: DB 접속에 사용할 패스워드 
+> > # 호스트의 $(pwd)/wordpress 경로와 컨테이너의 /var/www/html 경로를 연결한다. 
+> > # 네트워크는 wp에 배치한다.
+> > docker run -d -p 80:80 \
+> >              --name wp \
+> >              -e WORDPRESS_DB_NAME=wordpress \
+> >              -e WORDPRESS_DB_HOST=mysql_db \
+> >              -e WORDPRESS_DB_USER=root \
+> >              -e WORDPRESS_DB_PASSWORD=test1234 \
+> >              -v $(pwd)/wordpress:/var/www/html \
+> >              --network wp \
+> >              --cpus="1.0" \
+> >              --memory="1g" \
+> >              wordpress:latest
+> > ```
+> >
 > > ![](/assets/images/velog/b83fba8d07500efcf8d45ff598898825b6ee914e784a80c8e418f7018a13cb02.png)
 > >
 > > ▶ `도커 네트워크`에 연결된 두 `컨테이너`
 > >
 > > 。`도커볼륨`을 통해 `컨테이너`를 삭제 후 다시 재설치하더라도 기존 데이터는 그대로 유지
-
-```yaml
-# 컨테이너가 삭제되어도 우리의 데이터는 보존된다. 
-docker stop $(docker ps -a -q) 
-docker rm $(docker ps -a -q)
-# mysql 데이터베이스를 wp 네트워크에 구성한다. 
-# MYSQL_DATABASE 옵션은 DB를 생성하는 옵션 
-# MYSQL_ROOT_PASSWORD 옵션 root에 대한 패스워드 옵션
-# `-v mysql_data:/var/lib/mysql`은 데이터를 저장하는 경로다.
-# 네트워크는 wp에 구성한다. 
-docker run -d --name mysql_db \
-            -e MYSQL_DATABASE=wordpress \
-            -e MYSQL_ROOT_PASSWORD=test1234 \
-            -v mysql_data:/var/lib/mysql \
-            --network wp \
-              mysql:latest
-# wordpress를 wp 네트워크에 구성한다. 
-# WORDPRESS_DB_NAME 옵션은 사용할 DB 이름을 명시
-# WORDPRESS_DB_HOST 옵션은 사용할 mysql 서버에 대한 도메인을 명시
-# WORDPRESS_DB_USER: DB 접속에 사용할 유저
-# WORDPRESS_DB_PASSWORD: DB 접속에 사용할 패스워드 
-# 호스트의 $(pwd)/wordpress 경로와 컨테이너의 /var/www/html 경로를 연결한다. 
-# 네트워크는 wp에 배치한다.
-docker run -d -p 80:80 \
-             --name wp \
-             -e WORDPRESS_DB_NAME=wordpress \
-             -e WORDPRESS_DB_HOST=mysql_db \
-             -e WORDPRESS_DB_USER=root \
-             -e WORDPRESS_DB_PASSWORD=test1234 \
-             -v $(pwd)/wordpress:/var/www/html \
-             --network wp \
-             wordpress:latest
-```
+> >
+> > ```yaml
+> > # 컨테이너가 삭제되어도 우리의 데이터는 보존된다. 
+> > docker stop $(docker ps -a -q) 
+> > docker rm $(docker ps -a -q)
+> > # mysql 데이터베이스를 wp 네트워크에 구성한다. 
+> > # MYSQL_DATABASE 옵션은 DB를 생성하는 옵션 
+> > # MYSQL_ROOT_PASSWORD 옵션 root에 대한 패스워드 옵션
+> > # `-v mysql_data:/var/lib/mysql`은 데이터를 저장하는 경로다.
+> > # 네트워크는 wp에 구성한다. 
+> > docker run -d --name mysql_db \
+> >             -e MYSQL_DATABASE=wordpress \
+> >             -e MYSQL_ROOT_PASSWORD=test1234 \
+> >             -v mysql_data:/var/lib/mysql \
+> >             --network wp \
+> >               mysql:latest
+> > # wordpress를 wp 네트워크에 구성한다. 
+> > # WORDPRESS_DB_NAME 옵션은 사용할 DB 이름을 명시
+> > # WORDPRESS_DB_HOST 옵션은 사용할 mysql 서버에 대한 도메인을 명시
+> > # WORDPRESS_DB_USER: DB 접속에 사용할 유저
+> > # WORDPRESS_DB_PASSWORD: DB 접속에 사용할 패스워드 
+> > # 호스트의 $(pwd)/wordpress 경로와 컨테이너의 /var/www/html 경로를 연결한다. 
+> > # 네트워크는 wp에 배치한다.
+> > docker run -d -p 80:80 \
+> >              --name wp \
+> >              -e WORDPRESS_DB_NAME=wordpress \
+> >              -e WORDPRESS_DB_HOST=mysql_db \
+> >              -e WORDPRESS_DB_USER=root \
+> >              -e WORDPRESS_DB_PASSWORD=test1234 \
+> >              -v $(pwd)/wordpress:/var/www/html \
+> >              --network wp \
+> >              wordpress:latest
+> > ```
 
 > > **`도커 컴포즈`를 활용하여 `인프라`를 구축하기**  
 > > 。`프로젝트 디렉터리 구성` 및 `docker-compose.yaml` 파일 작성
-
-```
-mkdir wordpressprj
-cd wordpressprj
-vim docker-compose.yaml
-```
-
-```yaml
-services:
-  wordpress:
-    image: wordpress:latest
-    ports:
-      - 80:80 # VM 포트번호에 맞게 수정
-    environment:
-      WORDPRESS_DB_HOST: mysql_db
-      WORDPRESS_DB_USER: root
-      WORDPRESS_DB_PASSWORD: test1234
-      WORDPRESS_DB_NAME: wordpress
-    volumes:
-      - ./wordpress:/var/www/html
-    networks:
-      - wp
-    deploy:
-      resources:
-        limits:
-          cpus: '1'
-          memory: 1g
-  mysql_db:
-    image: mysql:latest
-    environment:
-      MYSQL_DATABASE: wordpress
-      MYSQL_ROOT_PASSWORD: test1234
-    volumes:
-      - mysql_data:/var/lib/mysql
-    networks:
-      - wp
-    deploy:
-      resources:
-        limits:
-          cpus: '1'
-          memory: 1g
-volumes:
-  mysql_data: 
-networks:
-  wp:
-    driver: bridge
-```
-
+> >
+> > ```
+> > mkdir wordpressprj
+> > cd wordpressprj
+> > vim docker-compose.yaml
+> > ```
+> >
+> > ```yaml
+> > services:
+> >   wordpress:
+> >     image: wordpress:latest
+> >     ports:
+> >       - 80:80 # VM 포트번호에 맞게 수정
+> >     environment:
+> >       WORDPRESS_DB_HOST: mysql_db
+> >       WORDPRESS_DB_USER: root
+> >       WORDPRESS_DB_PASSWORD: test1234
+> >       WORDPRESS_DB_NAME: wordpress
+> >     volumes:
+> >       - ./wordpress:/var/www/html
+> >     networks:
+> >       - wp
+> >     deploy:
+> >       resources:
+> >         limits:
+> >           cpus: '1'
+> >           memory: 1g
+> >   mysql_db:
+> >     image: mysql:latest
+> >     environment:
+> >       MYSQL_DATABASE: wordpress
+> >       MYSQL_ROOT_PASSWORD: test1234
+> >     volumes:
+> >       - mysql_data:/var/lib/mysql
+> >     networks:
+> >       - wp
+> >     deploy:
+> >       resources:
+> >         limits:
+> >           cpus: '1'
+> >           memory: 1g
+> > volumes:
+> >   mysql_data: 
+> > networks:
+> >   wp:
+> >     driver: bridge
+> > ```
+> >
 > > 。`docker-compose up -d`를 통해 `빌드` 수행
 > >
 > > ![](/assets/images/velog/d09f32504effc80856494ee6f74728bdea2f637fd140d77c36574ae2fa017dce.png)
@@ -192,24 +192,24 @@ docker run -d -p 80:80 --name wp tomsik68/xampp:latest
 ```
 
 > > **`워드프레스` 파일 다운로드 및 압축풀기**
-
-```
-wget https://ko.wordpress.org/latest-ko_KR.zip
-apt install unzip -y 
-unzip latest-ko_KR.zip
-ls wordpress # 이 디렉토리가 있어야 함 
-```
+> >
+> > ```
+> > wget https://ko.wordpress.org/latest-ko_KR.zip
+> > apt install unzip -y 
+> > unzip latest-ko_KR.zip
+> > ls wordpress # 이 디렉토리가 있어야 함 
+> > ```
 
 > > **`Host`의 `워드프레스` 파일을 `컨테이너`에 복사 및 `컨테이너` 재시작**
-
-```
-sudo docker cp wordpress wp:/opt/lampp/htdocs
-sudo docker exec -it wp bash
-mv /opt/lampp/htdocs/wordpress/* /opt/lampp/htdocs/ # 해당 폴더내 모든 데이터를 이동
-exit
-sudo docker restart wp
-```
-
+> >
+> > ```
+> > sudo docker cp wordpress wp:/opt/lampp/htdocs
+> > sudo docker exec -it wp bash
+> > mv /opt/lampp/htdocs/wordpress/* /opt/lampp/htdocs/ # 해당 폴더내 모든 데이터를 이동
+> > exit
+> > sudo docker restart wp
+> > ```
+> >
 > > ![](/assets/images/velog/0592f4438ae35b5f3e2829974ce2846da7be972c5b0af7792c877e083b50b19e.png)
 > >
 > > 。이후 `docker exec -it wp bash`로 `컨테이너` 내부로 `원격`으로 진입 후 `ls /opt/lampp/htdocs/`를 실행해 `파일`이 정상적으로 이동했는지 확인
@@ -225,11 +225,11 @@ sudo docker restart wp
 > > ![](/assets/images/velog/f357aa9eb77c0c61356fb72f1256fcbf8235fe0970964f02881641d787a116ac.png)
 >
 > > **`도커 컨테이너`를 `도커이미지`로 `빌드`**
-
-```
-docker stop wp
-docker commit wp docker.io/topofthehead/mywordpress:latest
-```
+> >
+> > ```
+> > docker stop wp
+> > docker commit wp docker.io/topofthehead/mywordpress:latest
+> > ```
 
 > > **`docker commit 컨테이너명 도커이미지명`**  
 > > 。현재 실행중단된 `도커 컨테이너`를 `도커이미지`로 `빌드`  

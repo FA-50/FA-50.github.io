@@ -45,13 +45,13 @@ last_modified_at: 2026-12-07 13:39:49 +0900
 > 。`TestDB`를 사용하도록 기본적으로 설정되어있으므로 외부 `DB` 사용 시 `@AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)` 선언
 >
 > > **`JPA 관련 의존성` 외 다른 `외부 Spring Bean`에 대한 `의존성`이 필요한 경우 `@Import 어노테이션`을 사용**
-
-```java
-@Import({
-        QueryDslConfiguration.class, PasswordConfiguration.class , ....
-})
-```
-
+> >
+> > ```java
+> > @Import({
+> >         QueryDslConfiguration.class, PasswordConfiguration.class , ....
+> > })
+> > ```
+> >
 > > ▶ `@Import(@Configuration 클래스)`를 정의하여 해당 `클래스` 내 `Spring Bean`들을 `Import`
 
 > **`@AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)`**  

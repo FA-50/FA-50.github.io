@@ -25,14 +25,14 @@ image:
 > > 。`예외 발생` 시 `실패 메시지`를 `DLQ 역할`의 `Topic`으로 `재발행` 후 `재처리`
 
 > **`offset`의 `auto commit` 설정**
-
-```yml
-spring:
-  kafka:
-    consumer:
-      enable-auto-commit: true # false
-```
-
+>
+> ```yml
+> spring:
+>   kafka:
+>     consumer:
+>       enable-auto-commit: true # false
+> ```
+>
 > > **`offset 자동 커밋` : `enable.auto.commit = true`**  
 > > 。`메시지 수신` 이후 `정상처리여부`와 관계없이 주기적으로 `offset`을 `auto commit`하도록 설정  
 > > ▶ `서버 재시작` 시 `commit`된 `offset` 이후의 `메시지`만 읽음
@@ -72,34 +72,34 @@ spring:
 > >
 > > 。다음 `코드`에서 `브로커`로부터 `메시지 수신` 이후 `예외`가 발생하더라도 해당 `메시지`의 `offset`에 대해 `자동 commit`  
 > > ▶ `서버 재시작`을 수행하더라도 `예외`가 발생한 `메시지`의 `수신`이 되지 않는다.
-
-```java
-@Service
-@Transactional
-public class KafkaService4 {
-    @KafkaListener(
-            topics = "member-topic",
-            groupId = "${spring.kafka.consumer.member-topic-log-group-id}",
-            containerFactory = "kafkaListener"
-    )
-    public void consumer1(
-            @Header(KafkaHeaders.RECEIVED_KEY) String key,
-            String message
-    ) {
-        try {
-            System.out.println("컨슈머 메시지 수신1 : " + message);
-//            db작업 및 실패가능성 있는 코드
-            if(key.equals("1")){
-                throw new IllegalArgumentException("예상치 못한 예외 발생");
-            }
-            System.out.println("처리 완료");
-        }catch (Exception e){
-            e.printStackTrace();
-        }
-    }
-}
-```
-
+> >
+> > ```java
+> > @Service
+> > @Transactional
+> > public class KafkaService4 {
+> >     @KafkaListener(
+> >             topics = "member-topic",
+> >             groupId = "${spring.kafka.consumer.member-topic-log-group-id}",
+> >             containerFactory = "kafkaListener"
+> >     )
+> >     public void consumer1(
+> >             @Header(KafkaHeaders.RECEIVED_KEY) String key,
+> >             String message
+> >     ) {
+> >         try {
+> >             System.out.println("컨슈머 메시지 수신1 : " + message);
+> > //            db작업 및 실패가능성 있는 코드
+> >             if(key.equals("1")){
+> >                 throw new IllegalArgumentException("예상치 못한 예외 발생");
+> >             }
+> >             System.out.println("처리 완료");
+> >         }catch (Exception e){
+> >             e.printStackTrace();
+> >         }
+> >     }
+> > }
+> > ```
+> >
 > > ![](/assets/images/velog/84878b2150c7d7b64b68f1ead200f0464c6a2821627a08689f8ed1631b703df3.png)
 > >
 > > 。이후 `Producer`에 의해 `카프카 브로커`에 `메시지 발행` 및 `Consumer`에 `메시지 수신` 시 `예외 발생`  
@@ -109,47 +109,47 @@ public class KafkaService4 {
 >
 > > **`application.yml`**  
 > > 。`enable-auto-commit: false` 설정
-
-```yml
-server:
-  port: 8082
-spring:
-  kafka:
-    bootstrap-servers: localhost:9092
-    consumer:
-      member-topic-log-group-id: member-topic-log-group
-      enable-auto-commit: false
-```
+> >
+> > ```yml
+> > server:
+> >   port: 8082
+> > spring:
+> >   kafka:
+> >     bootstrap-servers: localhost:9092
+> >     consumer:
+> >       member-topic-log-group-id: member-topic-log-group
+> >       enable-auto-commit: false
+> > ```
 
 > > **`Kafka Configuration` 설정**
-
-```java
-@Configuration
-public class KafkaConsumerConfig {
-    @Value("${spring.kafka.bootstrap-servers}")
-    private String kafkaServer;
-    //
-    @Bean
-    public ConsumerFactory<String, Object> consumerFactory(){
-        Map<String, Object> config = new HashMap<>();
-        config.put(ConsumerConfig.BOOTSTRAP_SERVERS_CONFIG, kafkaServer);
-        config.put(ConsumerConfig.KEY_DESERIALIZER_CLASS_CONFIG, StringDeserializer.class);
-        config.put(ConsumerConfig.VALUE_DESERIALIZER_CLASS_CONFIG, StringDeserializer.class);
-        return new DefaultKafkaConsumerFactory<>(config);
-    }
-    //
-    @Bean
-    public ConcurrentKafkaListenerContainerFactory<String, String> kafkaListener(){
-        ConcurrentKafkaListenerContainerFactory<String, String> listener
-                = new ConcurrentKafkaListenerContainerFactory<>();
-        listener.setConsumerFactory(consumerFactory());
-//        수동커밋을 위한 설정.
-        listener.getContainerProperties().setAckMode(ContainerProperties.AckMode.MANUAL);
-        return listener;
-    }
-}
-```
-
+> >
+> > ```java
+> > @Configuration
+> > public class KafkaConsumerConfig {
+> >     @Value("${spring.kafka.bootstrap-servers}")
+> >     private String kafkaServer;
+> >     //
+> >     @Bean
+> >     public ConsumerFactory<String, Object> consumerFactory(){
+> >         Map<String, Object> config = new HashMap<>();
+> >         config.put(ConsumerConfig.BOOTSTRAP_SERVERS_CONFIG, kafkaServer);
+> >         config.put(ConsumerConfig.KEY_DESERIALIZER_CLASS_CONFIG, StringDeserializer.class);
+> >         config.put(ConsumerConfig.VALUE_DESERIALIZER_CLASS_CONFIG, StringDeserializer.class);
+> >         return new DefaultKafkaConsumerFactory<>(config);
+> >     }
+> >     //
+> >     @Bean
+> >     public ConcurrentKafkaListenerContainerFactory<String, String> kafkaListener(){
+> >         ConcurrentKafkaListenerContainerFactory<String, String> listener
+> >                 = new ConcurrentKafkaListenerContainerFactory<>();
+> >         listener.setConsumerFactory(consumerFactory());
+> > //        수동커밋을 위한 설정.
+> >         listener.getContainerProperties().setAckMode(ContainerProperties.AckMode.MANUAL);
+> >         return listener;
+> >     }
+> > }
+> > ```
+> >
 > > `listener.getContainerProperties().setAckMode(ContainerProperties.AckMode.MANUAL);`  
 > > ▶ `Message Commit`을 수동으로 수행하도록 설정
 >
@@ -158,36 +158,36 @@ public class KafkaConsumerConfig {
 > >
 > > 。`수동 Commit`을 수행하는 경우, 반드시 `try ~ catch문`으로 감싸주기.  
 > > ▶ `Spring Kafka`는 `예외 발생` 시 해당 `메시지`를 자동으로 `Auto Commit`하므로, `예외 발생` 시 `Kafka`가 아닌 `Spring`에서 처리하도록 설정
-
-```java
-@Service
-@Transactional
-public class KafkaService4 {
-//    수동 커밋 모드로 변경
-    @KafkaListener(
-            topics = "member-topic",
-            groupId = "${spring.kafka.consumer.member-topic-log-group-id}",
-            containerFactory = "kafkaListener"
-    )
-    public void consumer1(
-            @Header(KafkaHeaders.RECEIVED_KEY) String key,
-            String message, 
-  			Acknowledgment ack
-    ) {
-        try {
-            System.out.println("컨슈머 메시지 수신1 : " + message);
-//            db작업 및 실패가능성 있는 코드
-            if(key.equals("1")){
-                throw new IllegalArgumentException("예상치 못한 예외 발생");
-            }
-            System.out.println("처리 완료");
-            ack.acknowledge(); // 로직 성공 시 수동 커밋
-        }catch (Exception e){
-            e.printStackTrace();
-        }
-    }
-}
-```
+> >
+> > ```java
+> > @Service
+> > @Transactional
+> > public class KafkaService4 {
+> > //    수동 커밋 모드로 변경
+> >     @KafkaListener(
+> >             topics = "member-topic",
+> >             groupId = "${spring.kafka.consumer.member-topic-log-group-id}",
+> >             containerFactory = "kafkaListener"
+> >     )
+> >     public void consumer1(
+> >             @Header(KafkaHeaders.RECEIVED_KEY) String key,
+> >             String message, 
+> >   			Acknowledgment ack
+> >     ) {
+> >         try {
+> >             System.out.println("컨슈머 메시지 수신1 : " + message);
+> > //            db작업 및 실패가능성 있는 코드
+> >             if(key.equals("1")){
+> >                 throw new IllegalArgumentException("예상치 못한 예외 발생");
+> >             }
+> >             System.out.println("처리 완료");
+> >             ack.acknowledge(); // 로직 성공 시 수동 커밋
+> >         }catch (Exception e){
+> >             e.printStackTrace();
+> >         }
+> >     }
+> > }
+> > ```
 
 > > **`Acknowledgment객체.acknowledge()`** :  
 > > 。`offset`의 `Commit`을 수행  
@@ -208,56 +208,56 @@ public class KafkaService4 {
 > > 。`Kafka Service`에 `예외 발생` 시  `실패 메시지`를 저장하는 `DLQ` 역할의 `별도 토픽`으로 발행하도록 설정  
 > > ▶ `예외 발생` 시 `Consumer Server`에서 `카프카 브로커`의 `실패 메시지`를 전담으로 처리하는  `토픽`으로 `메시지 발행`  
 > > ▶ 해당 `토픽`을 `구독`하는 `메서드`에서 `재처리 매커니즘`을 작성
-
-```java
-@Service
-@Transactional
-@RequiredArgsConstructor
-public class KafkaService4 {
-    private final KafkaTemplate kafkaTemplate;
-//    수동 커밋 모드로 변경
-    @KafkaListener(
-            topics = "member-topic",
-            groupId = "${spring.kafka.consumer.member-topic-log-group-id}",
-            containerFactory = "kafkaListener"
-    )
-    public void consumer1(
-            @Header(KafkaHeaders.RECEIVED_KEY) String key,
-            String message,
-            Acknowledgment ack
-    ) {
-        try {
-            System.out.println("컨슈머 메시지 수신1 : " + message);
-//            db작업 및 실패가능성 있는 코드
-            if(key.equals("1")){
-                throw new IllegalArgumentException("예상치 못한 예외 발생");
-            }
-            System.out.println("처리 완료");
-            ack.acknowledge(); //수동 커밋
-        }catch (Exception e){
-            e.printStackTrace();
-            // DLQ 예시: 실패 메시지를 별도 DLQ 역할의 토픽으로 발행
-            kafkaTemplate.send("member-topic-dlq", key, message);
-        }
-    }
-    // DLQ를 통한 재처리 매커니즘 정의
-    @KafkaListener(
-            topics = "member-topic-dlq", // 실패메시지를 저장하는 DLQ 역할의 토픽을 지정
-            groupId = "${spring.kafka.consumer.member-topic-log-group-id}",
-            containerFactory = "kafkaListener"
-    )
-    public void consumer_dlq(
-            @Header(KafkaHeaders.RECEIVED_KEY) String key,
-            String message,
-            Acknowledgment ack
-    ) {
-        System.out.println("컨슈머 메시지 재처리 수신 : " + message);
-        System.out.println("처리 완료");
-        ack.acknowledge(); //수동 커밋
-    }
-}
-```
-
+> >
+> > ```java
+> > @Service
+> > @Transactional
+> > @RequiredArgsConstructor
+> > public class KafkaService4 {
+> >     private final KafkaTemplate kafkaTemplate;
+> > //    수동 커밋 모드로 변경
+> >     @KafkaListener(
+> >             topics = "member-topic",
+> >             groupId = "${spring.kafka.consumer.member-topic-log-group-id}",
+> >             containerFactory = "kafkaListener"
+> >     )
+> >     public void consumer1(
+> >             @Header(KafkaHeaders.RECEIVED_KEY) String key,
+> >             String message,
+> >             Acknowledgment ack
+> >     ) {
+> >         try {
+> >             System.out.println("컨슈머 메시지 수신1 : " + message);
+> > //            db작업 및 실패가능성 있는 코드
+> >             if(key.equals("1")){
+> >                 throw new IllegalArgumentException("예상치 못한 예외 발생");
+> >             }
+> >             System.out.println("처리 완료");
+> >             ack.acknowledge(); //수동 커밋
+> >         }catch (Exception e){
+> >             e.printStackTrace();
+> >             // DLQ 예시: 실패 메시지를 별도 DLQ 역할의 토픽으로 발행
+> >             kafkaTemplate.send("member-topic-dlq", key, message);
+> >         }
+> >     }
+> >     // DLQ를 통한 재처리 매커니즘 정의
+> >     @KafkaListener(
+> >             topics = "member-topic-dlq", // 실패메시지를 저장하는 DLQ 역할의 토픽을 지정
+> >             groupId = "${spring.kafka.consumer.member-topic-log-group-id}",
+> >             containerFactory = "kafkaListener"
+> >     )
+> >     public void consumer_dlq(
+> >             @Header(KafkaHeaders.RECEIVED_KEY) String key,
+> >             String message,
+> >             Acknowledgment ack
+> >     ) {
+> >         System.out.println("컨슈머 메시지 재처리 수신 : " + message);
+> >         System.out.println("처리 완료");
+> >         ack.acknowledge(); //수동 커밋
+> >     }
+> > }
+> > ```
+> >
 > > ![](/assets/images/velog/c3738ba6daf8f780de0924397fed5a329f2d185f3e34c00d08ca3c36fca0836a.png)
 > >
 > > 。`예외`가 발생한 경우, `실패메시지`를 저장하는 `DLQ 역할`의 `토픽`( = `member-topic-dlq` )에 `메시지`를 전달  

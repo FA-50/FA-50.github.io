@@ -33,152 +33,152 @@ image:
 > > 。 `무중단 배포`를 구현하거나 `MSA` 등으로 인해 여러 `EC2 인스턴스`에 `배포`를 해야 하는 상황이라면, 직접 `Github Actions`에 `스크립트`를 작성해서 구현해야하므로 `개발자`의 부담이 크다.
 
 > **`Github Actions` 설정**
-
-```yml
-name: Deploy To EC2
-on:
-  push:
-    branches:
-      - main
-jobs:
-  Deploy1:
-    runs-on: ubuntu-latest
-```
-
+>
+> ```yml
+> name: Deploy To EC2
+> on:
+>   push:
+>     branches:
+>       - main
+> jobs:
+>   Deploy1:
+>     runs-on: ubuntu-latest
+> ```
+>
 > 。`ubuntu 환경`에서 `main 브랜치`로 `push`할때마다 해당 `job`의 `step`을 실행
 
 > **`GitHub Actions` 내부에서 `프로젝트 빌드`에 필요한 환경을 구축 후 `빌드 / 테스트` 수행하는 `워크플로우 스텝` 작성**  
 > [깃허브 액션 라이브러리](/posts/github-actions-55fcacf3e5d0/)
 >
 > 。`actions/checkout` :  `Github Repository`에 존재하는 `파일`들을 가져오기
-
-```yml
-      - name: 깃허브 레포지토리의 파일들을 불러오기
-        uses: actions/checkout@v4
-```
-
+>
+> ```yml
+>       - name: 깃허브 레포지토리의 파일들을 불러오기
+>         uses: actions/checkout@v4
+> ```
+>
 > 。`actions/setup-java` : `Github Actions`에서 `자바 프로젝트` `빌드 & 테스트` 시 필요한 `JDK` 설정
-
-```yml
-      - name: JDK 설치
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: 17
-```
-
+>
+> ```yml
+>       - name: JDK 설치
+>         uses: actions/setup-java@v4
+>         with:
+>           distribution: temurin
+>           java-version: 17
+> ```
+>
 > ▶ `JDK 17` 설정
 >
 > 。`secrets변수`에 등록된 `application.yml 코드`를 기반으로 `Github Actions` 내 `application.yml 파일`을 생성
-
-```yml
-      - name: Github Actions에서 application.yml 파일 생성
-        run: echo "${{ secrets.APPLICATION_PROPERTIES }}" > ./src/main/resources/application.yml
-```
-
+>
+> ```yml
+>       - name: Github Actions에서 application.yml 파일 생성
+>         run: echo "${{ secrets.APPLICATION_PROPERTIES }}" > ./src/main/resources/application.yml
+> ```
+>
 > 。`Github Actions` 내부에서 `빌드` 및 `테스트` 후 `빌드`된 `JAR파일명` 변경 후 `SCP`를 통해 `EC2 인스턴스`로 `JAR파일`을 전송  
 > ▶ `github actions`의 `./gradlew`  
 > 에도 권한을 부여
-
-```yml
-      - name: gradle에 권한 부여 후 Github Actions에서 테스트 및 빌드 수행
-        run: |
-          chmod +x ./gradlew
-          ./gradlew clean build
-      - name: 빌드된 JAR파일명 변경
-        run: mv ./build/libs/*SNAPSHOT.jar ./project.jar
-      - name: SCP를 통해 EC2 인스턴스로 빌드된 JAR파일 전송
-        uses: appleboy/scp-action@v0.1.7
-        with:
-          host: ${{ secrets.EC2_HOST }}
-          username: ${{ secrets.EC2_USERNAME }}
-          key: ${{ secrets.EC2_PRIVATE_KEY }}
-          source: project.jar
-          target: /home/ec2-user/github-actions-practice/tobe
-```
-
+>
+> ```yml
+>       - name: gradle에 권한 부여 후 Github Actions에서 테스트 및 빌드 수행
+>         run: |
+>           chmod +x ./gradlew
+>           ./gradlew clean build
+>       - name: 빌드된 JAR파일명 변경
+>         run: mv ./build/libs/*SNAPSHOT.jar ./project.jar
+>       - name: SCP를 통해 EC2 인스턴스로 빌드된 JAR파일 전송
+>         uses: appleboy/scp-action@v0.1.7
+>         with:
+>           host: ${{ secrets.EC2_HOST }}
+>           username: ${{ secrets.EC2_USERNAME }}
+>           key: ${{ secrets.EC2_PRIVATE_KEY }}
+>           source: project.jar
+>           target: /home/ec2-user/github-actions-practice/tobe
+> ```
+>
 > ▶ `with: source: 파일명` :  `Github Actions` 내부에서 `EC2 인스턴스` 내부로 전달할 파일명을 기재  
 > ▶ `with: target: /EC2내디렉토리/파일명` :  `source: 파일`을 통해 전달된 `파일`을 저장할 경로를 설정
 >
 > 。 **`워크플로우 파일`에 `appleboy/ssh-action 라이브러리` 를 통해 `SSH 원격접속` 후 `EC2 인스턴스` 내부에서 수행하는 `Step` 작성**  
 > ▶ 위에서 `appleboy/scp-action`를 통해 `Github Actions` 내부에서 `빌드`되어 `EC2 인스턴스` 내부로 전달된 `JAR파일`을 실행하여 `서버`를 구동
-
-```yml
-      - name: GitHub Actions에서 SSH를 통해 EC2 접속
-        uses: appleboy/ssh-action@v1
-        with:
-          host: ${{ secrets.EC2_HOST }}
-          username: ${{ secrets.EC2_USERNAME }}
-          key: ${{ secrets.EC2_PRIVATE_KEY }}
-          script_stop: true
-          script: |
-            sudo chown -R ec2-user /home/ec2-user/github-actions-practice || true
-            rm -rf /home/ec2-user/github-actions-practice/current
-     		mkdir /home/ec2-user/github-actions-practice/current/project.jar
-            mv /home/ec2-user/github-actions-practice/tobe/project.jar /home/ec2-user/github-actions-practice/current/project.jar
-            cd /home/ec2-user/github-actions-practice/current
-            sudo fuser -k -n tcp 8080 || true
-            nohup java -jar project.jar > ./output.log 2>&1 & 
-            rm -rf /home/ec2-user/github-actions-practice/tobe
-```
-
+>
+> ```yml
+>       - name: GitHub Actions에서 SSH를 통해 EC2 접속
+>         uses: appleboy/ssh-action@v1
+>         with:
+>           host: ${{ secrets.EC2_HOST }}
+>           username: ${{ secrets.EC2_USERNAME }}
+>           key: ${{ secrets.EC2_PRIVATE_KEY }}
+>           script_stop: true
+>           script: |
+>             sudo chown -R ec2-user /home/ec2-user/github-actions-practice || true
+>             rm -rf /home/ec2-user/github-actions-practice/current
+>      		mkdir /home/ec2-user/github-actions-practice/current/project.jar
+>             mv /home/ec2-user/github-actions-practice/tobe/project.jar /home/ec2-user/github-actions-practice/current/project.jar
+>             cd /home/ec2-user/github-actions-practice/current
+>             sudo fuser -k -n tcp 8080 || true
+>             nohup java -jar project.jar > ./output.log 2>&1 & 
+>             rm -rf /home/ec2-user/github-actions-practice/tobe
+> ```
+>
 > 。 이전에 `/current`에 존재했던 `JAR파일`을 삭제 후 현재 `/tobe`로 전달된 `JAR파일`을 이동 후 실행
-
-```yml
-name: Deploy To EC2
-on:
-  push:
-    branches:
-      - main
-jobs:
-  Deploy1:
-    runs-on: ubuntu-latest
-    steps:
-      - name: 깃허브 레포지토리의 파일 불러오기
-        uses: actions/checkout@v4
-      - name: 불러온 파일 조회
-        run: |
-          ls
-          pwd
-      - name: JDK 설치
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: 17
-      - name: Github Actions에서 application.yml 파일 생성
-        run: echo "${{ secrets.APPLICATION_PROPERTIES }}" > ./src/main/resources/application.yml
-      - name: gradle에 권한 부여 후 Github Actions에서 테스트 및 빌드 수행
-        run: |
-          chmod +x ./gradlew
-          ./gradlew clean build
-      - name: 빌드된 JAR파일명 변경
-        run: mv ./build/libs/*SNAPSHOT.jar ./project.jar
-      - name: SCP를 통해 EC2 인스턴스로 빌드된 JAR파일 전송
-        uses: appleboy/scp-action@v0.1.7
-        with:
-          host: ${{ secrets.EC2_HOST }}
-          username: ${{ secrets.EC2_USERNAME }}
-          key: ${{ secrets.EC2_PRIVATE_KEY }}
-          source: project.jar
-          target: /home/ec2-user/github-actions-practice/tobe
-      - name: GitHub Actions에서 SSH를 통해 EC2 접속
-        uses: appleboy/ssh-action@v1
-        with:
-          host: ${{ secrets.EC2_HOST }}
-          username: ${{ secrets.EC2_USERNAME }}
-          key: ${{ secrets.EC2_PRIVATE_KEY }}
-          script_stop: true
-          script: |
-            sudo chown -R ec2-user /home/ec2-user/github-actions-practice || true
-            rm -rf /home/ec2-user/github-actions-practice/current
-            mkdir /home/ec2-user/github-actions-practice/current
-            mv /home/ec2-user/github-actions-practice/tobe/project.jar /home/ec2-user/github-actions-practice/current/project.jar
-            cd /home/ec2-user/github-actions-practice/current
-            sudo fuser -k -n tcp 8080 || true
-            nohup java -jar project.jar > ./output.log 2>&1 & 
-            rm -rf /home/ec2-user/github-actions-practice/tobe
-```
-
+>
+> ```yml
+> name: Deploy To EC2
+> on:
+>   push:
+>     branches:
+>       - main
+> jobs:
+>   Deploy1:
+>     runs-on: ubuntu-latest
+>     steps:
+>       - name: 깃허브 레포지토리의 파일 불러오기
+>         uses: actions/checkout@v4
+>       - name: 불러온 파일 조회
+>         run: |
+>           ls
+>           pwd
+>       - name: JDK 설치
+>         uses: actions/setup-java@v4
+>         with:
+>           distribution: temurin
+>           java-version: 17
+>       - name: Github Actions에서 application.yml 파일 생성
+>         run: echo "${{ secrets.APPLICATION_PROPERTIES }}" > ./src/main/resources/application.yml
+>       - name: gradle에 권한 부여 후 Github Actions에서 테스트 및 빌드 수행
+>         run: |
+>           chmod +x ./gradlew
+>           ./gradlew clean build
+>       - name: 빌드된 JAR파일명 변경
+>         run: mv ./build/libs/*SNAPSHOT.jar ./project.jar
+>       - name: SCP를 통해 EC2 인스턴스로 빌드된 JAR파일 전송
+>         uses: appleboy/scp-action@v0.1.7
+>         with:
+>           host: ${{ secrets.EC2_HOST }}
+>           username: ${{ secrets.EC2_USERNAME }}
+>           key: ${{ secrets.EC2_PRIVATE_KEY }}
+>           source: project.jar
+>           target: /home/ec2-user/github-actions-practice/tobe
+>       - name: GitHub Actions에서 SSH를 통해 EC2 접속
+>         uses: appleboy/ssh-action@v1
+>         with:
+>           host: ${{ secrets.EC2_HOST }}
+>           username: ${{ secrets.EC2_USERNAME }}
+>           key: ${{ secrets.EC2_PRIVATE_KEY }}
+>           script_stop: true
+>           script: |
+>             sudo chown -R ec2-user /home/ec2-user/github-actions-practice || true
+>             rm -rf /home/ec2-user/github-actions-practice/current
+>             mkdir /home/ec2-user/github-actions-practice/current
+>             mv /home/ec2-user/github-actions-practice/tobe/project.jar /home/ec2-user/github-actions-practice/current/project.jar
+>             cd /home/ec2-user/github-actions-practice/current
+>             sudo fuser -k -n tcp 8080 || true
+>             nohup java -jar project.jar > ./output.log 2>&1 & 
+>             rm -rf /home/ec2-user/github-actions-practice/tobe
+> ```
+>
 > ![](/assets/images/velog/f4693971f5d0e54cb49b72a6d461341f332a1871a5561a26ac00699086539184.png)
 >
 > ▶ 이후 `워크플로우`의 전체 `Step`이 정상적으로 수행됨을 확인.

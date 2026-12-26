@@ -35,41 +35,41 @@ image:
 > > 。`x != 0` : `Queue`에 x를 추가하고 `우선순위 큐` 정렬기준으로 자동정렬
 >
 > > **코드구현**
-
-```java
-import java.util.Scanner;
-import java.util.PriorityQueue;
-public class Main {
-	public static void main(String[] args) {
-		Scanner sc = new Scanner(System.in);
-		PriorityQueue<Integer> pq = new PriorityQueue<>((o1,o2) -> {
-			int i1 = Math.abs(o1);
-			int i2 = Math.abs(o2);
-			if ( i1 == i2 ) {
-				return o1 > o2 ? 1 : -1; // 절댓값이 동일할 경우 음수 우선정렬
-			} else {
-				return i1 - i2; // 최솟값을 우선순위로 도출
-			}
-		});
-		int N = sc.nextInt();
-		int[] A = new int[N];
-		for(int i = 0 ; i < N ; i++) {
-			A[i] = sc.nextInt();
-		}
-		for(int i = 0 ; i < N ; i++) {
-			if ( A[i] != 0 ) {
-				pq.add(A[i]);
-			} else {
-				if ( pq.isEmpty() ) {
-					System.out.println(0);
-				} else {
-					System.out.println(pq.poll());
-				}
-			}
-		}
-		sc.close();
-	}
-}
-```
-
+> >
+> > ```java
+> > import java.util.Scanner;
+> > import java.util.PriorityQueue;
+> > public class Main {
+> > 	public static void main(String[] args) {
+> > 		Scanner sc = new Scanner(System.in);
+> > 		PriorityQueue<Integer> pq = new PriorityQueue<>((o1,o2) -> {
+> > 			int i1 = Math.abs(o1);
+> > 			int i2 = Math.abs(o2);
+> > 			if ( i1 == i2 ) {
+> > 				return o1 > o2 ? 1 : -1; // 절댓값이 동일할 경우 음수 우선정렬
+> > 			} else {
+> > 				return i1 - i2; // 최솟값을 우선순위로 도출
+> > 			}
+> > 		});
+> > 		int N = sc.nextInt();
+> > 		int[] A = new int[N];
+> > 		for(int i = 0 ; i < N ; i++) {
+> > 			A[i] = sc.nextInt();
+> > 		}
+> > 		for(int i = 0 ; i < N ; i++) {
+> > 			if ( A[i] != 0 ) {
+> > 				pq.add(A[i]);
+> > 			} else {
+> > 				if ( pq.isEmpty() ) {
+> > 					System.out.println(0);
+> > 				} else {
+> > 					System.out.println(pq.poll());
+> > 				}
+> > 			}
+> > 		}
+> > 		sc.close();
+> > 	}
+> > }
+> > ```
+> >
 > > 。`절댓값`이 동일할 경우 `음수` 우선정렬

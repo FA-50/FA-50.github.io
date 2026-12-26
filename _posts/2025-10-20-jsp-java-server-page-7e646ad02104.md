@@ -19,24 +19,24 @@ last_modified_at: 2026-12-18 21:28:18 +0900
 > ▶ 주로 `Spring MVC`의 `View` 역할을 수행
 >
 > 。 일반적으로 모든 `JSP` 파일은 Spring Boot에 의해 정의된 `특정 폴더`( `src/main/resources/templates` ) 내부에서 제작.
-
-```JSP
-<%-- sayHello.jsp --%>
-<!doctype html>
-<html lang="ko">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Document</title>
-</head>
-<body>
-<p>hello</p>
-</body>
-</html>
-<%-- html 구문을 그대로 복사 & 붙여넣기! --%>
-```
+>
+> ```JSP
+> <%-- sayHello.jsp --%>
+> <!doctype html>
+> <html lang="ko">
+> <head>
+>     <meta charset="UTF-8">
+>     <meta name="viewport"
+>           content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+>     <meta http-equiv="X-UA-Compatible" content="ie=edge">
+>     <title>Document</title>
+> </head>
+> <body>
+> <p>hello</p>
+> </body>
+> </html>
+> <%-- html 구문을 그대로 복사 & 붙여넣기! --%>
+> ```
 
 > **`JSP` 태그 종류**
 >

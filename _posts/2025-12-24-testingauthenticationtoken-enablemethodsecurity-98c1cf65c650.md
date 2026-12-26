@@ -27,56 +27,56 @@ last_modified_at: 2026-12-11 16:26:43 +0900
 > > 。인자에 보통 `principals`는 `UserDetails 구현체`를 포함
 >
 > > **`테스트`를 적용할 `메서드`**
-
-```java
-	@Override
-	@PreAuthorize("hasRole('SUPERADMIN') and #adminId == authentication.principal.id")
-	public void createAdmin(AccountRequest.Create request, UUID adminId) {
-		accountRepository.save(
-			Account.createAdmin(
-				request.name(),
-				request.email(),
-				passwordEncoder.encode(request.password()),
-				request.gender(),
-				request.addressGu(),
-				request.addressDong(),
-				request.avgspeed(),
-				request.weight()
-			)
-		);
-	}
-```
-
+> >
+> > ```java
+> > 	@Override
+> > 	@PreAuthorize("hasRole('SUPERADMIN') and #adminId == authentication.principal.id")
+> > 	public void createAdmin(AccountRequest.Create request, UUID adminId) {
+> > 		accountRepository.save(
+> > 			Account.createAdmin(
+> > 				request.name(),
+> > 				request.email(),
+> > 				passwordEncoder.encode(request.password()),
+> > 				request.gender(),
+> > 				request.addressGu(),
+> > 				request.addressDong(),
+> > 				request.avgspeed(),
+> > 				request.weight()
+> > 			)
+> > 		);
+> > 	}
+> > ```
+> >
 > > 。`@PreAuthorize("hasRole('SUPERADMIN') and #adminId == authentication.principal.id")`  
 > > ▶ 수행할 `스레드`의 `SecurityContext`에 등록된 현재 `Authentication`는 `ROLE_SUPERADMIN`이면서 `매개변수`로 전달된 `adminId`는 현재 `Authentication`의 `principal.id`와 동일해야함.
 >
 > > **`테스트 코드`** [DefaultCurrentUser - UserDetails](/posts/spring-security---userdetails-098506b92543/)
-
-```java
-	@Test
-	void 어드민계정생성_성공__슈퍼어드민(){
-		// begin
-		TestingAuthenticationToken testAuth = new TestingAuthenticationToken(
-			new DefaultCurrentUser(
-				account.getId(),
-				account.getEmail(),
-				account.getRole()
-			),
-			null
-			,
-			"ROLE_SUPERADMIN"
-		);
-		SecurityContextHolder.getContext().setAuthentication(testAuth);
-		// when
-		accountService.createAdmin(accountDto, account.getId());
-		// then
-		Account foundedAccount = accountRepository.findByName("이정수").orElse(null);
-		Assertions.assertNotNull(foundedAccount);
-		Assertions.assertEquals(AccountRole.ADMIN, foundedAccount.getRole());
-		Assertions.assertTrue(passwordEncoder.matches("wjdu7471231", foundedAccount.getPassword()));
-	}
-```
-
+> >
+> > ```java
+> > 	@Test
+> > 	void 어드민계정생성_성공__슈퍼어드민(){
+> > 		// begin
+> > 		TestingAuthenticationToken testAuth = new TestingAuthenticationToken(
+> > 			new DefaultCurrentUser(
+> > 				account.getId(),
+> > 				account.getEmail(),
+> > 				account.getRole()
+> > 			),
+> > 			null
+> > 			,
+> > 			"ROLE_SUPERADMIN"
+> > 		);
+> > 		SecurityContextHolder.getContext().setAuthentication(testAuth);
+> > 		// when
+> > 		accountService.createAdmin(accountDto, account.getId());
+> > 		// then
+> > 		Account foundedAccount = accountRepository.findByName("이정수").orElse(null);
+> > 		Assertions.assertNotNull(foundedAccount);
+> > 		Assertions.assertEquals(AccountRole.ADMIN, foundedAccount.getRole());
+> > 		Assertions.assertTrue(passwordEncoder.matches("wjdu7471231", foundedAccount.getPassword()));
+> > 	}
+> > ```
+> >
 > > 。`Authentication 인터페이스 구현체`인 `TestingAuthenticationToken 객체`를 생성 및 `SecurityContextHolder`에 등록
 > >
 > > 。현재 `SecuritContext`에 등록된 `Authentication 객체`의 `ID`를 `매개변수`로 전달

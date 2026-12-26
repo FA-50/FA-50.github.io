@@ -15,16 +15,16 @@ image:
 ---
 
 > **`SecurityContextHolder` / `SecurityContext` / `Authentication` 관계**
-
-```
-SecurityContextHolder
-   └── SecurityContext (보안 컨텍스트)
-         └── Authentication (인증 정보)
-               ├── Principal (사용자 정보)
-               ├── Credentials (비밀번호, JWT 등)
-               └── Authorities (권한 정보)
-```
-
+>
+> ```
+> SecurityContextHolder
+>    └── SecurityContext (보안 컨텍스트)
+>          └── Authentication (인증 정보)
+>                ├── Principal (사용자 정보)
+>                ├── Credentials (비밀번호, JWT 등)
+>                └── Authorities (권한 정보)
+> ```
+>
 > 。`Authentication` $\in$ ``SecurityContext`` $\in$ `SecurityContextHolder`
 
 > **`SecurityContextHolder`** :  
@@ -111,37 +111,37 @@ SecurityContextHolder
 > 。`Role`을 설정 시 예전에는 `prefix` : `ROLE_`을 `사용자`가 정의해야했지만, 현재는 `Spring` 내부에서 자동으로 적용  
 > ▶ 사용자가 `MEMBER`를 `권한명`으로 설정 시 `ROLE_MEMBER`로 자동으로 반영  
 > ex) `ROLE_ADMIN`, `ROLE_MEMBER`
-
-```java
-public interface GrantedAuthority extends Serializable {
-    String getAuthority();
-}
-```
-
+>
+> ```java
+> public interface GrantedAuthority extends Serializable {
+>     String getAuthority();
+> }
+> ```
+>
 > 。`GrantedAuthority`는 단순히 `문자열 권한` ( `"ROLE_USER"`, `"ROLE_ADMIN"` )을 `감싸는` 역할의 `객체`
-
-```java
-UserDetails userDetails =
-    User.builder()
-        .username("user")
-        .password("1234")
-        .roles("USER")
-        .build();
-```
-
+>
+> ```java
+> UserDetails userDetails =
+>     User.builder()
+>         .username("user")
+>         .password("1234")
+>         .roles("USER")
+>         .build();
+> ```
+>
 > 。해당 `UserDetails 구현체` 내 `"ROLE_USER"`로서 `GrantedAuthority 구현체`로 저장  
 > ▶ 주로 `UserDetails 구현체`, `Authentication 구현체` 내부에 `Collection<GrantedAuthority>`로서 저장되어 `권한 인가` 시 활용
 >
 > > **`SimpleGrantedAuthority`**  
 > > 。`Spring Security`에서 기본적으로 사용하는 `GrantedAuthority 구현체`  
 > > ▶ `getAuthority()`를 `메서드 오버라이딩` 및 `사용자 권한`(`Role / Authority`)을 단순한 `문자열` 형태로 저장하는 `객체`
-
-```java
-@Override
-	public Collection<? extends GrantedAuthority> getAuthorities() {
-		return List.of(new SimpleGrantedAuthority("ROLE_" + role.name()));
-	}
-```
-
+> >
+> > ```java
+> > @Override
+> > 	public Collection<? extends GrantedAuthority> getAuthorities() {
+> > 		return List.of(new SimpleGrantedAuthority("ROLE_" + role.name()));
+> > 	}
+> > ```
+> >
 > > 。 보통 `UserDetails`에서 `getAuthorities()`를 통해 반환됨  
 > > ▶ `{ ROLE_USER }`

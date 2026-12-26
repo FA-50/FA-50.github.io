@@ -334,12 +334,12 @@ image:
 > > **`DNS Registrar`는 관리하고 있는 `TLD DNS Server`에 해당 `Authoritative DNS Server`의 `DNS 레코드`를 삽입**  
 > > 。`Authoritative DNS Server`에 대한 **`Type = A` , `Type = NS`의 `DNS 레코드`를 `TLD DNS Server`로 삽입**  
 > > ex )
-
-```
-Type = NS DNS레코드 
-(networkuptopia.com, dns1.networkuptopia.com, NS)
-Type = A DNS레코드 
-(dns1.networkuptopia.com, 212.212.212.1, A)
-```
-
+> >
+> > ```
+> > Type = NS DNS레코드 
+> > (networkuptopia.com, dns1.networkuptopia.com, NS)
+> > Type = A DNS레코드 
+> > (dns1.networkuptopia.com, 212.212.212.1, A)
+> > ```
+> >
 > > ▶ `Authoritative DNS Server`의 `Domain name`과 `IP Address`를 2개의 `DNS 레코드`에 포함하여 `TLD DNS Server`로 포함

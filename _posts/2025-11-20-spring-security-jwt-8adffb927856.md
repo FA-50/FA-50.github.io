@@ -33,43 +33,43 @@ image:
 > > **`계정`을 관리하는 `Service Class`에서 `Web Security Configuration`에서 정의한 `PasswordEncoder`를 활용하여 `JPA`를 통해 `계정` 저장 시 `패스워드`를 `암호화`하여 저장**  
 > > 。`@Configuration Class`에서 정의한 `PasswordEncoder`의 `Spring Bean`을 주입 후 `JPA`를 통해 `Entity`로 `영속화` 시 `계정`의 `password`를 `Bcrypt 알고리즘`으로 `해싱`  
 > > ▶ **`Hashing`은 `단방향 암호호`이므로 `Hashing`한 상태로 `비밀번호`를 `DB`에 저장 할 경우 `DB`가 해킹되어 `비밀번호`를 탈취되더라도 `복호화`는 불가능**
-
-```java
-@RequiredArgsConstructor
-@Service
-@Transactional	 // 트랜잭션의 원자성 보장
-public class MemberServiceImpl implements MemberService {
-	private final MemberRepository memberRepository;
-	private final PasswordEncoder passwordEncoder;
-	// 계정 생성
-	@Override
-	public void createMember(MemberRequest.Create request){
-		var member = MemberEntity.normalMember(
-			request.loginId(),
-			passwordEncoder.encode(request.password()), // PasswordEncoder로 암호화
-			request.name(),
-			request.email(),
-			request.mobile(),
-			request.gender(),
-			request.birthday()
-		);
-		memberRepository.save(member);
-	}
-}
-```
+> >
+> > ```java
+> > @RequiredArgsConstructor
+> > @Service
+> > @Transactional	 // 트랜잭션의 원자성 보장
+> > public class MemberServiceImpl implements MemberService {
+> > 	private final MemberRepository memberRepository;
+> > 	private final PasswordEncoder passwordEncoder;
+> > 	// 계정 생성
+> > 	@Override
+> > 	public void createMember(MemberRequest.Create request){
+> > 		var member = MemberEntity.normalMember(
+> > 			request.loginId(),
+> > 			passwordEncoder.encode(request.password()), // PasswordEncoder로 암호화
+> > 			request.name(),
+> > 			request.email(),
+> > 			request.mobile(),
+> > 			request.gender(),
+> > 			request.birthday()
+> > 		);
+> > 		memberRepository.save(member);
+> > 	}
+> > }
+> > ```
 
 > > **`Authentication`을 수행하는 `Repository Layer`의 `@Repository` 생성**  
 > > 。`JPA`를 통해 `loginId`를 기반으로 검색 수행 시 `query method`를 통해 `커스텀 메서드` 구축
-
-```java
-public interface MemberRepository extends JpaRepository<MemberEntity, Long> {
-	Optional<MemberEntity> findByLoginId(String loginId);
-	default MemberEntity findByLoginIdOrThrow(String loginId){
-		return findByLoginId(loginId).orElseThrow(()-> new CustomException(ErrorCode.FAIL_LOGIN)));
-	}
-}
-```
-
+> >
+> > ```java
+> > public interface MemberRepository extends JpaRepository<MemberEntity, Long> {
+> > 	Optional<MemberEntity> findByLoginId(String loginId);
+> > 	default MemberEntity findByLoginIdOrThrow(String loginId){
+> > 		return findByLoginId(loginId).orElseThrow(()-> new CustomException(ErrorCode.FAIL_LOGIN)));
+> > 	}
+> > }
+> > ```
+> >
 > > ▶ `NPE` 방지
 >
 > > **`Authentication`을 수행하는 `Service Layer`의 `@Service Class` 생성**  
@@ -80,78 +80,78 @@ public interface MemberRepository extends JpaRepository<MemberEntity, Long> {
 > > ▶ 위에서 정의한 `JwtService 클래스`를 통해 `조회`한 `Member객체`의 `Id`를 전달하여 `Jwt Token` 발급 후 `사용자`에게 `반환`
 > >
 > > 。이때, `Redis DB`에 생성된 `Refresh Token`을 전송하여 저장 [Redis - Refresh Token 재발급](/posts/spring-security-refresh-token--redis-c3c6a7dac573/)
-
-```java
-@Service
-@Transactional
-@RequiredArgsConstructor
-public class AuthService {
-	private final MemberRepository memberRepository;
-	private final PasswordEncoder passwordEncoder;
-  	private final PojoJwtProperties pojoJwtProperties;
-	private final JwtService jwtService;
-  	@Override
-	public Pair<String,String> LoginAccount(AccountRequest.Login request) {
-		// Login ID로 기존 DB에 저장된 계정의 Hashin 된 PW를 조회
-		// Null 체크는 해당 Repository 인터페이스의 default 메서드에서 검증
-		Account foundedAccount = memberRepository.findByEmailOrThrow(request.email());
-		// 입력된 raw password와 DB의 hash password를 비교검증
-		PreConditions.validate(
-			passwordEncoder.matches(request.password(),foundedAccount.getPassword()),
-			ErrorCode.FAIL_LOGIN
-		);
-//
-		PreConditions.validate(
-			foundedAccount.getStatus().equals(AccountStatus.ACTIVATED),
-			ErrorCode.FAIL_LOGIN
-		);
-		// 비교검증 성공 시 각각 만료시간을 전달하여 Access Token과 Refresh Token을 생성하여 발급 후 Pair로 반환
-		String accessToken = jwtService.issue(
-			foundedAccount.getId(),
-			pojoJwtProperties.getJwt().accessTokenExpiration()
-		);
-//
-		String refreshToken = jwtService.issue(
-			foundedAccount.getId(),
-			pojoJwtProperties.getJwt().refreshTokenExpiration()
-		);
-// Redis에 해당 RefreshToken을 저장
-		refreshTokenRepository.save(
-			new RefreshToken(
-				request.email(),
-				refreshToken
-				)
-		);
-// 
-		return Pair.of(accessToken, refreshToken);
-	}
-}
-```
+> >
+> > ```java
+> > @Service
+> > @Transactional
+> > @RequiredArgsConstructor
+> > public class AuthService {
+> > 	private final MemberRepository memberRepository;
+> > 	private final PasswordEncoder passwordEncoder;
+> >   	private final PojoJwtProperties pojoJwtProperties;
+> > 	private final JwtService jwtService;
+> >   	@Override
+> > 	public Pair<String,String> LoginAccount(AccountRequest.Login request) {
+> > 		// Login ID로 기존 DB에 저장된 계정의 Hashin 된 PW를 조회
+> > 		// Null 체크는 해당 Repository 인터페이스의 default 메서드에서 검증
+> > 		Account foundedAccount = memberRepository.findByEmailOrThrow(request.email());
+> > 		// 입력된 raw password와 DB의 hash password를 비교검증
+> > 		PreConditions.validate(
+> > 			passwordEncoder.matches(request.password(),foundedAccount.getPassword()),
+> > 			ErrorCode.FAIL_LOGIN
+> > 		);
+> > //
+> > 		PreConditions.validate(
+> > 			foundedAccount.getStatus().equals(AccountStatus.ACTIVATED),
+> > 			ErrorCode.FAIL_LOGIN
+> > 		);
+> > 		// 비교검증 성공 시 각각 만료시간을 전달하여 Access Token과 Refresh Token을 생성하여 발급 후 Pair로 반환
+> > 		String accessToken = jwtService.issue(
+> > 			foundedAccount.getId(),
+> > 			pojoJwtProperties.getJwt().accessTokenExpiration()
+> > 		);
+> > //
+> > 		String refreshToken = jwtService.issue(
+> > 			foundedAccount.getId(),
+> > 			pojoJwtProperties.getJwt().refreshTokenExpiration()
+> > 		);
+> > // Redis에 해당 RefreshToken을 저장
+> > 		refreshTokenRepository.save(
+> > 			new RefreshToken(
+> > 				request.email(),
+> > 				refreshToken
+> > 				)
+> > 		);
+> > // 
+> > 		return Pair.of(accessToken, refreshToken);
+> > 	}
+> > }
+> > ```
 
 > > **`@RequestBody`를 `Mapping`할 `DTO` 정의**  
 > > 。`사용자`가 `loginId`와 `password`를 `HTTP Request Body`에 포함 시 `바인딩`
-
-```java
-@NoArgsConstructor(access = AccessLevel.PROTECTED)
-public class LoginRequest {
-	public record Login(
-		@NotBlank String loginId,
-		@NotBlank String password
-	){ 
-	}
-}
-```
+> >
+> > ```java
+> > @NoArgsConstructor(access = AccessLevel.PROTECTED)
+> > public class LoginRequest {
+> > 	public record Login(
+> > 		@NotBlank String loginId,
+> > 		@NotBlank String password
+> > 	){ 
+> > 	}
+> > }
+> > ```
 
 > > **`Access Token`을 포함하여 `클라이언트`에게 `응답`할 `DTO` 정의**
-
-```java
-@NoArgsConstructor(access = AccessLevel.PROTECTED)
-public class LoginResponse {
-	public record Login(
-		String accessToken
-	){}
-}
-```
+> >
+> > ```java
+> > @NoArgsConstructor(access = AccessLevel.PROTECTED)
+> > public class LoginResponse {
+> > 	public record Login(
+> > 		String accessToken
+> > 	){}
+> > }
+> > ```
 
 > `서버`는 `로그인 성공` 시 각각 `Access Token`과 `Refresh Token`을 발급하며 **`Access Token`은 `Response Body`에 포함하여 , `Refresh Token`은 `HttpOnly, Secure Cookie`에 저장하여 `프론트엔드`에게 전달**
 >

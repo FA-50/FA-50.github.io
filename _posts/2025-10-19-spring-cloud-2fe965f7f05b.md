@@ -18,14 +18,14 @@ image:
 
 > **`mysql`, `redis`, `rabbitmq`의 `가상머신`의 `도커` 상에서 구동을 위한 `가상머신`의 `포트` 각각 열어두기**  
 > 。`Vagrantfile`에 다음처럼 정의하여 동일한 `Host` : `127.0.0.1`에서 각각의 `포트`를 `VM`상으로 `포트포워딩` 수행
-
-```
-config.vm.network "forwarded_port", guest: 6379, host: 6379, host_ip: "127.0.0.1"
-config.vm.network "forwarded_port", guest: 3306, host: 3306, host_ip: "127.0.0.1"
-config.vm.network "forwarded_port", guest: 5672, host: 5672, host_ip: "127.0.0.1"
-config.vm.network "forwarded_port", guest: 15672, host: 15672, host_ip: "127.0.0.1"
-```
-
+>
+> ```
+> config.vm.network "forwarded_port", guest: 6379, host: 6379, host_ip: "127.0.0.1"
+> config.vm.network "forwarded_port", guest: 3306, host: 3306, host_ip: "127.0.0.1"
+> config.vm.network "forwarded_port", guest: 5672, host: 5672, host_ip: "127.0.0.1"
+> config.vm.network "forwarded_port", guest: 15672, host: 15672, host_ip: "127.0.0.1"
+> ```
+>
 > ▶ 이후 `Spring`에서 `localhost:3306`으로 접근 시 `VM` 내부 `3306`의 `어플리케이션`으로 `포트포워딩`을 수행
 >
 > 。`docker run --name mysql-container -d -p 3306:3306 -e MYSQL_ROOT_PASSWORD=1234 mysql`  

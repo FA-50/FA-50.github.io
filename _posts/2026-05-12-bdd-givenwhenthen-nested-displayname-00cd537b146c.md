@@ -19,33 +19,33 @@ last_modified_at: 2026-12-11 16:26:44 +0900
 > ▶ `개발자 / 기획자 / QA` 모두 이해가 가능한 형태로 `테스트 코드`의 `요구사항`을 표현하고자 도출
 >
 > > **기존 `테스트코드`의 문제점**
-
-```java
-@Test
-void test1(){}
-```
-
+> >
+> > ```java
+> > @Test
+> > void test1(){}
+> > ```
+> >
 > > ▶ 다음처럼 `의미`가 불분명한 경우가 존재.
-
-```java
-@DisplayName("OrderRepository의")
-public class OrderTests {
-    @Nested
-    @DisplayName("save 메서드는")
-    class Describe_with_save {
-        @Nested
-        @DisplayName("올바른 정보가 주어지면")
-        class Context_with_available_data {
-            @Test
-            @DisplayName("성공적으로 Order를 저장")
-            void it() {
-                //
-            }
-        }
-    }
-}
-```
-
+> >
+> > ```java
+> > @DisplayName("OrderRepository의")
+> > public class OrderTests {
+> >     @Nested
+> >     @DisplayName("save 메서드는")
+> >     class Describe_with_save {
+> >         @Nested
+> >         @DisplayName("올바른 정보가 주어지면")
+> >         class Context_with_available_data {
+> >             @Test
+> >             @DisplayName("성공적으로 Order를 저장")
+> >             void it() {
+> >                 //
+> >             }
+> >         }
+> >     }
+> > }
+> > ```
+> >
 > > ▶ `BDD`는 `테스트` 자체가 `문서`처럼 읽히도록 구성하는 것을 목표로 한다.
 
 > **`Describe - Context - It 패턴`**  
@@ -105,19 +105,19 @@ public class OrderTests {
 > > **`Then` ( 결과 )**  
 > > 。예상되는 `결과`나 `상태`를 기술  
 > > ▶ 검색한 `객체`가 존재하면 `true`, 없으면 `false`
-
-```java
-		// given
-        Item item = Item.builder()
-                .name("이정수")
-                .code("코드")
-                .price(9999)
-                .build();
-        // when
-        Item founded = repository.save(item);
-        // then
-        Assertions.assertThat(founded.getId()).isNotNull();
-```
+> >
+> > ```java
+> > 		// given
+> >         Item item = Item.builder()
+> >                 .name("이정수")
+> >                 .code("코드")
+> >                 .price(9999)
+> >                 .build();
+> >         // when
+> >         Item founded = repository.save(item);
+> >         // then
+> >         Assertions.assertThat(founded.getId()).isNotNull();
+> > ```
 
 > **`BDD 테스트` 수행 시 분류와 `네이밍` 설정을 위해 필요한 `어노테이션`**  
 > 。`@Nested`, `@DisplayName` `어노테이션`을 통해 `Describe - Context - It`을 표현
@@ -136,47 +136,47 @@ public class OrderTests {
 > > **`@DisplayName("실행결과에대한 설명")`**  
 > > 。`Test Report`에 `@Test 메서드명`이 아닌 도출될 지정한 `문자열`을 보여주는 역할을 수행하는 `어노테이션`  
 > > ▶ `@Test`, `@Nested` 등이 선언된 `메서드 / 클래스 레벨`에 선언
-
-```java
-@DisplayName("OrderRepository의")
-public class OrderTests {
-    @Nested
-    @DisplayName("Describe: save 메서드는")
-    class Describe_with_save {
-        @Nested
-        @DisplayName("Context: 올바른 데이터가 주어지면")
-        class Context_with_available_data {
-            @BeforeEach
-            void setUp(){
-                //
-            }
-            @AfterEach
-            void tearDrop(){
-                //
-            }
-            @Test
-            @DisplayName("It: Order 저장 성공")
-            void It_Order_저장__성공() {
-                //
-            }
-        }
-        @Nested
-        @DisplayName("Context: 올바르지 않은 데이터가 주어지면")
-        class Context_with_incorrect_data {
-            @BeforeEach
-            void setUp(){
-                //
-            }
-            @AfterEach
-            void tearDrop(){
-                //
-            }
-            @Test
-            @DisplayName("It: Order 저장 실패")
-            void It_Order_저장__성공() {
-                //
-            }
-        }
-    }
-}
-```
+> >
+> > ```java
+> > @DisplayName("OrderRepository의")
+> > public class OrderTests {
+> >     @Nested
+> >     @DisplayName("Describe: save 메서드는")
+> >     class Describe_with_save {
+> >         @Nested
+> >         @DisplayName("Context: 올바른 데이터가 주어지면")
+> >         class Context_with_available_data {
+> >             @BeforeEach
+> >             void setUp(){
+> >                 //
+> >             }
+> >             @AfterEach
+> >             void tearDrop(){
+> >                 //
+> >             }
+> >             @Test
+> >             @DisplayName("It: Order 저장 성공")
+> >             void It_Order_저장__성공() {
+> >                 //
+> >             }
+> >         }
+> >         @Nested
+> >         @DisplayName("Context: 올바르지 않은 데이터가 주어지면")
+> >         class Context_with_incorrect_data {
+> >             @BeforeEach
+> >             void setUp(){
+> >                 //
+> >             }
+> >             @AfterEach
+> >             void tearDrop(){
+> >                 //
+> >             }
+> >             @Test
+> >             @DisplayName("It: Order 저장 실패")
+> >             void It_Order_저장__성공() {
+> >                 //
+> >             }
+> >         }
+> >     }
+> > }
+> > ```

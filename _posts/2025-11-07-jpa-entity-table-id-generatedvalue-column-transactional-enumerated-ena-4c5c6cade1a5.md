@@ -50,16 +50,16 @@ last_modified_at: 2026-12-11 16:30:40 +0900
 > > **`uniqueConstraints = @UniqueConstraint(columnNames = { "테이블필드1", "테이블필드2", ... })`**  
 > > 。여러 `컬럼 조합`이 중복되지 않도록 정의된 복수의 `컬럼`에 대해서 중복되지 않도록 `UNIQUE`를 지정  
 > > ▶ 한개의 `컬럼`에 `UNIQUE`가 아닌, 여러 `컬럼`에 대해 `UNIQUE`가 설정됨
-
-```java
-@Table(
-    name = "post_likes",
-    uniqueConstraints = @UniqueConstraint(
-        columnNames = {"user_id", "post_id"}
-    )
-)
-```
-
+> >
+> > ```java
+> > @Table(
+> >     name = "post_likes",
+> >     uniqueConstraints = @UniqueConstraint(
+> >         columnNames = {"user_id", "post_id"}
+> >     )
+> > )
+> > ```
+> >
 > > 。`user_id`와 `post_id` 조합으로 `데이터`가 유일하게 `식별`되도록 보장.  
 > > ▶ `복합키` 같은 느낌.
 
@@ -90,23 +90,23 @@ last_modified_at: 2026-12-11 16:30:40 +0900
 > >
 > > 。`@SequenceGenerator 어노테이션`을 활용하여 `SEQUENCE`를 지원하지 않는 `DBMS` ( = `MySQL` )에도 적용 가능  
 > > ▶ `initialValue 속성`과 `allocationSize 속성`을 통해 `인덱스`의 증가량을 정의
-
-```java
-@Entity
-@SequenceGenerator(
-	name = "SAMPLE_SEQ_GENERATOR",
-	initialValue = 1,
-	allocationSize = 1
-) 
-public class SequenceMapping {
-	@Id
-	@GeneratedValue(
-		strategy = GenerationType.SEQUENCE,
-		generator = "SAMPLE_SEQ_GENERATOR" // SEQUENCE 사용 시 @SequenceGenerator을 적용하여 사용해야한다.
-	)
-	private Long id;
-}
-```
+> >
+> > ```java
+> > @Entity
+> > @SequenceGenerator(
+> > 	name = "SAMPLE_SEQ_GENERATOR",
+> > 	initialValue = 1,
+> > 	allocationSize = 1
+> > ) 
+> > public class SequenceMapping {
+> > 	@Id
+> > 	@GeneratedValue(
+> > 		strategy = GenerationType.SEQUENCE,
+> > 		generator = "SAMPLE_SEQ_GENERATOR" // SEQUENCE 사용 시 @SequenceGenerator을 적용하여 사용해야한다.
+> > 	)
+> > 	private Long id;
+> > }
+> > ```
 
 > > **`GenerationType.TABLE`**  
 > > 。별도의 `PK 관리 용도`의 `테이블`을 생성하여 `PK`를 관리
@@ -115,22 +115,22 @@ public class SequenceMapping {
 > > ▶ 단, 성능이 매우 안좋은 단점이 존재
 > >
 > > ![](/assets/images/velog/7f13b6f57aaa062db02741dda0e4f149caaee02090c2f34d3f48c1fdf76b2589.png)
-
-```java
-@Entity
-@TableGenerator(
-	name = "SAMPLE_SEQ_TABLE_GENERATOR",
-	table = "SAMPLE_SEQUENCE_CHECK",	// 해당 Generator의 Table이 DB에서 생성
-	pkColumnName = "SAMPLE_ACCOUNT_SEQ", // 생성될 테이블의 PK명 지정
-	allocationSize = 1
-)
-public class TableGenerationMapping {
-	@Id
-	@GeneratedValue(
-		strategy = GenerationType.TABLE,
-		generator = "SAMPLE_SEQ_TABLE_GENERATOR"
-	)
-```
+> >
+> > ```java
+> > @Entity
+> > @TableGenerator(
+> > 	name = "SAMPLE_SEQ_TABLE_GENERATOR",
+> > 	table = "SAMPLE_SEQUENCE_CHECK",	// 해당 Generator의 Table이 DB에서 생성
+> > 	pkColumnName = "SAMPLE_ACCOUNT_SEQ", // 생성될 테이블의 PK명 지정
+> > 	allocationSize = 1
+> > )
+> > public class TableGenerationMapping {
+> > 	@Id
+> > 	@GeneratedValue(
+> > 		strategy = GenerationType.TABLE,
+> > 		generator = "SAMPLE_SEQ_TABLE_GENERATOR"
+> > 	)
+> > ```
 
 > > **`GenerationType.AUTO`** :  
 > > 。`DB Dialect`에 따라 적절한 `Strategy` ( `IDENTITY`, `SEQUENCE` 등 )을 선택  
@@ -142,12 +142,12 @@ public class TableGenerationMapping {
 > >
 > > 。`PK 길이`가 매우 길고, `인덱스 성능`이 매우 안좋은 단점이 존재  
 > > ▶ `분산 시스템`에서 주로 활용
-
-```java
-@Id
-@GeneratedValue(strategy= GenerationType.UUID)
-private UUID id;
-```
+> >
+> > ```java
+> > @Id
+> > @GeneratedValue(strategy= GenerationType.UUID)
+> > private UUID id;
+> > ```
 
 > **`@Column("DBtableColumn명")`** :  
 > 。`@Entity Class`의 `Field`에 선언하여 `DB Table`의 특정 `Column`과 `Mapping`  
@@ -176,12 +176,12 @@ private UUID id;
 > ▶ `Enum`의 값을 `String`으로서 `DB`에 저장
 >
 > 。`JPA`는 기본적으로 `@Enumerated(EnumType.ORDINAL)`로 `Enum값`이 아닌 `Enum인덱스`로 `DB`에 값을 넣으므로 **`@Enumerated(EnumType.STRING)`를 따로 선언**해야함
-
-```java
-@Enumerated(EnumType.STRING)
-	private Gender gender; 
-```
-
+>
+> ```java
+> @Enumerated(EnumType.STRING)
+> 	private Gender gender; 
+> ```
+>
 > > ** `@Enumerated(EnumType.ORDINAL)`**  
 > > 。`ordinal` : `enum`의 `인덱스`를 `DB`에 저장하는 방식으로 `기본설정`되어있으나 **사용하지 않는다.**  
 > > ▶ `Enum Class` 수정 시 `데이터 순서`가 임의로 변경될 수 있으므로 사용하지 않는 것을 권고
@@ -194,14 +194,14 @@ private UUID id;
 >
 > 。선언된 `메서드`와 동일한 `클래스` 내에서 호출 시 기능하지 않는다.  
 > ▶ `Spring Proxy`를 이용하지 않으므로
-
-```java
-@Async
-public void asyncMethod() {
-    System.out.println("비동기 실행");
-}
-```
-
+>
+> ```java
+> @Async
+> public void asyncMethod() {
+>     System.out.println("비동기 실행");
+> }
+> ```
+>
 > ▶ 해당 `메서드` 호출 시 다른 `스레드`에서 해당 `메서드`를 처리
 
 > **`@EnableAsync`** :  
@@ -214,45 +214,45 @@ public void asyncMethod() {
 >
 > > **`@MapsId`를 활용해 `부모 테이블`을 참조하는 `외래키`를 `기본키`로 하는 `식별관계`의 `테이블` 정의**  
 > > 。생성되는 `accountId 컬럼`은 `PK` 이자 `FK`로서 생성
-
-```java
-@Entity
-@Table(name = "accountnetwork")
-public class AccountNetwork{
-	@Id
-	@Column(name = "account_id")
-	private UUID accountId;
-	@MapsId("id")
-	@OneToOne(fetch = FetchType.EAGER)
-	@JoinColumn(name = "account_id")
-	private Account account;
-}
-```
-
-```sql
-create table accountnetwork (
-	account_id UUID not null,
-	primary key(account_id),
-	foreign key(account_id) references account(id)
-);
-```
-
+> >
+> > ```java
+> > @Entity
+> > @Table(name = "accountnetwork")
+> > public class AccountNetwork{
+> > 	@Id
+> > 	@Column(name = "account_id")
+> > 	private UUID accountId;
+> > 	@MapsId("id")
+> > 	@OneToOne(fetch = FetchType.EAGER)
+> > 	@JoinColumn(name = "account_id")
+> > 	private Account account;
+> > }
+> > ```
+> >
+> > ```sql
+> > create table accountnetwork (
+> > 	account_id UUID not null,
+> > 	primary key(account_id),
+> > 	foreign key(account_id) references account(id)
+> > );
+> > ```
+> >
 > > ▶ 다음처럼 `PK속성`과 동시에 `FK속성`을 지닌 `DB Table`이 생성
 > >
 > > 。해당 `Entity`를 생성하는 경우 `account 필드`에 `Account 객체`를 넣고 생성 시 `PK`가 자동 생성  
 > > ▶ 생성 시 반드시 `accountId PK 필드`에 값을 넣으면 안된다.
 >
 > > **`@MapsId`를 사용하지 않는 경우**
-
-```java
-@Entity
-class UserProfile {
-    @Id
-    private Long id;
-    @OneToOne
-    @JoinColumn(name = "user_id")
-    private User user;
-}
-```
-
+> >
+> > ```java
+> > @Entity
+> > class UserProfile {
+> >     @Id
+> >     private Long id;
+> >     @OneToOne
+> >     @JoinColumn(name = "user_id")
+> >     private User user;
+> > }
+> > ```
+> >
 > > ▶ 2개의 `컬럼`이 동기화가 되지않고 서로 다른 `컬럼`으로서 생성됨

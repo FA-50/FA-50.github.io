@@ -25,32 +25,32 @@ last_modified_at: 2026-12-17 17:30:31 +0900
 >
 > > **`프로젝트`의 `메타데이터`**  
 > > 。 `그룹`, `버전`
-
-```
-group = 'com.KTCloud'
-version = '0.0.1-SNAPSHOT'
-description = 'Excercise'
-```
+> >
+> > ```
+> > group = 'com.KTCloud'
+> > version = '0.0.1-SNAPSHOT'
+> > description = 'Excercise'
+> > ```
 
 > > **`plugins` : 플러그인**  
 > > 。`빌드`에 필요한 `플러그인`을 정의
-
-```gradle
-plugins {
-    id 'java'
-    id 'org.springframework.boot' version '3.5.6'
-    id 'io.spring.dependency-management' version '1.1.7'
-}
-```
+> >
+> > ```gradle
+> > plugins {
+> >     id 'java'
+> >     id 'org.springframework.boot' version '3.5.6'
+> >     id 'io.spring.dependency-management' version '1.1.7'
+> > }
+> > ```
 
 > > **`repositories` : 원격저장소**  
 > > 。`의존성 라이브러리`를 가져올 `원격저장소` 지정 ( `Maven Central` 등 )
-
-```
-repositories {
-    mavenCentral()
-}
-```
+> >
+> > ```
+> > repositories {
+> >     mavenCentral()
+> > }
+> > ```
 
 > > **`dependencies` : 외부 라이브러리 의존성**  
 > > 。`프로젝트`에서 사용할 `스타터`, `라이브러리`에 대한 `의존성`을 정의
@@ -62,17 +62,17 @@ repositories {
 > > ex ) `id 'io.spring.dependency-management' version '1.1.7'`
 >
 > > **`의존성 라이브러리` 선언 키워드**
-
-```
-dependencies {
-    implementation 'org.springframework.boot:spring-boot-starter-web'
-    compileOnly 'org.projectlombok:lombok'
-    annotationProcessor 'org.projectlombok:lombok'
-    testImplementation 'org.springframework.boot:spring-boot-starter-test'
-    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
-}
-```
-
+> >
+> > ```
+> > dependencies {
+> >     implementation 'org.springframework.boot:spring-boot-starter-web'
+> >     compileOnly 'org.projectlombok:lombok'
+> >     annotationProcessor 'org.projectlombok:lombok'
+> >     testImplementation 'org.springframework.boot:spring-boot-starter-test'
+> >     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+> > }
+> > ```
+> >
 > > > **`implementation`**  
 > > > 。`src/main/java`의 `소스코드`에 `의존성 라이브러리`가 `컴파일`에서 활용 및 `런타임`에도 활용하여 `빌드파일` ( `JAR` )에도 포함
 > >
@@ -92,25 +92,25 @@ dependencies {
 >
 > > **`dependencyManagement` : 의존성 버전관리**  
 > > 。`라이브러리 의존성`의 `버전`을 통일해서 관리
-
-```
-dependencyManagement {
-    imports {
-        mavenBom 'org.springframework.cloud:spring-cloud-dependencies:2024.0.0'
-    }
-}
-```
-
+> >
+> > ```
+> > dependencyManagement {
+> >     imports {
+> >         mavenBom 'org.springframework.cloud:spring-cloud-dependencies:2024.0.0'
+> >     }
+> > }
+> > ```
+> >
 > > ▶ `Spring Cloud`의 `의존성`의 `버전`을 `2024.0.0`으로 통일해서 관리
 >
 > > **`task`**  
 > > 。기본 제공 `task` ( `compileJava`, `test`, `bootRun` 등 )의 동작을 `재정의`하거나 새 `테스크`를 정의
-
-```
-tasks.named('test') {
-    useJUnitPlatform()
-}
-```
+> >
+> > ```
+> > tasks.named('test') {
+> >     useJUnitPlatform()
+> > }
+> > ```
 
 > **`Spring Boot Starter`**  
 > 。한 `책임`을 위한 여러 `라이브러리`들의 `의존성`들을 하나의 단위로 통합하여 묶어놓은 `Artifact`  
@@ -142,11 +142,11 @@ ex ) `spring-boot-starter-web`에 대한 `의존성`을 추가 시
 > 。`Spring MVC`, `Jackson`, `Tomcat`에 대한 `Transitive Dependency`들을 포함  
 > ▶ 기본 `내장서버`로 `Apache Tomcat` 사용  
 > ▶ `Error Page` / `Dispatcher Servlet` / `Spring Bean -> JSON Conversion` / `Tomcat Server`등이 자동으로 `Auto Configuration`
-
-```groovy
-implementation "org.springframework.boot:spring-boot-starter-web"
-```
-
+>
+> ```groovy
+> implementation "org.springframework.boot:spring-boot-starter-web"
+> ```
+>
 > > `Spring Web MVC` :  
 > > 。`Spring Web Starter`에 포함되어 `Servlet API`를 기반으로 `클라이언트`의 `요청`을 처리하는 `모듈`  
 > > ▶  `Spring MVC 디자인 패턴`을 사용하기위한 여러 `구현체`들을 포함
@@ -181,37 +181,37 @@ implementation "org.springframework.boot:spring-boot-starter-web"
 
 > **`Spring Cloud` 관련 `스타터`**  
 > 。`의존성` 전체에 대한 `버전`을 명시하기위해 따로 `dependencyManagement`를 설정
-
-```
-dependencyManagement {
-    imports {
-        mavenBom 'org.springframework.cloud:spring-cloud-dependencies:2024.0.0'
-    }
-}
-```
-
+>
+> ```
+> dependencyManagement {
+>     imports {
+>         mavenBom 'org.springframework.cloud:spring-cloud-dependencies:2024.0.0'
+>     }
+> }
+> ```
+>
 > ▶ `spring cloud`의 `의존성 버전`을 `2024.0.0`으로 설정
 >
 > > **`spring-cloud-starter-gateway`**
-
-```
-  implementation 'org.springframework.cloud:spring-cloud-starter-gateway'
-```
-
+> >
+> > ```
+> >   implementation 'org.springframework.cloud:spring-cloud-starter-gateway'
+> > ```
+> >
 > > 。`API Gateway 서버` 역할의 `스프링 프로젝트`에 `의존성` 정의
 >
 > > **`spring-cloud-starter-netflix-eureka-server`**
-
-```
-implementation 'org.springframework.cloud:spring-cloud-starter-netflix-eureka-server'
-```
-
+> >
+> > ```
+> > implementation 'org.springframework.cloud:spring-cloud-starter-netflix-eureka-server'
+> > ```
+> >
 > > 。`Eureka 서버` 역할의 `스프링 프로젝트`에 `의존성` 정의
 >
 > > **`spring-cloud-starter-netflix-eureka-client`**
-
-```
-implementation 'org.springframework.cloud:spring-cloud-starter-netflix-eureka-client'
-```
-
+> >
+> > ```
+> > implementation 'org.springframework.cloud:spring-cloud-starter-netflix-eureka-client'
+> > ```
+> >
 > > 。`Eureka 서버`에 `마이크로서비스`의 `위치정보`를 요구할 `스프링 프로젝트`( ex. `API Gateway`, `마이크로서비스모듈`, ... )에 `의존성` 정의

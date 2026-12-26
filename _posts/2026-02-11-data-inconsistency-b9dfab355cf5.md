@@ -39,31 +39,31 @@ last_modified_at: 2026-12-12 19:16:12 +0900
 > > > 。전역변수로 `공유버퍼`로서 활용할 `buffer`외 전역변수 `int count = 0;`를 추가 설정하여 각 `프로세스`에서 참조 시 `생산자 / 소비자 프로세스` 코드를 다음처럼 정의
 > > >
 > > > 。`생산자 프로세스`
-
-```c
-  while(true){
-    // 버퍼가 가득찬 경우 아무 작업도 하지않기
-    while(count == BUFFER_SIZE) ; 
-    //
-    // 버퍼가 빈 경우 item input
-    buffer[in] = next_produced;
-    in = (in + 1) % BUFFER_SIZE;
-    count++;
-  };
-```
-
+> > >
+> > > ```c
+> > >   while(true){
+> > >     // 버퍼가 가득찬 경우 아무 작업도 하지않기
+> > >     while(count == BUFFER_SIZE) ; 
+> > >     //
+> > >     // 버퍼가 빈 경우 item input
+> > >     buffer[in] = next_produced;
+> > >     in = (in + 1) % BUFFER_SIZE;
+> > >     count++;
+> > >   };
+> > > ```
+> > >
 > > > 。`소비자 프로세스`
-
-```c
-  while (true) {
-    // 버퍼가 비어있는경우 아무 작업하지 않기
-    while ( count == 0 ) ; 
-    next_consumed = buffer[out];
-    out = (out + 1) % BUFFER_SIZE;
-    count--;
-  }
-```
-
+> > >
+> > > ```c
+> > >   while (true) {
+> > >     // 버퍼가 비어있는경우 아무 작업하지 않기
+> > >     while ( count == 0 ) ; 
+> > >     next_consumed = buffer[out];
+> > >     out = (out + 1) % BUFFER_SIZE;
+> > >     count--;
+> > >   }
+> > > ```
+> > >
 > > > 。두개 `프로세스`가 전역변수인 `공유 버퍼`내 동일 데이터에 **`Concurrent`하게 접근**하는 경우, `생산자 프로세스`에 `CPU` 배정 후 `버퍼`에 작성 및 `Context Switching`을 통해 `소비자 프로세스`에 `CPU` 배정 후 `버퍼`에서 데이터를 읽어온다.  
 > > > ▶ `Parallel`이 아닌 `Concurrent`하게 작용하므로 **이론상으로는 공유데이터의 일관성에 문제없으나 실제로는 `데이터 불일치` 발생**
 > > >
@@ -76,19 +76,19 @@ last_modified_at: 2026-12-12 19:16:12 +0900
 > ▶ 해당 상황을 **`Race Condition`**이라고 한다.
 >
 > 。위 `생산자 - 소비자 문제`의 전역변수 `count`의 소스코드 `count++`와 `count--`는 `저급언어` 단계에서 다음처럼 표현됨
-
-```c
-  register1 = count // LOAD
-  register1 = register1 + 1 // ADD
-  count = register1 // STORE
-```
-
-```c
-  register2 = count // LOAD
-  register2 = register2 - 1  // SUB
-  count = register2 // STORE
-```
-
+>
+> ```c
+>   register1 = count // LOAD
+>   register1 = register1 + 1 // ADD
+>   count = register1 // STORE
+> ```
+>
+> ```c
+>   register2 = count // LOAD
+>   register2 = register2 - 1  // SUB
+>   count = register2 // STORE
+> ```
+>
 > 。`count++`와 `count--`를 `Concurrent`하게 실행 시 `register = count` ,  `count = register`가 아닌 **`register = register + 1`단계에서 `Context Switch`가 발생하면  `데이터 불일치` 문제 발생**  
 > ▶ `CPU Scheduler`에 `Context Switching`에 의한 `save` / `restore` 과정에서 `레지스터` 값의 `데이터 불일치` 문제가 발생
 >

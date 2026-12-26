@@ -24,15 +24,15 @@ image:
 > > 。특정 Point `geomB`에서 특정 Geometry `geomA`의 가장 가까운 `Point Geom`을 반환  
 > > 。`geomA` : `geomB`의 대상으로서 가장 가까운 점을 추출하고자 하는 `geometry` ( `link` , `point` , `polygon` 등 )  
 > > 。`geomB` : 기준이 되는 `Point geom`
-
-```sql
-SELECT ST_AsText(
-    ST_ClosestPoint(
-        ST_GeomFromText('LINESTRING(0 0, 10 10, 20 0)'), 
-        ST_GeomFromText('POINT(10 5)')
-    )
-);
-```
+> >
+> > ```sql
+> > SELECT ST_AsText(
+> >     ST_ClosestPoint(
+> >         ST_GeomFromText('LINESTRING(0 0, 10 10, 20 0)'), 
+> >         ST_GeomFromText('POINT(10 5)')
+> >     )
+> > );
+> > ```
 
 > > **`SRID` 설정 관련**
 > >
@@ -80,23 +80,23 @@ SELECT ST_AsText(
 > >
 > > > **`ST_Intersection( geomA , geomB )`**  
 > > > 。`Polygon Geom` 객체들의 교차면적을 반환
-
-```sql
-select ST_Intersection(X.geom, Y.geom)
-      from 폴리곤1 as X
-      Join 폴리곤2 as Y
-      On ST_Intersects(X.geom,Y.geom)
-```
+> > >
+> > > ```sql
+> > > select ST_Intersection(X.geom, Y.geom)
+> > >       from 폴리곤1 as X
+> > >       Join 폴리곤2 as Y
+> > >       On ST_Intersects(X.geom,Y.geom)
+> > > ```
 
 > > **공간 조인**
-
-```sql
-      select X.포인트ID , X.포인트이름 , X.포인트Geom
-      from 폴리곤 as Y
-      Join 포인트 as X
-      ON ST_Within(X.포인트GEOM, Y.폴리곤GEOM)
-```
-
+> >
+> > ```sql
+> >       select X.포인트ID , X.포인트이름 , X.포인트Geom
+> >       from 폴리곤 as Y
+> >       Join 포인트 as X
+> >       ON ST_Within(X.포인트GEOM, Y.폴리곤GEOM)
+> > ```
+> >
 > > > **`ST_Within(GeomA , GeomB)`**  
 > > > 。`GeomA`( `Line`, `Point` )가 `GeomB`( `Polygon` )에 의해 완전히 포함된 경우 TRUE를 반환.
 > >
@@ -119,51 +119,51 @@ select ST_Intersection(X.geom, Y.geom)
 > >
 > > > **`Dijkstra`** : `pgr_dijkstra()`  
 > > > `select * from pgr_dijkstra('select 링크ID as id, 출발노드ID as source, 도착노드ID as target, 이동비용 as cost, 역방향이동비용 as reverse_cost from link , 특정출발노드ID , 특정도착노드ID ')`
-
-```sql
-select * ,  st_transform(x.geom,4326)
-from network_link as x
-join (select * from pgr_dijkstra(
-'select
-	cast(linkid as bigint) as id,
-	fnode as source,
-	tnode as target,
-	linklength as cost,
-	-1 as reverse_cost
-	from network_link',87311,89920
-) where agg_cost < 1500 ) as y
-on x.linkid = y.edge
-order by y.seq
-```
-
+> > >
+> > > ```sql
+> > > select * ,  st_transform(x.geom,4326)
+> > > from network_link as x
+> > > join (select * from pgr_dijkstra(
+> > > 'select
+> > > 	cast(linkid as bigint) as id,
+> > > 	fnode as source,
+> > > 	tnode as target,
+> > > 	linklength as cost,
+> > > 	-1 as reverse_cost
+> > > 	from network_link',87311,89920
+> > > ) where agg_cost < 1500 ) as y
+> > > on x.linkid = y.edge
+> > > order by y.seq
+> > > ```
+> > >
 > > > ▶ `where agg_cost < 1500`를 통해 임의로 거리를 제한할 수 있다.
 > >
 > > > ![](/assets/images/velog/e6914740e21ec5999e5ebb491547aa01cdadc9ac5782e2075652594db451526a.png)
 > > >
 > > > > **이동비용을 임의의 효율지수로 설정하면서 거리를 제한하여 경로 도출**
-
-```sql
-select * 
-from network_link as x
-join ( select r1.seq , r1.path_seq ,  r1.start_vid , r1.end_vid ,r1.node , r1.edge ,
-        r1.cost , r1.agg_cost , sum(r2.linklength) OVER(ORDER BY r1.seq) as tot_distance
-from (select *  from pgr_dijkstra(
-'select
-	cast(linkid as bigint) as id,
-	fnode as source,
-	tnode as target,
-	linklength as cost,
-	-1 as reverse_cost,
-	linklength
-	from network_link',87311,89920
-) ) r1
-join network_link r2
-on r1.edge = r2.linkid) as y
-on x.linkid = y.edge
-where tot_distance < 1600
-order by y.seq
-```
-
+> > > >
+> > > > ```sql
+> > > > select * 
+> > > > from network_link as x
+> > > > join ( select r1.seq , r1.path_seq ,  r1.start_vid , r1.end_vid ,r1.node , r1.edge ,
+> > > >         r1.cost , r1.agg_cost , sum(r2.linklength) OVER(ORDER BY r1.seq) as tot_distance
+> > > > from (select *  from pgr_dijkstra(
+> > > > 'select
+> > > > 	cast(linkid as bigint) as id,
+> > > > 	fnode as source,
+> > > > 	tnode as target,
+> > > > 	linklength as cost,
+> > > > 	-1 as reverse_cost,
+> > > > 	linklength
+> > > > 	from network_link',87311,89920
+> > > > ) ) r1
+> > > > join network_link r2
+> > > > on r1.edge = r2.linkid) as y
+> > > > on x.linkid = y.edge
+> > > > where tot_distance < 1600
+> > > > order by y.seq
+> > > > ```
+> > > >
 > > > > ▶ 이동비용을 임의의 효율지수로 설정하면서 해당 효율지수의 최적코스를 찾으면서 원하는 거리만큼의 거리를 설정한 최적코스생성.
 > > >
 > > > > **`Dijkstra` 알고리즘**  
@@ -175,26 +175,26 @@ order by y.seq
 > > > `select * from pgr_astar('select 링크ID as id, 출발노드ID as source, 도착노드ID as target, 이동비용 as cost, 역방향이동비용 as reverse_cost , 출발x좌표 as x1 , 출발y좌표 as y1 , 도착x좌표 as x2 , 도착y좌표 as y2 from link , 특정출발노드ID , 특정도착노드ID ')`  
 > > > 。`Dijkstra`보다 빠른 최단경로탐색이 가능.  
 > > > 。출발(`x1,y1`) , 도착(`x2,y2`) 좌표를 추가로 정의하여 `heuristic` 기반 계산.
-
-```sql
-select * ,  st_transform(x.geom,4326)
-from network_link as x
-join (select * from pgr_astar(
-'select
-	cast(linkid as bigint) as id,
-	fnode as source,
-	tnode as target,
-	linklength as cost,
-	-1 as reverse_cost,
-	1946822 as x1,
-	966637 as y1,
-	1945641 as x2,
-	964490 as y2
-	from network_link',87311,89920
-)) as y
-on x.linkid = y.edge
-order by y.seq
-```
+> > >
+> > > ```sql
+> > > select * ,  st_transform(x.geom,4326)
+> > > from network_link as x
+> > > join (select * from pgr_astar(
+> > > 'select
+> > > 	cast(linkid as bigint) as id,
+> > > 	fnode as source,
+> > > 	tnode as target,
+> > > 	linklength as cost,
+> > > 	-1 as reverse_cost,
+> > > 	1946822 as x1,
+> > > 	966637 as y1,
+> > > 	1945641 as x2,
+> > > 	964490 as y2
+> > > 	from network_link',87311,89920
+> > > )) as y
+> > > on x.linkid = y.edge
+> > > order by y.seq
+> > > ```
 
 > > -
 > >
@@ -253,59 +253,59 @@ order by y.seq
 > > > **`K-Shortest Path`** : `pgr_ksp()`  
 > > > ``select * from pgr_ksp('select 링크ID as id, 출발노드ID as source, 도착노드ID as target, 이동비용 as cost, 역방향이동비용 as reverse_cost from link , 특정출발노드ID , 특정도착노드ID , 최단경로갯수')``  
 > > > 。대체경로를 위한 최단경로 여러 개 ( `K`개 )를 반환.
-
-```sql
-select * ,  st_transform(x.geom,4326)
-from network_link as x
-join (select * from pgr_ksp(
-'select
-	cast(linkid as bigint) as id,
-	fnode as source,
-	tnode as target,
-	linklength as cost,
-	-1 as reverse_cost
-	from network_link',87311,89920,4
-)) as y
-on x.linkid = y.edge
-where path_id = 4
-order by y.seq
-```
-
+> > >
+> > > ```sql
+> > > select * ,  st_transform(x.geom,4326)
+> > > from network_link as x
+> > > join (select * from pgr_ksp(
+> > > 'select
+> > > 	cast(linkid as bigint) as id,
+> > > 	fnode as source,
+> > > 	tnode as target,
+> > > 	linklength as cost,
+> > > 	-1 as reverse_cost
+> > > 	from network_link',87311,89920,4
+> > > )) as y
+> > > on x.linkid = y.edge
+> > > where path_id = 4
+> > > order by y.seq
+> > > ```
+> > >
 > > > 4개의 최단경로가 도출됨.  
 > > > ▶ `path_id` field를 통해 각각의 최단경로 구분이 가능.
 > >
 > > > **`pgr_withPoints()`** :
-
-```sql
-select * from pgr_withPoints('select 링크ID as id, 출발노드ID as source, 도착노드ID as target, 이동비용 as cost, 역방향이동비용 as reverse_cost from link' ,
- 'SELECT 최근접한LineID as Edge_id , 최근접Line의위치정도 as Fraction, 임의의PointGeom'
- , 특정출발노드ID , 특정도착노드ID ')
-```
-
+> > >
+> > > ```sql
+> > > select * from pgr_withPoints('select 링크ID as id, 출발노드ID as source, 도착노드ID as target, 이동비용 as cost, 역방향이동비용 as reverse_cost from link' ,
+> > >  'SELECT 최근접한LineID as Edge_id , 최근접Line의위치정도 as Fraction, 임의의PointGeom'
+> > >  , 특정출발노드ID , 특정도착노드ID ')
+> > > ```
+> > >
 > > > 。`Link` 데이터에 존재하지 않는 `Point geom`를 포함하여 경로탐색을 수행  
 > > > ▶ `GPS`좌표를 포함한 경로 찾기가 가능.
 > > >
 > > > 。`edge_id` : 임의의 Point가 연결될 최근접한 링크id  
 > > > 。`fraction` : 임의의 Point의 최근접한 링크 내 위치 ( `fraction=[0,1]` , `0 : 시작점` , `1 : 끝점` )  
 > > > → fraction이 `0.3`인 경우 도로의 시작점으로부터 30% 떨어진 지점에 Point가 위치.
-
-```sql
-select * , st_transform(x.geom,4326)
-from network_link as x
-join (select * from pgr_withPoints(
-'select
-	cast(linkid as bigint) as id,
-	fnode as source,
-	tnode as target,
-	linklength as cost,
-	-1 as reverse_cost
-	from network_link',
-	'select 442017 AS edge_id, 0 AS fraction, st_transform(st_setsrid(st_makepoint(127.1265102,37.5201233),4326),5179)',
-	122363,89920
-)) as y
-on x.linkid = y.edge
-order by y.seq
-```
+> > >
+> > > ```sql
+> > > select * , st_transform(x.geom,4326)
+> > > from network_link as x
+> > > join (select * from pgr_withPoints(
+> > > 'select
+> > > 	cast(linkid as bigint) as id,
+> > > 	fnode as source,
+> > > 	tnode as target,
+> > > 	linklength as cost,
+> > > 	-1 as reverse_cost
+> > > 	from network_link',
+> > > 	'select 442017 AS edge_id, 0 AS fraction, st_transform(st_setsrid(st_makepoint(127.1265102,37.5201233),4326),5179)',
+> > > 	122363,89920
+> > > )) as y
+> > > on x.linkid = y.edge
+> > > order by y.seq
+> > > ```
 
 > > > **`pgr_trsp()`** : 일방통행이 존재하는 경로 탐색
 > >
@@ -318,12 +318,12 @@ order by y.seq
 > > **`CASE when 조건 then 해당시 반환값 else 해당 안할경우 반환값 END`**  
 > > 。`SELECT` 구문에 선언하여 조건에 해당 시 반환값을 설정  
 > > EX )
-
-```sql
-select
-	cast(linkid as bigint) as id,
-	cast(fnode as bigint) as source,
-	cast(tnode as bigint) as target,
-	(CASE when crosswalk = 1 or footbridge = 1 then 999999 else l0 END) as cost 
-	from network_link
-```
+> >
+> > ```sql
+> > select
+> > 	cast(linkid as bigint) as id,
+> > 	cast(fnode as bigint) as source,
+> > 	cast(tnode as bigint) as target,
+> > 	(CASE when crosswalk = 1 or footbridge = 1 then 999999 else l0 END) as cost 
+> > 	from network_link
+> > ```

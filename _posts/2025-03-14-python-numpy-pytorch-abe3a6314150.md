@@ -349,26 +349,26 @@ tokens = word_tokenize("This is a sample sentence.")
         ex ) 	`better → good`
   >>>- **`WordNetLemmatizer객체.lemmatize("단어")`**
         。입력된 단어를 원형으로 return.
->>>```python
-WordNetLemmatizer().lemmatize("running")   # 출력: 'running' (기본은 명사로 인식)
-WordNetLemmatizer().lemmatize("running", pos='v')  # 출력: 'run'
->>>```
+> > > ```python
+> > > WordNetLemmatizer().lemmatize("running")   # 출력: 'running' (기본은 명사로 인식)
+> > > WordNetLemmatizer().lemmatize("running", pos='v')  # 출력: 'run'
+> > > ```
       >>- <br>
         <br>
    >>- **`from nltk.stem.porter import PorterStemmer`**
     。`Stemmer`로서 단어의 접미사를 잘라서 단어의 어간( `stem` )을 추출
         <span>
 。`Lemmatizer`와 동일하게 단어를 원형화하는 도구지만, 의미를 고려하지않고 단순하게 어간을 추출하기위해 단어를 자르는 방식으로서 정확도가 낮음
->>```python
- from nltk.stem import WordNetLemmatizer
-from nltk.stem.porter import PorterStemmer
-lemmatizer = WordNetLemmatizer()
-stemmer = PorterStemmer()
-print(stemmer.stem("studies"))        # 결과: "studi" (잘림)
-print(lemmatizer.lemmatize("studies"))# 결과: "study" (문법적 처리)
-print(stemmer.stem("better"))         # 결과: "better" (변화 없음)
-print(lemmatizer.lemmatize("better", pos="a"))  # 결과: "good" (형용사로 처리)
->>```
+> > ```python
+> >  from nltk.stem import WordNetLemmatizer
+> > from nltk.stem.porter import PorterStemmer
+> > lemmatizer = WordNetLemmatizer()
+> > stemmer = PorterStemmer()
+> > print(stemmer.stem("studies"))        # 결과: "studi" (잘림)
+> > print(lemmatizer.lemmatize("studies"))# 결과: "study" (문법적 처리)
+> > print(stemmer.stem("better"))         # 결과: "better" (변화 없음)
+> > print(lemmatizer.lemmatize("better", pos="a"))  # 결과: "good" (형용사로 처리)
+> > ```
     >>>- **`PorterStemmer().stem("단어")`**
      。단어의 단순 규칙 기반 접미어 제거
         
@@ -390,12 +390,12 @@ print(soup.find('h1').text)   # 출력: Hello
    .
 >>>- **`BeautifulSoup객체.get_text()`** : 
             。`BeautifulSoup` 객체에서 모든 태그가 제거된 순수한 텍스트 내용을 추출하여 하나의 문자열로 반환
->>>```python
-def remove_html(text):
-  soup = BeautifulSoup(text,'lxml')
-  return soup.get_text()
-html = "<html><body><h1>안녕하세요</h1><p>여기는 <b>ChatGPT</b>입니다.</p></body></html>"
-print(remove_html(html))
-  # 출력 : 안녕하세요여기는 ChatGPT입니다.
->>>```
+> > > ```python
+> > > def remove_html(text):
+> > >   soup = BeautifulSoup(text,'lxml')
+> > >   return soup.get_text()
+> > > html = "<html><body><h1>안녕하세요</h1><p>여기는 <b>ChatGPT</b>입니다.</p></body></html>"
+> > > print(remove_html(html))
+> > >   # 출력 : 안녕하세요여기는 ChatGPT입니다.
+> > > ```
             

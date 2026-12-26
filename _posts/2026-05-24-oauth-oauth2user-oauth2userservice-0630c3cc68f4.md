@@ -25,41 +25,41 @@ image:
 > > 。`@Getter`를 통해 `구현메서드` : `email / name / attributes`의 `getter`를 축약
 > >
 > > 。`DTO`로서의 `필드` 및 `OAuth Provider`에서 제공되는 `사용자정보`에 해당하는 `필드`( `attributes` )를 정의해야한다.
-
-```java
-@Accessors(chain = true)
-@Getter
-public class CurretUser implements OAuth2User {
-    private String email;
-    private String name;
-    private Map<String,Object> attributes;
-    @Setter
-    private String role;
-    @Override
-    public Collection<? extends GrantedAuthority> getAuthorities() {
-        return List.of(
-                new SimpleGrantedAuthority("ROLE_" + this.role.name())
-        );
-    }
-    @Builder
-    public CurretUser(String email, String name, Map<String, Object> attributes){
-        this.email = email;
-        this.name = name;
-        this.attributes = attributes;
-    }
-	public static CurrentUser from(CurretUser user){
-        if(user == null) throw new IllegalArgumentException("MEMBER_NOT_FOUND");
-        return CurrentUser.builder()
-                .name(user.getName())
-                .email(user.getEmail())
-                .build()
-                // MemberDetails 내 @Accessor 을 통해
-                // setter에서 객체를 반환하도록 설정.
-                .setId(user.getId())
-                .setRole(user.getRole());
-    }
-}
-```
+> >
+> > ```java
+> > @Accessors(chain = true)
+> > @Getter
+> > public class CurretUser implements OAuth2User {
+> >     private String email;
+> >     private String name;
+> >     private Map<String,Object> attributes;
+> >     @Setter
+> >     private String role;
+> >     @Override
+> >     public Collection<? extends GrantedAuthority> getAuthorities() {
+> >         return List.of(
+> >                 new SimpleGrantedAuthority("ROLE_" + this.role.name())
+> >         );
+> >     }
+> >     @Builder
+> >     public CurretUser(String email, String name, Map<String, Object> attributes){
+> >         this.email = email;
+> >         this.name = name;
+> >         this.attributes = attributes;
+> >     }
+> > 	public static CurrentUser from(CurretUser user){
+> >         if(user == null) throw new IllegalArgumentException("MEMBER_NOT_FOUND");
+> >         return CurrentUser.builder()
+> >                 .name(user.getName())
+> >                 .email(user.getEmail())
+> >                 .build()
+> >                 // MemberDetails 내 @Accessor 을 통해
+> >                 // setter에서 객체를 반환하도록 설정.
+> >                 .setId(user.getId())
+> >                 .setRole(user.getRole());
+> >     }
+> > }
+> > ```
 
 > > **`attributes`** :  
 > > 。`OAuth Provicer`가 `Resource Server`에서 반환한 `사용자정보 데이터`를 저장하는 `Map 자료구조 field`  
@@ -99,29 +99,29 @@ ex ) `OAuth Provider : Goole`인 경우 `클라이언트`에서 `사용자정보
 >
 > 。`loadUser()`가 호출되기 이전 `권한부여승인코드 상 1 ~ 6번 과정`이 수행되어있음.  
 > ▶ `OAuth2UserRequest`에 포함된 `Access Token`을 활용하여 `7번 과정`을 시작
-
-```java
-@Service
-@RequiredArgsConstructor
-@Transactional(readOnly = true)
-public class MemberService extends DefaultOAuth2UserService {
-    private final MemberRepository memberRepository;
-    @Override
-    public OAuth2User loadUser(OAuth2UserRequest userRequest) throws OAuth2AuthenticationException {
-        // ~ 권한부여승인코드 상 1 ~ 6번이 자동으로 수행
-        //
-        // 권한부여승인코드 7 ~ 8번  
-        // OAuth2UserRequest의 Access Token, ClientRegistration을 기반으로
-        // OAuth Provider에게 요청 및 반환받은 사용자정보를 기반으로 UserDetails 구현체 생성
-        OAuth2User oAuth2User = super.loadUser(userRequest);
-        //
-        // 반환받은 사용자정보를 활용하여 회원가입을 수행하는 로직 정의
-        //
-        return oAuth2User;
-    }
-}
-```
-
+>
+> ```java
+> @Service
+> @RequiredArgsConstructor
+> @Transactional(readOnly = true)
+> public class MemberService extends DefaultOAuth2UserService {
+>     private final MemberRepository memberRepository;
+>     @Override
+>     public OAuth2User loadUser(OAuth2UserRequest userRequest) throws OAuth2AuthenticationException {
+>         // ~ 권한부여승인코드 상 1 ~ 6번이 자동으로 수행
+>         //
+>         // 권한부여승인코드 7 ~ 8번  
+>         // OAuth2UserRequest의 Access Token, ClientRegistration을 기반으로
+>         // OAuth Provider에게 요청 및 반환받은 사용자정보를 기반으로 UserDetails 구현체 생성
+>         OAuth2User oAuth2User = super.loadUser(userRequest);
+>         //
+>         // 반환받은 사용자정보를 활용하여 회원가입을 수행하는 로직 정의
+>         //
+>         return oAuth2User;
+>     }
+> }
+> ```
+>
 > 。`super.loadUser(userRequest);`이 수행된 이후 `응답`받은 `사용자정보`를 포함하는 `OAuthUser 구현체`를 기반으로 **`회원가입` 등의 `로직`**을 수행  
 > ▶ `응답`받은 `사용자정보`는 해당 `메서드`에서 반환된 `OAuthUser 구현체` 내 `Map<K,V>의 attributes 필드`에 포함
 >

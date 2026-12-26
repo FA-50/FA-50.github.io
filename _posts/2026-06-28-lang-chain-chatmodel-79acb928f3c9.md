@@ -28,23 +28,23 @@ last_modified_at: 2026-12-09 22:39:51 +0900
 > >
 > > 。`인터페이스 분리 원칙`을 통해 `추상클래스`에 구현된 `메서드`만 확인해서 사용.  
 > > ▶ `추상화`를 통해 `내부 구현`을 알지 못해도 사용이 가능.
-
-```python
-!pip install -Uq langchain-groq dotenv
-```
+> >
+> > ```python
+> > !pip install -Uq langchain-groq dotenv
+> > ```
 
 > **`ChatModel` 생성 옵션**
-
-```python
-model = ChatGroq(
-    model=모델명,
-  	api_key=API_KEY,
-    temperature=정도,
-  	max_tokens=토큰수,
-  	base_url='주소'
-)
-```
-
+>
+> ```python
+> model = ChatGroq(
+>     model=모델명,
+>   	api_key=API_KEY,
+>     temperature=정도,
+>   	max_tokens=토큰수,
+>   	base_url='주소'
+> )
+> ```
+>
 > > **`model`** :  
 > > 。사용할 `LLM 제공자`의 `모델`을 설정
 >
@@ -94,32 +94,32 @@ model = ChatGroq(
 > > ![](/assets/images/velog/a8aeb5c61028e79ac44a52e95167138aa0f25ccef9979fdfc3dc0f2a87e02409.png)
 >
 > > **`bash shell`에 `명령어`를 통해 `uv add 의존성` 설치**
-
-```
-uv add langchain-google-genai langchain langchain-groq dotenv
-```
+> >
+> > ```
+> > uv add langchain-google-genai langchain langchain-groq dotenv
+> > ```
 
 > > **`.env 파일` 정의**  
 > > 。`GOOGLE_API_KEY` 변수에 설정
-
-```
-GOOGLE_API_KEY=API키명
-```
+> >
+> > ```
+> > GOOGLE_API_KEY=API키명
+> > ```
 
 > > **`Python`을 통해 `Google` 전용 `ChatModel`( = `ChatGoogleGenerativeAI` ) 생성**  
 > > 。[모델 종류](https://ai.google.dev/gemini-api/docs/models?hl=ko)
-
-```python
-from langchain_google_genai import ChatGoogleGenerativeAI
-import os
-from dotenv import load_dotenv
-load_dotenv()
-API_KEY = os.getenv("GOOGLE_API_KEY")
-model = ChatGoogleGenerativeAI(
-    model="gemini-2.5-flash", # 무료모델
-    api_key=API_KEY
-)
-```
+> >
+> > ```python
+> > from langchain_google_genai import ChatGoogleGenerativeAI
+> > import os
+> > from dotenv import load_dotenv
+> > load_dotenv()
+> > API_KEY = os.getenv("GOOGLE_API_KEY")
+> > model = ChatGoogleGenerativeAI(
+> >     model="gemini-2.5-flash", # 무료모델
+> >     api_key=API_KEY
+> > )
+> > ```
 
 > **[Groq](https://console.groq.com/home?utm_source=website&utm_medium=outbound_link&utm_campaign=dev_console_click&_gl=1*1jigc4n*_gcl_au*MjU0NTcyMy4xNzgyNDM2MjQ2*_ga*NjAyMjc4NDk3LjE3ODI0MzYyNDY.*_ga_4TD0X2GEZG*czE3ODI2NDIxNzIkbzMkZzAkdDE3ODI2NDIxNzIkajYwJGwwJGgw)**  
 > 。`무료`로 사용할 수 있는 장점이 존재
@@ -130,40 +130,40 @@ model = ChatGoogleGenerativeAI(
 >
 > > **`.env 파일` 정의**  
 > > 。`GROQ_API_KEY` 변수에 설정
-
-```
-GROQ_API_KEY=API키명
-```
+> >
+> > ```
+> > GROQ_API_KEY=API키명
+> > ```
 
 > > **`bash shell`에 `명령어`를 통해 `uv add 의존성` 설치**
-
-```
-uv add langchain-groq langchain langchain-groq dotenv
-```
+> >
+> > ```
+> > uv add langchain-groq langchain langchain-groq dotenv
+> > ```
 
 > > **`Python`을 통해 `Groq` 전용 `ChatModel` ( = `ChatGroq` ) 생성**  
 > > [모델 종류](https://console.groq.com/docs/models)
-
-```python
-from langchain_groq import ChatGroq
-import os
-from dotenv import load_dotenv 
-load_dotenv() # .env파일을 OS 환경변수로 등록
-model = ChatGroq(
-    model="llama-3.1-8b-instant"
-)
-```
-
+> >
+> > ```python
+> > from langchain_groq import ChatGroq
+> > import os
+> > from dotenv import load_dotenv 
+> > load_dotenv() # .env파일을 OS 환경변수로 등록
+> > model = ChatGroq(
+> >     model="llama-3.1-8b-instant"
+> > )
+> > ```
+> >
 > > 。`환경변수명`이 `GROQ_API_KEY`이면, `API_KEY`를 설정하지 않아도, `객체 생성시점`에서 자동으로 감지하면서 `환경변수`를 사용가능.
 
 > **`ollama`**
 >
 > > **`ollama` 설치** : [ollama](https://ollama.com/library/qwen3.5)
-
-```python
-ollama pull qwen3.5:9b
-```
-
+> >
+> > ```python
+> > ollama pull qwen3.5:9b
+> > ```
+> >
 > > ▶ `학습파라미터 수` :  `b : billion` / `m : million`
 > >
 > > 。`ollama pull qwen3.5:9b`를 통해 `pull` 및 `ollama list`를 통해 현재 `로컬 Ollama`의 `모델`을 확인
@@ -175,18 +175,18 @@ ollama pull qwen3.5:9b
 > > ![](/assets/images/velog/6fc040262777a54d868479f876dfb015f1f5b308fab6ec775b41f6cdcb47d75e.png)
 >
 > > **`bash shell`에 `의존성 라이브러리` 설치**
-
-```python
-uv add langchain-ollama
-```
+> >
+> > ```python
+> > uv add langchain-ollama
+> > ```
 
 > > **`ChatModel` 정의** [ChatOllama Integration](https://docs.langchain.com/oss/javascript/integrations/chat/ollama)  
 > > 。`로컬 Ollama`를 사용하는 경우 `ChatOllama`에 `API Key`를 정의하지 않아도 괜찮다.
-
-```python
-from langchain_ollama import ChatOllama
-model = ChatOllama(
-    model="qwen3.5:9b", # 모델 정의
-    base_url="http://localhost:11434" # 로컬 루프백 IP 정의
-)
-```
+> >
+> > ```python
+> > from langchain_ollama import ChatOllama
+> > model = ChatOllama(
+> >     model="qwen3.5:9b", # 모델 정의
+> >     base_url="http://localhost:11434" # 로컬 루프백 IP 정의
+> > )
+> > ```

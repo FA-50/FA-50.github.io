@@ -35,11 +35,11 @@ last_modified_at: 2026-12-11 16:26:52 +0900
 
 > **`JUnit`** :  
 > 。`Java`에서 `Unit Testing`을 수행하는 용도의 `Test Framework`
-
-```yml
-testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
-```
-
+>
+> ```yml
+> testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+> ```
+>
 > ▶ 기본적으로 `Java Project`에 포함
 >
 > 。`클래스 단위`로 `테스트` 수행 시 내부 `@Test Method`는 순서에 상관없이 무작위로 실행
@@ -96,40 +96,40 @@ testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 > > > **`@NullAndEmptySource`**  
 > > > 。`@ParameterizedTest 메서드`의 `매개변수`에 각각 `Null` 또는 `공백값`이 전달되어 각각 총 2번의 `테스트`가 수행  
 > > > ▶ `null`이 올 수 있으므로 `매개변수`는 `Reference Type`으로 선언해야한다.
-
-```java
-	@ParameterizedTest
-	@NullAndEmptySource
-	void 상품_생성_실패__상품명_null_이거나_공백(String name) {
-		assertThrowsExactly(IllegalArgumentException.class, 
-  		() -> new Product(
-			name,
-			100_000L,
-			10L
-		));
-	}
-```
+> > >
+> > > ```java
+> > > 	@ParameterizedTest
+> > > 	@NullAndEmptySource
+> > > 	void 상품_생성_실패__상품명_null_이거나_공백(String name) {
+> > > 		assertThrowsExactly(IllegalArgumentException.class, 
+> > >   		() -> new Product(
+> > > 			name,
+> > > 			100_000L,
+> > > 			10L
+> > > 		));
+> > > 	}
+> > > ```
 
 > > > **`@ValueSource( primitive타입 = { 값1, 값2 } )`**  
 > > > 。`@ParameterizedTest 메서드`의 `매개변수`에 설정된 `primitive type`의 `배열` 내 데이터를 각각 `테스트 케이스`로서 전달하여 `테스트`를 수행  
 > > > ▶ `int : ints`, `string : strings`, `long : longs` , ... 로 `type`을 지정
 > > >
 > > > 。보통 `입력값범위 테스트`를 수행하는 경우 사용
-
-```java
-@ParameterizedTest
-	@ValueSource(longs = { -1L })
-	void 객체생성_실패__price_음수값입력(Long price){
-		assertThrowsExactly(
-			CustomException.class,
-			() -> ProductEntity.of(
-				"테스트케이스",
-				price,
-				3L
-			)
-		);
-	}
-```
+> > >
+> > > ```java
+> > > @ParameterizedTest
+> > > 	@ValueSource(longs = { -1L })
+> > > 	void 객체생성_실패__price_음수값입력(Long price){
+> > > 		assertThrowsExactly(
+> > > 			CustomException.class,
+> > > 			() -> ProductEntity.of(
+> > > 				"테스트케이스",
+> > > 				price,
+> > > 				3L
+> > > 			)
+> > > 		);
+> > > 	}
+> > > ```
 
 > > > **`@EnumSource`**  
 > > > 。`Enum`을 기반으로 `@ValueSource`와 동일한 역할을 수행하는 `어노테이션`
@@ -139,22 +139,22 @@ testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 > > > 。`modes` :  
 > > > ▶ `EnumSource.Mode.EXCLUDE`의 경우 `names`에 지정된 `enum` 이외에 `enum`들에 대해 순회하면서 `테스트`  
 > > > ▶ `EnumSource.Mode.INCLUDE`의 경우 `names`에 지정된 `enum`들에 대해 순회하면서 `테스트`
-
-```java
-	@ParameterizedTest
-	@EnumSource(
-		value = OrderStatus.class,
-		names = { "PURCHASE_CONFIRMED" },
-		mode = EnumSource.Mode.EXCLUDE
-	)
-	void 리뷰생성_실패__주문_구매확정_아님(OrderStatus orderStatus) {
-		testOrderProduct.getOrder().changeStatus(orderStatus);
-		Assertions.assertThrowsExactly(
-			CustomException.class,
-			() -> reviewService.create(testOrderProduct.getId(), "테스트리뷰내용")
-		);
-	}
-```
+> > >
+> > > ```java
+> > > 	@ParameterizedTest
+> > > 	@EnumSource(
+> > > 		value = OrderStatus.class,
+> > > 		names = { "PURCHASE_CONFIRMED" },
+> > > 		mode = EnumSource.Mode.EXCLUDE
+> > > 	)
+> > > 	void 리뷰생성_실패__주문_구매확정_아님(OrderStatus orderStatus) {
+> > > 		testOrderProduct.getOrder().changeStatus(orderStatus);
+> > > 		Assertions.assertThrowsExactly(
+> > > 			CustomException.class,
+> > > 			() -> reviewService.create(testOrderProduct.getId(), "테스트리뷰내용")
+> > > 		);
+> > > 	}
+> > > ```
 
 > > **`@BeforeAll`** :  
 > > 。특정 `Test Class`를 구성하는 모든 `Test Method`를 실행하기 전 단 한번만 실행되며 **`Static Method`에 선언하는 `어노테이션`**
@@ -177,38 +177,38 @@ testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 > > ▶ 각각의 `Test Method` 실행 후 다음 `Test`를 위한 `정리작업` ( 해당 `Test Method`로 변화된 `DB Rollback` 등 ) 수행 시 사용.
 > >
 > > 。`테스트` 간 `격리`를 위해 `DB`에서 `테스트`에 사용된 `데이터`를 삭제하는 `로직`을 작성
-
-```java
-import org.junit.jupiter.api.*;
-class MyMathTest {
-    @Test
-    void test1() {
-        System.out.println("test 1");
-    }
-    @Test
-    void test2() {
-        System.out.println("test 2");
-    }
-    @AfterEach
-    void test3(){
-        System.out.println("@AfterEach : 각각의 @Test Method 실행 후 작동");
-    }
-    @BeforeEach
-    void test4() {
-        System.out.println("@BeforeEach : 각각의 @Test Method 실행 전 작동");
-    }
-    // BeforeAll과 AfterAll이 선언된 TestMethod는 static을 선언해야한다.
-    @BeforeAll
-    static void test5(){
-        System.out.println("@BeforeAll : 처음 @Test Method를 실행 전 작동.");
-    }
-    @AfterAll
-    static void test6(){
-        System.out.println("@AfterAll : 마지막 @Test Method를 실행 후 작동.");
-    }
-}
-```
-
+> >
+> > ```java
+> > import org.junit.jupiter.api.*;
+> > class MyMathTest {
+> >     @Test
+> >     void test1() {
+> >         System.out.println("test 1");
+> >     }
+> >     @Test
+> >     void test2() {
+> >         System.out.println("test 2");
+> >     }
+> >     @AfterEach
+> >     void test3(){
+> >         System.out.println("@AfterEach : 각각의 @Test Method 실행 후 작동");
+> >     }
+> >     @BeforeEach
+> >     void test4() {
+> >         System.out.println("@BeforeEach : 각각의 @Test Method 실행 전 작동");
+> >     }
+> >     // BeforeAll과 AfterAll이 선언된 TestMethod는 static을 선언해야한다.
+> >     @BeforeAll
+> >     static void test5(){
+> >         System.out.println("@BeforeAll : 처음 @Test Method를 실행 전 작동.");
+> >     }
+> >     @AfterAll
+> >     static void test6(){
+> >         System.out.println("@AfterAll : 마지막 @Test Method를 실행 후 작동.");
+> >     }
+> > }
+> > ```
+> >
 > > ▶ `@BeforeAll`과 `@AfterAll`이 선언된 Method는 `static`을 선언해야한다.
 > >
 > > ![](/assets/images/velog/c7eeb5cb40afaea07fb26411cc4ae31fed45f66b379d18b7f205c5935897ad98.png)

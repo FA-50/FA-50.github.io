@@ -58,18 +58,18 @@ using MapWinGIS;
 
 > #1 **Map Control에 지도를 표현**  
 > **Projection(좌표계) , TileProvider(배경맵)**을 설정.
-
-```cs
-// 맵 좌표계 설정
-axMap1.Projection = tkMapProjection.PROJECTION_GOOGLE_MERCATOR;
-// 배경맵 적용(타일맵) 
-axMap1.TileProvider = tkTileProvider.OpenStreetMap;
-// 맵 초기 공간범위
-axMap1.KnownExtents = tkKnownExtents.keSouth_Korea;
-// 맵 커서 모드 변경
-axMap1.CursorMode = tkCursorMode.cmPan;
-```
-
+>
+> ```cs
+> // 맵 좌표계 설정
+> axMap1.Projection = tkMapProjection.PROJECTION_GOOGLE_MERCATOR;
+> // 배경맵 적용(타일맵) 
+> axMap1.TileProvider = tkTileProvider.OpenStreetMap;
+> // 맵 초기 공간범위
+> axMap1.KnownExtents = tkKnownExtents.keSouth_Korea;
+> // 맵 커서 모드 변경
+> axMap1.CursorMode = tkCursorMode.cmPan;
+> ```
+>
 > #2 **DBMS에서 MapControl에 data를 추가하기.**
 
 - **Layer 추가 (AddLayerFromDatabase)**
@@ -259,54 +259,54 @@ private void MoveItemAtChkLayers(int iteminsert)
 - MapControl -> **SelectBoxFinal** 이벤트 활성화
 
 > **Npgsql**로 import 한 data를 Map Control과 연동
-
-```cs
-// MapWindow에서 필요한 데이터.
-        string strConn2 = "PG:host=localhost port=5432 dbname=geodb2 user=postgres password=wjd747";
-        string sql;
-        int layerCurrent;
-        Shapefile sf;
-        Utils utils = new Utils();
-        ShapeDrawingOptions opt;
-        string guid, selquary;
-// 안 좋은 방법 ! 데이터 가져올때마다 db를 연결해야하므로.
-private void dgv_gu_SelectionChanged(object sender, EventArgs e)
-{
-      if (sf != null)  // dgv에서 선택될 때 작동.
-      {
-          MessageBox.Show(" 선택 중 ");
-          guid = dgv_gu.CurrentRow.Cells["gu_id"].Value.ToString();
-          axMap1.RemoveAllLayers();
-          sql = $"select sigungu_cd as gu_id , sigungu_nm as gu_name , st_transform(geom,4326) geom from gu where sigungu_cd = '{guid}'";
-          layerCurrent = axMap1.AddLayerFromDatabase(strConn2, sql, true);
-          axMap1.set_LayerName(layerCurrent, "gu");
-          axMap1.ZoomToLayer(layerCurrent);
-       } //DB에서 동 데이터 가져오고 선택된 동만 가져와서 표현하기        
- }
-```
-
-```cs
-private void dgv_gu_DoubleClick(object sender, EventArgs e)
-{
-       sf.SelectNone();
-       string err = "";
-       object result = "";
-       guid = dgv_gu.CurrentRow.Cells["gu_id"].Value.ToString(); // 선택한 행에서 구 id를 가져오는 역할
-       selquery = $"[gu_id] =\"{guid}\""; // 열(gu_id)에서 gu id를 얻어오는 역할.
-       if (sf.Table.Query(selquary , ref result , ref err))
-       {
-            int[] shapes = result as int[];
-            if (shapes != null)
-            {
-                for(int i = 0; i < shapes.Length; i++)
-                {
-                    sf.set_ShapeSelected(shapes[i],true);
-                }
-                axMap1.ZoomToSelected(layerCurrent);
-            }
-        }
-   }
-```
+>
+> ```cs
+> // MapWindow에서 필요한 데이터.
+>         string strConn2 = "PG:host=localhost port=5432 dbname=geodb2 user=postgres password=wjd747";
+>         string sql;
+>         int layerCurrent;
+>         Shapefile sf;
+>         Utils utils = new Utils();
+>         ShapeDrawingOptions opt;
+>         string guid, selquary;
+> // 안 좋은 방법 ! 데이터 가져올때마다 db를 연결해야하므로.
+> private void dgv_gu_SelectionChanged(object sender, EventArgs e)
+> {
+>       if (sf != null)  // dgv에서 선택될 때 작동.
+>       {
+>           MessageBox.Show(" 선택 중 ");
+>           guid = dgv_gu.CurrentRow.Cells["gu_id"].Value.ToString();
+>           axMap1.RemoveAllLayers();
+>           sql = $"select sigungu_cd as gu_id , sigungu_nm as gu_name , st_transform(geom,4326) geom from gu where sigungu_cd = '{guid}'";
+>           layerCurrent = axMap1.AddLayerFromDatabase(strConn2, sql, true);
+>           axMap1.set_LayerName(layerCurrent, "gu");
+>           axMap1.ZoomToLayer(layerCurrent);
+>        } //DB에서 동 데이터 가져오고 선택된 동만 가져와서 표현하기        
+>  }
+> ```
+>
+> ```cs
+> private void dgv_gu_DoubleClick(object sender, EventArgs e)
+> {
+>        sf.SelectNone();
+>        string err = "";
+>        object result = "";
+>        guid = dgv_gu.CurrentRow.Cells["gu_id"].Value.ToString(); // 선택한 행에서 구 id를 가져오는 역할
+>        selquery = $"[gu_id] =\"{guid}\""; // 열(gu_id)에서 gu id를 얻어오는 역할.
+>        if (sf.Table.Query(selquary , ref result , ref err))
+>        {
+>             int[] shapes = result as int[];
+>             if (shapes != null)
+>             {
+>                 for(int i = 0; i < shapes.Length; i++)
+>                 {
+>                     sf.set_ShapeSelected(shapes[i],true);
+>                 }
+>                 axMap1.ZoomToSelected(layerCurrent);
+>             }
+>         }
+>    }
+> ```
 
 - DataTable로 Binding된 ComboBox에서 선택한 항목에 속하는 특정 Column의 정보 가져오기. 
 

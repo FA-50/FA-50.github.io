@@ -30,36 +30,36 @@ image:
 >
 > > **`워크플로우.yml 파일 작성`**  
 > > 。`secret 변수`를 `환경변수`로서 설정하여 `EC2 인스턴스` 내부에서 기존의 `application.yml`을 삭제 및  해당 `환경변수`에 등록된 코드를 기반으로 `application.yml`을 생성하도록 명령어 작성
-
-```yml
-jobs:
-  Deploy1:
-    runs-on: ubuntu-latest
-    steps:
-      - name: (스텝1) GitHub Actions에서 SSH를 통해 EC2 접속
-        uses: appleboy/ssh-action@v1
-        env:
-  # secrets 변수를 환경변수로 설정
-          APPLICATION_PROPERTIES: ${{ secrets.APPLICATION_PROPERTIES }}
-        with:
-          host: ${{ secrets.EC2_HOST }}
-          username: ${{ secrets.EC2_USERNAME }}
-          key: ${{ secrets.EC2_PRIVATE_KEY }}
-  # 환경변수 등록
-          envs: APPLICATION_PROPERTIES
-          script_stop: true
-          script: |
-            sudo chown -R ec2-user /home/ec2-user/Github-Actions-Practice || true
-            cd /home/ec2-user/Github-Actions-Practice
-            rm -rf src/main/resources/application.yml
-            git pull origin main
-  # 환경변수 값을 기반으로 application.yml 생성
-            echo "$APPLICATION_PROPERTIES" > src/main/resources/application.yml
-            ./gradlew clean build
-            sudo fuser -k -n tcp 8080 || true
-            nohup java -jar build/libs/*SNAPSHOT.jar > ./output.log 2>&1 & 
-```
-
+> >
+> > ```yml
+> > jobs:
+> >   Deploy1:
+> >     runs-on: ubuntu-latest
+> >     steps:
+> >       - name: (스텝1) GitHub Actions에서 SSH를 통해 EC2 접속
+> >         uses: appleboy/ssh-action@v1
+> >         env:
+> >   # secrets 변수를 환경변수로 설정
+> >           APPLICATION_PROPERTIES: ${{ secrets.APPLICATION_PROPERTIES }}
+> >         with:
+> >           host: ${{ secrets.EC2_HOST }}
+> >           username: ${{ secrets.EC2_USERNAME }}
+> >           key: ${{ secrets.EC2_PRIVATE_KEY }}
+> >   # 환경변수 등록
+> >           envs: APPLICATION_PROPERTIES
+> >           script_stop: true
+> >           script: |
+> >             sudo chown -R ec2-user /home/ec2-user/Github-Actions-Practice || true
+> >             cd /home/ec2-user/Github-Actions-Practice
+> >             rm -rf src/main/resources/application.yml
+> >             git pull origin main
+> >   # 환경변수 값을 기반으로 application.yml 생성
+> >             echo "$APPLICATION_PROPERTIES" > src/main/resources/application.yml
+> >             ./gradlew clean build
+> >             sudo fuser -k -n tcp 8080 || true
+> >             nohup java -jar build/libs/*SNAPSHOT.jar > ./output.log 2>&1 & 
+> > ```
+> >
 > > ![](/assets/images/velog/ff7436abff8ae2ba77c4dd6897c6c2c7d9e21ad7d68cd8bd509229cb7ab0d137.png)
 > >
 > > ▶ 이후 `git push`를 수행할 때 마다 `git repository`에 등록된 `secret 변수`의 `코드`를 기반으로 `프로젝트` 내 `application.yml 파일`이 생성

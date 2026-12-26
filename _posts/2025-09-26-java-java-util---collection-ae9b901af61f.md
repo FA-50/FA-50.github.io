@@ -30,12 +30,12 @@ last_modified_at: 2026-11-26 07:24:05 +0900
 >
 > > **`배열.clone()`** :  
 > > 。배열을 복제하여 복제한 배열에 대한 참조를 생성
-
-```java
-int[] a = {1,2,3,4}
-int[] b = a.clone() 
-// 배열 {1,2,3,4}에 대한 참조가 아닌 새로운 배열 {1,2,3,4} 생성 후 참조
-```
+> >
+> > ```java
+> > int[] a = {1,2,3,4}
+> > int[] b = a.clone() 
+> > // 배열 {1,2,3,4}에 대한 참조가 아닌 새로운 배열 {1,2,3,4} 생성 후 참조
+> > ```
 
 > **`Java`에서 구현된 전체 자료구조**  
 > 。크게 `List` , `Set` , `Queue` , `Map`으로 구별  
@@ -238,18 +238,18 @@ int[] b = a.clone()
 > > > 。`o1, o2`를 매개변수로 전달하는 `람다식` 구현  
 > > > ▶ `PriorityQueue<Integer>` 일 경우 해당 `o1, o2`는 `int type`  
 > > > ▶ `PriorityQueue<>` 일 경우 `Object type`
-
-```java
-PriorityQueue<Integer> pq = new PriorityQueue<>((o1,o2) -> {
-			int i1 = Math.abs(o1);
-			int i2 = Math.abs(o2);
-			if ( i1 == i2 ) {
-				return o1 > o2 ? 1 : -1; // 절댓값이 동일할 경우 음수 우선정렬
-			} else {
-				return i1 - i2;
-			}
-		});
-```
+> > >
+> > > ```java
+> > > PriorityQueue<Integer> pq = new PriorityQueue<>((o1,o2) -> {
+> > > 			int i1 = Math.abs(o1);
+> > > 			int i2 = Math.abs(o2);
+> > > 			if ( i1 == i2 ) {
+> > > 				return o1 > o2 ? 1 : -1; // 절댓값이 동일할 경우 음수 우선정렬
+> > > 			} else {
+> > > 				return i1 - i2;
+> > > 			}
+> > > 		});
+> > > ```
 
 > > > **정렬방식**  
 > > > 。`o1.age - o2.age < 0` : 정렬 상 o1 객체가 작으므로 앞에 와야함.  
@@ -343,17 +343,17 @@ PriorityQueue<Integer> pq = new PriorityQueue<>((o1,o2) -> {
 > 。`해시법`을 기반으로 구현  
 > [해시법](/posts/hashing-19a24914e53d/)  
 > ex ) 검색 예시
-
-```java
-HashMap<String,Integer> map = new HashMap<String,Integer>();
-		map.put("orange", 1);
-		String key = "orange";
-		if ( map.containsKey(key) ) {
-			System.out.print(map.get(key));
-		} else {
-			// 예외처리
-		}
-```
+>
+> ```java
+> HashMap<String,Integer> map = new HashMap<String,Integer>();
+> 		map.put("orange", 1);
+> 		String key = "orange";
+> 		if ( map.containsKey(key) ) {
+> 			System.out.print(map.get(key));
+> 		} else {
+> 			// 예외처리
+> 		}
+> ```
 
 > **`TreeMap`** : `java.util.TreeMap`
 >

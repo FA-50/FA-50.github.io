@@ -20,11 +20,11 @@ last_modified_at: 2026-11-18 03:23:22 +0900
 >
 > 。**보통 `Actuator`의 `Endpoint`를 노출시켜서 해당 `Endpoint`의 `Metric`을 `Prometheus`에서 수집하여 `Grafana`로 시각화**  
 > ▶ `/actuator/prometheus`의 `엔드포인트`에서 `Metric`을 수집
-
-```
-implementation 'org.springframework.boot:spring-boot-starter-actuator'
-```
-
+>
+> ```
+> implementation 'org.springframework.boot:spring-boot-starter-actuator'
+> ```
+>
 > 。`build.gradle`에 다음 `의존성`을 정의 후
 
     http://localhost:8080/actuator 접속.

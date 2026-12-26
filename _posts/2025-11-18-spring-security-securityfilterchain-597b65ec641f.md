@@ -73,12 +73,12 @@ last_modified_at: 2026-12-18 21:51:37 +0900
 > 。`콜백함수`의 `매개변수`로 `auth`를 전달하며, 해당 변수를 통해 `어플리케이션`의 `API 호출`에 따른 모든 `HttpRequest`에 대한 `접근권한` 설정이 가능.
 >
 > > **`접근권한` 설정 시 먼저 설정한 `엔드포인트`에 대한 `접근권한`이 우선적으로 적용된다.**
-
-```java
-.requestMatchers(HttpMethod.POST, "/api/v1/npcs/read").permitAll()
-.requestMatchers(HttpMethod.POST, "/api/v1/npcs/**").authenticated()
-```
-
+> >
+> > ```java
+> > .requestMatchers(HttpMethod.POST, "/api/v1/npcs/read").permitAll()
+> > .requestMatchers(HttpMethod.POST, "/api/v1/npcs/**").authenticated()
+> > ```
+> >
 > > ▶ 다음처럼 설정 시 `/api/v1/npcs/read 엔드포인트`에 대해 `모든 사용자`가 접근 가능하고, 이하 나머지 `엔드포인트`는 `인증된 사용자`만 접근가능하도록 설정됨
 
 > **`HTTP Request`의 `접근권한` 설정 Method** ( `Global Security` )  
@@ -105,14 +105,14 @@ last_modified_at: 2026-12-18 21:51:37 +0900
 > > **`auth.anyRequest()`** :  
 > > 。따로 접근권한을 설정한 특정 `HTTP Request` 이외의 모든 `HTTP Request`에 대한 접근권한을 정의하는  `메서드`  
 > > ▶ `.anyRequest()`는 `.requestMatchers("/**")`처럼 동작
-
-```java
-http.authorizeHttpRequests(
-                auth->auth.requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
-                        .anyRequest().authenticated()
-        )
-```
-
+> >
+> > ```java
+> > http.authorizeHttpRequests(
+> >                 auth->auth.requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+> >                         .anyRequest().authenticated()
+> >         )
+> > ```
+> >
 > > ▶ `auth.requestMatchers`에서 정의한 `HTTP Request` 이외의 모든 `HTTP Request`에 대해 인증된 사용자만 접근가능하도록 설정.
 > >
 > > **`인가 검증 메서드`**  
@@ -123,25 +123,25 @@ http.authorizeHttpRequests(
 > > ▶ `인증`된 사람은 차단
 > >
 > > 。보통 `로그인 페이지`에서 작성 ( 로그인 한 사람이 또 로그인 하면 안되므로 )
-
-```java
-http.authorizeHttpRequests(auth -> auth
-            .requestMatchers("/login/**").anonymous()
-       )
-```
-
+> >
+> > ```java
+> > http.authorizeHttpRequests(auth -> auth
+> >             .requestMatchers("/login/**").anonymous()
+> >        )
+> > ```
+> >
 > > ▶ `/login/**`의 `URL Pattern`을 가진 `요청` 중 `인증되지 않은 사용자`만 접근 가능.
 >
 > > **`auth.hasRole("역할명")`**  
 > > 。해당 `URL 패턴`에 특정 `Role`을 가진 사용자만 접근할 수 있도록 제한하는 `인가 검사 메서드`  
 > > ▶ `역할명`만 입력 시 `GrantedAuthority` 내부의 `ROLE_역할명`과 자동으로 `매칭`
-
-```java
-http.authorizeHttpRequests(auth -> auth
-            .requestMatchers("/admin/**").hasRole("ADMIN")
-               )
-```
-
+> >
+> > ```java
+> > http.authorizeHttpRequests(auth -> auth
+> >             .requestMatchers("/admin/**").hasRole("ADMIN")
+> >                )
+> > ```
+> >
 > > ▶ `/admin/**`의 `URL Pattern`을 가진 `요청` 중 `"ROLE_ADMIN"`을 가진 `사용자`만 접근 가능.
 >
 > > **`auth.hasAnyRole("역할명1", "역할명2", ... )`**  
@@ -167,19 +167,19 @@ http.authorizeHttpRequests(auth -> auth
 > > 。해당 `URL 패턴`에 대해 모든 `HTTP Request`에 대해 차단하는 `인가검사 메서드`
 > >
 > > 。주로 `인가검증 메서드 설정`에서 `마지막`에 설정하여, **위에서 정의한 `접근 가능한 URL`외 모든 `URL`에 접근 시 `차단`하여 내부 `자원`을 보호**
-
-```java
-auth
-  .requestMatchers("/sign-up")
-  .permitAll()
-  .requestMatchers("/login-page")
-  .anonymous()
-  .requestMatchers("/user/**")
-  .hasAuthority("USER")
-  .anyRequest()
-  .denyAll();
-```
-
+> >
+> > ```java
+> > auth
+> >   .requestMatchers("/sign-up")
+> >   .permitAll()
+> >   .requestMatchers("/login-page")
+> >   .anonymous()
+> >   .requestMatchers("/user/**")
+> >   .hasAuthority("USER")
+> >   .anyRequest()
+> >   .denyAll();
+> > ```
+> >
 > > ▶ `/sign-up`, ``/login-page``, `/user/**`외 `URL`로 접근하는 모든 `요청`을 차단
 
 > **`HttpSecurity객체.httpBasic(Customizer.withDefaults())`**  
@@ -197,11 +197,11 @@ auth
 > 필요에 따라 추가하거나 비활성화 설정 가능.
 >
 > 。`람다식`의 매개변수로서 `Http header객체`가 전달
-
-```java
-http.headers(header -> header.frameOptions(frameOptions->frameOptions.disable()));
-```
-
+>
+> ```java
+> http.headers(header -> header.frameOptions(frameOptions->frameOptions.disable()));
+> ```
+>
 > > **`header객체.frameOptions(람다식)`** :  
 > > 。`HTTP Header`을 통해 `Web Application`의 `iframe` 보안정책을 설정하는 기능.  
 > > ▶ 주로 `Clickjacking` 공격을 방지하는 역할을 수행.
@@ -235,13 +235,13 @@ http.headers(header -> header.frameOptions(frameOptions->frameOptions.disable())
 > 。`Form Based Login`등 `Session`을 사용하는 `인증방식`의 경우 사용하도록 설정해야한다.
 >
 > 。매개변수로 `session`이 전달되며, 람다식으로 `session.sessionCreationPolicy(Session Policy 설정 옵션)`를 통해 `Spring Security`가 설정한 `Session Policy`에 따라 `Session`의 처분을 결정.
-
-```java
-httpsecurity객체.sessionManagement(
-    session->session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
- )
-```
-
+>
+> ```java
+> httpsecurity객체.sessionManagement(
+>     session->session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
+>  )
+> ```
+>
 > ▶ `Spring Security`가 `Session`을 사용하지 않도록 `Session Policy` 설정.
 >
 > > **`Session Policy` 설정 옵션**  
@@ -275,12 +275,12 @@ httpsecurity객체.sessionManagement(
 > > **`oauth2.successHandler(AuthenticationSuccessHandler)`**  
 > > 。`Spring Security`에서 `OAuth2 로그인` 성공 이후 `실행 동작`을 직접 정의하여 등록하는 `Handler`  
 > > ▶ 주로 `로그인 성공` 이후 `OAuth`를 통한 [JWT 발급](https://velog.io/@wjdtn747/Spring-Security-SimpleUrlAuthenticationSuccessHandler)을 수행하는 `이벤트 핸들러`를 정의 후 등록.
-
-```java
-.oauth2Login(oauth2->{
-                    oauth2.successHandler(oauth2SuccessHandler);
-                })
-```
+> >
+> > ```java
+> > .oauth2Login(oauth2->{
+> >                     oauth2.successHandler(oauth2SuccessHandler);
+> >                 })
+> > ```
 
 > **`Security Filter Chain` 구성**
 >

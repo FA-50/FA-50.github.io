@@ -12,16 +12,16 @@ last_modified_at: 2026-11-09 01:47:59 +0900
 ---
 
 > **`application.yml` 설정**
-
-```yml
-spring:
-  sql:
-    init:
-      mode: always
-  jpa:
-    defer-datasource-initialization: true
-```
-
+>
+> ```yml
+> spring:
+>   sql:
+>     init:
+>       mode: always
+>   jpa:
+>     defer-datasource-initialization: true
+> ```
+>
 > 。`spring:sql:init:mode: always` : `스프링 어플리케이션` 구동 시 `/src/main/resources`에 정의된 `schema.sql`과 `data.sql`이 자동으로 실행하도록 설정
 >
 > 。`spring: jpa: defer-datasource-initialization: true` :  
@@ -36,20 +36,20 @@ spring:
 >
 > > **`data.sql`** :  
 > > Application 초기화 시 정의된 DB Table에 삽입할 초기 데이터를 정의하는 파일
-
-```sql
-     # schema.sql
-drop table if exists member;
-create table MEMBER(
-   loginId varchar(255) not null primary key ,
-   password varchar(255) not null ,
-   name varchar(255) not null ,
-   birthday date not null
-);
-```
-
-```sql
-insert into MEMBER(loginId, password, name, birthday) values ('1','wjd1','일정수',CURRENT_DATE),
-('2','wjd2','이정수', CURRENT_DATE),
-('3','wjd3','삼정수', CURRENT_DATE);
-```
+> >
+> > ```sql
+> >      # schema.sql
+> > drop table if exists member;
+> > create table MEMBER(
+> >    loginId varchar(255) not null primary key ,
+> >    password varchar(255) not null ,
+> >    name varchar(255) not null ,
+> >    birthday date not null
+> > );
+> > ```
+> >
+> > ```sql
+> > insert into MEMBER(loginId, password, name, birthday) values ('1','wjd1','일정수',CURRENT_DATE),
+> > ('2','wjd2','이정수', CURRENT_DATE),
+> > ('3','wjd3','삼정수', CURRENT_DATE);
+> > ```

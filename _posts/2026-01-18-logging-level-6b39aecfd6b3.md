@@ -40,17 +40,17 @@ last_modified_at: 2026-12-18 21:08:49 +0900
 > > 。`로그 양`이 많이 발생 및 전체를 기록하므로 `성능 저하` 우려가 존재
 > >
 > > 。출력되는 `로그`의 전체 내용을 기록하거나, `성능 측정`을 위한 `메서드 실행시간`을 모두 기록 시 주로 사용
-
-```java
-@PostMapping
-	public ResponseEntity<ApiResultResponse<Void>> createMember(
-		@RequestBody @Valid AccountRequest.Create request
-	) {
-		log.trace("Create DTO : {}", request);
-        //
-}
-```
-
+> >
+> > ```java
+> > @PostMapping
+> > 	public ResponseEntity<ApiResultResponse<Void>> createMember(
+> > 		@RequestBody @Valid AccountRequest.Create request
+> > 	) {
+> > 		log.trace("Create DTO : {}", request);
+> >         //
+> > }
+> > ```
+> >
 > > ▶ `log.trace(DTO)` 등 `클라이언트`로부터 전달된 `DTO` 내 모든 내용을 기록하는 등 용도로 사용
 >
 > > **`DEBUG`**  
@@ -116,15 +116,15 @@ last_modified_at: 2026-12-18 21:08:49 +0900
 >
 > > **`logging: level: 특정패키지: trace`**  
 > > 해당 `패키지` 내에서만 발생하는 `TRACE` 수준의 `로그메시지`를 출력하도록 지정
-
-```yml
-logging:
-  level:
-    com:
-      uos:
-        all4runner:
-          common:
-            filter: trace
-```
-
+> >
+> > ```yml
+> > logging:
+> >   level:
+> >     com:
+> >       uos:
+> >         all4runner:
+> >           common:
+> >             filter: trace
+> > ```
+> >
 > > ▶ `com.uos.all4runner.common.filter.LoggingFilter`에서 발생하는 `TRACE`의 `로그메시지`를 출력

@@ -51,40 +51,40 @@ image:
 >
 > > **`on: pull_request: branches: -브랜치명1, ...`** :  
 > > 。 `PR`이 발생할 경우 정의된 `job`을 실행
-
-```yml
-on: 
-  pull_request:
-    branches: 
-      - dev
-      - main
-```
+> >
+> > ```yml
+> > on: 
+> >   pull_request:
+> >     branches: 
+> >       - dev
+> >       - main
+> > ```
 
 > > **`on: push: branches: -브랜치명1, ...`** :  
 > > 。 특정 `브랜치` 별 `push`가 발생할 경우 정의된 `job`을 실행
-
-```yml
-on:
-  push :
-    branches:
-      - main
-      - dev
-```
-
+> >
+> > ```yml
+> > on:
+> >   push :
+> >     branches:
+> >       - main
+> >       - dev
+> > ```
+> >
 > > ▶ `main` or `dev` `브랜치`에 `push`가 발생한 경우 `yml파일` 내 `job`을 실행
 
 > **`jobs`**  
 > 。`Github Action`의 `CI / CD 로직`을 실행하는 `작업 단위`( `job` )를 정의  
 > ▶ `파이프라인`의 `파이프`에 해당
-
-```yml
-  jobs:
-  	job명칭1:
-  		...
-  	job명칭2:
-  		...
-```
-
+>
+> ```yml
+>   jobs:
+>   	job명칭1:
+>   		...
+>   	job명칭2:
+>   		...
+> ```
+>
 > 。단일 `Workflow`는 1개 이상의 `Job`으로 구성  
 > ▶ 단일 `job`은 1개 이상의 `step`으로 구성.
 >
@@ -96,12 +96,12 @@ on:
 >
 > > **`runs-on: 운영체제`**  
 > > 。`Github Action`의 `Worker Instance`에 구동될 `운영체제`를 설정
-
-```yml
-  jobs:
-  	job명칭1:
-      runs-on: ubuntu-latest
-```
+> >
+> > ```yml
+> >   jobs:
+> >   	job명칭1:
+> >       runs-on: ubuntu-latest
+> > ```
 
 > > **`needs: `**  
 > > 。`의존`할 `Job명`을 지정  
@@ -113,24 +113,24 @@ on:
 > > **`steps: `**  
 > > 。각 개별 `job` 내 `로직`에 대한 `명령`을 실행하는 여러 `Step`들을 `Step 배열`로서 받아서 정의  
 > > ▶  `job` 내부 `step`의 `실행순서`를 지정이 가능
-
-```yml
-  jobs:
-  	job명칭1:
-      runs-on: ubuntu-latest
-      steps:
-      	- name: Step명칭1
-      	  run: 실행할 명령
-        - name: Step명칭2
-          run: |
-        	실행할 명령1
-        	실행할 명령2
-        - name: Step명칭3
-          run: 실행할 명령
-          use: 불러올 라이브러리명
-          with: 라이브러리에 필요한 입력값
-        ...
-```
+> >
+> > ```yml
+> >   jobs:
+> >   	job명칭1:
+> >       runs-on: ubuntu-latest
+> >       steps:
+> >       	- name: Step명칭1
+> >       	  run: 실행할 명령
+> >         - name: Step명칭2
+> >           run: |
+> >         	실행할 명령1
+> >         	실행할 명령2
+> >         - name: Step명칭3
+> >           run: 실행할 명령
+> >           use: 불러올 라이브러리명
+> >           with: 라이브러리에 필요한 입력값
+> >         ...
+> > ```
 
 > > **`Step`**  
 > > 。`job`을 실행하는 가장 `작은 단위`  
@@ -161,36 +161,36 @@ on:
 > > > **`with:`**  
 > > > 。`변수`를 지정하는 `명령어`  
 > > > ▶ `uses:` 를 통해 불러온 `라이브러리`에 필요한 `입력값`을 `key:value` 형태로 `바인딩`
-
-```java
-steps:
-- uses: actions/setup-java@v5
-  with:
-    distribution: 'temurin' # See 'Supported distributions' for available options
-    java-version: '25'
-- run: java HelloWorldApp.java
-```
-
-```yml
-jobs:
-  my-deploy-job:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Hello world 출력
-        run: echo "Hello World"
-      - name: 여러 명령어 작성
-        run: |
-          echo "Good"
-          echo "Morning"
-      - name: Actions 내장변수 출력
-        run: |
-          echo $GITHUB_SHA
-          echo $GITHUB_REPOSITORY
-      - name: 노출이 안되는 값
-        run: |
-          echo ${{secrets.MY_TOKEN}}
-```
-
+> > >
+> > > ```java
+> > > steps:
+> > > - uses: actions/setup-java@v5
+> > >   with:
+> > >     distribution: 'temurin' # See 'Supported distributions' for available options
+> > >     java-version: '25'
+> > > - run: java HelloWorldApp.java
+> > > ```
+> > >
+> > > ```yml
+> > > jobs:
+> > >   my-deploy-job:
+> > >     runs-on: ubuntu-latest
+> > >     steps:
+> > >       - name: Hello world 출력
+> > >         run: echo "Hello World"
+> > >       - name: 여러 명령어 작성
+> > >         run: |
+> > >           echo "Good"
+> > >           echo "Morning"
+> > >       - name: Actions 내장변수 출력
+> > >         run: |
+> > >           echo $GITHUB_SHA
+> > >           echo $GITHUB_REPOSITORY
+> > >       - name: 노출이 안되는 값
+> > >         run: |
+> > >           echo ${{secrets.MY_TOKEN}}
+> > > ```
+> > >
 > > > ![](/assets/images/velog/a3ada5e71e66cbea00169dac9f520e0aea16121037df7a26c8a663769ab708ff.png)
 > > >
 > > > 。해당 `Workflow 파일`에서 정의된 좌측 `Control pane`의 특정 `job` ( `my-deploy-job` ) 아래 정의된 `step`들의 실행기록을 각각 확인가능.

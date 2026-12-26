@@ -67,43 +67,43 @@ image:
 >
 > > **`UDP Client Socket`**  
 > > 。`Class`의 생성자로 `Logic`을 구현 후 `main 메서드`에서 객체를 생성하여 `UDP Client`의 송수신을 실행
-
-```java
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStreamReader;
-import java.net.DatagramPacket;
-import java.net.DatagramSocket;
-import java.net.InetAddress;
-public class UDPClient {
-    private String str;
-    private BufferedReader file;
-    private static int SERVERPORT = 12000;
-    public UDPClient(String hostname,int port) {
-        try{
-            InetAddress ia = InetAddress.getByName(hostname);
-            DatagramSocket ds = new DatagramSocket(port);
-            file = new BufferedReader(new InputStreamReader(System.in));
-            str = file.readLine();
-            byte buffer[] = str.getBytes();
-            DatagramPacket dp = new DatagramPacket(
-                    buffer, buffer.length, ia, SERVERPORT);
-            ds.send(dp);
-            buffer = new byte[1024];
-            dp = new DatagramPacket(buffer, buffer.length);
-            ds.receive(dp);
-            System.out.println("server ip : "+dp.getAddress() + " , server port : "+dp.getPort());
-            System.out.println("수신된 데이터 : "+ new String(dp.getData()).trim());
-        }catch(IOException ioe){
-            ioe.printStackTrace();
-        }
-    }
-    public static void main(String[] args) throws Exception {
-        new UDPClient("localhost",2000);
-    }
-}
-```
-
+> >
+> > ```java
+> > import java.io.BufferedReader;
+> > import java.io.IOException;
+> > import java.io.InputStreamReader;
+> > import java.net.DatagramPacket;
+> > import java.net.DatagramSocket;
+> > import java.net.InetAddress;
+> > public class UDPClient {
+> >     private String str;
+> >     private BufferedReader file;
+> >     private static int SERVERPORT = 12000;
+> >     public UDPClient(String hostname,int port) {
+> >         try{
+> >             InetAddress ia = InetAddress.getByName(hostname);
+> >             DatagramSocket ds = new DatagramSocket(port);
+> >             file = new BufferedReader(new InputStreamReader(System.in));
+> >             str = file.readLine();
+> >             byte buffer[] = str.getBytes();
+> >             DatagramPacket dp = new DatagramPacket(
+> >                     buffer, buffer.length, ia, SERVERPORT);
+> >             ds.send(dp);
+> >             buffer = new byte[1024];
+> >             dp = new DatagramPacket(buffer, buffer.length);
+> >             ds.receive(dp);
+> >             System.out.println("server ip : "+dp.getAddress() + " , server port : "+dp.getPort());
+> >             System.out.println("수신된 데이터 : "+ new String(dp.getData()).trim());
+> >         }catch(IOException ioe){
+> >             ioe.printStackTrace();
+> >         }
+> >     }
+> >     public static void main(String[] args) throws Exception {
+> >         new UDPClient("localhost",2000);
+> >     }
+> > }
+> > ```
+> >
 > > 。 `Server Host`의 `IP Address`와 `ServerSocket`의 `Port번호 : 12000`와 송신할 데이터를 통해 `DatagramPacket` ( = `Datagram` 역할 )생성  
 > > ▶ `Server Host`의 `IP Address`는 `Hostname`를 `IP Address`로 `DNS`하는 `InetAddress`에 의해 도출
 > >
@@ -113,39 +113,39 @@ public class UDPClient {
 >
 > > **`UDP Server Socket`**  
 > > 。`Class`의 생성자로 `Logic`을 구현 후 `main 메서드`에서 객체를 생성하여 `UDP Server Socket`의 송수신을 실행
-
-```java
-import java.io.IOException;
-import java.net.DatagramPacket;
-import java.net.DatagramSocket;
-import java.net.InetAddress;
-public class UDPServer {
-    public UDPServer(int port){
-        try {
-            DatagramSocket ds = new DatagramSocket(port);
-            while (true) {
-                byte buffer[] = new byte[512];
-                DatagramPacket dp = new DatagramPacket(buffer,buffer.length);
-                System.out.println("ready");
-                ds.receive(dp);
-                String str = new String(dp.getData());
-                System.out.println("수신된 데이터 : " + str);
-                InetAddress ia = dp.getAddress();
-                port = dp.getPort();
-                System.out.println("client ip : " + ia + " , client port : " + port);
-                dp = new DatagramPacket(dp.getData(),dp.getData().length, ia,port);
-                ds.send(dp);
-            }
-        } catch (IOException ioe) {
-            ioe.printStackTrace();
-        }
-    }
-    public static void main(String[] args) throws Exception {
-        new UDPServer(12000);
-    }
-}
-```
-
+> >
+> > ```java
+> > import java.io.IOException;
+> > import java.net.DatagramPacket;
+> > import java.net.DatagramSocket;
+> > import java.net.InetAddress;
+> > public class UDPServer {
+> >     public UDPServer(int port){
+> >         try {
+> >             DatagramSocket ds = new DatagramSocket(port);
+> >             while (true) {
+> >                 byte buffer[] = new byte[512];
+> >                 DatagramPacket dp = new DatagramPacket(buffer,buffer.length);
+> >                 System.out.println("ready");
+> >                 ds.receive(dp);
+> >                 String str = new String(dp.getData());
+> >                 System.out.println("수신된 데이터 : " + str);
+> >                 InetAddress ia = dp.getAddress();
+> >                 port = dp.getPort();
+> >                 System.out.println("client ip : " + ia + " , client port : " + port);
+> >                 dp = new DatagramPacket(dp.getData(),dp.getData().length, ia,port);
+> >                 ds.send(dp);
+> >             }
+> >         } catch (IOException ioe) {
+> >             ioe.printStackTrace();
+> >         }
+> >     }
+> >     public static void main(String[] args) throws Exception {
+> >         new UDPServer(12000);
+> >     }
+> > }
+> > ```
+> >
 > > 。`DatagramSocket`에 의해 `UDP Client Socket`에 의해 전송된 `DatagramPacket`을 수신 시 해당 `DatagramPacket`에 포함된 `Client Host`의 `IP Address`와 `Client Socket 포트번호`를 추출 후 응답.
 
 > **`TCP` 소켓 프로그래밍 흐름**  
@@ -178,48 +178,48 @@ public class UDPServer {
 > > ▶ `Client Socket`의 `Socket Class객체`가 반환된 경우 두 `프로세스` 간 연결이 정상적으로 되었으며 반환된 `Socket 객체`를 통해 통신을 수행
 > >
 > > 。통신이 전부 수행된 경우 **`서버소켓객체.close()`** 를 통해 `프로세스` 간 연결종료
-
-```java
-import java.io.*;
-import java.net.*;
-public class DateServer {
-    public static void main(String[] args) throws Exception {
-        // 포트 8080의 TCP 서버소켓 생성
-        ServerSocket server = new ServerSocket(8080);
-        while ( true ){
-            // 포트:8080으로 Client Socket으로부터의 연결요청 대기
-            System.out.println("연결대기중");
-            // 연결요청 수신 및 Client Socket의 Socket 객체 반환
-            Socket client = server.accept();
-            PrintWriter pout = new PrintWriter(client.getOutputStream(),true);
-            System.out.println("새로운 클라이언트 소켓 연결됨");
-            pout.println(new java.util.Date().toString());
-            // 소켓 종료 및 연결요청 재대기
-            client.close();
-        }
-    }
-}
-```
-
+> >
+> > ```java
+> > import java.io.*;
+> > import java.net.*;
+> > public class DateServer {
+> >     public static void main(String[] args) throws Exception {
+> >         // 포트 8080의 TCP 서버소켓 생성
+> >         ServerSocket server = new ServerSocket(8080);
+> >         while ( true ){
+> >             // 포트:8080으로 Client Socket으로부터의 연결요청 대기
+> >             System.out.println("연결대기중");
+> >             // 연결요청 수신 및 Client Socket의 Socket 객체 반환
+> >             Socket client = server.accept();
+> >             PrintWriter pout = new PrintWriter(client.getOutputStream(),true);
+> >             System.out.println("새로운 클라이언트 소켓 연결됨");
+> >             pout.println(new java.util.Date().toString());
+> >             // 소켓 종료 및 연결요청 재대기
+> >             client.close();
+> >         }
+> >     }
+> > }
+> > ```
+> >
 > > .
 >
 > > **Client Socket**  
 > > 。연결을 수행할 특정 `ServerSocket`의 컴퓨터의 `IP주소`, `포트번호`를 생성자로 전달하여 연결될 `Client Socket` 역할의 `Socket 객체`를 생성  
 > > ▶ 해당 `Socket 객체`를 통해 데이터의 송수신을 수행
-
-```java
- import java.io.*;
-import java.net.*;
-public class DateClient {
-    public static void main(String[] args) throws Exception {
-        Socket socket = new Socket("127.0.0.1", 8080);
-        InputStream in = socket.getInputStream();
-        BufferedReader br = new BufferedReader(new InputStreamReader(in));
-        String line = null;
-        // 소켓으로부터 Date 를 Read
-        while ((line = br.readLine()) != null ) System.out.println(line);
-        // 소켓 연결 종료
-        socket.close();
-    }
-}
-```
+> >
+> > ```java
+> >  import java.io.*;
+> > import java.net.*;
+> > public class DateClient {
+> >     public static void main(String[] args) throws Exception {
+> >         Socket socket = new Socket("127.0.0.1", 8080);
+> >         InputStream in = socket.getInputStream();
+> >         BufferedReader br = new BufferedReader(new InputStreamReader(in));
+> >         String line = null;
+> >         // 소켓으로부터 Date 를 Read
+> >         while ((line = br.readLine()) != null ) System.out.println(line);
+> >         // 소켓 연결 종료
+> >         socket.close();
+> >     }
+> > }
+> > ```

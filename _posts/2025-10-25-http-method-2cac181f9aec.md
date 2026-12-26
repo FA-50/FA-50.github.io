@@ -54,13 +54,13 @@ last_modified_at: 2026-12-11 16:30:06 +0900
 > > ▶ `서버 자원 삭제` 시 `POST /users/1/delete`가 아닌 `DELETE /users/1`로 표기.
 
 > **```POST``` : Create**
-
-```
-POST /user
-body : { 키1 : 값1 , ... }
-Content-Type : "application/json"
-```
-
+>
+> ```
+> POST /user
+> body : { 키1 : 값1 , ... }
+> Content-Type : "application/json"
+> ```
+>
 > 。 **`서버`에 `데이터`를 전송하여 새로운 `Resource`를 생성 시 활용하는 `Method`**  
 > ( ex: 새로운 게시물을 생성 시 )
 >
@@ -96,13 +96,13 @@ Content-Type : "application/json"
       ( ex: 사용자, 게시물 수정 시 )
 
 > > **`PUT`** :
-
-```
-PUT /user/1
-body : { 키1 : 값1 , ... }
-Content-Type : "application/json"
-```
-
+> >
+> > ```
+> > PUT /user/1
+> > body : { 키1 : 값1 , ... }
+> > Content-Type : "application/json"
+> > ```
+> >
 > > 。`서버 자원`을 일괄적으로 `전체` 수정시 사용하는 `Http Method`  
 > > ▶ `서버자원`에 `수정`을 시도 시 `자원`이 없는 경우 `자원`을 추가
 > >

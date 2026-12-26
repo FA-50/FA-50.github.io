@@ -48,22 +48,22 @@ image:
 > > **`Amazon S3 -> 버킷`에서  `S3 버킷` 생성**  
 > > 。`정적 컨텐츠`를 외부 `익명 사용자`에게 공개해야하므로, `퍼블릭 액세스 차단` 해제  
 > > ▶ 따로 `외부`에서 접근할 수 있도록 추가적으로 `버킷 정책`을 통해 `퍼블릭 액세스`를 허용해야한다.
-
-```js
-{
-    "Version": "2012-10-17",
-    "Statement": [
-        {
-            "Sid": "Statement1",
-            "Effect": "Allow",
-            "Principal": "*",
-            "Action": "s3:GetObject",
-            "Resource": "arn:aws:s3:::[버킷명]/*"
-        }
-    ]
-}
-```
-
+> >
+> > ```js
+> > {
+> >     "Version": "2012-10-17",
+> >     "Statement": [
+> >         {
+> >             "Sid": "Statement1",
+> >             "Effect": "Allow",
+> >             "Principal": "*",
+> >             "Action": "s3:GetObject",
+> >             "Resource": "arn:aws:s3:::[버킷명]/*"
+> >         }
+> >     ]
+> > }
+> > ```
+> >
 > > ▶ `모든 사용자`에게 해당 `버킷`에 접근 시 내부 `객체 조회`를 허용
 >
 > > **`S3 버킷`에 `정적 웹 사이트 호스팅` 허용하기**  

@@ -80,35 +80,35 @@ last_modified_at: 2026-12-11 16:26:58 +0900
 >
 > `@Target(ElementType.METHOD)` :  
 > 。선언된 커스텀 Annotation이 Method에서만 선언되도록 적용.
-
-```java
-import java.lang.annotation.ElementType;
-import java.lang.annotation.Retention;
-import java.lang.annotation.RetentionPolicy;
-import java.lang.annotation.Target;
-// 선언된 커스텀 Annotation이 Method에서만 선언되도록 적용.
-@Target(ElementType.METHOD)
-// 선언된 커스텀 Annotation이 Compile 뿐만아닌 Runtime에도 유지되어 java reflection에 의해 접근되도록 설정
-@Retention(RetentionPolicy.RUNTIME)
-public @interface Tracktime {}
-```
-
-```java
-    @Pointcut("@annotation(com.wjdtn747.rest.webservices.aop_practice.aspects.Tracktime)")
-    public void TracktimePointcut(){}
-```
-
+>
+> ```java
+> import java.lang.annotation.ElementType;
+> import java.lang.annotation.Retention;
+> import java.lang.annotation.RetentionPolicy;
+> import java.lang.annotation.Target;
+> // 선언된 커스텀 Annotation이 Method에서만 선언되도록 적용.
+> @Target(ElementType.METHOD)
+> // 선언된 커스텀 Annotation이 Compile 뿐만아닌 Runtime에도 유지되어 java reflection에 의해 접근되도록 설정
+> @Retention(RetentionPolicy.RUNTIME)
+> public @interface Tracktime {}
+> ```
+>
+> ```java
+>     @Pointcut("@annotation(com.wjdtn747.rest.webservices.aop_practice.aspects.Tracktime)")
+>     public void TracktimePointcut(){}
+> ```
+>
 > ▶ 해당 `Annotation`을 `Pointcut`으로 활용 가능.
-
-```java
-          // @Pointcut Method 경로를 pointcut으로 설정하여 해당 Annotation에 접근 
-@Before("com.wjdtn747.rest.webservices.aop_practice.aspects.CommonPointcutConfig.TracktimePointcut()")
-    public void logMethodCall(JoinPoint joinPoint){
-        // Advice 부분
-        logger.info("logMethodCalled - {}",joinPoint);
-    }
-```
-
+>
+> ```java
+>           // @Pointcut Method 경로를 pointcut으로 설정하여 해당 Annotation에 접근 
+> @Before("com.wjdtn747.rest.webservices.aop_practice.aspects.CommonPointcutConfig.TracktimePointcut()")
+>     public void logMethodCall(JoinPoint joinPoint){
+>         // Advice 부분
+>         logger.info("logMethodCalled - {}",joinPoint);
+>     }
+> ```
+>
 > ▶ 이후 해당 Custom `Annotation`이 선언된 Method가 호출되기전에 이를 `Pointcut`에 의해 intercept하여 해당 `@Before(AspectJ Pointcut)`이 선언된 Method를 실행.
 >
 > ![](/assets/images/velog/88c4a3d26f244f1edffe5483b03f14eb0802c005e8c69f17d3681b078ecf2d2e.png)

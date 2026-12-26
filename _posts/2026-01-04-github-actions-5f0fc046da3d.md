@@ -32,17 +32,17 @@ image:
 > > **`GitHub Actions`에서 `Secret 변수` 활용**  
 > > 。`워크플로우파일.yml` 내 `${{secrets.변수명}}`을 통해 정의된 `secret변수`를 가져와서 활용  
 > > ▶ `job` 구동 시점에서 활용되나, 이후 `job 기록`에서 해당 `변수`를 확인 시 `***`로 `마스킹` 처리됨
-
-```yml
-jobs:
-  my-deploy-job:
-    runs-on: ubuntu-latest
-    steps:
-      - name: 노출이 안되는 값
-        run: |
-          echo ${{secrets.MY_TOKEN}}
-```
-
+> >
+> > ```yml
+> > jobs:
+> >   my-deploy-job:
+> >     runs-on: ubuntu-latest
+> >     steps:
+> >       - name: 노출이 안되는 값
+> >         run: |
+> >           echo ${{secrets.MY_TOKEN}}
+> > ```
+> >
 > > ![](/assets/images/velog/a4cf929d31949ff7661c35d8bf7420fa4204ff367ecf58cc502e4143ac893fee.png)
 > >
 > > ▶ 해당 `Step`에서 사용된 `secret변수`를 `Git`에서 확인 시 `***`로 `마스킹` 처리됨을 확인가능

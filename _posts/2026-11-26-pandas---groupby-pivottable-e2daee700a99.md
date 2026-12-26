@@ -85,12 +85,12 @@ image:
 > >
 > > 。`D,S객체.quantile([0.25, 0.5, 0.75])` 설정 시 `사분위수`를 `Series`로 반환  
 > > ▶ `IQR = Q3 - Q1`을 도출 가능
-
-```python
-Q1, Q2, Q3 = df['subscriber'].quantile([0.25, 0.5, 0.75])
-IQR = Q3 - Q1
-print(Q1, Q2, Q3, IQR)
-```
+> >
+> > ```python
+> > Q1, Q2, Q3 = df['subscriber'].quantile([0.25, 0.5, 0.75])
+> > IQR = Q3 - Q1
+> > print(Q1, Q2, Q3, IQR)
+> > ```
 
 > > **`옵션` 종류**
 > >

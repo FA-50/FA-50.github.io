@@ -66,14 +66,14 @@ last_modified_at: 2026-12-14 10:44:32 +0900
 > >
 > > 。외부로 탈취되면 안되므로, `application.yml` 내 `placeholder`로 등록하는 `환경변수` ( `.env` )로 저장  
 > > ▶ `어플리케이션`에는 `@Value` 또는 `@ConfiguationProperties`로 가져올 수 있음.
-
-```yaml
-custom:
-  jwt:
-    secrets:
-      app-key: ${base64UuidKey}
-```
-
+> >
+> > ```yaml
+> > custom:
+> >   jwt:
+> >     secrets:
+> >       app-key: ${base64UuidKey}
+> > ```
+> >
 > > ▶ `general` or `secrets` 등의 `명칭`으로 관리하는게 좋다.
 
 > **`JWT 토큰` 종류**
@@ -126,31 +126,31 @@ custom:
 > 。`서명 알고리즘`에 대한 정보를 제공
 >
 > 。`typ`( `Token Type` )과 `alg`( `Signature Algorithm` )로 구성
-
-```java
-{
-  "typ": "JWT", // 토큰 타입
-  "alg": "HS256" // 서명 알고리즘 (HMAC-SHA256)
-}
-```
-
+>
+> ```java
+> {
+>   "typ": "JWT", // 토큰 타입
+>   "alg": "HS256" // 서명 알고리즘 (HMAC-SHA256)
+> }
+> ```
+>
 > ▶ `Base64`로 `인코딩`되어 포함
 
 > **`Payload`**  
 > 。`JWT`의 `Claims`를 포함하는 부분  
 > ▶ `노출`되도 상관없는 `값`에 해당
-
-```java
-{
-  "iss": "example.com",
-  "sub": "user123",
-  "aud": "myapp",
-  "exp": 1716239022,
-  "iat": 1716235422,
-  "role": "admin" // private claim
-}
-```
-
+>
+> ```java
+> {
+>   "iss": "example.com",
+>   "sub": "user123",
+>   "aud": "myapp",
+>   "exp": 1716239022,
+>   "iat": 1716235422,
+>   "role": "admin" // private claim
+> }
+> ```
+>
 > ▶ `Base64`로 `인코딩`되어 포함
 >
 > 。`iss` : ( issuer ) : `발급자`  

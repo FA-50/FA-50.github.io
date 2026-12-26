@@ -23,40 +23,40 @@ image:
 > ▶ 아래에서 구현할 `JWT Filter`에서 `JWT 검증`이 끝난 후 `인증`된 `UserDetails 구현체`를 기반으로 `토큰 클래스 객체`를 생성 후 `SecurityContextHolder` 내 `개별 스레드`로 구분된 `SecurityContext`에 등록됨.
 >
 > 。 `로그인`한 사용자의 `UserDetails 구현체`를 저장하여 `Security Context Holder`에 등록하는 `Authentication 구현체`
-
-```java
-public class AuthenticationToken extends AbstractAuthenticationToken {
-	private final CurrentUser currentUser;
-	public AuthenticationToken(
-		CurrentUser currentUser,
-		Collection<? extends GrantedAuthority> authorities
-	) {
-		super(authorities);
-		super.setAuthenticated(true);
-		this.currentUser = currentUser;
-	}
-	@Override
-	public Object getCredentials() {
-		return currentUser.getId();
-	}
-	@Override
-	public Object getPrincipal() {
-		return currentUser;
-	}
-}
-```
-
+>
+> ```java
+> public class AuthenticationToken extends AbstractAuthenticationToken {
+> 	private final CurrentUser currentUser;
+> 	public AuthenticationToken(
+> 		CurrentUser currentUser,
+> 		Collection<? extends GrantedAuthority> authorities
+> 	) {
+> 		super(authorities);
+> 		super.setAuthenticated(true);
+> 		this.currentUser = currentUser;
+> 	}
+> 	@Override
+> 	public Object getCredentials() {
+> 		return currentUser.getId();
+> 	}
+> 	@Override
+> 	public Object getPrincipal() {
+> 		return currentUser;
+> 	}
+> }
+> ```
+>
 > 。 반드시 `super.setAuthenticated(true);`를 설정해야한다.  
 > ▶ `AbstractAuthenticationToken.Authenticate`의 기본값이 false이므로
-
-```java
-// AbstractAuthenticationToken 에서 상속
-@Override
-public Object getPrincipal() {
-		return currentUser;
-	}
-```
-
+>
+> ```java
+> // AbstractAuthenticationToken 에서 상속
+> @Override
+> public Object getPrincipal() {
+> 		return currentUser;
+> 	}
+> ```
+>
 > 。 해당 `메서드`를 통해 `토큰`의 `Principal` 역할의 `UserDetails 구현체`를 반환하도록 설정하여 `컨트롤러`에서 ``@AuthenticationPrincipal``를 통해 주입
 >
 > > **`AbstractAuthenticationToken`** :  
@@ -79,55 +79,55 @@ public Object getPrincipal() {
 > ▶ `OncePerRequestFilter`는 `GenericFilterBean 구현체`이므로 `상속` 시 **동일하게 `Filter 구현체`가 됨**  
 > ▶ 일반 `Filter 인터페이스`를 `구현`한 경우 `요청`이 `forward` 할때마다 해당 `필터 구현체`도 각각 `검증`을 수행하게됨.  
 > [Spring Security - Filter](/posts/spring-security-filter-81356c605710/)
-
-```java
-// OncePerRequestFilter를 상속하여 어플리케이션 내 한번만 검증을 수행
-@Component
-@RequiredArgsConstructor
-public class JwtFilter extends OncePerRequestFilter {
-	// JWT 토큰 접두사
-	private final String TOKEN_PREFIX = "Bearer ";
-	private final JwtService jwtService;
-	@Override
-	protected void doFilterInternal(
-HttpServletRequest request, 
-HttpServletResponse response,
-FilterChain filterChain
-) throws ServletException, IOException {
-		// Request의 Authorization Header 가져오기
-		String authorizationHeader = request.getHeader(HttpHeaders.AUTHORIZATION);
-		// Request에 Authorization Header가 미설정된 경우 JWT 검증을 수행하지않고 다음 필터로 전달
-		if (authorizationHeader == null) {
-			filterChain.doFilter(request, response);
-			return; // 종료
-		}
-		// JWT 토큰 가져오기 ( Bearer 접두사 제거 )
-		String token = authorizationHeader.substring(TOKEN_PREFIX.length());
-		// JwtDecoder객체.decode(토큰)를 통해 JWT 검증 수행
-		// 해당 서버의 Public Key로 발급한 JWT토큰이 아닌 경우 다음 필터로 전달
-		if(!jwtService.validate(token)){
-			filterChain.doFilter(request, response);
-			return; // 종료
-		}
-		// 검증이 완료된 경우 해당 JWT ID를 가져온 후 
- 		// 해당 JWT ID를 기반으로 UserDetails 구현체를 생성 및
-		// 위에서 AbstractAuthenticationToken를 상속하여 정의한 
- 		// AuthenticationToken 객체의 생성자에 전달하여 생성
-		Long jwtTokenId = jwtService.parseId(authToken);
-		DefaultCurrentUser currentUser = jwtService.getUserDetailFromToken(authToken);
-		AuthenticationToken token = new AuthenticationToken(
-			currentUser,
-			currentUser.getAuthorities()
-		);
-		// 해당 AuthenticationToken 객체는 Authentication 인터페이스의 구현체이므로
- 		// SecurityContextHolder에 등록
-		SecurityContextHolder.getContext().setAuthentication(authToken);
-		// 모든 작업이 끝난 후 다음 필터로 전달
-		filterChain.doFilter(request, response);
-	}
-}
-```
-
+>
+> ```java
+> // OncePerRequestFilter를 상속하여 어플리케이션 내 한번만 검증을 수행
+> @Component
+> @RequiredArgsConstructor
+> public class JwtFilter extends OncePerRequestFilter {
+> 	// JWT 토큰 접두사
+> 	private final String TOKEN_PREFIX = "Bearer ";
+> 	private final JwtService jwtService;
+> 	@Override
+> 	protected void doFilterInternal(
+> HttpServletRequest request, 
+> HttpServletResponse response,
+> FilterChain filterChain
+> ) throws ServletException, IOException {
+> 		// Request의 Authorization Header 가져오기
+> 		String authorizationHeader = request.getHeader(HttpHeaders.AUTHORIZATION);
+> 		// Request에 Authorization Header가 미설정된 경우 JWT 검증을 수행하지않고 다음 필터로 전달
+> 		if (authorizationHeader == null) {
+> 			filterChain.doFilter(request, response);
+> 			return; // 종료
+> 		}
+> 		// JWT 토큰 가져오기 ( Bearer 접두사 제거 )
+> 		String token = authorizationHeader.substring(TOKEN_PREFIX.length());
+> 		// JwtDecoder객체.decode(토큰)를 통해 JWT 검증 수행
+> 		// 해당 서버의 Public Key로 발급한 JWT토큰이 아닌 경우 다음 필터로 전달
+> 		if(!jwtService.validate(token)){
+> 			filterChain.doFilter(request, response);
+> 			return; // 종료
+> 		}
+> 		// 검증이 완료된 경우 해당 JWT ID를 가져온 후 
+>  		// 해당 JWT ID를 기반으로 UserDetails 구현체를 생성 및
+> 		// 위에서 AbstractAuthenticationToken를 상속하여 정의한 
+>  		// AuthenticationToken 객체의 생성자에 전달하여 생성
+> 		Long jwtTokenId = jwtService.parseId(authToken);
+> 		DefaultCurrentUser currentUser = jwtService.getUserDetailFromToken(authToken);
+> 		AuthenticationToken token = new AuthenticationToken(
+> 			currentUser,
+> 			currentUser.getAuthorities()
+> 		);
+> 		// 해당 AuthenticationToken 객체는 Authentication 인터페이스의 구현체이므로
+>  		// SecurityContextHolder에 등록
+> 		SecurityContextHolder.getContext().setAuthentication(authToken);
+> 		// 모든 작업이 끝난 후 다음 필터로 전달
+> 		filterChain.doFilter(request, response);
+> 	}
+> }
+> ```
+>
 > 。`HttpServletRequest객체.getHeader("Authorization")`을 통해 `HttpRequest`의 `Authorization Header` 가져오기  
 > ▶ 이때 해당 `"Authorization"`는 이미 `Enum`으로 구현됨. ( `HttpHeaders.AUTHORIZATION` )
 >
@@ -153,31 +153,31 @@ FilterChain filterChain
 > > ▶ `로그인` 이후 `SecurityContextHolder`의 `Authentication 구현체`에 등록 시 `UsernamePasswordAuthenticationFilter`와 `DefaultLoginPageFeneratingFilter`는 `Skip`하도록 설정
 > >
 > > ▶ `Authentication 구현체`가 등록되지 않은 경우 `UsernamePasswordAuthenticationFilter`와 `DefaultLoginPageFeneratingFilter`가 동작하여 `로그인 페이지` 도출
-
-```java
-httpSecurity.addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)
-```
+> >
+> > ```java
+> > httpSecurity.addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)
+> > ```
 
 > **`@AuthenticationPrincipal`**  
 > 。현재 `로그인`한 `사용자 정보`를 가져오기위한 용도로 사용되며 `로그인`되어 `SecurityContext`에 저장된 `인증`된 ``Authentication 객체``의 `principal`을 `UserDetails 구현체`에 `주입`하는 `어노테이션`  
 > ▶ `Controller`의 `매개변수`에 `UserDeatils 구현체`와 함께 선언하여 주입을 수행하도록 설정
 >
 > 。`JwtFilter` 에서 `SecurityContextHolder` 에 `setAuthentication` 할 때 `Authentication.getPrincipal()` 으로 세팅한 `DefaultCurrentUser` 가 `주입`
-
-```java
-	@GetMapping("/duplicate-id")
-	@ResponseStatus(HttpStatus.OK)
-	public ApiResult<Boolean> isDuplicateId(
-		@AuthenticationPrincipal DefaultCurrentUser defaultCurrentUser,
-		@RequestParam(required = false) Long id
-	){
-		System.out.println(defaultCurrentUser.getId());
-		System.out.println(defaultCurrentUser.getUsername());
-		System.out.println(defaultCurrentUser.getAuthorities());
-		///
-}
-```
-
+>
+> ```java
+> 	@GetMapping("/duplicate-id")
+> 	@ResponseStatus(HttpStatus.OK)
+> 	public ApiResult<Boolean> isDuplicateId(
+> 		@AuthenticationPrincipal DefaultCurrentUser defaultCurrentUser,
+> 		@RequestParam(required = false) Long id
+> 	){
+> 		System.out.println(defaultCurrentUser.getId());
+> 		System.out.println(defaultCurrentUser.getUsername());
+> 		System.out.println(defaultCurrentUser.getAuthorities());
+> 		///
+> }
+> ```
+>
 > ![](/assets/images/velog/e801b5fccd4725cdfe5ef907efc3bbeb0d69cfe2f3d61e301eff935fc24eb651.png)
 >
 > ▶ 현재 `SecurityContextHolder`에 등록된 `UserDetails` 정보를 기반으로 출력

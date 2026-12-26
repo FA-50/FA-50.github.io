@@ -27,14 +27,14 @@ last_modified_at: 2026-12-03 08:13:18 +0900
 > > ▶ 해당 `Preflight Request`의 `OPTIONS HTTP Method`가 `access control check`를 통과하지 못해 오류가 발생.
 >
 > > **`Spring Application`에서 `SecurityFilterChain`을 구현하는 `@Bean Method`의 `HttpSecurity` instance 에서 모든 Client에게 `OPTIONS HTTP Request`에 대한 Access를 허용하도록 설정**
-
-```java
-http.authorizeHttpRequests(
-                auth->auth.requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
-                        .anyRequest().authenticated()
-        )
-```
-
+> >
+> > ```java
+> > http.authorizeHttpRequests(
+> >                 auth->auth.requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+> >                         .anyRequest().authenticated()
+> >         )
+> > ```
+> >
 > > 。 모든 `URL Pattern`의 `OPTIONS HTTP Method` 방식의 `HTTP Request`는 모두 허용.  
 > > ▶  구현 시 `Preflight Request`의 `OPTIONS HTTP Method`가 접근허용 설정되어 오류가 발생하지 않는다.
 > >

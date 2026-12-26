@@ -48,15 +48,15 @@ last_modified_at: 2026-12-11 16:27:00 +0900
 > > **`Spring Boot`에서 `Connection Pool` 활용**  
 > > 。`Spring Boot`의 `application.yml`에서 `spring.datasource`의 설정을 수행하는 경우, 해당 설정값을 기반으로 `DataSource 객체`가 생성되어 `Spring Bean`으로 등록  
 > > ▶ `DataSource 구현체`의 경우 `Hikari Connection Pool`을 기반으로 생성됨.
-
-```java
-   datasource:
-    url: jdbc:h2:mem:test-db;MODE=MYSQL;
-    username: sa
-    password:
-    driver-class-name: org.h2.Driver
-```
-
+> >
+> > ```java
+> >    datasource:
+> >     url: jdbc:h2:mem:test-db;MODE=MYSQL;
+> >     username: sa
+> >     password:
+> >     driver-class-name: org.h2.Driver
+> > ```
+> >
 > > ![](/assets/images/velog/ec0cc860c1c25126789191cfe0af028c9f2f1c1964833b4064f186118a49375a.png)
 > >
 > > ▶ `application.yml`의 `DataSource 설정`을 기반으로 `HikariCP`가 생성되어 `Spring Bean`으로 등록
@@ -99,66 +99,66 @@ last_modified_at: 2026-12-11 16:27:00 +0900
 
 > > **`Connection Pool` 생성 시 필요한 `접속정보` 정의**  
 > > 。`DB URL`, `사용자ID`, `사용자PW`, [DB드라이버 경로](/posts/java-db-connection-----java-sql-jdbc-c12efe38b881/) 정의
-
-```java
- final String JDBC_URL = "jdbc:mysql://localhost:3306/jdbc_shop";
- final String USER = "kf16";
- final String PASSWORD = "wjd747";
- final String DRIVER_CLASS_NAME = "com.mysql.cj.jdbc.Driver";
-```
-
+> >
+> > ```java
+> >  final String JDBC_URL = "jdbc:mysql://localhost:3306/jdbc_shop";
+> >  final String USER = "kf16";
+> >  final String PASSWORD = "wjd747";
+> >  final String DRIVER_CLASS_NAME = "com.mysql.cj.jdbc.Driver";
+> > ```
+> >
 > > ▶ `MySQL 드라이버` ( `DBMS`의 `JDBC 구현체` )를 사용하도록 `External Libraries-MySQL디렉토리-com-mysql-cj-jdbc-Driver`로 `디렉토리 경로`로 지정
 >
 > > **`HikariConfig` : `hikariCP 접속 정보` 및 `세부 설정` 정의**  
 > > 。`new HikariConfig()`를 통해 생성 및 설정
-
-```java
-HikariConfig hikariConfig = new HikariConfig();
-hikariConfig.setJdbcUrl(JDBC_URL);
-hikariConfig.setUsername(USER);
-hikariConfig.setPassword(PASSWORD);
-hikariConfig.setDriverClassName(DRIVER_CLASS_NAME);
-hikariConfig.setMaximumPoolSize(10); // Connection Pool에 저장할 최대 DB Connection 수
-hikariConfig.setMinimumIdle(5); // Connection Pool에 저장할 최소 DB Connection 수
-hikariConfig.setIdleTimeout(600000);        // 유휴 유지 시간: 10분
-hikariConfig.setMaxLifetime(1800000);       // 최대 생존 시간: 30분
-```
+> >
+> > ```java
+> > HikariConfig hikariConfig = new HikariConfig();
+> > hikariConfig.setJdbcUrl(JDBC_URL);
+> > hikariConfig.setUsername(USER);
+> > hikariConfig.setPassword(PASSWORD);
+> > hikariConfig.setDriverClassName(DRIVER_CLASS_NAME);
+> > hikariConfig.setMaximumPoolSize(10); // Connection Pool에 저장할 최대 DB Connection 수
+> > hikariConfig.setMinimumIdle(5); // Connection Pool에 저장할 최소 DB Connection 수
+> > hikariConfig.setIdleTimeout(600000);        // 유휴 유지 시간: 10분
+> > hikariConfig.setMaxLifetime(1800000);       // 최대 생존 시간: 30분
+> > ```
 
 > > **`HikariConfig`을 활용해 `HikariCP 객체` 생성**
-
-```java
-HikariDataSource hikariCP = new HikariDataSource(hikariConfig);
-```
+> >
+> > ```java
+> > HikariDataSource hikariCP = new HikariDataSource(hikariConfig);
+> > ```
 
 > **`Connection Pool`을 단 한번만 생성하여 관리 및 제공하는 `Util` 역할의 `추상클래스` 정의하기**  
 > 。`Connection Pool`은 `어플리케이션 생애주기` 간 오직 한 개만 생성되어 관리되므로, 추가적인 `Connection Pool`의 생성을 차단해야함.
-
-```java
-public abstract class ConnectionPoolUtil {
-	private static final String JDBC_URL = "jdbc:mysql://localhost:3306/jdbc_shop";
-	private static final String USER = "kf16";
-	private static final String PASSWORD = "wjd747";
-	private static final String DRIVER_CLASS_NAME = "com.mysql.cj.jdbc.Driver";
-	private static final HikariDataSource hikariDataSource;
-	static {
-		HikariConfig hikariConfig = new HikariConfig();
-		hikariConfig.setJdbcUrl(JDBC_URL);
-		hikariConfig.setUsername(USER);
-		hikariConfig.setPassword(PASSWORD);
-		hikariConfig.setDriverClassName(DRIVER_CLASS_NAME);
-		hikariDataSource = new HikariDataSource(hikariConfig);
-	}
-	// Connection Pool 반환 메서드
-	public static DataSource getDataSource(){
-		return hikariDataSource;
-	}
-    // DB Connection 반환 메서드
-	public static Connection getConnection() throws SQLException {
-		return hikariDataSource.getConnection();
-	}
-}
-```
-
+>
+> ```java
+> public abstract class ConnectionPoolUtil {
+> 	private static final String JDBC_URL = "jdbc:mysql://localhost:3306/jdbc_shop";
+> 	private static final String USER = "kf16";
+> 	private static final String PASSWORD = "wjd747";
+> 	private static final String DRIVER_CLASS_NAME = "com.mysql.cj.jdbc.Driver";
+> 	private static final HikariDataSource hikariDataSource;
+> 	static {
+> 		HikariConfig hikariConfig = new HikariConfig();
+> 		hikariConfig.setJdbcUrl(JDBC_URL);
+> 		hikariConfig.setUsername(USER);
+> 		hikariConfig.setPassword(PASSWORD);
+> 		hikariConfig.setDriverClassName(DRIVER_CLASS_NAME);
+> 		hikariDataSource = new HikariDataSource(hikariConfig);
+> 	}
+> 	// Connection Pool 반환 메서드
+> 	public static DataSource getDataSource(){
+> 		return hikariDataSource;
+> 	}
+>     // DB Connection 반환 메서드
+> 	public static Connection getConnection() throws SQLException {
+> 		return hikariDataSource.getConnection();
+> 	}
+> }
+> ```
+>
 > 。`HikariDataSource 객체`를 `static 필드`로 관리 및 `static 블록`으로 초기화  
 > ▶ `어플리케이션 구동` 시점에서 `HEAP 영역` 상의 `추상클래스 프레임`에서 `생애주기` 상 오직 `한번`만 실행되어 초기화
 >
@@ -167,27 +167,27 @@ public abstract class ConnectionPoolUtil {
 > > ▶ [IntStream](/posts/java-stream-api-9721601f2eb4/)을 통해 반복 수행
 > >
 > > 。`try~with문`에 의해 `DB Connection 객체`는 자동으로 `close()`되어 `HikariDataSource`로 반납
-
-```java
-final int MAX_REPEAT_COUNT = 50;
-		// 실행시간 도출
-		long start = System.currentTimeMillis();
-		IntStream.rangeClosed(1, MAX_REPEAT_COUNT) // 1~ 50까지 배열 생성
-			.forEach(
-				i -> {
-          // try~with 구문을 통해 Util클래스에서 HikariDataSource 객체 가져옴
-					try ( Connection conn = ConnectionPoolUtil.getConnection() ) {
-						conn.createStatement().execute("select 1"); // 단순 작업 
-					} catch (Exception e) {
-						throw new RuntimeException(e);
-					}
-				}
-			);
-		long end = System.currentTimeMillis() - start;
-		// DriverManager 방식( 4500ms )에 비해 매우 짧은 시간이 도출
-		System.out.println("%d번 연결 시 %d ms 만큼 시간 소요".formatted(MAX_REPEAT_COUNT, end));
-```
-
+> >
+> > ```java
+> > final int MAX_REPEAT_COUNT = 50;
+> > 		// 실행시간 도출
+> > 		long start = System.currentTimeMillis();
+> > 		IntStream.rangeClosed(1, MAX_REPEAT_COUNT) // 1~ 50까지 배열 생성
+> > 			.forEach(
+> > 				i -> {
+> >           // try~with 구문을 통해 Util클래스에서 HikariDataSource 객체 가져옴
+> > 					try ( Connection conn = ConnectionPoolUtil.getConnection() ) {
+> > 						conn.createStatement().execute("select 1"); // 단순 작업 
+> > 					} catch (Exception e) {
+> > 						throw new RuntimeException(e);
+> > 					}
+> > 				}
+> > 			);
+> > 		long end = System.currentTimeMillis() - start;
+> > 		// DriverManager 방식( 4500ms )에 비해 매우 짧은 시간이 도출
+> > 		System.out.println("%d번 연결 시 %d ms 만큼 시간 소요".formatted(MAX_REPEAT_COUNT, end));
+> > ```
+> >
 > > 。`DriveManager`에 의해 즉석에서 `DB Connection 연결`을 생성 후 작업하는 과정을 50번 수행 시 `4.5초 경과`  
 > > ▶ **`HikariCP`에서 사전에 준비된 `DB Connection`을 가져와서 재사용하는 과정을 50번 수행 시 `0.330초 경과`로 단축**
 > >

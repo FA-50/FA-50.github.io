@@ -48,23 +48,23 @@ last_modified_at: 2026-12-12 05:48:19 +0900
 > ![](/assets/images/velog/bf42d3f87ae00233f7167941b6831993e0586c9fa7b5d18ae05c0c7ca6895914.png)
 >
 > 。이후 `TRANSACTION` 작성 시 `COMMIT`을 수행하지 않는 경우 `DB`에 반영되지 않음.
-
-```sql
-START TRANSACTION;
-// 트랜잭션 상태 : 실행
-UPDATE
-    account
-set
-    balance = balance - 300000
-where
-    account_id = 1;
-// 트랜잭션 상태 : 부분완료
-SELECT * FROM account;
-//
-COMMIT;
-// 트랜잭션 상태 : 완료
-ROLLBACK;
-// 트랜잭션 상태 : 중단
-```
-
+>
+> ```sql
+> START TRANSACTION;
+> // 트랜잭션 상태 : 실행
+> UPDATE
+>     account
+> set
+>     balance = balance - 300000
+> where
+>     account_id = 1;
+> // 트랜잭션 상태 : 부분완료
+> SELECT * FROM account;
+> //
+> COMMIT;
+> // 트랜잭션 상태 : 완료
+> ROLLBACK;
+> // 트랜잭션 상태 : 중단
+> ```
+>
 > ▶ `COMMIT`과 `ROLLBACK`은 관례적으로 함께 작성

@@ -82,12 +82,12 @@ last_modified_at: 2026-11-11 06:10:53 +0900
 > >
 > > > **`CAS` : `compare_and_swap()`**  
 > > > 。 두 `워드` 간 내용물을 `비교 및 교체`를 동시에 수행하는 단일 `Hardware Instruction`
-
-```
-if (memory == expected)
-    memory = newValue
-```
-
+> > >
+> > > ```
+> > > if (memory == expected)
+> > >     memory = newValue
+> > > ```
+> > >
 > > > ![](/assets/images/velog/d88367a0657e743fff3a68eb424796c3eb04833d797ba2bc8fff215c16e5d154.jpg)
 > > >
 > > > ▶  다음 `소스코드`들을 작성하여 `compare_and_swap()` 이름의 단일 `Hardware Instruction`으로 구현

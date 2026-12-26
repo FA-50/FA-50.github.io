@@ -75,55 +75,55 @@ image:
 > [DB관련 학습내용](/posts/spring-boot-3-spring-framework-6-section-9-5ihrz0nl-a2ca3e5d83f6/) , [H2-DB 초기설정](/posts/spring-boot-3-spring-framework-6-section-6-218cc9e03b87/)  
 > 。dependency의 경우 Spring Project를 생성 시 이미 정의했으나 필요한 경우 ```h2```, ```jpa```를 정의하기.  
 > ▶ `JPA`와 `Hibernate`를 생성할 경우 필요.
-
-```xml
-<dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-data-jpa</artifactId>
-</dependency>
-<dependency>
-            <groupId>com.h2database</groupId>
-            <artifactId>h2</artifactId>
-  <!--jar파일의 일부에 h2 db가 포함되지 않도록 scope를 설정.-->
-            <scope>runtime</scope>
-</dependency>
-```
-
+>
+> ```xml
+> <dependency>
+>             <groupId>org.springframework.boot</groupId>
+>             <artifactId>spring-boot-starter-data-jpa</artifactId>
+> </dependency>
+> <dependency>
+>             <groupId>com.h2database</groupId>
+>             <artifactId>h2</artifactId>
+>   <!--jar파일의 일부에 h2 db가 포함되지 않도록 scope를 설정.-->
+>             <scope>runtime</scope>
+> </dependency>
+> ```
+>
 > 。이후 ```h2-console```을 사용 설정 및 동적 JDBC URL을 정적 JDBC URL로 변경
-
-```
-spring.h2.console.enabled=true
-spring.datasource.url=jdbc:h2:mem:testdb
-```
-
+>
+> ```
+> spring.h2.console.enabled=true
+> spring.datasource.url=jdbc:h2:mem:testdb
+> ```
+>
 > > > **JPA를 통해 Bean을 DB Table에 Mapping**  
 > > > **```@Entity(name="DBTable명")```** : [JPA 관련 학습내용](/posts/spring-boot-3-spring-framework-6-section-9-5ihrz0nl-a2ca3e5d83f6/)  
 > > > 。`Spring JPA`에 의해 해당 Annotation이 선언된 Spring Bean을 특정 `DB Table`과 Mapping  
 > > > 。Spring Boot `Auto Configuration`에 의해 `@Entity`가 발견 될 경우, 자동으로 H2 DB에 Table을 생성.  
 > > > 。JPA의 ```@Entity```는 반드시 **기본 생성자(no-arg constructor)**를 지녀야한다.
-
-```java
-@Entity(name="user_details")
-public class User {
-    @Id
-    // Pk값을 자동 할당.
-    @GeneratedValue 
-    private int id;
-    // JPA 정의를 위해 생성한 기본 생성자
-    public User(){}
-    @Size(min=2, message = "Name should have at least 2 characters.")
-    @JsonProperty("user_name")
-    private String name;
-    @Past(message = "Birth Date should be in the past.")
-    @JsonProperty("birth_date")
-    private LocalDate  birthDate;
-    public User(int id, String name, LocalDate birthDate) {
-        this.id = id;
-        this.name = name;
-        this.birthDate = birthDate;
-    }
-```
-
+> > >
+> > > ```java
+> > > @Entity(name="user_details")
+> > > public class User {
+> > >     @Id
+> > >     // Pk값을 자동 할당.
+> > >     @GeneratedValue 
+> > >     private int id;
+> > >     // JPA 정의를 위해 생성한 기본 생성자
+> > >     public User(){}
+> > >     @Size(min=2, message = "Name should have at least 2 characters.")
+> > >     @JsonProperty("user_name")
+> > >     private String name;
+> > >     @Past(message = "Birth Date should be in the past.")
+> > >     @JsonProperty("birth_date")
+> > >     private LocalDate  birthDate;
+> > >     public User(int id, String name, LocalDate birthDate) {
+> > >         this.id = id;
+> > >         this.name = name;
+> > >         this.birthDate = birthDate;
+> > >     }
+> > > ```
+> > >
 > > > ![](/assets/images/velog/223a2ee5540eb677de7de740d98db6c331fa736b709cc7e81c97b8f01bacf920.png)
 > >
 > > > ```user_details``` 이름의 table이 ```H2 DB```상에서 생성됨.
@@ -143,34 +143,34 @@ public class User {
 > > > DB Table에 삽입할 초기 데이터를 정의하는 파일  
 > > > 。**```schema.sql```** :  
 > > > DB Schema를 정의하는 파일.
-
-```sql
-insert into user_details(id,name,birth_date)
-values(1,'wjdtn1',CURRENT_DATE()),
-         (2,'wjdtn2',CURRENT_DATE()),
-         (3,'wjdtn3',CURRENT_DATE()),
-         (4,'wjdtn4',CURRENT_DATE());
-```
-
+> > >
+> > > ```sql
+> > > insert into user_details(id,name,birth_date)
+> > > values(1,'wjdtn1',CURRENT_DATE()),
+> > >          (2,'wjdtn2',CURRENT_DATE()),
+> > >          (3,'wjdtn3',CURRENT_DATE()),
+> > >          (4,'wjdtn4',CURRENT_DATE());
+> > > ```
+> > >
 > > > 。`User` Class의 `birthDate` field는 DB상에서 대,소문자 구분을 위해 임의로 `birth_date`로 명명되어 Table에 정의됨.  
 > > > 。이때 `DataSource`의 초기화를 지연하면서 JPA의 `Auto-Configuration`을 통해 Table이 생성된 이후( `hibernate` 초기화 이후 ) `data.sql`이 실행되도록 변경하기위해 다음 구문을 선언
-
-```
-spring.jpa.defer-datasource-initialization=true
-```
-
+> > >
+> > > ```
+> > > spring.jpa.defer-datasource-initialization=true
+> > > ```
+> > >
 > > > ![](/assets/images/velog/7f10e7113c8b0643cabe19bdc83c1330705e6a83bb1ba32efa1e80b43df784b8.png)
 > > >
 > > > 。```h2-console```에서 ```@Entity```을 선언함으로써 JPA의 `Auto-Configuration`에 의해 DB상에서 자동 생성된 Table에 ```data.sql```에서 정의한 데이터가 반영됨을 확인 가능.
 > >
 > > > **`JpaRepository`를 상속하는```UserRepository``` 생성.** [Spring JPA](/posts/spring-boot-3-spring-framework-6-section-6-218cc9e03b87/)  
 > > > 。`JpaRepository<DBEntity class, id data Type>`를 상속하는 Interface를 생성.
-
-```java
-import org.springframework.data.jpa.repository.JpaRepository;
-public interface UserRepository extends JpaRepository<User,Integer> {}
-```
-
+> > >
+> > > ```java
+> > > import org.springframework.data.jpa.repository.JpaRepository;
+> > > public interface UserRepository extends JpaRepository<User,Integer> {}
+> > > ```
+> > >
 > > > [Integer vs int](https://velog.io/@wjdtn747/Java-%EC%A0%95%EB%A6%AC)
 > >
 > > > **기존의 Static Todo List가 아닌 `Spring JPA`에 의해 `DB Table`과 Mapping된 Controller Class 구축하기.**  
@@ -180,64 +180,64 @@ public interface UserRepository extends JpaRepository<User,Integer> {}
 > > >
 > > > `JpaRepository`의 `findById()` 사용 시 `Optional<T>`로 return하는 이유?  
 > > > ▶ 조회한 `DB Entity`가 존재하지 않을 수 있으므로 ( `null` 방지용 )
-
-```java
-import jakarta.validation.Valid;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
-import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
-import java.net.URI;
-import java.util.List;
-import java.util.Optional;
-@RestController
-public class UserResource {
-    UserRepository userRepository;
-    // @Autowired  Spring Context가 생성자 기반 Denpendency Injection을 수행.
-    public UserResource(UserRepository userRepository) {
-    this.userRepository = userRepository;
-    }
-    // GET Method 구현
-    // GET /users : 모든 사용자 조회
-    @GetMapping(path="/jpa/users")
-    public List<User> ListAllUsers(){
-        List<User> users = userRepository.findAll();
-        return users;
-    }
-    // GET /users/{id} : 특정 사용자 조회
-    @GetMapping(path="/jpa/users/{id}")
-    public EntityModel<User> GetUserById(@PathVariable int id){
-        // JpaRepository객체.findById() method 사용 시
-        // return 되는 data type을 Optional<Bean>로 설정.
-        Optional<User> user = userRepository.findById(id);
-        // User user = userRepoistory.findById(id).get();
-        if(user.isEmpty()){ // 해당 id가 존재하지 않는 경우 발생.
-            throw new UserNotFoundException("id :" + id);
-        }
-        // HATEOAS
-        EntityModel<User> entityModel = EntityModel.of(user.get());
-        WebMvcLinkBuilder link = linkTo(methodOn(this.getClass()).ListAllUsers());
-        entityModel.add(link.withRel("all-users"));
-        return entityModel;
-    }
-    // POST Method 구현
-    // POST /users : 새로운 사용자 생성
-    @PostMapping(path="/jpa/users")
-    public ResponseEntity<User> createUser(@Valid @RequestBody User user) {
-        // @RequestBody : HttpRequest의 Body(=JSON Format)를 Bean으로 변환하여 저장.
-        User savedUser = userRepository.save(user);
-        //REST API에서 알맞은 Response Status를 Client에게 반환하는 코드
-        URI locationHeader = ServletUriComponentsBuilder.fromCurrentRequest()
-                .path("/{id}").buildAndExpand(savedUser.getId()).toUri();
-        // 201 : created status에 해당하는 ResponseEntity<User> 객체를 생성하여 반환.
-        return ResponseEntity.created(locationHeader).build();
-    }
-    @DeleteMapping(path="/jpa/users/{id}")
-    public void DeleteUserById(@PathVariable int id){
-        userRepository.deleteById(id);
-    }
-}
-```
-
+> > >
+> > > ```java
+> > > import jakarta.validation.Valid;
+> > > import org.springframework.http.ResponseEntity;
+> > > import org.springframework.web.bind.annotation.*;
+> > > import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
+> > > import java.net.URI;
+> > > import java.util.List;
+> > > import java.util.Optional;
+> > > @RestController
+> > > public class UserResource {
+> > >     UserRepository userRepository;
+> > >     // @Autowired  Spring Context가 생성자 기반 Denpendency Injection을 수행.
+> > >     public UserResource(UserRepository userRepository) {
+> > >     this.userRepository = userRepository;
+> > >     }
+> > >     // GET Method 구현
+> > >     // GET /users : 모든 사용자 조회
+> > >     @GetMapping(path="/jpa/users")
+> > >     public List<User> ListAllUsers(){
+> > >         List<User> users = userRepository.findAll();
+> > >         return users;
+> > >     }
+> > >     // GET /users/{id} : 특정 사용자 조회
+> > >     @GetMapping(path="/jpa/users/{id}")
+> > >     public EntityModel<User> GetUserById(@PathVariable int id){
+> > >         // JpaRepository객체.findById() method 사용 시
+> > >         // return 되는 data type을 Optional<Bean>로 설정.
+> > >         Optional<User> user = userRepository.findById(id);
+> > >         // User user = userRepoistory.findById(id).get();
+> > >         if(user.isEmpty()){ // 해당 id가 존재하지 않는 경우 발생.
+> > >             throw new UserNotFoundException("id :" + id);
+> > >         }
+> > >         // HATEOAS
+> > >         EntityModel<User> entityModel = EntityModel.of(user.get());
+> > >         WebMvcLinkBuilder link = linkTo(methodOn(this.getClass()).ListAllUsers());
+> > >         entityModel.add(link.withRel("all-users"));
+> > >         return entityModel;
+> > >     }
+> > >     // POST Method 구현
+> > >     // POST /users : 새로운 사용자 생성
+> > >     @PostMapping(path="/jpa/users")
+> > >     public ResponseEntity<User> createUser(@Valid @RequestBody User user) {
+> > >         // @RequestBody : HttpRequest의 Body(=JSON Format)를 Bean으로 변환하여 저장.
+> > >         User savedUser = userRepository.save(user);
+> > >         //REST API에서 알맞은 Response Status를 Client에게 반환하는 코드
+> > >         URI locationHeader = ServletUriComponentsBuilder.fromCurrentRequest()
+> > >                 .path("/{id}").buildAndExpand(savedUser.getId()).toUri();
+> > >         // 201 : created status에 해당하는 ResponseEntity<User> 객체를 생성하여 반환.
+> > >         return ResponseEntity.created(locationHeader).build();
+> > >     }
+> > >     @DeleteMapping(path="/jpa/users/{id}")
+> > >     public void DeleteUserById(@PathVariable int id){
+> > >         userRepository.deleteById(id);
+> > >     }
+> > > }
+> > > ```
+> > >
 > > > `REST API`의 Test는 `API Tester`를 이용.  
 > > > 。`GET` Request의 경우 브라우저를 통해 Mapping된 URL에 접속이 가능하지만 `GET` 이외의 경우 `API Tester`를 이용.
 > > >
@@ -250,30 +250,30 @@ public class UserResource {
 > > > >
 > > > > > **`optional객체.isEmpty()`** :  
 > > > > > 。해당 `optional객체`가 `null`인지 여부를 알려주는 역할을 수행하는 method.
-
-```java
-Optional<User> user = userRepository.findById(id);
-        if (user.isEmpty()){
-            throw new UserNotFoundException("id :" + id);
-        }else{
-            return user.get().getPosts();
-}
-```
-
+> > > > >
+> > > > > ```java
+> > > > > Optional<User> user = userRepository.findById(id);
+> > > > >         if (user.isEmpty()){
+> > > > >             throw new UserNotFoundException("id :" + id);
+> > > > >         }else{
+> > > > >             return user.get().getPosts();
+> > > > > }
+> > > > > ```
+> > > > >
 > > > > > ▶ 보통 해당 method를 활용하기위해 `Repository객체.findById(id).get()`으로 Spring Bean을 직접 가져오기보다는 `Repository객체.findById(id)`를 통해 `Optional<T>` type으로 가져오는걸 선호.
 > >
 > > > **`POST` Method로 `Http Request Body`를 전송하여 Spring Bean instance를 `JpaRepository<>`를 통해 Spring Bean과 Mapping된 DB Table에 추가**  
 > > > 。```Content Negotiation```을 통해 Client이 요구하는 `XML` type으로 Data를 전달 시 `XML dataformat`을 Application에서 정의하기 위해 ```jackson-dataformat-xml``` dependency를 추가  
 > > > 。Client가 필요한 데이터를 Request하기 위해 `Http Request Body`를 ```@RequestBody```에 의해 `Controller Method`의 매개변수로 Spring Bean instance로서 `JSON Format`으로 전송해야하므로, ```Content-Type Header```를 ```application/json```로 설정하여 Request URL로 전송.  
 > > > 。Spring Bean에 정의된 ```@JsonProperty```에 의해 Field명이 변경될 경우 변경된 Field명으로 `Http Request Body`로 전송.
-
-```json
-{
-  "user_name" : "fa50",
-  "birth_date" : "1998-03-04"
-}
-```
-
+> > >
+> > > ```json
+> > > {
+> > >   "user_name" : "fa50",
+> > >   "birth_date" : "1998-03-04"
+> > > }
+> > > ```
+> > >
 > > > ![](/assets/images/velog/c315a2964b8074eb312fc30dd8966033372112f2e6155f7fea01383d06985cc0.png)
 > > >
 > > > 。`"id"` field 는 Spring Bean Class field에 선언된 ```@GeneratedValue```를 통해 첫번째 URL로 Request를 보낼 경우 `id=1`로서 자동 생성되며, 만약 `id=1`로서 기존 Spring Bean과 겹치는 경우 ```Http status code:500```(웹 애플리케이션 코드의 버그:Spring JPA의 SQL오류)이 반환되며 한번 더 API 전송 시 다음 숫자인 `id=2`로 인가되어 전달.  
@@ -327,20 +327,20 @@ Optional<User> user = userRepository.findById(id);
 > > > 。`1:N` 양방향 관계 설정 시 부모 Entity에서 선언.
 > >
 > > > **`@JoinColumn` 예시**
-
-```java
-@Entity
-public class Order {
-    @Id
-    @GeneratedValue
-    private Long id;
-    @ManyToOne
-    @JoinColumn(name = "user_id")  // 외래 키 이름 지정
-    private User user;
-    // Getter, Setter 생략
-}
-```
-
+> > >
+> > > ```java
+> > > @Entity
+> > > public class Order {
+> > >     @Id
+> > >     @GeneratedValue
+> > >     private Long id;
+> > >     @ManyToOne
+> > >     @JoinColumn(name = "user_id")  // 외래 키 이름 지정
+> > >     private User user;
+> > >     // Getter, Setter 생략
+> > > }
+> > > ```
+> > >
 > > > 。다음의 경우 `Order` Entity의 `user` field와 `User` Entity의 `user_id` field가 `N:1` 연관관계를 가진다.  
 > > > ▶ `User` Entity의 `user_id`가 `FK`로 활용됨.
 > >
@@ -375,26 +375,26 @@ public class Order {
 > > > ▶ 자식 Entity ( `Post` ) instance에 ```@ManyToOne(fetch=FetchType.LAZY)```를 정의하여 `User` Entity를 참조 시 Mapping된 자식 `Post`의 Detail을 가져오지 않도록 설정.
 > > >
 > > > 。`JPA`의 `Auto-Configuration`을 통해 **자식 (```Post```) Entity를 DB Table로 자동 생성 시 부모 (```User```) Entity의 `PK`( ```Id``` )를 참조하는 `FK`( ```user_id```) column이 자동 생성**
-
-```java
-import com.fasterxml.jackson.annotation.JsonIgnore;
-import jakarta.persistence.*;
-              // 자식 DB Entity
-@Entity
-public class Post {
-    @Id
-    @GeneratedValue
-    private int id;
-    private String description;
-    @ManyToOne(fetch= FetchType.LAZY)
-    @JsonIgnore // Response할 `JSON data`에서 선언한 데이터를 `HTTP Response`에서 제외
-    private User user;
-    public int getId() {return id;}
-    public void setId(int id) {this.id = id;}
-    public String getDescription() {return description;}
-    public void setDescription(String description) {this.description = description;}
-}
-```
+> > >
+> > > ```java
+> > > import com.fasterxml.jackson.annotation.JsonIgnore;
+> > > import jakarta.persistence.*;
+> > >               // 자식 DB Entity
+> > > @Entity
+> > > public class Post {
+> > >     @Id
+> > >     @GeneratedValue
+> > >     private int id;
+> > >     private String description;
+> > >     @ManyToOne(fetch= FetchType.LAZY)
+> > >     @JsonIgnore // Response할 `JSON data`에서 선언한 데이터를 `HTTP Response`에서 제외
+> > >     private User user;
+> > >     public int getId() {return id;}
+> > >     public void setId(int id) {this.id = id;}
+> > >     public String getDescription() {return description;}
+> > >     public void setDescription(String description) {this.description = description;}
+> > > }
+> > > ```
 
 > > > **```User``` Entity에는 `Post` instance들을 저장하는 `List`를 정의.**  
 > > > 。 ```User``` Entity 기준 자식 Entity `Post`와  ```1:N``` 관계이므로 ```@OneToMany(mappedBy="자식 Entity에서 FK로서 mapping되는 Field명")```을 field에 선언.  
@@ -406,23 +406,23 @@ public class Post {
 > > > ▶ ```User``` Class에서 해당 API를 `GET Request`를 할 경우 `post` field가 `HTTP JSON Response`에 포함하면 안되며 마찬가지로 ```Post``` Class의 `User` instance를 `HTTP JSON Response`에 포함하면 안되므로 ```@JsonIgnore```를 선언.
 > > >
 > > > ```@JsonIgnore``` :  Response할 `JSON data`에서 선언한 데이터를 `HTTP Response`에서 제외.
-
-```java
-	@OneToMany(mappedBy="user")
-    @JsonIgnore
-    private List<Post> posts;
-    public List<Post> getPosts() {return posts;}
-    public void setPosts(List<Post> posts) {this.posts = posts;}
-}
-```
-
+> > >
+> > > ```java
+> > > 	@OneToMany(mappedBy="user")
+> > >     @JsonIgnore
+> > >     private List<Post> posts;
+> > >     public List<Post> getPosts() {return posts;}
+> > >     public void setPosts(List<Post> posts) {this.posts = posts;}
+> > > }
+> > > ```
+> > >
 > > > 。이때 다음 구문을 ```application.properties```에 입력 시 JPA의 Background 상 SQL query를 콘솔에서 확인 가능.  
 > > > [JpaRepository method(save, findById 등) 사용 시, Background에서 어떤 query가 생성되는지 확인](/posts/spring-boot-3-spring-framework-6-section-9-5ihrz0nl-a2ca3e5d83f6/)
-
-```
-spring.jpa.show-sql=true
-```
-
+> > >
+> > > ```
+> > > spring.jpa.show-sql=true
+> > > ```
+> > >
 > > > ![](/assets/images/velog/44b45022fa20f1a756a60d76c6a93477744884d365ea87de84a9441ce787f92f.png)
 > > >
 > > > ![](/assets/images/velog/690c5ccda84b95e9dc4556c387ad6ea3eb22245d44f06dd0ec1f69ac85df2494.png)
@@ -432,15 +432,15 @@ spring.jpa.show-sql=true
 > > > => 해당 ```user_id```는 게시물과 특정 사용자를 연결 시 활용됨.
 > >
 > > > **```data.sql```을 통해 ```Post``` DB Table에 초기값 data 정의.**
-
-```sql
-insert into post(id,user_id,description)
-values(20001,1,'I want to learn AWS'),
-      (20002,2,'I want to learn DevOps'),
-      (20003,3,'I want to learn Certificate'),
-      (20004,4,'I want to learn MultiCloud');
-```
-
+> > >
+> > > ```sql
+> > > insert into post(id,user_id,description)
+> > > values(20001,1,'I want to learn AWS'),
+> > >       (20002,2,'I want to learn DevOps'),
+> > >       (20003,3,'I want to learn Certificate'),
+> > >       (20004,4,'I want to learn MultiCloud');
+> > > ```
+> > >
 > > > 。`user_id`는 `User`의 `id`를 참조하기위해 `JPA`에 의해 자동생성된 외래키이므로 해당 id의 domain의 값 범위에 있어야한다.
 > > >
 > > > ![](/assets/images/velog/d7a8d396b7e9c871c3bd4be157800d75f2c017344edc0b4fb9c0e7828399a8eb.png)
@@ -455,21 +455,21 @@ values(20001,1,'I want to learn AWS'),
 > > **특정 `User` instance에 Mapping된 모든 `Post` instance를 가져오는 API를 Controller Method로 구현**  
 > > 。```GET  /users/{id}/posts```  
 > > 。`HTTP Request`를 통해 Mapping된 URL에 `User`의 id를 포함하여 Application으로 전송 시 `@PathVariable`을 통해 매개변수에 `User` instance의 `Id`를 가져온 후 해당 `User` instance와 Mapping된 `List<Post> posts` instance를 return 하여 `Post` Detail을 가져오기.
-
-```java
-// 특정 User와 Mapping된 Post 가져오기
-    @GetMapping(path="/jpa/users/{id}/posts")
-    public List<Post> GetPostsByUserId(@PathVariable int id){
-        Optional<User> user = userRepository.findById(id);
-        if (user.isEmpty()){
-            throw new UserNotFoundException("id :" + id);
-        }else{
-            // 해당 User instance에 Mapping된 List<Post> posts instance를 return.
-            return user.get().getPosts();
-        }
-    }
-```
-
+> >
+> > ```java
+> > // 특정 User와 Mapping된 Post 가져오기
+> >     @GetMapping(path="/jpa/users/{id}/posts")
+> >     public List<Post> GetPostsByUserId(@PathVariable int id){
+> >         Optional<User> user = userRepository.findById(id);
+> >         if (user.isEmpty()){
+> >             throw new UserNotFoundException("id :" + id);
+> >         }else{
+> >             // 해당 User instance에 Mapping된 List<Post> posts instance를 return.
+> >             return user.get().getPosts();
+> >         }
+> >     }
+> > ```
+> >
 > > 。`Optional객체.isEmpty()`를 활용하기 위해 `Repository객체.findById(id).get()`으로 Spring Bean을 직접 가져오는게 아닌 `userRepository.findById(id)`으로 `Optional객체`를 return.
 > >
 > > ![](/assets/images/velog/bd5eaefb5d9b6b81b4bb6fd87806f834aef9cb1408cd79bc59af454f836390ff.png)
@@ -482,22 +482,22 @@ values(20001,1,'I want to learn AWS'),
 > > **특정 `User`의 특정 `Post`를 가져오는 API를 Controller Method로 구현**  
 > > ```GET  /users/{userid}/posts/{postid}```  
 > > 。`HTTP Request`를 통해 Mapping된 URL에 특정 `User`의 id와 `Post`의 ID를 포함하여 Application으로 전송 시  ```@PathVariable```으로  매개변수로 가져온 후 해당 ID에 해당하는 `User`의 `Post` 불러오기.
-
-```java
-// 특정 User와 Mapping된 특정 Post 가져오기
-    @GetMapping(path="/jpa/users/{userid}/posts/{postid}")
-    public List<Post> GetPostsByUserIdAndPostId(@PathVariable int userid,@PathVariable int postid){
-        Optional<User> user = userRepository.findById(userid);
-        if (user.isEmpty()){
-            throw new UserNotFoundException("id :" + userid);
-        }else{
-            List<Post> posts = user.get().getPosts();
-            posts.removeIf(post -> post.getId() != postid);
-            return posts;
-        }
-    }
-```
-
+> >
+> > ```java
+> > // 특정 User와 Mapping된 특정 Post 가져오기
+> >     @GetMapping(path="/jpa/users/{userid}/posts/{postid}")
+> >     public List<Post> GetPostsByUserIdAndPostId(@PathVariable int userid,@PathVariable int postid){
+> >         Optional<User> user = userRepository.findById(userid);
+> >         if (user.isEmpty()){
+> >             throw new UserNotFoundException("id :" + userid);
+> >         }else{
+> >             List<Post> posts = user.get().getPosts();
+> >             posts.removeIf(post -> post.getId() != postid);
+> >             return posts;
+> >         }
+> >     }
+> > ```
+> >
 > > ![](/assets/images/velog/ec02ddcd95e935aa4f5c01a69efb3bb66c187a2c91c91c4d99b3a8b6009aa4af.png)
 > >
 > > 。```localhost:8080/jpa/users/1/posts/20001``` 입력 시 다음처럼 정상적으로 `id=1` `User`에 속하는 `id=20001`의 `Post`가 도출됨.
@@ -508,64 +508,64 @@ values(20001,1,'I want to learn AWS'),
 > > > **```JpaRepository<Entity,ID Field>```를 상속하는 Interface 구축**  
 > > > 。`Post`을 저장하기위한 Repository를 구축하기위한 용도  
 > > > ▶ `User`관리를 위한 `UserRepository` Interface와 동일한 용도.
-
-```java
-import org.springframework.data.jpa.repository.JpaRepository;
-public interface PostRepository extends JpaRepository<Post, Integer> { }
-```
+> > >
+> > > ```java
+> > > import org.springframework.data.jpa.repository.JpaRepository;
+> > > public interface PostRepository extends JpaRepository<Post, Integer> { }
+> > > ```
 
 > > > **`POST`를 통해 `Post`를 생성하는 Controller method 구현**  
 > > > 。```PostRepository``` instance를 생성 및 생성자 의존성주입.
-
-```java
-UserRepository userRepository;
-    PostRepository postRepository;
-    // @Autowired  Spring Context가 생성자 기반 Denpendency Injection을 수행.
-    public UserResource(UserRepository userRepository, PostRepository postRepository) {
-    this.userRepository = userRepository;
-    this.postRepository = postRepository;
-    }
-```
-
+> > >
+> > > ```java
+> > > UserRepository userRepository;
+> > >     PostRepository postRepository;
+> > >     // @Autowired  Spring Context가 생성자 기반 Denpendency Injection을 수행.
+> > >     public UserResource(UserRepository userRepository, PostRepository postRepository) {
+> > >     this.userRepository = userRepository;
+> > >     this.postRepository = postRepository;
+> > >     }
+> > > ```
+> > >
 > > > 。```Post``` Spring Bean의 `User user` instance를 참조하기 위해서 Getter , Setter 를 정의.
-
-```java
-    @ManyToOne(fetch= FetchType.LAZY)
-    @JsonIgnore
-    private User user;
-    public User getUser() { return user; }
-    public void setUser(User user) { this.user = user; }
-```
-
+> > >
+> > > ```java
+> > >     @ManyToOne(fetch= FetchType.LAZY)
+> > >     @JsonIgnore
+> > >     private User user;
+> > >     public User getUser() { return user; }
+> > >     public void setUser(User user) { this.user = user; }
+> > > ```
+> > >
 > > > 。특정 id의 ```User``` instance를 찾은 후 생성할 `Post` Spring Bean의 `User user`에 해당 ```User``` instance를 설정.
 > > >
 > > > ```@Valid``` : `POST HTTP Request Body`와 Data Binding 전 유효성검증  
 > > > ```@RequestBody``` : `POST HTTP Request Body`의 Data를 Data Binding하여 매개변수의 Java 객체로 변환하여 저장.  
 > > > ```@PathVariable``` : URL의 `PathVariable`을 매개변수의 변수로 생성.  
 > > > 。[ResponseEntity 관련](https://velog.io/@wjdtn747/Spring-Boot-3-Spring-Framework-6-Section-11)
-
-```java
-// 특정 User에 Mapping된 Post 생성
-    @PostMapping(path="/jpa/users/{id}/posts")
-    public ResponseEntity<Post> CreatePost(@PathVariable int id, @Valid @RequestBody Post post){
-        // 특정 User instance 조회
-        Optional<User> user = userRepository.findById(id);
-        if (user.isEmpty()){
-            throw new UserNotFoundException("id :" + id);
-        }else{
-            // HTTP Request Body와 Data Binding된 Post instance의 User field를
-            // 상단에서 불러온 User instance로 설정.
-            post.setUser(user.get());
-            // 이후 해당 Post instance를 DB Table에 저장.
-            Post savedPost = postRepository.save(post);
-            // ResponseEntity를 이용한 REST API에서 알맞은 Response Status 반환하기
-            URI locationHeader = ServletUriComponentsBuilder.fromCurrentRequest()
-                    .path("/{id}").buildAndExpand(savedPost.getId()).toUri();
-            return ResponseEntity.created(locationHeader).build();
-        }
-    }
-```
-
+> > >
+> > > ```java
+> > > // 특정 User에 Mapping된 Post 생성
+> > >     @PostMapping(path="/jpa/users/{id}/posts")
+> > >     public ResponseEntity<Post> CreatePost(@PathVariable int id, @Valid @RequestBody Post post){
+> > >         // 특정 User instance 조회
+> > >         Optional<User> user = userRepository.findById(id);
+> > >         if (user.isEmpty()){
+> > >             throw new UserNotFoundException("id :" + id);
+> > >         }else{
+> > >             // HTTP Request Body와 Data Binding된 Post instance의 User field를
+> > >             // 상단에서 불러온 User instance로 설정.
+> > >             post.setUser(user.get());
+> > >             // 이후 해당 Post instance를 DB Table에 저장.
+> > >             Post savedPost = postRepository.save(post);
+> > >             // ResponseEntity를 이용한 REST API에서 알맞은 Response Status 반환하기
+> > >             URI locationHeader = ServletUriComponentsBuilder.fromCurrentRequest()
+> > >                     .path("/{id}").buildAndExpand(savedPost.getId()).toUri();
+> > >             return ResponseEntity.created(locationHeader).build();
+> > >         }
+> > >     }
+> > > ```
+> > >
 > > > 。URL에 포함된 ID에 해당하는 `User` instance를 DB Table에서 조회.  
 > > > 。이후 Client가 `POST HTTP Request Body`를 전송 시 `@RequestBody`를 통해 `Post` instance로 DataBinding한 후  
 > > > 해당 instance의 `User user` field를 사전에 조회한 `User` instance를 setter로 설정 후 `JpaRepository.save(post객체)`로 DB Table에 저장.  
@@ -596,30 +596,30 @@ UserRepository userRepository;
 > > > 。Client가 Application에게 `HTTP Request Method`를 포함하여 `HTTP Request Message`를 전송 시 URL과 `HTTP Request Method`에 Mapping된 Controller Method를 실행 및 해당 Method 내부의 `JpaRepository` method의 SQL 구문을 확인.
 > > >
 > > > 。console에 나온 log로 분석하면, ```@PathVariable int id```를 활용하여 ```select문```을 통해 특정 user 객체가 생성됨.
-
-```
-Hibernate: select u1_0.id,u1_0.birth_date,u1_0.name from user_details u1_0 where u1_0.id=?
-  Optional<User> user = userRepository.findById(id);
-```
-
+> > >
+> > > ```
+> > > Hibernate: select u1_0.id,u1_0.birth_date,u1_0.name from user_details u1_0 where u1_0.id=?
+> > >   Optional<User> user = userRepository.findById(id);
+> > > ```
+> > >
 > > > 。``` @RequestBody Post post```를 통해 생성된 post객체의 user field를 위 과정에서 생성된 user 객체로 설정 후 ```insert문```을 통해 post에 저장.
-
-```
-  Hibernate: insert into post (description,user_id,id) values (?,?,?)
-  postRepository.save(post);
-```
-
+> > >
+> > > ```
+> > >   Hibernate: insert into post (description,user_id,id) values (?,?,?)
+> > >   postRepository.save(post);
+> > > ```
+> > >
 > > > 。```postRepository``` 는 ```JpaRepository<Post,Integer>```를 상속하므로, 해당 Post Bean의 인자를 통해 ```@Entity```로 생성된 DB의 post table에 ```insert```를 통해 저장됨.
 >
 > > **특정 Post를 삭제하는 메소드 구현하기.**
-
-```java
-@DeleteMapping(path="/jpa/posts/{id}")
-    public void DeletePostById(@PathVariable int id){
-        postRepository.deleteById(id);
-    }
-```
-
+> >
+> > ```java
+> > @DeleteMapping(path="/jpa/posts/{id}")
+> >     public void DeletePostById(@PathVariable int id){
+> >         postRepository.deleteById(id);
+> >     }
+> > ```
+> >
 > > ![](/assets/images/velog/f42953ad4fe23a3ca6221bb3017f1a4a4bb98c8808f159e3ca86cd43382896c9.png)
 > >
 > > ![](/assets/images/velog/bf8742a7ad7e278dce2b1dc9d3d74c1e562c0199fff29a16ec502dfd0f1bfed0.png)
@@ -647,14 +647,14 @@ Postgres DB와 Spring Boot 연결하기 [참고](https://positive-impactor.tisto
   ```
 
 > > > 。**`Spring JDBC`**
-
-```xml
-<dependency>
-    <groupId>org.springframework.boot</groupId>
-    <artifactId>spring-boot-starter-data-jdbc</artifactId>
-</dependency>
-```
-
+> > >
+> > > ```xml
+> > > <dependency>
+> > >     <groupId>org.springframework.boot</groupId>
+> > >     <artifactId>spring-boot-starter-data-jdbc</artifactId>
+> > > </dependency>
+> > > ```
+> > >
 > > > 。**`Spring Data JPA`**
 
   ```xml
@@ -676,14 +676,14 @@ Postgres DB와 Spring Boot 연결하기 [참고](https://positive-impactor.tisto
 
 > > > **`Gradle`**  
 > > > 。`build.gradle`에 정의
-
-```gradle
-implementation 'org.springframework.boot:spring-boot-starter-web' // Spring Web 
-implementation 'org.springframework.boot:spring-boot-starter-jdbc' // Spring JDBC
-implementation 'org.springframework.boot:spring-boot-starter-data-jpa' // Spring Data JPA
-implementation group: 'org.postgresql' , name: 'postgresql' , version: '42.2.23'  // PostgreSQL Driver
-runtimeOnly 'org.postgresql:postgresql' 
-```
+> > >
+> > > ```gradle
+> > > implementation 'org.springframework.boot:spring-boot-starter-web' // Spring Web 
+> > > implementation 'org.springframework.boot:spring-boot-starter-jdbc' // Spring JDBC
+> > > implementation 'org.springframework.boot:spring-boot-starter-data-jpa' // Spring Data JPA
+> > > implementation group: 'org.postgresql' , name: 'postgresql' , version: '42.2.23'  // PostgreSQL Driver
+> > > runtimeOnly 'org.postgresql:postgresql' 
+> > > ```
 
 > > **`JDBC`를 통해 `application.properties`에 `PostgreSQL DB` `DataSource` 정의**  
 > > 。`Spring Boot`가 기본적으로 자동으로 연결할 `PostgreSQL DB`의 `DataSource`를 설정하기위해 `application.properties`에 `postgresql`에 관한 `JDBC`를 정의.  
@@ -691,16 +691,16 @@ runtimeOnly 'org.postgresql:postgresql'
 > > ▶ ``JdbcUserDetailsManager(DataSource객체)``에서 사용됨.
 > >
 > > 。`Spring Boot`가 자동으로 연결할 `DataSource`를 설정 시 `application.properties`에 기존에 정의된 `h2-db` 설정을 삭제해야한다.
-
-```
-spring.datasource.url=jdbc:postgresql://주소:포트번호/DB이름
-spring.datasource.username=DB계정이름
-spring.datasource.password=DB계정비밀번호
-spring.jpa.database-platform=org.hibernate.dialect.PostgreSQLDialect
-spring.jpa.show-sql=true
-spring.jpa.hibernate.ddl-auto=update
-```
-
+> >
+> > ```
+> > spring.datasource.url=jdbc:postgresql://주소:포트번호/DB이름
+> > spring.datasource.username=DB계정이름
+> > spring.datasource.password=DB계정비밀번호
+> > spring.jpa.database-platform=org.hibernate.dialect.PostgreSQLDialect
+> > spring.jpa.show-sql=true
+> > spring.jpa.hibernate.ddl-auto=update
+> > ```
+> >
 > > ![](/assets/images/velog/576514edd9f261b70e570fe7e307512db2039fd0f9b0583c534a7851dd80b336.png)
 
 > -
@@ -748,18 +748,18 @@ spring.jpa.hibernate.ddl-auto=update
 > >
 > > > **`DataSource` 생성하는 `@Bean Method` 정의**  
 > > > 。`@Configuration`이 선언된 `Configuration Class`에서 `DataSource` instance를 반환하는 `@Bean Method`를 생성.
-
-```java
-	@Bean
-    public DataSource pgdataSource() {
-        HikariConfig config = new HikariConfig();
-        config.setJdbcUrl("jdbc:postgresql://localhost:5432/GeoDB");
-        config.setUsername("postgres");
-        config.setPassword("wjd747");
-        return new HikariDataSource(config);
-    }
-```
-
+> > >
+> > > ```java
+> > > 	@Bean
+> > >     public DataSource pgdataSource() {
+> > >         HikariConfig config = new HikariConfig();
+> > >         config.setJdbcUrl("jdbc:postgresql://localhost:5432/GeoDB");
+> > >         config.setUsername("postgres");
+> > >         config.setPassword("wjd747");
+> > >         return new HikariDataSource(config);
+> > >     }
+> > > ```
+> > >
 > > > 。``postgresql DataSource``를 정의하기위해 `application.properties`에서 작성된 `JDBC` 내용과 유사.
 > > >
 > > > > **`DataSource`** : `javax.sql.DataSource`  
@@ -793,47 +793,47 @@ spring.jpa.hibernate.ddl-auto=update
 > > > 。`PostgreSQL DB`와 Data Binding되어 상호작용을 수행하는 `Entity` Class 생성  
 > > > 。`@Entity`를 선언하여 `Entity` Class 생성 및 `@Id` 와 `@GeneratedValue`를 `primary key field`에 선언  
 > > > ▶ 기존 `H2-DB`로 실습한 `Entity` Class를 그대로 활용.
-
-```java
-  // PostgresUser.java
-import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.fasterxml.jackson.annotation.JsonProperty;
-import jakarta.persistence.*;
-import jakarta.validation.constraints.Past;
-import jakarta.validation.constraints.Size;
-import java.time.LocalDate;
-import java.util.List;
-@Entity
-public class PostgresUser {
-    @Id
-    @GeneratedValue
-    Integer id;
-    @JsonProperty("username")
-    @Size(min=2, message = "Name should have at least 2 characters.")
-    String name;
-    @JsonProperty("birth_date")
-    @Past(message="Birth Date should be in the past.")
-    LocalDate birthDate;
-    public List<PostgresPost> getPosts() { return posts; }
-    public void setPosts(List<PostgresPost> posts) { this.posts = posts; }
-    @OneToMany(mappedBy="user")
-    @JsonIgnore
-    private List<PostgresPost> posts;
-    public PostgresUser(){}
-    public PostgresUser(Integer id, String name, LocalDate birthDate) {
-        this.id = id;
-        this.name = name;
-        this.birthDate = birthDate;
-    }
-    public Integer getId() { return id; }
-    public String getName() { return name; }
-    public LocalDate getBirthDate() { return birthDate; }
-    public void setId(Integer id) { this.id = id; }
-    public void setName(String name) { this.name = name; }
-    public void setBirthDate(LocalDate birthDate) { this.birthDate = birthDate; }
-}
-```
-
+> > >
+> > > ```java
+> > >   // PostgresUser.java
+> > > import com.fasterxml.jackson.annotation.JsonIgnore;
+> > > import com.fasterxml.jackson.annotation.JsonProperty;
+> > > import jakarta.persistence.*;
+> > > import jakarta.validation.constraints.Past;
+> > > import jakarta.validation.constraints.Size;
+> > > import java.time.LocalDate;
+> > > import java.util.List;
+> > > @Entity
+> > > public class PostgresUser {
+> > >     @Id
+> > >     @GeneratedValue
+> > >     Integer id;
+> > >     @JsonProperty("username")
+> > >     @Size(min=2, message = "Name should have at least 2 characters.")
+> > >     String name;
+> > >     @JsonProperty("birth_date")
+> > >     @Past(message="Birth Date should be in the past.")
+> > >     LocalDate birthDate;
+> > >     public List<PostgresPost> getPosts() { return posts; }
+> > >     public void setPosts(List<PostgresPost> posts) { this.posts = posts; }
+> > >     @OneToMany(mappedBy="user")
+> > >     @JsonIgnore
+> > >     private List<PostgresPost> posts;
+> > >     public PostgresUser(){}
+> > >     public PostgresUser(Integer id, String name, LocalDate birthDate) {
+> > >         this.id = id;
+> > >         this.name = name;
+> > >         this.birthDate = birthDate;
+> > >     }
+> > >     public Integer getId() { return id; }
+> > >     public String getName() { return name; }
+> > >     public LocalDate getBirthDate() { return birthDate; }
+> > >     public void setId(Integer id) { this.id = id; }
+> > >     public void setName(String name) { this.name = name; }
+> > >     public void setBirthDate(LocalDate birthDate) { this.birthDate = birthDate; }
+> > > }
+> > > ```
+> > >
 > > > 。`id` field의 경우 `Wrapper Class`의 `Integer` type으로 설정.  
 > > > ▶ `int`와 달리 `Wrapper Class`객체 이므로 `Null`값을 저장할 수 있다.  
 > > > ▶ `DB`에서 `pk`가 없거나 아직 할당되지 않은 상태를 지시하기 위해 `NULL`을 사용할 수 있게 설정.  
@@ -855,12 +855,12 @@ public class PostgresUser {
 > > > > ▶ `DB Entity`의 `primary key`로 활용.
 > >
 > > > **`JPA`의 `CRUD`를 수행하기위한 `JpaRepository<Entity,ID Field>` Interface 정의**
-
-```java
-import org.springframework.data.jpa.repository.JpaRepository;
-public interface PgRepository extends JpaRepository<PostgresUser,Integer> { }
-```
-
+> > >
+> > > ```java
+> > > import org.springframework.data.jpa.repository.JpaRepository;
+> > > public interface PgRepository extends JpaRepository<PostgresUser,Integer> { }
+> > > ```
+> > >
 > > > .
 > >
 > > > **`JPA`의 `Business Logic`을 구현하기위한 `Service Class` 정의**  
@@ -868,111 +868,111 @@ public interface PgRepository extends JpaRepository<PostgresUser,Integer> { }
 > > > ▶ `@Entity`에서 명시적 구체화.
 > > >
 > > > 。`JpaRepository<>` interface의 instance 생성 및 생성자주입을 수행하여 **`CRUD` method**를 구현
-
-```java
-import java.util.List;
-import java.util.Optional;
-import org.springframework.stereotype.Service;
-@Service
-public class pgService {
-    // JpaRepository instance
-    PgRepository pgRepository;
-    // @Autowired 생략 가능한 Constructor Based Dependency Injection
-    public pgService(PgRepository pgRepository) {
-        this.pgRepository = pgRepository;
-    }
-    // Create
-    public PostgresUser CreatePGUser(PostgresUser user) {
-        return pgRepository.save(user);
-    }
-    // Update
-    public PostgresUser UpdatePGUser(PostgresUser user) {
-        return pgRepository.save(user);
-    }
-    // Read
-    public Optional<PostgresUser> GetPGUser(Integer id) {
-        return pgRepository.findById(id);
-    }
-    public List<PostgresUser> GetAllPGUsers() {
-        return pgRepository.findAll();
-    }
-    // Delete
-    public void DeletePGUser(Integer id) {
-        pgRepository.deleteById(id);
-    }
-}
-```
-
+> > >
+> > > ```java
+> > > import java.util.List;
+> > > import java.util.Optional;
+> > > import org.springframework.stereotype.Service;
+> > > @Service
+> > > public class pgService {
+> > >     // JpaRepository instance
+> > >     PgRepository pgRepository;
+> > >     // @Autowired 생략 가능한 Constructor Based Dependency Injection
+> > >     public pgService(PgRepository pgRepository) {
+> > >         this.pgRepository = pgRepository;
+> > >     }
+> > >     // Create
+> > >     public PostgresUser CreatePGUser(PostgresUser user) {
+> > >         return pgRepository.save(user);
+> > >     }
+> > >     // Update
+> > >     public PostgresUser UpdatePGUser(PostgresUser user) {
+> > >         return pgRepository.save(user);
+> > >     }
+> > >     // Read
+> > >     public Optional<PostgresUser> GetPGUser(Integer id) {
+> > >         return pgRepository.findById(id);
+> > >     }
+> > >     public List<PostgresUser> GetAllPGUsers() {
+> > >         return pgRepository.findAll();
+> > >     }
+> > >     // Delete
+> > >     public void DeletePGUser(Integer id) {
+> > >         pgRepository.deleteById(id);
+> > >     }
+> > > }
+> > > ```
+> > >
 > > > 。`JpaRepository.save(DB Entity)`는 `CREATE`와 `UPDATE` 기능을 수행.  
 > > > ▶ 기존 `Entity`를 사용 시 `UPDATE`, 새로운 `Entity`를 사용 시 `INSERT`
 > >
 > > > **`CRUD`기능을 포함한 `REST API`를 구현할 Controller Class 생성**  
 > > > 。`JPA CRUD`를 사전에 정의한 `pgService` Spring Bean instance를 생성하여 의존성 주입하여 수행.
-
-```java
-import jakarta.validation.Valid;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
-import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
-import java.net.URI;
-import java.util.List;
-import java.util.Optional;
-@RestController
-public class PgController {
-    // JPA Business Logic을 사전에 정의한 Spring Bean
-    pgService pgservice;
-    // @Autowired 생략 가능한 Constructor Based Dependency Injection
-    public PgController(pgService pgservice) {
-        this.pgservice = pgservice;
-    }
-    // GET Method 구현
-    // GET /users : 모든 사용자 조회
-    @GetMapping(path="/pg/jpa/users")
-    public List<PostgresUser> ListAllUsers(){
-        // JpaRepository를 구현한 Service Class의 JpaRepository객체.findAll() Method 활용.
-        List<PostgresUser> users = pgservice.GetAllPGUsers();
-        return users;
-    }
-    // GET /users/{id} : 특정 사용자 조회
-    @GetMapping(path="/pg/jpa/users/{id}")
-    public Optional<PostgresUser> GetUserById(@PathVariable int id){
-        // JpaRepository를 구현한 Service Class의 JpaRepository객체.findById() Method 활용.
-        // 가져온 데이터는 Optional<PostgresUser>로 return.
-        Optional<PostgresUser> user = pgservice.GetPGUser(id);
-        if(user.isEmpty()){ // 해당 id가 존재하지 않는 경우 발생.
-            throw new UserNotFoundException("id :" + id);
-        }
-        return user;
-    }
-    // POST Method 구현
-    // POST /users : 새로운 사용자 생성
-    @PostMapping(path="/pg/jpa/users")
-    public ResponseEntity<PostgresUser> createUser(@Valid @RequestBody PostgresUser user) {
-        // @RequestBody : HttpRequest의 Body(=JSON Format)를 Bean으로 변환하여 저장.
-        // JpaRepository를 구현한 Service Class의 JpaRepository객체.save() Method 활용.
-        PostgresUser savedUser = pgservice.SavePGUser(user);
-        //REST API에서 알맞은 Response Status를 Client에게 반환하는 코드
-        URI locationHeader = ServletUriComponentsBuilder.fromCurrentRequest()
-                .path("/{id}").buildAndExpand(savedUser.getId()).toUri();
-        // 201 : created status에 해당하는 ResponseEntity<User> 객체를 생성하여 반환.
-        return ResponseEntity.created(locationHeader).build();
-    }
-    // Post의 Update를 수행하고 Save한 PostgresPost instance를 return.
-    // PUT /users/{id}
-    @PutMapping(path="/pg/jpa/users/{id}")
-    public PostgresUser UpdateUserById(@PathVariable int id, @RequestBody PostgresUser user){
-        // HTTP Request Body가 @RequestBody를 통해 변수에 Mapping되어 Update를 수행.
-        pgservice.UpdatePGUser(user);
-        return user;
-    }
-    @DeleteMapping(path="/pg/jpa/users/{id}")
-    public void DeleteUserById(@PathVariable int id){
-        // JpaRepository를 구현한 Service Class의 JpaRepository객체.deleteById() Method 활용.
-        pgservice.DeletePGUser(id);
-    }
-}
-```
-
+> > >
+> > > ```java
+> > > import jakarta.validation.Valid;
+> > > import org.springframework.http.ResponseEntity;
+> > > import org.springframework.web.bind.annotation.*;
+> > > import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
+> > > import java.net.URI;
+> > > import java.util.List;
+> > > import java.util.Optional;
+> > > @RestController
+> > > public class PgController {
+> > >     // JPA Business Logic을 사전에 정의한 Spring Bean
+> > >     pgService pgservice;
+> > >     // @Autowired 생략 가능한 Constructor Based Dependency Injection
+> > >     public PgController(pgService pgservice) {
+> > >         this.pgservice = pgservice;
+> > >     }
+> > >     // GET Method 구현
+> > >     // GET /users : 모든 사용자 조회
+> > >     @GetMapping(path="/pg/jpa/users")
+> > >     public List<PostgresUser> ListAllUsers(){
+> > >         // JpaRepository를 구현한 Service Class의 JpaRepository객체.findAll() Method 활용.
+> > >         List<PostgresUser> users = pgservice.GetAllPGUsers();
+> > >         return users;
+> > >     }
+> > >     // GET /users/{id} : 특정 사용자 조회
+> > >     @GetMapping(path="/pg/jpa/users/{id}")
+> > >     public Optional<PostgresUser> GetUserById(@PathVariable int id){
+> > >         // JpaRepository를 구현한 Service Class의 JpaRepository객체.findById() Method 활용.
+> > >         // 가져온 데이터는 Optional<PostgresUser>로 return.
+> > >         Optional<PostgresUser> user = pgservice.GetPGUser(id);
+> > >         if(user.isEmpty()){ // 해당 id가 존재하지 않는 경우 발생.
+> > >             throw new UserNotFoundException("id :" + id);
+> > >         }
+> > >         return user;
+> > >     }
+> > >     // POST Method 구현
+> > >     // POST /users : 새로운 사용자 생성
+> > >     @PostMapping(path="/pg/jpa/users")
+> > >     public ResponseEntity<PostgresUser> createUser(@Valid @RequestBody PostgresUser user) {
+> > >         // @RequestBody : HttpRequest의 Body(=JSON Format)를 Bean으로 변환하여 저장.
+> > >         // JpaRepository를 구현한 Service Class의 JpaRepository객체.save() Method 활용.
+> > >         PostgresUser savedUser = pgservice.SavePGUser(user);
+> > >         //REST API에서 알맞은 Response Status를 Client에게 반환하는 코드
+> > >         URI locationHeader = ServletUriComponentsBuilder.fromCurrentRequest()
+> > >                 .path("/{id}").buildAndExpand(savedUser.getId()).toUri();
+> > >         // 201 : created status에 해당하는 ResponseEntity<User> 객체를 생성하여 반환.
+> > >         return ResponseEntity.created(locationHeader).build();
+> > >     }
+> > >     // Post의 Update를 수행하고 Save한 PostgresPost instance를 return.
+> > >     // PUT /users/{id}
+> > >     @PutMapping(path="/pg/jpa/users/{id}")
+> > >     public PostgresUser UpdateUserById(@PathVariable int id, @RequestBody PostgresUser user){
+> > >         // HTTP Request Body가 @RequestBody를 통해 변수에 Mapping되어 Update를 수행.
+> > >         pgservice.UpdatePGUser(user);
+> > >         return user;
+> > >     }
+> > >     @DeleteMapping(path="/pg/jpa/users/{id}")
+> > >     public void DeleteUserById(@PathVariable int id){
+> > >         // JpaRepository를 구현한 Service Class의 JpaRepository객체.deleteById() Method 활용.
+> > >         pgservice.DeletePGUser(id);
+> > >     }
+> > > }
+> > > ```
+> > >
 > > > ![](/assets/images/velog/d57e65aef803aa60efc8cb619b7e5a556f218c4819ba0cb498ac54c1b9c0ea6d.png)
 > > >
 > > > ![](/assets/images/velog/42b5541348df1fc1c6c46a2553f56ff6e4a42b2ec7295b24c9018ed76db581fd.png)
@@ -984,77 +984,77 @@ public class PgController {
 > >
 > > > **`Spring JDBC`를 통해 data의 삽입을 용이하게 하는 Spring Bean Class 생성**  
 > > > 。해당 Class를 통해 `Spring Bean` instance를 생성하여 `Spring JDBC`를 통해 DB에 Insert를 수행.
-
-```java
-import java.time.LocalDate;
-public class PostgresUserforJDBC {
-    int id;
-    String name;
-    LocalDate birth_date;
-    public PostgresUserforJDBC(int id, String name, LocalDate birth_date) {
-        this.id = id;
-        this.name = name;
-        this.birth_date = birth_date;
-    }
-    public int getId() {return id; }
-    public void setId(int id) {this.id = id;}
-    public String getName() {return name;}
-    public void setName(String name) {this.name = name;}
-    public LocalDate getBirth_date() {return birth_date;}
-    public void setBirth_date(LocalDate birth_date) {this.birth_date = birth_date; }
-}
-```
+> > >
+> > > ```java
+> > > import java.time.LocalDate;
+> > > public class PostgresUserforJDBC {
+> > >     int id;
+> > >     String name;
+> > >     LocalDate birth_date;
+> > >     public PostgresUserforJDBC(int id, String name, LocalDate birth_date) {
+> > >         this.id = id;
+> > >         this.name = name;
+> > >         this.birth_date = birth_date;
+> > >     }
+> > >     public int getId() {return id; }
+> > >     public void setId(int id) {this.id = id;}
+> > >     public String getName() {return name;}
+> > >     public void setName(String name) {this.name = name;}
+> > >     public LocalDate getBirth_date() {return birth_date;}
+> > >     public void setBirth_date(LocalDate birth_date) {this.birth_date = birth_date; }
+> > > }
+> > > ```
 
 > > > **`Spring JDBC`을 활용하여 `DAO`를 구현하는 Class 생성**  
 > > > 。`Spring JDBC`를 통해 하드코딩한 SQL를 DB에 반영하는 Class객체에 `@Repository`를 선언하여 Spring Bean으로 구체화.  
 > > > 。특정 SQL문을 `JdbcTemplate` Class의 instance를 활용하여 `JdbcTemplate객체.update(SQL구문)`로 DB에 SQL을 반영하는 Logic을 구현.  
 > > > 。`DAO`(Data Access Obejct : DB에 접근하는 역할을 수행하는 객체)
-
-```java
-import org.springframework.jdbc.core.JdbcTemplate;
-import org.springframework.stereotype.Repository;
-@Repository
-public class pgJdbcRepository {
-    private JdbcTemplate jdbcTemplate;
-    // @Autowired  : 생성자기반 의존성주입
-    public pgJdbcRepository(JdbcTemplate jdbcTemplate) {
-        this.jdbcTemplate = jdbcTemplate;
-    }
-    // text-block을 활용한 sql 문자열
-    private static String sqlinsert =
-            """
-            insert into postgres_user(id,birth_date,name) values(?,?,?);
-            """;
-    public void insert(PostgresUserforJDBC user){
-        jdbcTemplate.update(sqlinsert,user.getId(),user.getBirth_date(),user.getName());
-    }
-}
-```
+> > >
+> > > ```java
+> > > import org.springframework.jdbc.core.JdbcTemplate;
+> > > import org.springframework.stereotype.Repository;
+> > > @Repository
+> > > public class pgJdbcRepository {
+> > >     private JdbcTemplate jdbcTemplate;
+> > >     // @Autowired  : 생성자기반 의존성주입
+> > >     public pgJdbcRepository(JdbcTemplate jdbcTemplate) {
+> > >         this.jdbcTemplate = jdbcTemplate;
+> > >     }
+> > >     // text-block을 활용한 sql 문자열
+> > >     private static String sqlinsert =
+> > >             """
+> > >             insert into postgres_user(id,birth_date,name) values(?,?,?);
+> > >             """;
+> > >     public void insert(PostgresUserforJDBC user){
+> > >         jdbcTemplate.update(sqlinsert,user.getId(),user.getBirth_date(),user.getName());
+> > >     }
+> > > }
+> > > ```
 
 > > > **`CommandLineRunner` 상속 Class 생성**  
 > > > 。`CommandLineRunner`를 상속한 Class를 정의하여 `run()`을 통해 application 구동 시 DB와 상호작용하는 기능을 구현한 `Spring Bean`( = `pgJdbcRepositor` ) instance의 method를 작동.  
 > > > ▶ `JdbcTemplate`의 `update(sql)` method로 DB와 상호작용을 수행하는 method를 구현.
 > > >
 > > > 。`Query문` 입력 시 `text-block`내에 SQL문을 입력.
-
-```java
- import org.springframework.boot.CommandLineRunner;
-import org.springframework.stereotype.Component;
-import java.time.LocalDate;
-@Component
-public class pgCodeLineRunnerClass implements CommandLineRunner {
-    private pgJdbcRepository jdbcRepository;
-    // @Autowired  : 생성자기반 의존성주입
-    public pgCodeLineRunnerClass(pgJdbcRepository jdbcRepository) {
-        this.jdbcRepository = jdbcRepository;
-    }
-    @Override
-    public void run(String... args) throws Exception {
-        jdbcRepository.insert(new PostgresUserforJDBC(2, "Lee",LocalDate.now()));
-    }
-}
-```
-
+> > >
+> > > ```java
+> > >  import org.springframework.boot.CommandLineRunner;
+> > > import org.springframework.stereotype.Component;
+> > > import java.time.LocalDate;
+> > > @Component
+> > > public class pgCodeLineRunnerClass implements CommandLineRunner {
+> > >     private pgJdbcRepository jdbcRepository;
+> > >     // @Autowired  : 생성자기반 의존성주입
+> > >     public pgCodeLineRunnerClass(pgJdbcRepository jdbcRepository) {
+> > >         this.jdbcRepository = jdbcRepository;
+> > >     }
+> > >     @Override
+> > >     public void run(String... args) throws Exception {
+> > >         jdbcRepository.insert(new PostgresUserforJDBC(2, "Lee",LocalDate.now()));
+> > >     }
+> > > }
+> > > ```
+> > >
 > > > 。`@SpringBootApplication` Class의 `Component Scan`에 의해 `@Component`가 선언된 해당 `CommandLineRunner` Class를 식별하여 `run() method`를 실행하여 `DAO`에서 구현된 `JdbcTemplate`와 `SQL`로 `Spring JDBC` 기능을 실행.
 > > >
 > > > ![](/assets/images/velog/306a62e5527ccf096b671891a41c5d3b0cc3cc6e95fa80fad070022dcb6b6da7.png)
@@ -1105,14 +1105,14 @@ Spring Security로 Authentication 구현
 > 。[Spring Security 공부내용](/posts/spring-boot-3-spring-framework-6-section-9-c311cbdcb52b/)
 >
 > > **Spring Security Dependency 추가하기.**
-
-```xml
-  <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-security</artifactId>
-  </dependency>
-```
-
+> >
+> > ```xml
+> >   <dependency>
+> >             <groupId>org.springframework.boot</groupId>
+> >             <artifactId>spring-boot-starter-security</artifactId>
+> >   </dependency>
+> > ```
+> >
 > > 。 dependency를 추가 후 spring application을 재실행 시 console의 log창에 개발용 자격증명의 `PW`가 생성되어 표시.  
 > > 。 Spring Security Framework의 dependency를 추가하는 경우 Spring application의 `Controller`가 mapping하는 모든 url로 연결 시 Spring 로그인 창이 도출.
 > >
@@ -1128,12 +1128,12 @@ Spring Security로 Authentication 구현
 > >
 > > > **개발용 자격증명의 Username과 Password 변경방법**  
 > > > 。```application.properties```에 다음 구문을 추가.
-
-```
-spring.security.user.name=user123
-spring.security.user.password=pw456
-```
-
+> > >
+> > > ```
+> > > spring.security.user.name=user123
+> > > spring.security.user.password=pw456
+> > > ```
+> > >
 > > > 。해당 구문 추가 후 로그인 시 변경된 개발용 자격증명에 로그인이 가능.
 >
 > > **```Authorization Header```를 추가하여 `REST API`를 활용하여  `GET HTTP Request` 전송하기**  
@@ -1166,37 +1166,37 @@ spring.security.user.password=pw456
 > > > ▶ 기본기능과 추가기능을 모두 구현해야함.  
 > > > 。**```@Configuration```**을 선언한 class를 생성 및 `HttpSecurity` instance를 매개변수로하여 `SecurityFilterChain` type의 `Spring Bean` instance를 생성 및 return하는 `@Bean method`를 구현.  
 > > > ▶ `@Bean method`에서는 `HttpSecurity` instance를 이용하여 `SecurityFilterChain`의 **기본기능( Default )과 추가기능( Additional )**을 모두 구현 후 `HttpSecurity` instance를 반환.
-
-```java
-import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
-import org.springframework.security.config.Customizer;
-import org.springframework.security.config.annotation.web.builders.HttpSecurity;
-import org.springframework.security.web.SecurityFilterChain;
-@Configuration
-public class pgSecurityConfiguration {
-    @Bean
-    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
-        // 인증된 Http Request에 대해 승인처리 설정.
-        http.authorizeHttpRequests(
-                auth->auth.anyRequest().authenticated()
-        );
-        // 인증되지않은 Http Request에 대해 로그인 양식 도출.
-        http.httpBasic(Customizer.withDefaults());
-        // CSRF 비활성화
-        http.csrf(csrf->csrf.disable());
-        // SecurityFilterChain instance를 Spring bean으로 반환
-        return http.build();
-    }
-}
-```
-
+> > >
+> > > ```java
+> > > import org.springframework.context.annotation.Bean;
+> > > import org.springframework.context.annotation.Configuration;
+> > > import org.springframework.security.config.Customizer;
+> > > import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+> > > import org.springframework.security.web.SecurityFilterChain;
+> > > @Configuration
+> > > public class pgSecurityConfiguration {
+> > >     @Bean
+> > >     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+> > >         // 인증된 Http Request에 대해 승인처리 설정.
+> > >         http.authorizeHttpRequests(
+> > >                 auth->auth.anyRequest().authenticated()
+> > >         );
+> > >         // 인증되지않은 Http Request에 대해 로그인 양식 도출.
+> > >         http.httpBasic(Customizer.withDefaults());
+> > >         // CSRF 비활성화
+> > >         http.csrf(csrf->csrf.disable());
+> > >         // SecurityFilterChain instance를 Spring bean으로 반환
+> > >         return http.build();
+> > >     }
+> > > }
+> > > ```
+> > >
 > > > 。기본기능 : **Authentication 되지 않은 HttpRequest에 대해서 login form 표현**
-
-```
-  HttpRequest객체.httpBasic(withDefaults())
-```
-
+> > >
+> > > ```
+> > >   HttpRequest객체.httpBasic(withDefaults())
+> > > ```
+> > >
 > > > 。 **```Authorization Header```에 자격증명을 담아 `HTTP Request`를 전달해야하므로, ```formLogin```이 아닌, ```httpBasic``` 사용.**  
 > > > ▶ ```httpBasic()```에 관련된 기본값인 ```withDefaults()```을 적용하여 기본 로그인 페이지로 이동하도록 설정.
 > > >
@@ -1254,36 +1254,36 @@ public class pgSecurityConfiguration {
 >
 > > **Docker를 이용해서 MySQL 실행**  
 > > 。Docker를 실행한 후 ```PowerShell```을 실행하여 다음 구문을 입력하여 MySQL에 속한 Docker Container 생성.
-
-```
-docker run --detach --env MYSQL_ROOT_PASSWORD=dummypassword --env MYSQL_USER=social-media-user --env MYSQL_PASSWORD=dummypassword --env MYSQL_DATABASE=social-media-database --name mysql --publish 3306:3306 mysql:8-oracle
-```
-
+> >
+> > ```
+> > docker run --detach --env MYSQL_ROOT_PASSWORD=dummypassword --env MYSQL_USER=social-media-user --env MYSQL_PASSWORD=dummypassword --env MYSQL_DATABASE=social-media-database --name mysql --publish 3306:3306 mysql:8-oracle
+> > ```
+> >
 > > 。생성이 될 경우 다음 구문으로 실행중인 Container 목록을 확인 가능.
 > >
 > > ![](/assets/images/velog/b1dce5980140181759f2e7ff52cc15f2106e2d7068d2311167bb77c45c7fbc62.png)
 > >
 > > 。```application.properties```에 다음 설정 정의 및 ```H2-DB```관련 설정 삭제.  
 > > [Property 정보](/posts/spring-boot-3-spring-framework-6-section-9-5ihrz0nl-a2ca3e5d83f6/)
-
-```
-spring.jpa.hibernate.ddl-auto=update
-spring.datasource.url=jdbc:mysql://localhost:3306/social-media-database
-spring.datasource.username=social-media-user
-spring.datasource.password=dummypassword
-spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.MySQL8Dialect
-```
+> >
+> > ```
+> > spring.jpa.hibernate.ddl-auto=update
+> > spring.datasource.url=jdbc:mysql://localhost:3306/social-media-database
+> > spring.datasource.username=social-media-user
+> > spring.datasource.password=dummypassword
+> > spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.MySQL8Dialect
+> > ```
 
 > > **MySQL dependency 추가**  
 > > 。```H2-DB``` 관련 dependency는 삭제하기.
-
-```xml
-  <dependency>
-            <groupId>com.mysql</groupId>
-            <artifactId>mysql-connector-j</artifactId>
-  </dependency>
-```
-
+> >
+> > ```xml
+> >   <dependency>
+> >             <groupId>com.mysql</groupId>
+> >             <artifactId>mysql-connector-j</artifactId>
+> >   </dependency>
+> > ```
+> >
 > > > 이때 , 브라우저에 ```localhost:8080/jpa/users```를 검색 시 Response에서 return되는 ```List<User Bean>```들이 포함되지 않는다.  
 > > > 。이는 ```data.sql``` 내 정의한 초기값 data는 In-Memory DB(```H2-DB```)에 연결시만 실행되지 실제 DB(```MySQL```)로 연결 시 실행되지 않기 때문.
 >
@@ -1314,12 +1314,12 @@ spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.MySQL8Dialect
 > >
 > > > ```\sql```을 입력 후 SQL Query를 입력하여 데이터 조회.  
 > > > ex)
-
-```
-  \sql
-  select * from post;
-```
-
+> > >
+> > > ```
+> > >   \sql
+> > >   select * from post;
+> > > ```
+> > >
 > > > ![](/assets/images/velog/f6f29ee0faa7884ced2c2e5629dcfbf7b74830027c5d42a1b5841648db254ba5.png)
 > > >
 > > > ![](/assets/images/velog/a21dbc96eb9d701b857a57218bf274f14412e9dce6026d19934ddc5600619aaa.png)

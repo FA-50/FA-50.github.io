@@ -38,25 +38,25 @@ last_modified_at: 2026-11-03 16:26:38 +0900
 > > ▶ **`@Transactional(readOnly=true)`를 선언할 경우 `Dirty Checking`의 작동이 차단**되어 `Entity`가 `수정`되더라도 `DB Table`에 반영되지않음
 > >
 > > 。실무에서는 `서비스 계층`의 `클래스 레벨`에 `@Transactional(readOnly = true)`를 선언하고, 내부 `쓰기작업`을 수행하는 `메서드`에 대해서는 `@Transactional(readOnly = false)`를 선언
-
-```java
- @Service
-@Transactional(readOnly = true)
-@RequiredArgsConstructor
-public class OrderService {
-    private final OrderRepository orderRepository;
-    //
-    @Transactional(readOnly = false)
-    public Orders saveOrders(Orders orders){
-        return orderRepository.saveOrders(orders);
-    }
-    //
-    @Transactional(readOnly = false)
-    public OrderItem saveOrderItems(OrderItem orderitem){
-        return orderRepository.saveOrderItems(orderitem);
-    }
-}
-```
+> >
+> > ```java
+> >  @Service
+> > @Transactional(readOnly = true)
+> > @RequiredArgsConstructor
+> > public class OrderService {
+> >     private final OrderRepository orderRepository;
+> >     //
+> >     @Transactional(readOnly = false)
+> >     public Orders saveOrders(Orders orders){
+> >         return orderRepository.saveOrders(orders);
+> >     }
+> >     //
+> >     @Transactional(readOnly = false)
+> >     public OrderItem saveOrderItems(OrderItem orderitem){
+> >         return orderRepository.saveOrderItems(orderitem);
+> >     }
+> > }
+> > ```
 
 > > **`@Transactional(propagation = Propagation.REQUIRES_NEW)`**  
 > > 。복수의 `트랜잭션` 간 `호출관계`에 따라서 기존 `트랜잭션`을 그대로 이어서 할건지, 새로 `트랜잭션`을 생성할지를 결정
@@ -65,37 +65,37 @@ public class OrderService {
 > > ▶ `트랜잭션`의 `독립`을 보장
 >
 > > **`@Transactional` 원리**
-
-```java
-private final PlatformTransactionManager transactionManager;
-	public void createMember(MemberCreateRequest request){
-		var transaction = transactionManager.getTransaction(new DefaultTransactionAttribute());
-		try{
-			var member = new MemberEntity(
-				//
-			);
-			memberRepository.save(member);
-		}catch(Exception e){
-			// 실패 시 롤백
-			transactionManager.rollback(transaction);
-		}
-		// 커밋
-		transactionManager.commit(transaction);
-	}
-```
-
+> >
+> > ```java
+> > private final PlatformTransactionManager transactionManager;
+> > 	public void createMember(MemberCreateRequest request){
+> > 		var transaction = transactionManager.getTransaction(new DefaultTransactionAttribute());
+> > 		try{
+> > 			var member = new MemberEntity(
+> > 				//
+> > 			);
+> > 			memberRepository.save(member);
+> > 		}catch(Exception e){
+> > 			// 실패 시 롤백
+> > 			transactionManager.rollback(transaction);
+> > 		}
+> > 		// 커밋
+> > 		transactionManager.commit(transaction);
+> > 	}
+> > ```
+> >
 > > 。`DB`에 `Transaction`을 수행 시 `원자성`을 보장하기위해 `transactionManager`를 통한 `commit`과 `rollback`을 수행하는 `코드`를 일일히 지정
-
-```java
-@Transactional // 트랜잭션의 원자성 보장
-	public void createMember(MemberCreateRequest request){
-		var member = new MemberEntity(
-			//
-		);
-		memberRepository.save(member);
-	}
-```
-
+> >
+> > ```java
+> > @Transactional // 트랜잭션의 원자성 보장
+> > 	public void createMember(MemberCreateRequest request){
+> > 		var member = new MemberEntity(
+> > 			//
+> > 		);
+> > 		memberRepository.save(member);
+> > 	}
+> > ```
+> >
 > > ▶ 해당 과정을 단순하게 `메서드 레벨`에서 `@Transactional`을 선언하여 `원자성`을 보장가능
 
 > **`테스트 코드`에서의 `@Transactional`**  

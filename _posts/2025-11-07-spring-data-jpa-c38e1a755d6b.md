@@ -14,11 +14,11 @@ image:
 ---
 
 > **`Spring Data JPA`**
-
-```
-implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
-```
-
+>
+> ```
+> implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+> ```
+>
 > 。`JAVA`의 `ORM 기술`인 `JPA`를 더 간단하게 사용할 수 있도록 사용하는 `Spring JPA 라이브러리`  
 > ▶ `JPA`의 `EntityManager`를 직접 사용하는 대신 간단하게 `JpaRepository<Entity Type,Key Type>`를 확장하여 활용
 >
@@ -36,21 +36,21 @@ implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
 > ▶ `QueryDSL`을 통해 개선
 
 > **따로 `Repository Class`를 정의할 필요없이 `CRUD`를 수행할 `DB Entity`를  `JpaRepository<Entity Type,Key Type>`로 설정하여 `확장`하는 `Repository 인터페이스`를 선언 및 `Service Class`에 `필드`로 선언하여 `CRUD` 수행**
-
-```java
-public interface MemberRepository extends JpaRepository<MemberEntity, UUID> {
-}
-```
-
-```java
-@RequiredArgsConstructor
-@Service
-public class MemberService {
-    // 생성자 의존성 주입
-	private final MemberRepository memberRepository
-}
-```
-
+>
+> ```java
+> public interface MemberRepository extends JpaRepository<MemberEntity, UUID> {
+> }
+> ```
+>
+> ```java
+> @RequiredArgsConstructor
+> @Service
+> public class MemberService {
+>     // 생성자 의존성 주입
+> 	private final MemberRepository memberRepository
+> }
+> ```
+>
 > ▶ `Service Class`의 `필드`에 해당 `인터페이스 구현체`를 선언 시 `Spring Context`에서 자동으로 `JpaRepository 구현체`를 `의존성주입`하여 `JpaRepository API`( `save()` 등 )를 호출 시 `Course Entity`에 대한 `CRUD`를 `Entity Manager`에 의해 수행
 
 > **`Spring Data JPA` 원리**  
@@ -63,21 +63,21 @@ public class MemberService {
 > > ![](/assets/images/velog/c7e349c6a1e492eb6a2780545cbbecd02c95d743605e5498d96ced378c84ca5c.png)
 > >
 > > ▶ `Spring JPA` 내 기본 구현된 `CRUD 메서드`들은 `Generics`에 지정된 `Entity Class`를 기반으로 `작업`을 수행
-
-```java
-@Override
-	@Transactional
-	public <S extends T> S save(S entity) {
-		Assert.notNull(entity, ENTITY_MUST_NOT_BE_NULL);
-		if (entityInformation.isNew(entity)) {
-			entityManager.persist(entity);
-			return entity;
-		} else {
-			return entityManager.merge(entity);
-		}
-	}
-```
-
+> >
+> > ```java
+> > @Override
+> > 	@Transactional
+> > 	public <S extends T> S save(S entity) {
+> > 		Assert.notNull(entity, ENTITY_MUST_NOT_BE_NULL);
+> > 		if (entityInformation.isNew(entity)) {
+> > 			entityManager.persist(entity);
+> > 			return entity;
+> > 		} else {
+> > 			return entityManager.merge(entity);
+> > 		}
+> > 	}
+> > ```
+> >
 > > ▶ `SimpleJpaRepository` 내 구현된 `save() 메서드`로서 `JpaRepository<Entity클래스,ID타입>`를 지정 시 해당 `Entity클래스`로 `Generic`이 지정.
 >
 > > **`JpaRepository<Entity클래스,ID타입>`을 `확장`한 `Repository 인터페이스`를 `의존성 주입` 시 `Entity 클래스`로 `Generics`가 지정된 `SimpleJpaRepository 구현체`가 주입**
@@ -88,34 +88,34 @@ public class MemberService {
 > > ▶ 해당 `Spring Bean`을 `의존성 주입` 받은 후 `Spring Data JPA`에서 기본 구현된 `Crud 메서드`를 사용
 
 > **`Spring Data JPA` 관련 `환경설정`**
-
-```yaml
-spring:
-  jpa:
-    hibernate:
-      ddl-auto: update
-    properties:
-      hibernate:
-        format_sql: true
-        dialect: org.hibernate.dialect.MySQLDialect
-        jdbc:
-          time_zone: Asia/Seoul
-    show_sql: true
-```
-
+>
+> ```yaml
+> spring:
+>   jpa:
+>     hibernate:
+>       ddl-auto: update
+>     properties:
+>       hibernate:
+>         format_sql: true
+>         dialect: org.hibernate.dialect.MySQLDialect
+>         jdbc:
+>           time_zone: Asia/Seoul
+>     show_sql: true
+> ```
+>
 > 。`application.yml`의 `spring: jpa`에서 설정하는 내용
 >
 > 。`Spring Boot`의 `application.yml`에서 `spring.datasource`의 설정을 수행하는 경우, 해당 설정값을 기반으로 `DataSource 객체`가 생성되어 `Spring Bean`으로 등록  
 > ▶ `DataSource 구현체`의 경우 `Hikari Connection Pool`을 기반으로 생성됨.
-
-```java
-   datasource:
-    url: jdbc:h2:mem:test-db;MODE=MYSQL;
-    username: sa
-    password:
-    driver-class-name: org.h2.Driver
-```
-
+>
+> ```java
+>    datasource:
+>     url: jdbc:h2:mem:test-db;MODE=MYSQL;
+>     username: sa
+>     password:
+>     driver-class-name: org.h2.Driver
+> ```
+>
 > ![](/assets/images/velog/ec0cc860c1c25126789191cfe0af028c9f2f1c1964833b4064f186118a49375a.png)
 >
 > ▶ `application.yml`의 `DataSource 설정`을 기반으로 `HikariCP`가 생성되어 `Spring Bean`으로 등록
@@ -187,16 +187,16 @@ spring:
 > > **`구현체.saveAndFlush(DBEntity객체)`**  
 > > 。**`Pending 상태`의 특정 `Entity`만 선택하여 `매핑`된 `DB Table`에 반영**하는 `Update SQL`을 전송  
 > > ▶ `EntityManager.persist()`를 수행 후 `flush()`를 수행하는 `로직`을 포함
-
-```java
-@Override
-	@Transactional
-	public <S extends T> S saveAndFlush(S entity) {
-		S result = save(entity);
-		flush();
-		return result;
-	}
-```
+> >
+> > ```java
+> > @Override
+> > 	@Transactional
+> > 	public <S extends T> S saveAndFlush(S entity) {
+> > 		S result = save(entity);
+> > 		flush();
+> > 		return result;
+> > 	}
+> > ```
 
 > > **`구현체.save(DBEntity객체)`** :  
 > > 。`영속성 컨텍스트`에 `EntityManager객체.persist()`에 의해 `DB Entity 객체`를 `INSERT`하는 역할을 수행하는 `API`  
@@ -223,29 +223,29 @@ spring:
 > >
 > > 。`JpaRepository`의 `findById()` 사용 시 `NPE`를 방지하기위해 `영속성 컨텍스트`에서 조회한 `Entity`를 `Optional<Entity타입>`으로 반환  
 > > ▶ `default 메서드`를 통해 `Repository Layer`에서 `Optional 객체`에 대한 처리로직까지 작성 가능.
-
-```java
-Optional<Member> findByEmail(String email);
-    default Member findByEmailOrThrow(String email){
-        return findByEmail(email).orElseThrow(
-                () -> new RuntimeException("적합하지 않은 이메일입니다.")
-        );
-    }
-```
+> >
+> > ```java
+> > Optional<Member> findByEmail(String email);
+> >     default Member findByEmailOrThrow(String email){
+> >         return findByEmail(email).orElseThrow(
+> >                 () -> new RuntimeException("적합하지 않은 이메일입니다.")
+> >         );
+> >     }
+> > ```
 
 > > **`구현체.count()`** :  
 > > 。특정 `DB Table`의 `DB Entity`의 갯수 확인
 >
 > > **`구현체.findAll()`** :  
 > > 。`@Entity`를 통해 특정 `DB Entity Class`와 `Mapping`된 `DB Table`의 모든 `DB Entity`를 `List<Entity객체>`으로 return
-
-```java
-@GetMapping(path="/jpa/users")
-    public List<User> ListAllUsers(){
-        List<User> users = userRepository.findAll();
-        return users;
-    }
-```
+> >
+> > ```java
+> > @GetMapping(path="/jpa/users")
+> >     public List<User> ListAllUsers(){
+> >         List<User> users = userRepository.findAll();
+> >         return users;
+> >     }
+> > ```
 
 > > **`구현체.getReferenceById()`** :  
 > > 。`DB Table`에서 `ID`에 해당하는 `Spring Bean`을 return.  

@@ -18,14 +18,14 @@ last_modified_at: 2026-12-14 13:11:35 +0900
 > ex ) `연결리스트`는 각 `노드`가 동일한 `Type`을 가지는 다음 `노드`를 지시하는 `포인터`를 포함하므로 `자기참조형`
 >
 > 。`Node<E>`는 `Generic`으로 구현되므로 모든 Class Type에 대해 활용할 수 있음
-
-```java
-class Node<E>{
-    E data;
-    Node<E> next;
-    public Node (E data, Node<E> next) {
-        this.data = data;
-        this.next = next;
-    }
-}
-```
+>
+> ```java
+> class Node<E>{
+>     E data;
+>     Node<E> next;
+>     public Node (E data, Node<E> next) {
+>         this.data = data;
+>         this.next = next;
+>     }
+> }
+> ```

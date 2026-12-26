@@ -33,68 +33,68 @@ last_modified_at: 2026-12-18 23:08:56 +0900
 
 > **`@Configuration Class`에 `JWT Encoder` 및 필요한 `Spring Bean` 정의하기**  
 > 。`KeyPair` , `RSAKey` , `JWKSource` , `JwtDecoder` , `JwtEncoder`를 각각 `Spring Bean`으로 등록
-
-```java
-@Configuration
-@RequiredArgsConstructor
-public class KeyConfiguration {
-	private final PojoJwtProperties pojoJwtProperties;
-	@Bean
-	public KeyPair generateKeyPair() throws NoSuchAlgorithmException {
-		// RSA 알고리즘을 사용하는 KeyPairGenerator 설정 및 Key객체 생성하여 SpringBean으로 등록
-        // Key 크기 : 2048bit 설정
-		KeyPairGenerator keyPairGenerator = KeyPairGenerator.getInstance("RSA");
-        keyPairGenerator.initialize(2048);
-		return  keyPairGenerator.generateKeyPair();
-	}
-	@Bean
-	// Spring Bean에 등록된 KeyPair을 매개변수로 의존성주입
-	public RSAKey generateRSAKey(KeyPair keyPair){
-		String keyId = pojoJwtProperties.getJwtProperties().keyId();
-		return new RSAKey
-			// Public Key객체를 RSAPublicKey로 casting하여 설정.
-			.Builder((RSAPublicKey)keyPair.getPublic())
-			// Private Key 객체를 RSAPrivateKey로 casting하여 설정.
-			.privateKey((RSAPrivateKey)keyPair.getPrivate())
-			// application.yml에 설정한 Key ID를 가져오기
-			.keyID(keyId)
-			.build();
-	}
-	@Bean
-	// Spring Bean에 등록된 RSAKey를 매개변수로 의존성주입
-	public JWKSource generateJWKSource(RSAKey rsaKey){
-		JWKSet jwkSet = new JWKSet(rsaKey);
-		return (((jwkSelector, securityContext) -> jwkSelector.select(jwkSet)));
-	}
-	@Bean
-	// Spring Bean에 등록된 RSAKey를 매개변수로 의존성주입
-	public JwtDecoder jwtDecoder(RSAKey rsaKey) throws JOSEException {
-		return NimbusJwtDecoder.withPublicKey(rsaKey.toRSAPublicKey()).build();
-	}
-	@Bean
-	// Spring Bean에 등록된 JWKSource<SecurityContext>를 매개변수로 의존성주입
-	public JwtEncoder jwtEncoder(JWKSource<SecurityContext> jwkSource) throws JOSEException {
-		return new NimbusJwtEncoder(jwkSource);
-	}
-}
-```
+>
+> ```java
+> @Configuration
+> @RequiredArgsConstructor
+> public class KeyConfiguration {
+> 	private final PojoJwtProperties pojoJwtProperties;
+> 	@Bean
+> 	public KeyPair generateKeyPair() throws NoSuchAlgorithmException {
+> 		// RSA 알고리즘을 사용하는 KeyPairGenerator 설정 및 Key객체 생성하여 SpringBean으로 등록
+>         // Key 크기 : 2048bit 설정
+> 		KeyPairGenerator keyPairGenerator = KeyPairGenerator.getInstance("RSA");
+>         keyPairGenerator.initialize(2048);
+> 		return  keyPairGenerator.generateKeyPair();
+> 	}
+> 	@Bean
+> 	// Spring Bean에 등록된 KeyPair을 매개변수로 의존성주입
+> 	public RSAKey generateRSAKey(KeyPair keyPair){
+> 		String keyId = pojoJwtProperties.getJwtProperties().keyId();
+> 		return new RSAKey
+> 			// Public Key객체를 RSAPublicKey로 casting하여 설정.
+> 			.Builder((RSAPublicKey)keyPair.getPublic())
+> 			// Private Key 객체를 RSAPrivateKey로 casting하여 설정.
+> 			.privateKey((RSAPrivateKey)keyPair.getPrivate())
+> 			// application.yml에 설정한 Key ID를 가져오기
+> 			.keyID(keyId)
+> 			.build();
+> 	}
+> 	@Bean
+> 	// Spring Bean에 등록된 RSAKey를 매개변수로 의존성주입
+> 	public JWKSource generateJWKSource(RSAKey rsaKey){
+> 		JWKSet jwkSet = new JWKSet(rsaKey);
+> 		return (((jwkSelector, securityContext) -> jwkSelector.select(jwkSet)));
+> 	}
+> 	@Bean
+> 	// Spring Bean에 등록된 RSAKey를 매개변수로 의존성주입
+> 	public JwtDecoder jwtDecoder(RSAKey rsaKey) throws JOSEException {
+> 		return NimbusJwtDecoder.withPublicKey(rsaKey.toRSAPublicKey()).build();
+> 	}
+> 	@Bean
+> 	// Spring Bean에 등록된 JWKSource<SecurityContext>를 매개변수로 의존성주입
+> 	public JwtEncoder jwtEncoder(JWKSource<SecurityContext> jwkSource) throws JOSEException {
+> 		return new NimbusJwtEncoder(jwkSource);
+> 	}
+> }
+> ```
 
 > **[`RSA 암호화 알고리즘`](/posts/encoding-hashing-encryption---aes---rsa-8d293588b763/)을 설정한 `KeyPairGenerator`를 통해 `Key Pair 객체`를 생성하여 `Spring Bean`으로 등록**  
 > 。`@Configuration Class`에  `@Bean Method` 정의
 >
 > 。`RSA` 암호화 알고리즘을 통해 `Public Key` , `Private Key`로 구성된 `Key Pair` 객체를 생성하여 `Spring Bean`으로 등록  
 > ▶ `KeyPair`을 필요로하는 `Method`의 매개변수로 자동으로 `의존성 주입`
-
-```java
-@Bean
-	public KeyPair generateKeyPair() throws NoSuchAlgorithmException {
-		// RSA 알고리즘을 사용하는 KeyPairGenerator객체 생성 및 Key 크기 : 2048bit 설정
-		KeyPairGenerator keyPairGenerator = KeyPairGenerator.getInstance("RSA");
-        keyPairGenerator.initialize(2048);
-		return  keyPairGenerator.generateKeyPair();
-	}
-```
-
+>
+> ```java
+> @Bean
+> 	public KeyPair generateKeyPair() throws NoSuchAlgorithmException {
+> 		// RSA 알고리즘을 사용하는 KeyPairGenerator객체 생성 및 Key 크기 : 2048bit 설정
+> 		KeyPairGenerator keyPairGenerator = KeyPairGenerator.getInstance("RSA");
+>         keyPairGenerator.initialize(2048);
+> 		return  keyPairGenerator.generateKeyPair();
+> 	}
+> ```
+>
 > ▶  `RSA 알고리즘`으로 생성된 `2048 bit` 크기의 `Public Key`, `Private Key`를 포함한 `KeyPair 객체`가 생성되어 `Spring Bean`으로서 등록
 
 > **`KeyPair`** : `import java.security.KeyPair;`  
@@ -131,62 +131,62 @@ public class KeyConfiguration {
 > ▶ 해당 `key id`로 `KeyPairGenerator`에 의해 생성된 `Public Key`는 향후 `JWT 토큰 검증` 시 식별되어 사용됨
 >
 > 。 추가적으로 `AccessToken`과 `RefreshToken`의 `만료시간`을 `yml파일`에 지정하여 `개발자`가 `소스코드`를 수정하지않아도 단순하게 `yml파일`을 수정하여 `만료시간`을 수정하도록 설정
-
-```java
-jwt:
-  keyId: ${ketId:TopOfTheHeadKey}
-  accessTokenExpiration: ${accssTokenMinute:5}
-  refreshTokenExpiration: ${refreshTokenMinute:720}
-```
-
+>
+> ```java
+> jwt:
+>   keyId: ${ketId:TopOfTheHeadKey}
+>   accessTokenExpiration: ${accssTokenMinute:5}
+>   refreshTokenExpiration: ${refreshTokenMinute:720}
+> ```
+>
 > 。`@ConfigurationProperties`를 통해 해당 값을 가져오기  
 > [@ConfigurationProperties](/posts/application-yml-----value-conditionalonproperty-configurationpropertie-5c52740b93ec/)
-
-```java
-@ConfigurationProperties(prefix = "jwt")
-public record JwtProperties(
-                    String keyId, 
-                    Long accessTokenExpiration, 
-                    Long refreshTokenExpiration
-                    ) {
-}
-```
-
-```java
-@Getter
-@Component
-@RequiredArgsConstructor
-@EnableConfigurationProperties(JwtProperties.class)
-public class PojoJwtProperties {
-	private final JwtProperties jwtProperties;
-}
-```
+>
+> ```java
+> @ConfigurationProperties(prefix = "jwt")
+> public record JwtProperties(
+>                     String keyId, 
+>                     Long accessTokenExpiration, 
+>                     Long refreshTokenExpiration
+>                     ) {
+> }
+> ```
+>
+> ```java
+> @Getter
+> @Component
+> @RequiredArgsConstructor
+> @EnableConfigurationProperties(JwtProperties.class)
+> public class PojoJwtProperties {
+> 	private final JwtProperties jwtProperties;
+> }
+> ```
 
 > **`KeyPair 객체`를 `의존성 주입` 받아서 `RSAKey 객체` 생성 후 `Spring Bean`으로 등록** :  `import com.nimbusds.jose.jwk.RSAKey;`  
 > 。 `Nimbus JOSE+JWT` 라이브러리를 활용하여 `RSAKey 객체` 생성.
 >
 > 。`@Configuration Class` 내 `@Bean Method`를 정의하여 `Spring Bean`으로 주입된 `KeyPair객체`를 기반으로  `Private Key`, `Public Key`, `Key ID`를 각각 설정하여  `RSAKey 객체`를 생성 후 `Spring Bean`으로 등록
-
-```java
-@Configuration
-@RequiredArgsConstructor
-public class KeyConfiguration {
-	private final PojoJwtProperties pojoJwtProperties;
-	@Bean
-	// Spring Bean에 등록된 KeyPair을 매개변수로 의존성주입
-	public RSAKey generateRSAKey(KeyPair keyPair){
-		String keyId = pojoJwtProperties.getJwtProperties().keyId();
-		return new RSAKey
-			// Public Key객체를 RSAPublicKey로 casting하여 설정.
-			.Builder((RSAPublicKey)keyPair.getPublic())
-			// Private Key 객체를 RSAPrivateKey로 casting하여 설정.
-			.privateKey((RSAPrivateKey)keyPair.getPrivate())
-			// application.yml에 설정한 Key ID를 가져오기
-			.keyID(keyId)
-			.build();
-	}
-}
-```
+>
+> ```java
+> @Configuration
+> @RequiredArgsConstructor
+> public class KeyConfiguration {
+> 	private final PojoJwtProperties pojoJwtProperties;
+> 	@Bean
+> 	// Spring Bean에 등록된 KeyPair을 매개변수로 의존성주입
+> 	public RSAKey generateRSAKey(KeyPair keyPair){
+> 		String keyId = pojoJwtProperties.getJwtProperties().keyId();
+> 		return new RSAKey
+> 			// Public Key객체를 RSAPublicKey로 casting하여 설정.
+> 			.Builder((RSAPublicKey)keyPair.getPublic())
+> 			// Private Key 객체를 RSAPrivateKey로 casting하여 설정.
+> 			.privateKey((RSAPrivateKey)keyPair.getPrivate())
+> 			// application.yml에 설정한 Key ID를 가져오기
+> 			.keyID(keyId)
+> 			.build();
+> 	}
+> }
+> ```
 
 > **`RSAKey`** : `import com.nimbusds.jose.jwk.RSAKey;` :  
 > 。`Nimbus JOSE+JWT` 라이브러리에서 `RSA`기반 `JWK`( JSON Web Key )를 다루는 `클래스`
@@ -227,33 +227,33 @@ public class KeyConfiguration {
 >
 > 。 `Abstract Method get()` 구현 시 `JWKSet`으로부터 `매개변수`로 주입된 `JWKSelector`를 활용해 `JWKSet`으로부터  `JWT`의 검증을 위해 적절한 `Public Key`를 포함하는 `JWK`를 선택하여 `List<JWK>`로 반환.  
 > ▶ `추상메서드` 구현 시 `JWKSelector.select(JWKSet객체)`를 return하도록 설정
-
-```java
-@Bean
-	// Spring Bean에 등록된 RSAKey를 매개변수로 의존성주입
-	public JWKSource generateJWKSource(RSAKey rsaKey){
-		JWKSet jwkSet = new JWKSet(rsaKey);
-		JWKSource jwkSource = new JWKSource(){
-			@Override
-			public List<JWK> get(JWKSelector jwkSelector, SecurityContext securityContext){
-    // // JWKSet 객체로부터 JWKSelector를 통해 특정조건에 부합하는 JWK를 선택하여 List<JWK>로 반환.
-				return jwkSelector.select(jwkSet);
-			}
-		};
-		return jwkSource;
-	}
-```
-
+>
+> ```java
+> @Bean
+> 	// Spring Bean에 등록된 RSAKey를 매개변수로 의존성주입
+> 	public JWKSource generateJWKSource(RSAKey rsaKey){
+> 		JWKSet jwkSet = new JWKSet(rsaKey);
+> 		JWKSource jwkSource = new JWKSource(){
+> 			@Override
+> 			public List<JWK> get(JWKSelector jwkSelector, SecurityContext securityContext){
+>     // // JWKSet 객체로부터 JWKSelector를 통해 특정조건에 부합하는 JWK를 선택하여 List<JWK>로 반환.
+> 				return jwkSelector.select(jwkSet);
+> 			}
+> 		};
+> 		return jwkSource;
+> 	}
+> ```
+>
 > 。`JWKSource Interface 구현체`를 생성 시 `람다식`을 통해 간단하게 표현 가능.
-
-```java
-@Bean
-	// Spring Bean에 등록된 RSAKey를 매개변수로 의존성주입
-	public JWKSource generateJWKSource(RSAKey rsaKey){
-		JWKSet jwkSet = new JWKSet(rsaKey);
-		return (((jwkSelector, securityContext) -> jwkSelector.select(jwkSet)));
-	}
-```
+>
+> ```java
+> @Bean
+> 	// Spring Bean에 등록된 RSAKey를 매개변수로 의존성주입
+> 	public JWKSource generateJWKSource(RSAKey rsaKey){
+> 		JWKSet jwkSet = new JWKSet(rsaKey);
+> 		return (((jwkSelector, securityContext) -> jwkSelector.select(jwkSet)));
+> 	}
+> ```
 
 > **`JWK` ( JSON Web Key )**  
 > 。`Public Key` 정보를 `JSON Format`으로 표현한 데이터구조.  
@@ -276,13 +276,13 @@ public class KeyConfiguration {
 > 。 `람다식`을 통해 `추상메서드 get()`을 구현하면서 `구현체` 생성
 >
 > 。`JWT`의 검증 수행 시 `JWKSource`에 의해 `JWT 검증`에 필요한 `Public Key`를 제공.
-
-```java
-public interface JWKSource<C extends SecurityContext> {
-    List<JWK> get(JWKSelector var1, C var2) throws KeySourceException;
-}
-```
-
+>
+> ```java
+> public interface JWKSource<C extends SecurityContext> {
+>     List<JWK> get(JWKSelector var1, C var2) throws KeySourceException;
+> }
+> ```
+>
 > > **`get(JWKSelector var1, C var2)`**  
 > > 。 `JWT`의 검증을 위해 적절한 `Public Key`를 포함하는 `JWK`를 찾는 역할을 수행하는 `JWTSource Interface`의 `Abstract Method`.  
 > > ▶ 선택한 `JWK`를 `List<JWK>` type으로 반환
@@ -301,14 +301,14 @@ public interface JWKSource<C extends SecurityContext> {
 >
 > > **`NimbusJwtDecoder.withPublicKey(RSAPublicKey객체)`** :  
 > > 。`사용자`의 `RSAPublicKey객체`를 인자로 전달하여 `Base64`로 `인코딩`된 `JWT`를 `디코딩` 후 `Signature`의 `유효성검증`을 수행하는 `NimbusJwtDecoder 객체`를 생성하는  `static method`
-
-```java
-// Spring Bean에 등록된 RSAKey를 매개변수로 의존성주입
-    @Bean
-    public JwtDecoder jwtDecoder(RSAKey rsaKey) throws JOSEException {
-        return NimbusJwtDecoder.withPublicKey(rsaKey.toRSAPublicKey()).build();
-    }
-```
+> >
+> > ```java
+> > // Spring Bean에 등록된 RSAKey를 매개변수로 의존성주입
+> >     @Bean
+> >     public JwtDecoder jwtDecoder(RSAKey rsaKey) throws JOSEException {
+> >         return NimbusJwtDecoder.withPublicKey(rsaKey.toRSAPublicKey()).build();
+> >     }
+> > ```
 
 > > **`JwtDecoder객체.decode(JWT토큰)`**  
 > > 。`Bearer 접두사`를 제거한 `JWT 토큰`을 인자로 전달 시 `JWKSource`에 사전에 등록되어 `JWT 검증`에 필요한 `Public Key`를 제공받아서 `JWT토큰`의 `Signature`, `exp`, `iat` 등을 모두 검증하는 `메서드`  
@@ -316,28 +316,28 @@ public interface JWKSource<C extends SecurityContext> {
 > > ▶ 해당 `JwtDecoder`는 `JWT 토큰 서명`의 `검증`에 필요한 `Public Key`를 참조하여 해당 서버의 `Public Key`로 발급한 `JWT토큰`인지 `검증`을 수행
 > >
 > > 。`Oauth 2.0 Server`에서 활용하는 경우  `Spring Security`는 `OAuth2.0 Resource Server`로 동작 시 `JWT Token`을 자동으로 검증하지만, 기본 설정으로 `JWT`를 검증하는 `JWK Set`을 알 수 없으므로, `auth server`에서 제공하는 `공개키`인 `JWK Set`를 통해 `Private Key`로 서명된 `JWT 서명`을 검증.
-
-```java
-@Bean
-    public JwtDecoder jwtDecoder() {
-        return NimbusJwtDecoder.withJwkSetUri("https://auth-server-url/.well-known/jwks.json").build();
-    }
-```
-
+> >
+> > ```java
+> > @Bean
+> >     public JwtDecoder jwtDecoder() {
+> >         return NimbusJwtDecoder.withJwkSetUri("https://auth-server-url/.well-known/jwks.json").build();
+> >     }
+> > ```
+> >
 > > ▶ `OAuth2.0`의 `Public Key`를 사용하는 경우 다음처럼 설정
 
 > **`JWT Encoder`를 `Spring Bean`으로 등록**  
 > 。`RSA 암호화 알고리즘`을 통한 `Encrypt`하여 `JWT`를 생성하는 `JWT Encoder` 구현.
 >
 > 。`JWKSource 객체` 를 `주입`받아 `JwtEncoder 인터페이스`의 `구현체`인 `NimbusJwtEncoder 객체`를 생성하여 `Spring Bean`으로 등록하는 `@Bean Method` 생성
-
-```java
-// Spring Bean에 등록된 JWKSource<SecurityContext>를 매개변수로 의존성주입
-    @Bean
-    public JwtEncoder jwtEncoder(JWKSource<SecurityContext> jwkSource){
-        return new NimbusJwtEncoder(jwkSource);
-    }
-```
+>
+> ```java
+> // Spring Bean에 등록된 JWKSource<SecurityContext>를 매개변수로 의존성주입
+>     @Bean
+>     public JwtEncoder jwtEncoder(JWKSource<SecurityContext> jwkSource){
+>         return new NimbusJwtEncoder(jwkSource);
+>     }
+> ```
 
 > **`JwtEncoder`**  
 > 。`JWT`를 생성(`Encrypt`)하는 역할을 수행하는 `인터페이스`  
@@ -441,21 +441,21 @@ public class JwtService {
 > `org.springframework.security.oauth2.jwt.Jwt`  
 > 。`Spring Security`에서 `JWT`를 다룰때 사용하는 Class  
 > ▶ `JWT Token`의 `Header` , `Claims` , `Signature`를 포함하는 `Jwt` instance를 생성하여 활용.
-
-```java
-public final class Jwt {
-    private final String tokenValue;   // 서명된 JWT 문자열
-    private final Instant issuedAt;    // 발급 시간
-    private final Instant expiresAt;   // 만료 시간
-    private final Map<String, Object> headers;  // JWT 헤더 (alg, typ 등)
-    private final Map<String, Object> claims;   // JWT 페이로드 (sub, exp, roles 등)
-  	public String getTokenValue();         // 서명된 JWT 문자열 가져오기
-	public Instant getIssuedAt();          // 발급 시간 가져오기
-	public Instant getExpiresAt();         // 만료 시간 가져오기
-	public Map<String, Object> getHeaders();  // JWT 헤더 가져오기
-	public Map<String, Object> getClaims();   // JWT 페이로드(Claims) 가져오기
-}
-```
+>
+> ```java
+> public final class Jwt {
+>     private final String tokenValue;   // 서명된 JWT 문자열
+>     private final Instant issuedAt;    // 발급 시간
+>     private final Instant expiresAt;   // 만료 시간
+>     private final Map<String, Object> headers;  // JWT 헤더 (alg, typ 등)
+>     private final Map<String, Object> claims;   // JWT 페이로드 (sub, exp, roles 등)
+>   	public String getTokenValue();         // 서명된 JWT 문자열 가져오기
+> 	public Instant getIssuedAt();          // 발급 시간 가져오기
+> 	public Instant getExpiresAt();         // 만료 시간 가져오기
+> 	public Map<String, Object> getHeaders();  // JWT 헤더 가져오기
+> 	public Map<String, Object> getClaims();   // JWT 페이로드(Claims) 가져오기
+> }
+> ```
 
 > **`JwtEncoderParameters`** :  
 > 。`Spring Security`에서 `JWT`를 생성 시 필요한 Parameter( `Claim`, `Header` 등 )를 포함하는 용도의 Class.  
@@ -482,18 +482,18 @@ public final class Jwt {
 > 。`aud` : ( audiance ) : 대상자  
 > 。 `exp` : ( expiration ) : 토큰만료시간  
 > 。 `iat` ( Issued at ) : 토큰발급시간
-
-```java
-JwtClaimsSet.builder()
-        .issuer("my-app") // 발급자 설정
-        .subject("user123") // 사용자 ID
-        .issuedAt(Instant.now()) // 발급 시간
-        .expiresAt(Instant.now().plusSeconds(60*60)) // 만료 시간 (1시간)
-        .claim("roles", List.of("USER", "ADMIN")) // 사용자 역할 추가
-        .claim("email", "user@example.com") // 추가 클레임
-        .build();
-```
-
+>
+> ```java
+> JwtClaimsSet.builder()
+>         .issuer("my-app") // 발급자 설정
+>         .subject("user123") // 사용자 ID
+>         .issuedAt(Instant.now()) // 발급 시간
+>         .expiresAt(Instant.now().plusSeconds(60*60)) // 만료 시간 (1시간)
+>         .claim("roles", List.of("USER", "ADMIN")) // 사용자 역할 추가
+>         .claim("email", "user@example.com") // 추가 클레임
+>         .build();
+> ```
+>
 > > ** `JwtClaimsSet.builder()`** :  
 > > `JwtClaimsSet 객체` 생성
 >

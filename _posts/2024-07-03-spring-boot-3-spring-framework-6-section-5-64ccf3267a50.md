@@ -287,43 +287,43 @@ NFR ( Non Functional Requirements ) : 비기능 요구사항 구현을 위한 �
 > **실습 : 간단한 REST API 구축해보기** [설명](https://velog.io/@wjdtn747/Spring-Boot-3-Spring-Framework-6-Section-11)  
 > 。REST API를 Build하려면 **Spring / Spring MVC / Tomcat / JSON Conversion** 이 필요.  
 > ▶ Spring Starter 로서 `Spring Web` Dependency를 추가 시 위 기능을 전부 사용이 가능하다!
-
-```java
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
-import java.util.Arrays;
-import java.util.List;
-class Course{
-    private long id;
-    private String name;
-    private String description;
-    public Course(long id, String name, String description) {
-        this.id = id;
-        this.name = name;
-        this.description = description;
-    }
-    public long getId() {
-        return id;
-    }
-    public String getDescription() {
-        return description;
-    }
-    public String getName() {
-        return name;
-    }
-}
-@RestController
-public class CourseController {
-    @RequestMapping("/courses")
-    public List<Course> retrieveAllCourses() {
-        return Arrays.asList(
-                new Course(1,"Learn AWS","wjdtn747"),
-                new Course(2,"Learn DevOps","wjdtn747")
-        );
-    }
-}
-```
-
+>
+> ```java
+> import org.springframework.web.bind.annotation.RequestMapping;
+> import org.springframework.web.bind.annotation.RestController;
+> import java.util.Arrays;
+> import java.util.List;
+> class Course{
+>     private long id;
+>     private String name;
+>     private String description;
+>     public Course(long id, String name, String description) {
+>         this.id = id;
+>         this.name = name;
+>         this.description = description;
+>     }
+>     public long getId() {
+>         return id;
+>     }
+>     public String getDescription() {
+>         return description;
+>     }
+>     public String getName() {
+>         return name;
+>     }
+> }
+> @RestController
+> public class CourseController {
+>     @RequestMapping("/courses")
+>     public List<Course> retrieveAllCourses() {
+>         return Arrays.asList(
+>                 new Course(1,"Learn AWS","wjdtn747"),
+>                 new Course(2,"Learn DevOps","wjdtn747")
+>         );
+>     }
+> }
+> ```
+>
 > 。`@RestController` : Controller method에서 mapping한 url link를 노출.  
 > 。`@RequestMapping("/courses")` : 사용자가 URL에 /courses를 입력하면 `List<Course>` 형식 데이터를 반환.  
 > ▶ 해당 데이터는 `JSON Conversion`을 통해 Java객체를 `JSON` 형식으로 변환하여 List로서 return.
@@ -350,14 +350,14 @@ public class CourseController {
 > > > **JSON Conversion** :  
 > > > 。Java 객체 형식을 JSON 형식으로 변환하여 return.  
 > > > ex) `List<Class객체>` ▶ JSON
-
-```java
-public List<Course> retrieveAllCourses(){
-    return Arrays.asList(
-            new Course(1,"Learn AWS","wjdtn747"),
-            new Course(2,"Learn DevOps","wjdtn747"),
-```
-
+> > >
+> > > ```java
+> > > public List<Course> retrieveAllCourses(){
+> > >     return Arrays.asList(
+> > >             new Course(1,"Learn AWS","wjdtn747"),
+> > >             new Course(2,"Learn DevOps","wjdtn747"),
+> > > ```
+> > >
 > > > ![](/assets/images/velog/98b38945565099f508eb3284290857aff50abf71ca9ee4f48f5fb56821b0e48c.png)
 > >
 > > > **Spring Web** : `spring-boot-starter-web`  
@@ -386,42 +386,42 @@ public List<Course> retrieveAllCourses(){
 >
 > > **`spring-boot-starter-parent`** :  
 > > 。`pom.xml`의 `<dependency>`에 정의된 Spring Starter들의 version을 자동으로 관리.
-
-```xml
-<parent>
-        <groupId>org.springframework.boot</groupId>
-        <artifactId>spring-boot-starter-parent</artifactId>
-        <version>3.4.2</version>
-        <relativePath/> <!-- lookup parent from repository -->
-</parent>
-```
-
+> >
+> > ```xml
+> > <parent>
+> >         <groupId>org.springframework.boot</groupId>
+> >         <artifactId>spring-boot-starter-parent</artifactId>
+> >         <version>3.4.2</version>
+> >         <relativePath/> <!-- lookup parent from repository -->
+> > </parent>
+> > ```
+> >
 > > .
 >
 > > **`spring-boot-starter-web`** :  
 > > 。Spring MVC를 활용해서 RESTful Application을 build시 활용하는 starter  
 > > 。해당 Starter 설정 시 Spring Boot의 class path에 존재하는 `framework` / `class` / `Existing Configuration`에 따라서 Auto Configuration이 결정.
-
-```xml
-<dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-web</artifactId>
-</dependency>
-```
-
+> >
+> > ```xml
+> > <dependency>
+> >             <groupId>org.springframework.boot</groupId>
+> >             <artifactId>spring-boot-starter-web</artifactId>
+> > </dependency>
+> > ```
+> >
 > > 。`spring-boot-starter-web` 내부에는 다음 dependency가 구현됨.
-
-```xml
-<artifactId>spring-boot-starter</artifactId>
-<!-- Spring Context를 실행하는 역할 -->
-<artifactId>spring-boot-starter-json</artifactId>
-<!-- Bean to JSON / JSON to Bean을 수행하는 역할 -->
-<artifactId>spring-boot-starter-tomcat</artifactId>
-<!-- Tomcat에서 application 실행하는 역할 -->
-<artifactId>spring-web</artifactId>
-<artifactId>spring-webmvc</artifactId>
-<!-- Spring MVC Framework를 활용해서 REST API를 Build하는 역할. -->
-```
+> >
+> > ```xml
+> > <artifactId>spring-boot-starter</artifactId>
+> > <!-- Spring Context를 실행하는 역할 -->
+> > <artifactId>spring-boot-starter-json</artifactId>
+> > <!-- Bean to JSON / JSON to Bean을 수행하는 역할 -->
+> > <artifactId>spring-boot-starter-tomcat</artifactId>
+> > <!-- Tomcat에서 application 실행하는 역할 -->
+> > <artifactId>spring-web</artifactId>
+> > <artifactId>spring-webmvc</artifactId>
+> > <!-- Spring MVC Framework를 활용해서 REST API를 Build하는 역할. -->
+> > ```
 
 > -
 >
@@ -447,15 +447,15 @@ public List<Course> retrieveAllCourses(){
 >
 > > **`spring-boot-starter-test`** :  
 > > 。`Unit Test`를 실행 시 정의하는 starter
-
-```xml
-<dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-test</artifactId>
-            <scope>test</scope>
-</dependency>
-```
-
+> >
+> > ```xml
+> > <dependency>
+> >             <groupId>org.springframework.boot</groupId>
+> >             <artifactId>spring-boot-starter-test</artifactId>
+> >             <scope>test</scope>
+> > </dependency>
+> > ```
+> >
 > > .
 >
 > > **`spring-boot-starter-data-jpa`** :  
@@ -473,13 +473,13 @@ public List<Course> retrieveAllCourses(){
 > > **`spring-boot-starter-validation`** : [활용](/posts/spring-boot-3-spring-framework-6-section-8-557035854416/)  
 > > 。Client로부터 `POST` Request로 전송된 `<form>` 객체 또는 `DTO`의 데이터에 대한 유효성 검증을 수행.  
 > > `validation` : 어떤 데이터( 주로 사용자 또는 다른서버의 request )의 값이 유효한지, 잘못된 내용이 있는지 확인하는 단계.
-
-```xml
-<dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-validation</artifactId>
-</dependency>
-```
+> >
+> > ```xml
+> > <dependency>
+> >             <groupId>org.springframework.boot</groupId>
+> >             <artifactId>spring-boot-starter-validation</artifactId>
+> > </dependency>
+> > ```
 
 > Spring Boot - Build Quickly  
 > -

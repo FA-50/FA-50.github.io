@@ -49,70 +49,70 @@ image:
 > **코드구현**
 >
 > > **`Iterator`**
-
-```java
-// Iterator
-interface Iterator {
-    boolean hasNext();
-    Object next();
-}
-// Iterator 구현체
-class ConcreteIterator implements Iterator{
-    Object[] arr;
-    private int cursor = 0;
-    public ConcreteIterator(Object[] arr){
-        this.arr = arr;
-    }
-    @Override
-    public boolean hasNext() {
-        return cursor < arr.length;
-    }
-    @Override
-    public Object next() {
-        return arr[cursor++];
-    }
-}
-```
+> >
+> > ```java
+> > // Iterator
+> > interface Iterator {
+> >     boolean hasNext();
+> >     Object next();
+> > }
+> > // Iterator 구현체
+> > class ConcreteIterator implements Iterator{
+> >     Object[] arr;
+> >     private int cursor = 0;
+> >     public ConcreteIterator(Object[] arr){
+> >         this.arr = arr;
+> >     }
+> >     @Override
+> >     public boolean hasNext() {
+> >         return cursor < arr.length;
+> >     }
+> >     @Override
+> >     public Object next() {
+> >         return arr[cursor++];
+> >     }
+> > }
+> > ```
 
 > > **`Aggregate`**
-
-```java
-interface Aggregate{
-    Iterator iterator();
-}
-class ConcreteAggregate implements Aggregate{
-    Object[] arr;
-    private int idx = 0;
-    public ConcreteAggregate(int size){
-        this.arr = new Object[size];
-    }
-    public void add(Object o){
-        if (idx < arr.length){
-            arr[idx++] = o;
-        }
-    }
-    @Override
-    public Iterator iterator() {
-        return new ConcreteIterator(arr);
-    }
-}
-```
+> >
+> > ```java
+> > interface Aggregate{
+> >     Iterator iterator();
+> > }
+> > class ConcreteAggregate implements Aggregate{
+> >     Object[] arr;
+> >     private int idx = 0;
+> >     public ConcreteAggregate(int size){
+> >         this.arr = new Object[size];
+> >     }
+> >     public void add(Object o){
+> >         if (idx < arr.length){
+> >             arr[idx++] = o;
+> >         }
+> >     }
+> >     @Override
+> >     public Iterator iterator() {
+> >         return new ConcreteIterator(arr);
+> >     }
+> > }
+> > ```
 
 > **활용 례**
-
-```java
-public class Practice {
-    static void main() {
-        ConcreteAggregate aggregate = new ConcreteAggregate(5);
-        aggregate.add(1);
-        aggregate.add(2);
-        aggregate.add(3);
-        aggregate.add(4);
-        aggregate.add(5);
-        Iterator iter = aggregate.iterator();
-        while(iter.hasNext()){
-            System.out.println(iter.next());
-        }
-    }
-}
-```
+>
+> ```java
+> public class Practice {
+>     static void main() {
+>         ConcreteAggregate aggregate = new ConcreteAggregate(5);
+>         aggregate.add(1);
+>         aggregate.add(2);
+>         aggregate.add(3);
+>         aggregate.add(4);
+>         aggregate.add(5);
+>         Iterator iter = aggregate.iterator();
+>         while(iter.hasNext()){
+>             System.out.println(iter.next());
+>         }
+>     }
+> }
+> ```

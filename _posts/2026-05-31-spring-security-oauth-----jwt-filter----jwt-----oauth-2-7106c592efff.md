@@ -21,59 +21,59 @@ image:
 >
 > > **`로그인` 시 `JWT 검증`하는 `필터 구현체` 정의**  
 > > 。[참고](/posts/spring-security-jwt-a41682471a7c/)
-
-```java
-@Component
-@RequiredArgsConstructor
-public class JwtAuthenticationFilter extends OncePerRequestFilter {
-    private final TokenProvider tokenProvider;
-    private final AuthService authService;
-    @Override
-    protected void doFilterInternal(
-            HttpServletRequest request,
-            HttpServletResponse response,
-            FilterChain filterChain
-    ) throws ServletException, IOException {
-        // Authentication Header 내 토큰 추출
-        String extractedToken = extractToken(request);
-        // 토큰 유효성 검사
-        if (Strings.isNotBlank(extractedToken)
-        && tokenProvider.validate(extractedToken)){
-            // 2-1. 토큰이 유효한 경우
-            // 토큰에서 Claims 정보를 추출한 DTO를 정의
-            TokenBody tokenBody = tokenProvider.parseJwt(extractedToken);
-            // 토큰의 Claims 정보를 기반으로 DB에서 계정을 찾아서 OAuth2User 구현체 생성
-            CurrentUser currentUser = authService.loadCurrentUserByEmail(tokenBody.email());
-            // OAuth2User 구현체를 기반으로 Authentication 구현체인 AbstractAuthenticationToken 구현체를 생성
-            // `인증`된 `토큰`은 `Credentials 정보`가 필요없으므로, `Null` 설정
-            UsernamePasswordAuthenticationToken token = new UsernamePasswordAuthenticationToken(
-                    currentUser,
-                    null,
-                    currentUser.getAuthorities()
-            );
-            // SecurityContextHolder에서 현재 스레드의 SecurityContext를 가져온 후
-            // Authentication 구현체를 등록
-            SecurityContextHolder.getContext().setAuthentication(token);
-            // 이후 등록된 Authentication 구현체에 의해서
-            // 필터체인 내 다음 필터 ( UsernamePasswordAuthenticationFilter )가 동작하지 않음.
-        }
-        // 2-2 토큰이 무효한 경우
-        // 다음 필터 ( UsernamePasswordAuthenticationFilter )로 전송하여 로그인을 수행하도록 설정
-        // 필터체인 내 다음 필터로 전송하는 메서드
-        filterChain.doFilter(request, response);
-    }
-    public String extractToken(HttpServletRequest request){
-        String bearerToken = request.getHeader(HttpHeaders.AUTHORIZATION);
-        // 단락평가를 이용하여 Bearer 제거 및 가공
-        if(
-                Strings.isNotBlank(bearerToken)
-                && bearerToken.startsWith("Bearer")
-        )
-            return bearerToken.substring(7);
-        return null;
-    }
-}
-```
+> >
+> > ```java
+> > @Component
+> > @RequiredArgsConstructor
+> > public class JwtAuthenticationFilter extends OncePerRequestFilter {
+> >     private final TokenProvider tokenProvider;
+> >     private final AuthService authService;
+> >     @Override
+> >     protected void doFilterInternal(
+> >             HttpServletRequest request,
+> >             HttpServletResponse response,
+> >             FilterChain filterChain
+> >     ) throws ServletException, IOException {
+> >         // Authentication Header 내 토큰 추출
+> >         String extractedToken = extractToken(request);
+> >         // 토큰 유효성 검사
+> >         if (Strings.isNotBlank(extractedToken)
+> >         && tokenProvider.validate(extractedToken)){
+> >             // 2-1. 토큰이 유효한 경우
+> >             // 토큰에서 Claims 정보를 추출한 DTO를 정의
+> >             TokenBody tokenBody = tokenProvider.parseJwt(extractedToken);
+> >             // 토큰의 Claims 정보를 기반으로 DB에서 계정을 찾아서 OAuth2User 구현체 생성
+> >             CurrentUser currentUser = authService.loadCurrentUserByEmail(tokenBody.email());
+> >             // OAuth2User 구현체를 기반으로 Authentication 구현체인 AbstractAuthenticationToken 구현체를 생성
+> >             // `인증`된 `토큰`은 `Credentials 정보`가 필요없으므로, `Null` 설정
+> >             UsernamePasswordAuthenticationToken token = new UsernamePasswordAuthenticationToken(
+> >                     currentUser,
+> >                     null,
+> >                     currentUser.getAuthorities()
+> >             );
+> >             // SecurityContextHolder에서 현재 스레드의 SecurityContext를 가져온 후
+> >             // Authentication 구현체를 등록
+> >             SecurityContextHolder.getContext().setAuthentication(token);
+> >             // 이후 등록된 Authentication 구현체에 의해서
+> >             // 필터체인 내 다음 필터 ( UsernamePasswordAuthenticationFilter )가 동작하지 않음.
+> >         }
+> >         // 2-2 토큰이 무효한 경우
+> >         // 다음 필터 ( UsernamePasswordAuthenticationFilter )로 전송하여 로그인을 수행하도록 설정
+> >         // 필터체인 내 다음 필터로 전송하는 메서드
+> >         filterChain.doFilter(request, response);
+> >     }
+> >     public String extractToken(HttpServletRequest request){
+> >         String bearerToken = request.getHeader(HttpHeaders.AUTHORIZATION);
+> >         // 단락평가를 이용하여 Bearer 제거 및 가공
+> >         if(
+> >                 Strings.isNotBlank(bearerToken)
+> >                 && bearerToken.startsWith("Bearer")
+> >         )
+> >             return bearerToken.substring(7);
+> >         return null;
+> >     }
+> > }
+> > ```
 
 1. **`Http Request` 내 `Authorization Header`에서 `토큰` 추출**
 。 `Bearer 키워드` 제거한 후 반환
@@ -99,20 +99,20 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 > > ▶ `로그인` 이후 `SecurityContextHolder`의 `Authentication 구현체`에 등록 시 `UsernamePasswordAuthenticationFilter`와 `DefaultLoginPageFeneratingFilter`는 `Skip`하도록 설정
 > >
 > > ▶ `Authentication 구현체`가 등록되지 않은 경우 `UsernamePasswordAuthenticationFilter`와 `DefaultLoginPageFeneratingFilter`가 동작하여 `로그인 페이지` 도출
-
-```java
-@Configuration
-@RequiredArgsConstructor
-public class SecurityConfig {
-    private final JwtAuthenticationFilter jwtAuthenticationFilter;
-    @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity){
-        return httpSecurity
-                .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)
-  //
-}
-```
-
+> >
+> > ```java
+> > @Configuration
+> > @RequiredArgsConstructor
+> > public class SecurityConfig {
+> >     private final JwtAuthenticationFilter jwtAuthenticationFilter;
+> >     @Bean
+> >     public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity){
+> >         return httpSecurity
+> >                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)
+> >   //
+> > }
+> > ```
+> >
 > > ![](/assets/images/velog/9cf4e0dd111c5e906f8c87a29330eb07203814c1774acd509f5340de9d549666.png)
 > >
 > > ▶ 이후 `JWT 토큰`을 `인증헤더`에 넣어서 전송하면서 로그인 시 다음처럼 `OAuth2User`에 포함된 `Email` 정보를 확인 가능

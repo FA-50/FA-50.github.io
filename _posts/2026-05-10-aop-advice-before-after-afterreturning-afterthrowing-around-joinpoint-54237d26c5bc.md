@@ -18,16 +18,16 @@ last_modified_at: 2026-12-18 07:07:47 +0900
 > ▶ `PointCut`을 통해 정의된 `Join Point`를 `인터셉트`하여 `Advice 어노테이션`이 적용된 `메서드`를 호출
 >
 > 。`Pointcut`으로 지정된 `JoinPoint`를 `인터셉트` 후 `Weaving 시점`에 따라서 `@Before` , `@After` , `@Around`등의 `Advice 어노테이션`이 존재.
-
-```java
-// Aspect 부분
-@Before(Pointcut 부분 : "execution(* com.wjdtn747.rest.webservices.aop_practice.AOPPractice1.*.*(..))")
-    public void logMethodCall(JoinPoint joinPoint){
-        // Advice 부분
-        logger.info("logMethodCalled - {}",joinPoint);
-    }
-```
-
+>
+> ```java
+> // Aspect 부분
+> @Before(Pointcut 부분 : "execution(* com.wjdtn747.rest.webservices.aop_practice.AOPPractice1.*.*(..))")
+>     public void logMethodCall(JoinPoint joinPoint){
+>         // Advice 부분
+>         logger.info("logMethodCalled - {}",joinPoint);
+>     }
+> ```
+>
 > ▶ `com.wjdtn747.rest.webservices.aop_practice.AOPPractice1.*.*(..))"`의 하위 `패키지 경로`에 존재하는 모든 `Spring Bean`에서 실행되는 `메서드`들이 실행되기전 `인터셉트`하여 `logMethodCall()`을 실행
 
 > **`Advice 어노테이션` 종류**  
@@ -53,15 +53,15 @@ last_modified_at: 2026-12-18 07:07:47 +0900
 > >
 > > 。`returning="반환값변수명" 속성`을 추가하여 **`AOP 적용 Method`의 `반환값`을 활용가능**  
 > > ▶  `AOP 적용 Method`가 정상 실행한 경우에만 호출되므로 **`메서드 반환값`을 활용**
-
-```java
-@AfterReturning(pointcut = "execution(* com.example.service.MyService.getData(..))", returning = "result")
-    public void afterReturningAdvice(JoinPoint joinPoint, Object result) {
-        System.out.println("메서드 실행 성공 후: " + joinPoint.getSignature());
-        System.out.println("반환된 값: " + result);
-    }
-```
-
+> >
+> > ```java
+> > @AfterReturning(pointcut = "execution(* com.example.service.MyService.getData(..))", returning = "result")
+> >     public void afterReturningAdvice(JoinPoint joinPoint, Object result) {
+> >         System.out.println("메서드 실행 성공 후: " + joinPoint.getSignature());
+> >         System.out.println("반환된 값: " + result);
+> >     }
+> > ```
+> >
 > > 。`@AfterReturing(pointcut="AspectJ Pointcut",returning="반환값변수명")` 정의 후 매개변수에 `Object 반환될변수명` 정의 시 `AOP 적용 Method`의 `반환값`을 활용 가능
 >
 > > **`@AfterThrowing(pointcut="AspectJ Pointcut",throwing="예외변수명")`**  
@@ -72,15 +72,15 @@ last_modified_at: 2026-12-18 07:07:47 +0900
 > > ▶ 해당 경우 `@AfterReturing`가 선언된 `메서드`가 호출됨
 > >
 > > 。`throwing="예외변수명"` 속성을 통해 `Pointcut`으로 지정된 `JoinPoint` 내 `AOP 적용 Method`에서 발생한 `Exception 객체`를 활용가능.
-
-```java
- @AfterThrowing(pointcut = "execution(* com.example.service.MyService.process(..))", throwing = "ex")
-    public void afterThrowingAdvice(JoinPoint joinPoint, Exception ex) {
-        System.out.println("메서드 실행 중 예외 발생: " + joinPoint.getSignature());
-        System.out.println("발생한 예외: " + ex.getMessage());
-    }
-```
-
+> >
+> > ```java
+> >  @AfterThrowing(pointcut = "execution(* com.example.service.MyService.process(..))", throwing = "ex")
+> >     public void afterThrowingAdvice(JoinPoint joinPoint, Exception ex) {
+> >         System.out.println("메서드 실행 중 예외 발생: " + joinPoint.getSignature());
+> >         System.out.println("발생한 예외: " + ex.getMessage());
+> >     }
+> > ```
+> >
 > > 。`@AfterThrowing(pointcut="AspectJ Pointcut",throwing="예외변수명")` 정의 후 매개변수에 `Exception 예외변수명` 정의 시 `AOP 적용 Method`에서 발생한 `Exception 객체`를 활용 가능.
 >
 > > **`@Around("AspectJ Pointcut")`** :  
@@ -93,29 +93,29 @@ last_modified_at: 2026-12-18 07:07:47 +0900
 > > ▶ `로깅`에 유용함.
 > >
 > > 。`@Around Method`의 매개변수에 **`ProceedingJoinPoint 객체`를 선언하여 `ProceedingJoinPoint객체.proceed()`를 `@Around Method`내에서 원하는 시점에 기입**하여 `AOP 적용 Method`이 실행되도록 설정.
-
-```java
-@Aspect
-@Configuration
-public class PerformanceTrackingAspect {
-    public Logger logger = LoggerFactory.getLogger(getClass());
-    // Pointcut으로 정의된 Package의 하위경로의 Class에서 호출되는 AOP 적용 Method를
-    // Intercept하여 실행 전후의 시간을 측정.
-    @Around("execution(* com.wjdtn747.rest.webservices.aop_practice.AOPPractice1.*.*(..))")
-    public Object findExecutionTime(ProceedingJoinPoint proccedingjoinPoint) throws Throwable {
-        // Timer 시작 시점
-        long startTimeMilis = System.currentTimeMillis();
-        // AOP 적용 Method를 실행 후 반환값을 변수로 assign.
-        Object returnValue = proccedingjoinPoint.proceed();
-        // Timer 종료 시점
-        long endTimeMilis = System.currentTimeMillis();
-        long durationTimeMilis = endTimeMilis - startTimeMilis;
-        logger.info("@Around 적용 Aspect - {} Method 실행시간 {} ms", proccedingjoinPoint , durationTimeMilis);
-        return returnValue;
-    }
-}
-```
-
+> >
+> > ```java
+> > @Aspect
+> > @Configuration
+> > public class PerformanceTrackingAspect {
+> >     public Logger logger = LoggerFactory.getLogger(getClass());
+> >     // Pointcut으로 정의된 Package의 하위경로의 Class에서 호출되는 AOP 적용 Method를
+> >     // Intercept하여 실행 전후의 시간을 측정.
+> >     @Around("execution(* com.wjdtn747.rest.webservices.aop_practice.AOPPractice1.*.*(..))")
+> >     public Object findExecutionTime(ProceedingJoinPoint proccedingjoinPoint) throws Throwable {
+> >         // Timer 시작 시점
+> >         long startTimeMilis = System.currentTimeMillis();
+> >         // AOP 적용 Method를 실행 후 반환값을 변수로 assign.
+> >         Object returnValue = proccedingjoinPoint.proceed();
+> >         // Timer 종료 시점
+> >         long endTimeMilis = System.currentTimeMillis();
+> >         long durationTimeMilis = endTimeMilis - startTimeMilis;
+> >         logger.info("@Around 적용 Aspect - {} Method 실행시간 {} ms", proccedingjoinPoint , durationTimeMilis);
+> >         return returnValue;
+> >     }
+> > }
+> > ```
+> >
 > > ![](/assets/images/velog/dd7b9ecd5c636966d7626c3874a2bc66aa32c341bf6ae0bfc427079806c6ee33.png)
 > >
 > > ▶  `Pointcut`으로 정의된 `Package 하위경로`의 `Class`에서 호출되는 `AOP 적용 Method`를 `Intercept`하여 `실행 전후 시간`을 측정.
@@ -143,18 +143,18 @@ public class PerformanceTrackingAspect {
 > > 。 주로 `@Before, @After`의 `Advice 메서드`에서 `AOP 적용 메서드 실행정보`를 제공하는 용도로 사용
 > >
 > > 。`Pointcut`에 정의되어 `인터셉트`된 `Spring Bean`의 **`Method의 이름, 매개변수, 반환값` 등의 정보를 `JoinPoint 객체`에 포함하여 `@Aspect 클래스`에서 `Advice 어노테이션`이 선언된 `매개변수`로 전달**
-
-```java
-// com.ktcloud.excercise.AOP 패키지의 하위 Spring Bean의
-	// 모든 Method가 호출되기 전에 intercept하여 선언된 Method가 실행.
-	@Before("execution(* com.ktcloud.excercise.AOP.*.*(..))")
-	// JoinPoint를 통해 인터셉트한 Method의 이름, 매개변수, 반환값등의 정보를 매개변수로 제공.
-	public void beforeLogMethodCall(JoinPoint joinPoint) {
-		// Logger Logic 구현
-		logger.info("beforelogMethodCalled - {}",joinPoint);
-      // beforelogMethodCalled - execution(void com.ktcloud.excercise.AOP.AOPPractice.run(String[]))
-	}
-```
+> >
+> > ```java
+> > // com.ktcloud.excercise.AOP 패키지의 하위 Spring Bean의
+> > 	// 모든 Method가 호출되기 전에 intercept하여 선언된 Method가 실행.
+> > 	@Before("execution(* com.ktcloud.excercise.AOP.*.*(..))")
+> > 	// JoinPoint를 통해 인터셉트한 Method의 이름, 매개변수, 반환값등의 정보를 매개변수로 제공.
+> > 	public void beforeLogMethodCall(JoinPoint joinPoint) {
+> > 		// Logger Logic 구현
+> > 		logger.info("beforelogMethodCalled - {}",joinPoint);
+> >       // beforelogMethodCalled - execution(void com.ktcloud.excercise.AOP.AOPPractice.run(String[]))
+> > 	}
+> > ```
 
 > **`JointPoint객체.getSignature().getName()`**  
 > 。`인터셉트` 된 `메서드명`
@@ -165,28 +165,28 @@ public class PerformanceTrackingAspect {
 > > **`ProceedingJoinPoint`** : `org.aspectj.lang.ProceedingJoinPoint`  
 > > 。 **`AOP 적용 Method`의 실행을 `제어`하는 역할의 `인터페이스`**  
 > > ▶ `AOP`에서 `@Around Method`의 `매개변수`로 전달되어 `AOP 적용 메서드 실행`을 제어하는 용도로 사용
-
-```java
-@Aspect
-@Configuration
-public class PerformanceTrackingAspect {
-    public Logger logger = LoggerFactory.getLogger(getClass());
-    // Pointcut으로 정의된 Package의 하위경로의 Class에서 호출되는 AOP 적용 Method를
-    // Intercept하여 실행 전후의 시간을 측정.
-    @Around("execution(* com.wjdtn747.rest.webservices.aop_practice.AOPPractice1.*.*(..))")
-    public Object findExecutionTime(ProceedingJoinPoint proccedingjoinPoint) throws Throwable {
-        // Timer 시작 시점
-        long startTimeMilis = System.currentTimeMillis();
-        // AOP 적용 Method를 실행 후 반환값을 변수로 assign.
-        Object returnValue = proccedingjoinPoint.proceed();
-        // Timer 종료 시점
-        long endTimeMilis = System.currentTimeMillis();
-        long durationTimeMilis = endTimeMilis - startTimeMilis;
-        logger.info("@Around 적용 Aspect - {} Method 실행시간 {} ms", proccedingjoinPoint , durationTimeMilis);
-        return returnValue;
-    }
-}
-```
+> >
+> > ```java
+> > @Aspect
+> > @Configuration
+> > public class PerformanceTrackingAspect {
+> >     public Logger logger = LoggerFactory.getLogger(getClass());
+> >     // Pointcut으로 정의된 Package의 하위경로의 Class에서 호출되는 AOP 적용 Method를
+> >     // Intercept하여 실행 전후의 시간을 측정.
+> >     @Around("execution(* com.wjdtn747.rest.webservices.aop_practice.AOPPractice1.*.*(..))")
+> >     public Object findExecutionTime(ProceedingJoinPoint proccedingjoinPoint) throws Throwable {
+> >         // Timer 시작 시점
+> >         long startTimeMilis = System.currentTimeMillis();
+> >         // AOP 적용 Method를 실행 후 반환값을 변수로 assign.
+> >         Object returnValue = proccedingjoinPoint.proceed();
+> >         // Timer 종료 시점
+> >         long endTimeMilis = System.currentTimeMillis();
+> >         long durationTimeMilis = endTimeMilis - startTimeMilis;
+> >         logger.info("@Around 적용 Aspect - {} Method 실행시간 {} ms", proccedingjoinPoint , durationTimeMilis);
+> >         return returnValue;
+> >     }
+> > }
+> > ```
 
 > **`ProceedingJoinPoint객체.proceed()`**  
 > 。`AOP 적용 Method`를 실행.  

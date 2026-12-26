@@ -28,48 +28,48 @@ last_modified_at: 2026-12-11 16:26:48 +0900
 > > **`Red`** :  
 > > 。요구사항을 먼저 정의하고자 `실패`하는 `테스트`를 작성하는 단계  
 > > ▶ 아직 기능을 구현하지 않았으므로, `테스트`는 반드시 실패
-
-```java
-@Test
-void add() {
-    Calculator calculator = new Calculator();
-    assertEquals(5, calculator.add(2, 3));
-}
-```
-
+> >
+> > ```java
+> > @Test
+> > void add() {
+> >     Calculator calculator = new Calculator();
+> >     assertEquals(5, calculator.add(2, 3));
+> > }
+> > ```
+> >
 > > ▶ `Calculator`에 `add()`가 구현되지 않았으므로, 실패
 >
 > > **`Green`**  
 > > 。빠르게 `동작`을 확인하고 `요구사항`을 만족하는지 검증을 위해 `최소한`의 코드를 작성하는 단계
-
-```java
-@Test
-void add() {
-    Calculator calculator = new Calculator();
-//
-    assertEquals(5, calculator.add(2, 3));
-}
-```
+> >
+> > ```java
+> > @Test
+> > void add() {
+> >     Calculator calculator = new Calculator();
+> > //
+> >     assertEquals(5, calculator.add(2, 3));
+> > }
+> > ```
 
 > > **`Refactor`**  
 > > 。`Green`을 통해 `테스트`가 통과된 상태에서 `코드`를 개선하는 단계
-
-```java
-public int add(int a, int b) {
-    return a + b;
-}
-```
+> >
+> > ```java
+> > public int add(int a, int b) {
+> >     return a + b;
+> > }
+> > ```
 
 > **`테스트` 전 `DB` 설정**
-
-```yml
-spring:
-  datasource:
-    hikari:
-      maximum-pool-size: 5
-      minimum-idle: 1
-```
-
+>
+> ```yml
+> spring:
+>   datasource:
+>     hikari:
+>       maximum-pool-size: 5
+>       minimum-idle: 1
+> ```
+>
 > ▶ 설정 안하면 `DB Connection`이 과도하게 늘어나면서 `초과`하여 오류 발생.
 
 > **`Application Test`**  

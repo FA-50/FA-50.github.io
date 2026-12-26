@@ -64,15 +64,15 @@ last_modified_at: 2026-12-19 10:23:06 +0900
 > > > > **`scanner객체.nextInt()`**  
 > > > > 。`Scanner` 객체에서 입력된 정수를 정수변수로 전달  
 > > > > 。[-2147483648,+2147483648]까지의 정수값을 받을 수 있음.
-
-```java
-Scanner scanner = new Scanner(System.in);
-System.out.print("이름을 입력하세요: ");
-String name = scanner.nextLine();
-System.out.print("나이를 입력하세요: ");
-int age = scanner.nextInt();
-```
-
+> > > >
+> > > > ```java
+> > > > Scanner scanner = new Scanner(System.in);
+> > > > System.out.print("이름을 입력하세요: ");
+> > > > String name = scanner.nextLine();
+> > > > System.out.print("나이를 입력하세요: ");
+> > > > int age = scanner.nextInt();
+> > > > ```
+> > > >
 > > > > ▶ `scanner객체.close()`가 도출될때까지 다음 입력을 받도록 유도
 > > >
 > > > > **`scanner객체.close()`**  
@@ -107,63 +107,63 @@ ex) `rand객체.nextInt(n-1)` : `0 ~ n-1`까지의 정수를 난수로 생성.
 > >
 > > > **`Arrays.equals(배열객체1,배열객체2)`**  
 > > > 。두 배열이 동일한 지 판별후 `boolean`을 return
-
-```java
-int[] arr1 = {1, 2, 3};
-int[] arr2 = {1, 2, 3};
-int[] arr3 = {3, 2, 1};
- System.out.println(Arrays.equals(arr1, arr2)); // true     System.out.println(Arrays.equals(arr1, arr3)); // false (순서 다름)
-```
-
+> > >
+> > > ```java
+> > > int[] arr1 = {1, 2, 3};
+> > > int[] arr2 = {1, 2, 3};
+> > > int[] arr3 = {3, 2, 1};
+> > >  System.out.println(Arrays.equals(arr1, arr2)); // true     System.out.println(Arrays.equals(arr1, arr3)); // false (순서 다름)
+> > > ```
+> > >
 > > > .
 > >
 > > > **`Arrays.copyOf(배열,복사할요소수)`**  
 > > > 。배열을 복사
-
-```java
- int[] original = {1, 2, 3};
- int[] copy1 = Arrays.copyOf(original, 3);  // 그대로 복사
-int[] copy2 = Arrays.copyOf(original, 5);  // 길이 늘리면 나머지는 0
-System.out.println(Arrays.toString(copy1)); // [1, 2, 3]
-System.out.println(Arrays.toString(copy2)); // [1, 2, 3, 0, 0]
-```
-
+> > >
+> > > ```java
+> > >  int[] original = {1, 2, 3};
+> > >  int[] copy1 = Arrays.copyOf(original, 3);  // 그대로 복사
+> > > int[] copy2 = Arrays.copyOf(original, 5);  // 길이 늘리면 나머지는 0
+> > > System.out.println(Arrays.toString(copy1)); // [1, 2, 3]
+> > > System.out.println(Arrays.toString(copy2)); // [1, 2, 3, 0, 0]
+> > > ```
+> > >
 > > > .
 > >
 > > > **`Arrays.fill(배열객체,시작인덱스,끝인덱스, 채울값)`**  
 > > > 。배열의 요소를 특정 값으로 값을 채우는 역할을 수행
-
-```java
-int[] numbers = new int[5];
-Arrays.fill(numbers, 7);
-System.out.println(Arrays.toString(numbers)); // [7, 7, 7, 7, 7]
-Arrays.fill(numbers, 1, 4, 9);
-System.out.println(Arrays.toString(numbers)); // [7, 9, 9, 9, 7]
-```
-
+> > >
+> > > ```java
+> > > int[] numbers = new int[5];
+> > > Arrays.fill(numbers, 7);
+> > > System.out.println(Arrays.toString(numbers)); // [7, 7, 7, 7, 7]
+> > > Arrays.fill(numbers, 1, 4, 9);
+> > > System.out.println(Arrays.toString(numbers)); // [7, 9, 9, 9, 7]
+> > > ```
+> > >
 > > > .
 > >
 > > > **`Arrays.toString(배열객체)`** :  
 > > > 。배열객체를 `[ 요소1, 요소2 , ... ]`의 문자열로 변환 후 return  
 > > > 。1차원 배열에만 사용가능.
-
-```java
-int[] a = {1,2,3,4,5};
-String b = Arrays.toString(a);
-System.out.println(b);
- // b=[1, 2, 3, 4, 5]로 반환
-```
-
+> > >
+> > > ```java
+> > > int[] a = {1,2,3,4,5};
+> > > String b = Arrays.toString(a);
+> > > System.out.println(b);
+> > >  // b=[1, 2, 3, 4, 5]로 반환
+> > > ```
+> > >
 > > > .
 > >
 > > > **`Arrays.deepToString(2차원배열객체)`**  
 > > > 。2차원 배열객체( `int[][]` )를 `[ [요소1], [요소2] , ... ]`의 문자열로 변환 후 return
-
-```java
-int[][] matrix = {{1, 2}, {3, 4}};
-System.out.println(Arrays.deepToString(matrix));  // 출력: [[1, 2], [3, 4]]
-```
-
+> > >
+> > > ```java
+> > > int[][] matrix = {{1, 2}, {3, 4}};
+> > > System.out.println(Arrays.deepToString(matrix));  // 출력: [[1, 2], [3, 4]]
+> > > ```
+> > >
 > > > .
 > >
 > > > **`Arrays.binarySearch( 배열, 검색Key)`**  
@@ -179,17 +179,17 @@ System.out.println(Arrays.deepToString(matrix));  // 출력: [[1, 2], [3, 4]]
 > > >
 > > > 。검색에 실패한 경우 배열 내 key값이 위치해야할 index의 `-index -1`를 반환.  
 > > > ▶ index : 5에 위치가 예상될 경우 `-5 -1=-6`을 반환
-
-```java
-		int[] a = {1,2,3,4,5,7,8,9};
-        int key = 5;
-        int predict = Arrays.binarySearch(a,key);
-        if ( predict < 0 ){ // 배열 내 없는 경우
-            System.out.println((( predict+1) * (-1) )); // 위치해야할 index 번호
-        } else{ // 배열 내 존재 시
-            System.out.println(predict);
-        }
-```
+> > >
+> > > ```java
+> > > 		int[] a = {1,2,3,4,5,7,8,9};
+> > >         int key = 5;
+> > >         int predict = Arrays.binarySearch(a,key);
+> > >         if ( predict < 0 ){ // 배열 내 없는 경우
+> > >             System.out.println((( predict+1) * (-1) )); // 위치해야할 index 번호
+> > >         } else{ // 배열 내 존재 시
+> > >             System.out.println(predict);
+> > >         }
+> > > ```
 
 > > -
 > > >
@@ -227,12 +227,12 @@ ex ) `"1" , "2" , "10"`의 문자열을 정렬 시
 > > > > **`Arrays.sort(자료형배열)`**  
 > > > > 。**`Quick Sort`** 알고리즘을 기반으로 기본 자료형 배열을 오름차순정렬  
 > > > > ▶ **불안정정렬**로서 동일 값 사이 순서가 바뀔 수 있음
-
-```java
-int[] a = { 1,3,6,3,2,1,3,4 };        
-Arrays.sort(a);
-```
-
+> > > >
+> > > > ```java
+> > > > int[] a = { 1,3,6,3,2,1,3,4 };        
+> > > > Arrays.sort(a);
+> > > > ```
+> > > >
 > > > > ▶ 단순하게 `Arrays.sort(배열)`을 선언하는것으로 정렬됨
 > > >
 > > > > **클래스 객체 배열( ex `Person[]` )의 정렬**  
@@ -248,75 +248,75 @@ Arrays.sort(a);
 > > > > > 。정렬할 `instance`가 속하는 `Class`에 `Comparable<T>`와 구현메소드 `compareTo(T o)`를 상속 후 `Arrays.sort(객체배열)` 사용
 > > > > >
 > > > > > 。단일 `field`를 기준으로 정렬할 경우 활용.
-
-```java
-class Person implements Comparable<Person> {
-    String name;
-    int age;
-    public Person(String name, int age){
-        this.age = age;
-        this.name = name;
-    }
-    public int compareTo(Person o){
-        return this.age - o.age;
-    }
-}
-class Main{
-    public static void main(String[] args) {
-        Person[] pg = new Person[]{
-            new Person("lee",26),
-            new Person("kim",24),
-            new Person("go",28),
-        };
-        Arrays.sort(pg);
-	}
-}
-```
+> > > > >
+> > > > > ```java
+> > > > > class Person implements Comparable<Person> {
+> > > > >     String name;
+> > > > >     int age;
+> > > > >     public Person(String name, int age){
+> > > > >         this.age = age;
+> > > > >         this.name = name;
+> > > > >     }
+> > > > >     public int compareTo(Person o){
+> > > > >         return this.age - o.age;
+> > > > >     }
+> > > > > }
+> > > > > class Main{
+> > > > >     public static void main(String[] args) {
+> > > > >         Person[] pg = new Person[]{
+> > > > >             new Person("lee",26),
+> > > > >             new Person("kim",24),
+> > > > >             new Person("go",28),
+> > > > >         };
+> > > > >         Arrays.sort(pg);
+> > > > > 	}
+> > > > > }
+> > > > > ```
 
 > > > > > **`Comparator<T>`을 활용한 객체배열정렬**  
 > > > > > 。`Comparator<T>` 및 `compare(T o1, T o2)`를 상속 및 구현하여 특정 `field`를 기반으로 정렬을 수행하는 `Comparator` 생성
 > > > > >
 > > > > > 。다양한 `field`를 기준으로 정렬이 필요할 경우 각각 담당하는 `Comparator`를 구현
-
-```java
-class Person{
-    String name;
-    int age;
-    public Person(String name, int age){
-        this.age = age;
-        this.name = name;
-    }
-}
-// Person[]를 name field 기반 정렬 시 활용
-class NameComparator implements Comparator<Person>{
-    public int compare(Person p1, Person p2){
-        return p1.name.compareTo(p2.name);
-    }
-}
-// Person[]를 age field 기반 정렬 시 활용
-class AgeComparator implements Comparator<Person>{
-    public int compare(Person p1, Person p2){
-        return p1.age - p2.age;
-    }
-}
-class Main{
-    public static void main(String[] args) {
-        Person[] pg = new Person[]{
-            new Person("lee",26),
-            new Person("kim",24),
-            new Person("go",28),
-        };
-        Arrays.sort(pg, new NameComparator());
-        for(Person p : pg){
-            System.out.print(p.name+" ");
-        }
-        Arrays.sort(pg, new AgeComparator());
-        for(Person p : pg){
-            System.out.print(p.age+" ");
-        }
-    }
-}
-```
+> > > > >
+> > > > > ```java
+> > > > > class Person{
+> > > > >     String name;
+> > > > >     int age;
+> > > > >     public Person(String name, int age){
+> > > > >         this.age = age;
+> > > > >         this.name = name;
+> > > > >     }
+> > > > > }
+> > > > > // Person[]를 name field 기반 정렬 시 활용
+> > > > > class NameComparator implements Comparator<Person>{
+> > > > >     public int compare(Person p1, Person p2){
+> > > > >         return p1.name.compareTo(p2.name);
+> > > > >     }
+> > > > > }
+> > > > > // Person[]를 age field 기반 정렬 시 활용
+> > > > > class AgeComparator implements Comparator<Person>{
+> > > > >     public int compare(Person p1, Person p2){
+> > > > >         return p1.age - p2.age;
+> > > > >     }
+> > > > > }
+> > > > > class Main{
+> > > > >     public static void main(String[] args) {
+> > > > >         Person[] pg = new Person[]{
+> > > > >             new Person("lee",26),
+> > > > >             new Person("kim",24),
+> > > > >             new Person("go",28),
+> > > > >         };
+> > > > >         Arrays.sort(pg, new NameComparator());
+> > > > >         for(Person p : pg){
+> > > > >             System.out.print(p.name+" ");
+> > > > >         }
+> > > > >         Arrays.sort(pg, new AgeComparator());
+> > > > >         for(Person p : pg){
+> > > > >             System.out.print(p.age+" ");
+> > > > >         }
+> > > > >     }
+> > > > > }
+> > > > > ```
 
 > **`StringTokenizer`** : `java.util.StringTokenizer`  
 > 。`String`을 특정 `Delimiter` 기준으로 분할하여 `Token` 단위로 분리하는 `Class`
@@ -377,25 +377,25 @@ class Main{
 > >
 > > > **`Optional객체.orElse(변수)`**  
 > > > 。`Optional객체`의 데이터가 `Null`인 경우 매개변수에 입력된 `특정값`을 반환
-
-```java
-		Optional<SomeClass> op1 = Optional.of(null); 
-		SomeClass output1 = op1.orElseGet(() -> new SomeClass(1));
-		SomeClass output2 = op1.orElse(new SomeClass(1)); 
-```
+> > >
+> > > ```java
+> > > 		Optional<SomeClass> op1 = Optional.of(null); 
+> > > 		SomeClass output1 = op1.orElseGet(() -> new SomeClass(1));
+> > > 		SomeClass output2 = op1.orElse(new SomeClass(1)); 
+> > > ```
 
 > > > **`Optional객체.ifPresent(람다식)`**  
 > > > 。`Optional객체`의 데이터를 포함하는 경우 `람다식`을 수행하며 `Null`인 경우 실행되지 않음  
 > > > ▶`Optional객체`의 데이터가 존재하므로 `람다식 매개변수`를 정의하여 `Optional객체`의 데이터를 전달
 > > >
 > > > 。`void`로서 `반환값`이 없음
-
-```java
-		Optional<SomeClass> op = Optional.of(new SomeClass(1));
-		op.ifPresent((obj)->{
-			System.out.println(obj.age); // 1 출력
-		});
-```
+> > >
+> > > ```java
+> > > 		Optional<SomeClass> op = Optional.of(new SomeClass(1));
+> > > 		op.ifPresent((obj)->{
+> > > 			System.out.println(obj.age); // 1 출력
+> > > 		});
+> > > ```
 
 > > > **`Optional객체.ifPresentOrElse( null 아닌 경우 람다식 , null인 경우 람다식 )`** :  
 > > > 。`Optional 객체`의 `데이터`가 `null`이 아닌 경우와 `null`인 경우 실행할 `람다식`을 모두 정의하여 2가지 경우를 모두 대응
@@ -403,15 +403,15 @@ class Main{
 > > > 。 `Optional 객체`의 `데이터`가 존재하는 `람다식`은 `매개변수`를 정의하고 존재하지 않는 `람다식`은 `매개변수`를 정의하지 않는다.
 > > >
 > > > 。`void`로서 `반환값`이 없음
-
-```java
-		Optional<SomeClass> op1 = Optional.ofNullable(null);
-		op1.ifPresentOrElse((obj)->{
-			System.out.println(obj.age); 
-		} , ()->{
-			System.out.println("null"); // null 출력
-		});
-```
+> > >
+> > > ```java
+> > > 		Optional<SomeClass> op1 = Optional.ofNullable(null);
+> > > 		op1.ifPresentOrElse((obj)->{
+> > > 			System.out.println(obj.age); 
+> > > 		} , ()->{
+> > > 			System.out.println("null"); // null 출력
+> > > 		});
+> > > ```
 
 > > > **`Optional객체.orElseThrow(람다식)`**  
 > > > 。`Optional 객체`의 `데이터`가  `Null` 인 경우 `람다식`을 통해 `Exception 객체`를 return하여 `예외`를 `throw`  
@@ -422,19 +422,19 @@ class Main{
 > > > ▶ `Throwable 인터페이스` ( = 최상위 부모 )를 구현하는 `Exception 클래스 객체`를 생성하여 return 하도록 설정
 > > >
 > > > 。`void`로서 `반환값`이 없음
-
-```java
-		Optional<SomeClass> op1 = Optional.ofNullable(null);
-		op1.orElseThrow(()->{
-			return new IllegalArgumentException();
-		}); // IllegalArgumentException 발생
-```
-
-```java
-// 생성자참조로 람다식 축약
-Optional<SomeClass> op1 = Optional.ofNullable(null);
-op1.orElseThrow(IllegalArgumentException::new);
-```
+> > >
+> > > ```java
+> > > 		Optional<SomeClass> op1 = Optional.ofNullable(null);
+> > > 		op1.orElseThrow(()->{
+> > > 			return new IllegalArgumentException();
+> > > 		}); // IllegalArgumentException 발생
+> > > ```
+> > >
+> > > ```java
+> > > // 생성자참조로 람다식 축약
+> > > Optional<SomeClass> op1 = Optional.ofNullable(null);
+> > > op1.orElseThrow(IllegalArgumentException::new);
+> > > ```
 
 > **`Concurrent`** : `java.util.concurrent`  
 > 。`JAVA`에서 `동시성`( Concurrency ) 프로그래밍을 지원하기위한 패키지  
@@ -473,38 +473,38 @@ op1.orElseThrow(IllegalArgumentException::new);
 > >
 > > 。해당 `ExecutorService` 등을 통한 `비동기 처리`는 `Spring`에서 더 쉽게 구현이 가능하므로 더 이상 사용하지않는다.  
 > > ▶ `Spring Webflux`의 `Reactive Java`에서 `비동기 처리`의 개념을 학습하기위한 용도로 활용
-
-```java
-		// Executors의 팩토리메서드를 통해 5개의 스레드를 갖는 스레드풀 객체 생성 후
-		// ExecutorService 객체로 선언
-		ExecutorService es = Executors.newFixedThreadPool(5);
-		// 해당 ExecutorService 객체로 비동기 작업 수행 후
-		// 결과를 CompletableFuture객체로 Wrapping하여 반환
-		var c1 = CompletableFuture.supplyAsync(() -> {
-			try {
-				Thread.sleep(2000); // 2초 대기 후 반환
-			} catch (InterruptedException e) {
-			}
-			return 20;
-		}, es);
-		var c2 = CompletableFuture.supplyAsync(() -> {
-			try {
-				Thread.sleep(4000); // 4초 대기 후 반환
-			} catch (InterruptedException e) {
-			}
-			return 40;
-		}, es);
-		// 결과로 도출된 2개의 CompletableFuture객체의 연산 결과를 Wrapping하여 반환
-		var c3 = c1.thenCombine(c2, (x, y) -> x + y);
-		var c4 = c1.thenCombine(c2, (x, y) -> x * y);
-		System.out.println(c3.join()); 
-		// c2의 결과가 도출되는 4초 후 다음 구문이 수행
-		// 60 출력
-		try {
-			System.out.println(c4.get()); // 800 출력
-		} catch (Exception e) {}
-```
-
+> >
+> > ```java
+> > 		// Executors의 팩토리메서드를 통해 5개의 스레드를 갖는 스레드풀 객체 생성 후
+> > 		// ExecutorService 객체로 선언
+> > 		ExecutorService es = Executors.newFixedThreadPool(5);
+> > 		// 해당 ExecutorService 객체로 비동기 작업 수행 후
+> > 		// 결과를 CompletableFuture객체로 Wrapping하여 반환
+> > 		var c1 = CompletableFuture.supplyAsync(() -> {
+> > 			try {
+> > 				Thread.sleep(2000); // 2초 대기 후 반환
+> > 			} catch (InterruptedException e) {
+> > 			}
+> > 			return 20;
+> > 		}, es);
+> > 		var c2 = CompletableFuture.supplyAsync(() -> {
+> > 			try {
+> > 				Thread.sleep(4000); // 4초 대기 후 반환
+> > 			} catch (InterruptedException e) {
+> > 			}
+> > 			return 40;
+> > 		}, es);
+> > 		// 결과로 도출된 2개의 CompletableFuture객체의 연산 결과를 Wrapping하여 반환
+> > 		var c3 = c1.thenCombine(c2, (x, y) -> x + y);
+> > 		var c4 = c1.thenCombine(c2, (x, y) -> x * y);
+> > 		System.out.println(c3.join()); 
+> > 		// c2의 결과가 도출되는 4초 후 다음 구문이 수행
+> > 		// 60 출력
+> > 		try {
+> > 			System.out.println(c4.get()); // 800 출력
+> > 		} catch (Exception e) {}
+> > ```
+> >
 > > 。`System.out.println(c3.join());`에서 실제 작업이 수행되며 그 이전까지는 `비동기`의 `콜백`을 등록한 것으로서 실제 작업이 수행되지는 않음.
 >
 > > **`Executors`** : `java.util.concurrent.Executors`  
@@ -536,12 +536,12 @@ op1.orElseThrow(IllegalArgumentException::new);
 > > > > ▶ `람다식`은 `함수형 인터페이스`를 반환하며 이는 `메소드 참조`로 `Integer::sum`등이 올 수 있다.
 > > > >
 > > > > 。두 `객체` 중 하나라도 `Exception` 발생 시 `CompletionException` 발생
-
-```java
-CompletableFuture<Integer> a = CompletableFuture.supplyAsync(() -> 2);
-CompletableFuture<Integer> b = CompletableFuture.supplyAsync(() -> 3);
-CompletableFuture<Integer> product = a.thenCombine(b, (x, y) -> x * y);
-```
+> > > >
+> > > > ```java
+> > > > CompletableFuture<Integer> a = CompletableFuture.supplyAsync(() -> 2);
+> > > > CompletableFuture<Integer> b = CompletableFuture.supplyAsync(() -> 3);
+> > > > CompletableFuture<Integer> product = a.thenCombine(b, (x, y) -> x * y);
+> > > > ```
 
 > > > > **`CompletableFuture객체.get()`** :  
 > > > > 。`CompletableFuture`의 결과값을 반환

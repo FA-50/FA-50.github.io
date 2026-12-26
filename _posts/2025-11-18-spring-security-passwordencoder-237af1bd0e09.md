@@ -21,29 +21,29 @@ last_modified_at: 2026-10-11 02:24:54 +0900
 > > **`Spring Bean`으로 등록**  
 > > 。`WebSecurityConfiguration`을 담당하는 `@Configuration Class` 내 `BCryptPasswordEncoder객체`를 생성하여 `PasswordEncoder type`으로 `Spring Bean`으로 등록하는 `@Bean Method`를 정의  
 > > ▶ 이후 `UserDetails`에서 활용
-
-```java
-// @Configuration
-  @Bean
-    public PasswordEncoder passwordEncoderB(int strength){
-        return new BCryptPasswordEncoder(strength);
-    }
-```
+> >
+> > ```java
+> > // @Configuration
+> >   @Bean
+> >     public PasswordEncoder passwordEncoderB(int strength){
+> >         return new BCryptPasswordEncoder(strength);
+> >     }
+> > ```
 
 > **`PasswordEncoder 구현체` : `Hash Algorithm`**  
 > 。 `BCryptPasswordEncoder` , `Argon2PasswordEncoder` , `SCryptPasswordEncoder`  
 > ▶ `구현체`는  `User.passwordEncoder(람다식)`에 활용되어 입력되는 `문자열`에 대해 `Hashing`을 수행.
-
-```java
-	private UserDetails getUserDetails(String username, String password,roles role){
-        // User.passwordEncoder(람다식)을 통해 input된 문자열을 PasswordEncoder 구현 Class를 통해
-        // `Hashing`으로 Encoding을 수행하여 Hash값을 반환. 
-        return User.builder().passwordEncoder((input)->
-            passwordEncoderB().encode(input)
-        ).username(username).password(password).roles(role.toString(),"DEVELOPER").build();
-    }
-```
-
+>
+> ```java
+> 	private UserDetails getUserDetails(String username, String password,roles role){
+>         // User.passwordEncoder(람다식)을 통해 input된 문자열을 PasswordEncoder 구현 Class를 통해
+>         // `Hashing`으로 Encoding을 수행하여 Hash값을 반환. 
+>         return User.builder().passwordEncoder((input)->
+>             passwordEncoderB().encode(input)
+>         ).username(username).password(password).roles(role.toString(),"DEVELOPER").build();
+>     }
+> ```
+>
 > ▶ `Hash` 알고리즘의 Instance를 생성하여 `PasswordEncoder`의 구현체로서 `Spring Bean`으로 반환하는 `@Bean Method`를 활용.
 
 > **```BCryptPasswordEncoder(강도)```** :  

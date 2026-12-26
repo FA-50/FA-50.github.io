@@ -13,19 +13,19 @@ last_modified_at: 2026-12-16 03:42:39 +0900
 ---
 
 > **`CORS` 관련 `Spring Security` 흐름**
-
-```
-브라우저
-  ↓
-Spring Security Filter Chain
-  ↓
-DispatcherServlet
-  ↓
-WebMvcConfigurer(CorsConfig)
-  ↓
-Controller
-```
-
+>
+> ```
+> 브라우저
+>   ↓
+> Spring Security Filter Chain
+>   ↓
+> DispatcherServlet
+>   ↓
+> WebMvcConfigurer(CorsConfig)
+>   ↓
+> Controller
+> ```
+>
 > > **`필터 레벨 CORS 설정`** : `WAS`에서 `요청` 수신 시 `필터체인`에 의해 `CORS 처리 활성화` 및 검증 수행
 >
 > > **`Spring MVC 레벨 CORS 설정`** : `Dispatcher Servlet` 이후 `WebMvcConfigurer`에서 `CORS 정책` 설정  
@@ -36,30 +36,30 @@ Controller
 >
 > 。`Spring Security`에서는 기본적으로 다른 `Origin`으로부터의 `Cross-Origin Request`를 차단  
 > ▶ `필터 레벨`에서 `CORS 관련 설정`을 수행하지 않는 경우, `Spring Security Filter`에 의해 다른 `출처`의 `브라우저` 로부터의 `요청`을 차단
-
-```java
-httpSecurity.authorizeHttpRequests(
-      auth -> auth
-      .requestMatchers(CorsUtils::isPreFlightRequest).permitAll()
-      //
- )
-```
-
+>
+> ```java
+> httpSecurity.authorizeHttpRequests(
+>       auth -> auth
+>       .requestMatchers(CorsUtils::isPreFlightRequest).permitAll()
+>       //
+>  )
+> ```
+>
 > 。`요청` 시 `인가검사`를 수행하는 경우 [`Preflight Request`](/posts/spring-security-cors-preflight-request-options-222812359572/)에 대해 모두 허용하도록 설정.
 >
 > **`httpsecurity객체.cors(콜백함수)`**  
 > 。`HttpRequest`에 대한 `CORS 정책`을 지정하는 `메서드`  
 > ▶ `WebMvcConfigurer`를 통한  `CORS 정책`을 지정하도록 설정이 가능
-
-```java
-	@Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity){
-        return httpSecurity
-                .cors(Customizer.withDefaults())
-  				// ...
-	}
-```
-
+>
+> ```java
+> 	@Bean
+>     public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity){
+>         return httpSecurity
+>                 .cors(Customizer.withDefaults())
+>   				// ...
+> 	}
+> ```
+>
 > > **`httpSecurity객체.cors(cors-> cors.disable())`**  
 > > 。`필터레벨`에서의 `CORS 활성화`를 차단하여 모든 `출처`로 부터의 `요청`을 허용  
 > > ▶ `운영환경`에서는 반드시 지양해야하며 오직 `개발 환경`에서만 수행
@@ -84,31 +84,31 @@ httpSecurity.authorizeHttpRequests(
 > > ▶ `addCorsMappings() 구현메서드`를 [익명클래스](/posts/java-8-f12d14f350e1/) 방식으로 구현한 `구현체` 생성 후 `Spring Bean`으로 등록
 > >
 > > 。 **`CORS Configuration`된 `WebMvcConfigurer`의 instance를 Spring Bean으로 반환하는 `@Bean Method` 구현. **
-
-```java
-import org.springframework.web.servlet.config.annotation.CorsRegistry;
-import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
-@Configuration
-public class BasicAuthSecurityConfig {
-    @Bean
-    public WebMvcConfigurer corsConfigurer() {
-        return new WebMvcConfigurer() {
-            // addCorsMappings()를 Override하여 작성하며
-            // 매개변수로 전달된 CorsRegistry instance를 통해 Cross-Origin Request의 CORS Configuration 수행.
-            public void addCorsMappings(CorsRegistry registry) {
-                registry.addMapping("/**") // 모든 URL Pattern에 대하여 CORS 허용.
-                        .allowedMethods("*") // 모든 HTTP Method에 대하여 CORS 허용
-                        .allowedOrigins("http://localhost:3000") // React의 Origin에 대해서만 CORS 허용.
-						.allowedHeaders("*")
-            			.allowCredentials(true)
-                        .exposedHeaders("Authorization")
-                        .maxAge(3600);
-            }
-        };
-    }
- }
-```
-
+> >
+> > ```java
+> > import org.springframework.web.servlet.config.annotation.CorsRegistry;
+> > import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
+> > @Configuration
+> > public class BasicAuthSecurityConfig {
+> >     @Bean
+> >     public WebMvcConfigurer corsConfigurer() {
+> >         return new WebMvcConfigurer() {
+> >             // addCorsMappings()를 Override하여 작성하며
+> >             // 매개변수로 전달된 CorsRegistry instance를 통해 Cross-Origin Request의 CORS Configuration 수행.
+> >             public void addCorsMappings(CorsRegistry registry) {
+> >                 registry.addMapping("/**") // 모든 URL Pattern에 대하여 CORS 허용.
+> >                         .allowedMethods("*") // 모든 HTTP Method에 대하여 CORS 허용
+> >                         .allowedOrigins("http://localhost:3000") // React의 Origin에 대해서만 CORS 허용.
+> > 						.allowedHeaders("*")
+> >             			.allowCredentials(true)
+> >                         .exposedHeaders("Authorization")
+> >                         .maxAge(3600);
+> >             }
+> >         };
+> >     }
+> >  }
+> > ```
+> >
 > > 。`익명클래스` 방식을 통해 `addCorsMappings()`를 **`오버라이딩`**하여   `WebMvcConfigurer 인터페이스 구현체`를 생성 및 `Spring Bean`으로 등록
 
 > **`WebMvcConfigurer`**  
@@ -187,17 +187,17 @@ public class BasicAuthSecurityConfig {
 > >
 > > 。 `origins="URL"` 속성을 통해서 `Cross-Origin Request`를 허용할 특정 도메인을 지정.  
 > > ▶ `origins` 속성을 지정하지 않는 경우 모든 도메인으로부터의 `Cross-Origin Request`를 허용.
-
-```java
-import org.springframework.web.bind.annotation.*;
-import java.util.List;
-@RestController
-            // Controller Class에 Cross Origin 선언.
-@CrossOrigin(origins="http://localhost:3000")
-public class Security_Filter_Chain {
-    @GetMapping(path="/todos")
-    public List<Todo> returnTodos(){
-        return TODOS;
-    }
-}
-```
+> >
+> > ```java
+> > import org.springframework.web.bind.annotation.*;
+> > import java.util.List;
+> > @RestController
+> >             // Controller Class에 Cross Origin 선언.
+> > @CrossOrigin(origins="http://localhost:3000")
+> > public class Security_Filter_Chain {
+> >     @GetMapping(path="/todos")
+> >     public List<Todo> returnTodos(){
+> >         return TODOS;
+> >     }
+> > }
+> > ```

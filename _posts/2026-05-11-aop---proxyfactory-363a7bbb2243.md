@@ -33,95 +33,95 @@ last_modified_at: 2026-12-11 16:30:15 +0900
 > ▶ `인터페이스 구현체`에서 `invoke() 구현 메서드`를 `오버라이딩` 후 `횡단관심사 로직`을 정의
 >
 > 。`CGLIB / JDK 동적프록시`에 상관없이 `ProxyFactory`에 적용 가능
-
-```java
- class SubLogicInterceptor implements MethodInterceptor {
-        @Override
-        public @Nullable Object invoke(MethodInvocation invocation) throws Throwable {
-            log.info("전처리");
-            Object proceed = invocation.proceed();
-            log.info("후처리");
-            return proceed;
-        }
-    }
-```
+>
+> ```java
+>  class SubLogicInterceptor implements MethodInterceptor {
+>         @Override
+>         public @Nullable Object invoke(MethodInvocation invocation) throws Throwable {
+>             log.info("전처리");
+>             Object proceed = invocation.proceed();
+>             log.info("후처리");
+>             return proceed;
+>         }
+>     }
+> ```
 
 > **`ProxyFactory`을 통해 `프록시 객체` 생성**
 >
 > > **`MethodInterceptor` 정의**
-
-```java
- class SubLogicInterceptor implements MethodInterceptor {
-        @Override
-        public @Nullable Object invoke(MethodInvocation invocation) throws Throwable {
-            log.info("전처리");
-            Object proceed = invocation.proceed();
-            log.info("후처리");
-            return proceed;
-        }
-    }
-```
+> >
+> > ```java
+> >  class SubLogicInterceptor implements MethodInterceptor {
+> >         @Override
+> >         public @Nullable Object invoke(MethodInvocation invocation) throws Throwable {
+> >             log.info("전처리");
+> >             Object proceed = invocation.proceed();
+> >             log.info("후처리");
+> >             return proceed;
+> >         }
+> >     }
+> > ```
 
 > > **`인터페이스`를 `원본 클래스`로 지정하여 `프록시` 생성 시`JDK 동적프록시` 방식으로 생성**
-
-```java
-public interface MockService {
-    void logic1();
-}
-@Slf4j
-public class MockServiceImpl implements MockService{
-    @Override
-    public void logic1() {
-        log.info("[SUBJECT] MockServiceImpl.logic()");
-    }
-}
-```
-
-```java
- 	@Test
-    void 동적프록시_테스트(){
-        MockService mockService = new MockServiceImpl();
-        ProxyFactory proxyFactory = new ProxyFactory(mockService);
-        proxyFactory.addAdvice(new SubLogicInterceptor());
-     	// proxyFactory.setProxyTargetClass(true);
-     	// 프록시객체 생성
-        MockService proxy = (MockService) proxyFactory.getProxy();
-        log.info("prox.getClass() ={}", proxy.getClass());
-    }
-```
-
-```
-20:33:21.821 [Test worker] INFO org.wjdtn747.aopproject.springproxy.SpringProxyTests -- prox.getClass() =class jdk.proxy3.$Proxy27
-```
-
+> >
+> > ```java
+> > public interface MockService {
+> >     void logic1();
+> > }
+> > @Slf4j
+> > public class MockServiceImpl implements MockService{
+> >     @Override
+> >     public void logic1() {
+> >         log.info("[SUBJECT] MockServiceImpl.logic()");
+> >     }
+> > }
+> > ```
+> >
+> > ```java
+> >  	@Test
+> >     void 동적프록시_테스트(){
+> >         MockService mockService = new MockServiceImpl();
+> >         ProxyFactory proxyFactory = new ProxyFactory(mockService);
+> >         proxyFactory.addAdvice(new SubLogicInterceptor());
+> >      	// proxyFactory.setProxyTargetClass(true);
+> >      	// 프록시객체 생성
+> >         MockService proxy = (MockService) proxyFactory.getProxy();
+> >         log.info("prox.getClass() ={}", proxy.getClass());
+> >     }
+> > ```
+> >
+> > ```
+> > 20:33:21.821 [Test worker] INFO org.wjdtn747.aopproject.springproxy.SpringProxyTests -- prox.getClass() =class jdk.proxy3.$Proxy27
+> > ```
+> >
 > > ▶ `인터페이스`를 `원본클래스`로서 지정했으므로, `ProxyFactory` 내부에서 `JDK 동적프록시`를 통해 자동으로 `프록시 객체`를 생성
 > >
 > > 。`proxyFactory.setProxyTargetClass(true);`를 설정하는 경우 `인터페이스`가 `원본클래스`이더라도, `CGLIB` 방식으로 생성.
 >
 > > **`구체 클래스` ( Concrete Class )를 `원본 클래스`로 지정하여 `프록시` 생성 시 `CGLIB` 방식으로 생성**
-
-```java
-@Slf4j
-public class ConcreteMockService {
-    public void logic(){
-        log.info("[SUBJECT] ConcreteMockService.logic()");
-    }
-}
-```
-
-```java
-	@Test
-    void CGLIB_테스트(){
-        ConcreteMockService mockService = new ConcreteMockService();
-        ProxyFactory factory = new ProxyFactory(mockService);
-        factory.addAdvice(new SubLogicInterceptor());
-        ConcreteMockService proxy = (ConcreteMockService) factory.getProxy();
-        log.info("prox.getClass() ={}", proxy.getClass());
-    }
-```
-
-```
-20:40:09.936 [Test worker] INFO org.wjdtn747.aopproject.springproxy.SpringProxyTests -- prox.getClass() =class org.wjdtn747.aopproject.springproxy.app.ConcreteMockService$$SpringCGLIB$$0
-```
-
+> >
+> > ```java
+> > @Slf4j
+> > public class ConcreteMockService {
+> >     public void logic(){
+> >         log.info("[SUBJECT] ConcreteMockService.logic()");
+> >     }
+> > }
+> > ```
+> >
+> > ```java
+> > 	@Test
+> >     void CGLIB_테스트(){
+> >         ConcreteMockService mockService = new ConcreteMockService();
+> >         ProxyFactory factory = new ProxyFactory(mockService);
+> >         factory.addAdvice(new SubLogicInterceptor());
+> >         ConcreteMockService proxy = (ConcreteMockService) factory.getProxy();
+> >         log.info("prox.getClass() ={}", proxy.getClass());
+> >     }
+> > ```
+> >
+> > ```
+> > 20:40:09.936 [Test worker] INFO org.wjdtn747.aopproject.springproxy.SpringProxyTests -- prox.getClass() =class org.wjdtn747.aopproject.springproxy.app.ConcreteMockService$$SpringCGLIB$$0
+> > ```
+> >
 > > ▶ `구체클래스`를 `원본클래스`로서 지정했으므로, `ProxyFactory` 내부에서 `CGLIB`를 통해 자동으로 `프록시 객체`를 생성

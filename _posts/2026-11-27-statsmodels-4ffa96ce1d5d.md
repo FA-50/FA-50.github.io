@@ -29,23 +29,23 @@ image:
 > >
 > > 。`tol=1e-8` : `허용오차`  
 > > ▶ `최적화` 과정에서 `수렴조건`을 결정하는 값이며, 더 낮추면 더 정확한 결과를 얻지만 수렴 시간이 오래걸림
-
-```python
-print(model.summary())      # 전체 회귀분석 결과
-print(model.params)         # 회귀계수
-print(model.pvalues)        # 회귀계수별 유의확률
-print(model.tvalues)        # t 검정통계량
-print(model.bse)            # 회귀계수별 표준오차
-print(model.rsquared)       # 결정계수
-print(model.rsquared_adj)   # 수정 결정계수
-print(model.fvalue)         # F 검정통계량
-print(model.f_pvalue)       # F 검정의 유의확률
-print(model.resid)          # 잔차
-print(model.ssr)            # 잔차제곱합(RSS)
-print(model.conf_int())     # 회귀계수의 95% 신뢰구간
-print(model.aic)            # AIC
-print(model.bic)            # BIC
-```
+> >
+> > ```python
+> > print(model.summary())      # 전체 회귀분석 결과
+> > print(model.params)         # 회귀계수
+> > print(model.pvalues)        # 회귀계수별 유의확률
+> > print(model.tvalues)        # t 검정통계량
+> > print(model.bse)            # 회귀계수별 표준오차
+> > print(model.rsquared)       # 결정계수
+> > print(model.rsquared_adj)   # 수정 결정계수
+> > print(model.fvalue)         # F 검정통계량
+> > print(model.f_pvalue)       # F 검정의 유의확률
+> > print(model.resid)          # 잔차
+> > print(model.ssr)            # 잔차제곱합(RSS)
+> > print(model.conf_int())     # 회귀계수의 95% 신뢰구간
+> > print(model.aic)            # AIC
+> > print(model.bic)            # BIC
+> > ```
 
 > > **`model.rsquared`** :`결정계수` : `[0,1]`  
 > > 。`모형`의 `설명력`으로 `모델 성능평가` 시 활용  
@@ -86,108 +86,108 @@ print(model.bic)            # BIC
 > >
 > > 。`model.pvalues` 시 각 `독립변수`의 `pvalue`가 도출  
 > > ▶ `cylinders`는 `0.413` > `0.05` 이므로, 해당 `변수`는 통계적으로 `종속변수`에 `유의미`하지 않음
-
-```python
-cond = model.pvalues <= 0.05
-print(model.pvalues[cond])
-```
-
+> >
+> > ```python
+> > cond = model.pvalues <= 0.05
+> > print(model.pvalues[cond])
+> > ```
+> >
 > > ▶ `통계적`으로 `유의미`한 `독립변수`의 `pvalue` 도출
 >
 > > **`데이터 전처리`**  
 > > 。`OLS / GLM`의 `선형모델`은 `원핫인코딩` 사용
-
-```python
-path = 'https://raw.githubusercontent.com/Soyoung-Yoon/bigdata/main/'
-#
-df = pd.read_csv(path+'mpg.csv')
-print(df.info())
-Y = df['mpg']
-X = df.iloc[:,1:]
-X = X.drop('name',axis=1)
-X = pd.get_dummies(X, dtype='int32', drop_first=True)
-# 절편추가하기
-from statsmodels.api import add_constant
-X = add_constant(X)
-X_train = X.iloc[:300,:]
-X_test = X.iloc[300:,:]
-Y_train = Y.iloc[:300]
-Y_test = Y.iloc[300:]
-print(X_train.shape)
-```
+> >
+> > ```python
+> > path = 'https://raw.githubusercontent.com/Soyoung-Yoon/bigdata/main/'
+> > #
+> > df = pd.read_csv(path+'mpg.csv')
+> > print(df.info())
+> > Y = df['mpg']
+> > X = df.iloc[:,1:]
+> > X = X.drop('name',axis=1)
+> > X = pd.get_dummies(X, dtype='int32', drop_first=True)
+> > # 절편추가하기
+> > from statsmodels.api import add_constant
+> > X = add_constant(X)
+> > X_train = X.iloc[:300,:]
+> > X_test = X.iloc[300:,:]
+> > Y_train = Y.iloc[:300]
+> > Y_test = Y.iloc[300:]
+> > print(X_train.shape)
+> > ```
 
 > > **`모델링`**
-
-```python
-from statsmodels.api import OLS
-model = OLS(Y_train,X_train).fit()
-```
+> >
+> > ```python
+> > from statsmodels.api import OLS
+> > model = OLS(Y_train,X_train).fit()
+> > ```
 
 > > **각 `pvalue > 0.05`인 `독립변수` 추출**  
 > > 。`종속변수`에 `통계적`으로 유의미하지 않은 `독립변수`를 도출  
 > > ▶ 다음 `모델 훈련` 시 제외
-
-```python
-cond = model.pvalues > 0.05
-print(model.pvalues[cond])
-```
+> >
+> > ```python
+> > cond = model.pvalues > 0.05
+> > print(model.pvalues[cond])
+> > ```
 
 > > **`후진제거법` (Backward Elimination)**  
 > > 。`p-value`가 유의미하지않은 `독립변수`를 제거하면서 모델을 반복적으로 재훈련
-
-```python
-X = df.iloc[:, [4,6,7,8]]
-X = X.drop('name',axis=1)
-X = pd.get_dummies(X, dtype='int32', drop_first=True)
-from statsmodels.api import add_constant
-X = add_constant(X)
-X_train = X.iloc[:300,:]
-X_test = X.iloc[300:,:]
-Y_train = Y.iloc[:300]
-Y_test = Y.iloc[300:]
-model2 = OLS(Y_train,X_train).fit()
-  # 모델 재 평가
-cond = model2.pvalues > 0.05
-print(model2.pvalues[cond])
-```
+> >
+> > ```python
+> > X = df.iloc[:, [4,6,7,8]]
+> > X = X.drop('name',axis=1)
+> > X = pd.get_dummies(X, dtype='int32', drop_first=True)
+> > from statsmodels.api import add_constant
+> > X = add_constant(X)
+> > X_train = X.iloc[:300,:]
+> > X_test = X.iloc[300:,:]
+> > Y_train = Y.iloc[:300]
+> > Y_test = Y.iloc[300:]
+> > model2 = OLS(Y_train,X_train).fit()
+> >   # 모델 재 평가
+> > cond = model2.pvalues > 0.05
+> > print(model2.pvalues[cond])
+> > ```
 
 > > **`회귀모델` 성능평가**  
 > > 。`RMSE`, `MAE`, `R^2` 등 사용
-
-```python
-print(model2.rsquared)
-from sklearn.metrics import root_mean_squared_error as RMSE
-Y_pred = model2.predict(X_test)
-print(RMSE(Y_test, Y_pred))
-```
+> >
+> > ```python
+> > print(model2.rsquared)
+> > from sklearn.metrics import root_mean_squared_error as RMSE
+> > Y_pred = model2.predict(X_test)
+> > print(RMSE(Y_test, Y_pred))
+> > ```
 
 > > **해당 `독립변수`들의 `데이터`로 `종속변수` 예측**
-
-```python
-data = pd.DataFrame(
-    [[1, 1795, 76, 1, 0]],
-    columns=[
-        'const',
-        'weight',
-        'model_year',
-        'origin_japan',
-        'origin_usa'
-    ]
-)
-print(model2.predict(data)) # mpg 예측값 : 30.88
-```
-
+> >
+> > ```python
+> > data = pd.DataFrame(
+> >     [[1, 1795, 76, 1, 0]],
+> >     columns=[
+> >         'const',
+> >         'weight',
+> >         'model_year',
+> >         'origin_japan',
+> >         'origin_usa'
+> >     ]
+> > )
+> > print(model2.predict(data)) # mpg 예측값 : 30.88
+> > ```
+> >
 > > 。`const`는 `1`로 설정
 > >
 > > 。`origin`은 `원핫인코딩`한 `숫자`로 전달
 
 > **`GLM(Y, X, family=families.Binomial())`**  
 > 。`로지스틱 회귀모형` 구하는 `모델`
-
-```python
-from statsmodels.api import GLM, families, add_constant
-```
-
+>
+> ```python
+> from statsmodels.api import GLM, families, add_constant
+> ```
+>
 > > **`mofel.llf`**  
 > > 。`로그-우도`로 `로지스틱회귀모델`이 얼마나 `데이터`에 적합한지 평가하는 척도  
 > > ▶ `0`을 기준으로 큰/작은 경우 `우도`가 높음/작음  
@@ -197,73 +197,73 @@ from statsmodels.api import GLM, families, add_constant
 > 。`OLS / GLM`의 `선형모델`은 `원핫인코딩` 사용
 >
 > 。`종속변수`는 `범주형`이므로 `라벨인코딩` 수행
-
-```python
-path = 'https://raw.githubusercontent.com/Soyoung-Yoon/bigdata/main/'
-#
-df = pd.read_csv(path+'penguins.csv')
-print(df.info())
-from sklearn.preprocessing import LabelEncoder
-df['sex'] = LabelEncoder().fit_transform(df['sex'])
-Y = df['sex']
-X = df.iloc[:,[2,3,4,5]]
-print(X.select_dtypes(include='object').columns)
-from statsmodels.api import add_constant
-X = add_constant(X)
-X_train = X.iloc[:250, :]
-Y_train = Y.iloc[:250]
-X_test = X.iloc[250:, :]
-Y_test = Y.iloc[250:]
-```
-
+>
+> ```python
+> path = 'https://raw.githubusercontent.com/Soyoung-Yoon/bigdata/main/'
+> #
+> df = pd.read_csv(path+'penguins.csv')
+> print(df.info())
+> from sklearn.preprocessing import LabelEncoder
+> df['sex'] = LabelEncoder().fit_transform(df['sex'])
+> Y = df['sex']
+> X = df.iloc[:,[2,3,4,5]]
+> print(X.select_dtypes(include='object').columns)
+> from statsmodels.api import add_constant
+> X = add_constant(X)
+> X_train = X.iloc[:250, :]
+> Y_train = Y.iloc[:250]
+> X_test = X.iloc[250:, :]
+> Y_test = Y.iloc[250:]
+> ```
+>
 > > **`모델` 훈련**
-
-```python
-from statsmodels.api import GLM, families
-model = GLM(Y_train, X_train, family=families.Binomial()).fit()
-```
+> >
+> > ```python
+> > from statsmodels.api import GLM, families
+> > model = GLM(Y_train, X_train, family=families.Binomial()).fit()
+> > ```
 
 > > **각 `pvalue > 0.05`인 `독립변수` 추출**  
 > > 。`종속변수`에 `통계적`으로 유의미하지 않은 `독립변수`를 도출  
 > > ▶ 다음 `모델 훈련` 시 제외
-
-```python
-print(model.pvalues[model.pvalues > 0.05])
-```
+> >
+> > ```python
+> > print(model.pvalues[model.pvalues > 0.05])
+> > ```
 
 > > **`후진제거법` (Backward Elimination)**  
 > > 。`p-value`가 유의미하지않은 `독립변수`를 제거하면서 모델을 반복적으로 재훈련
-
-```python
-X = df.iloc[:,[3,5]]
-from statsmodels.api import add_constant
-X = add_constant(X)
-X_train = X.iloc[:250, :]
-Y_train = Y.iloc[:250]
-X_test = X.iloc[250:, :]
-Y_test = Y.iloc[250:]
-model2 = GLM(Y_train, X_train, family=families.Binomial()).fit()
-print(model2.pvalues[model2.pvalues > 0.05])
-```
+> >
+> > ```python
+> > X = df.iloc[:,[3,5]]
+> > from statsmodels.api import add_constant
+> > X = add_constant(X)
+> > X_train = X.iloc[:250, :]
+> > Y_train = Y.iloc[:250]
+> > X_test = X.iloc[250:, :]
+> > Y_test = Y.iloc[250:]
+> > model2 = GLM(Y_train, X_train, family=families.Binomial()).fit()
+> > print(model2.pvalues[model2.pvalues > 0.05])
+> > ```
 
 > > **`모델 예측`**
-
-```python
-data = pd.DataFrame([[1,18.6, 3600]], columns=['const','bill_depth_mm', 'body_mass_g'])
-print(round(model2.predict(data))) # 0.51 로 1에 확률이 더 높음
-```
+> >
+> > ```python
+> > data = pd.DataFrame([[1,18.6, 3600]], columns=['const','bill_depth_mm', 'body_mass_g'])
+> > print(round(model2.predict(data))) # 0.51 로 1에 확률이 더 높음
+> > ```
 
 > > **`분류모델` 성능평가**
-
-```python
-print(model2.llf) # 우도
-from sklearn.metrics import accuracy_score as ACC
-Y_pred = round(model2.predict(X_test))
-test_acc = ACC(Y_test, Y_pred)
-print(test_acc) # 검증데이터 Accuracy
-odds_ratio = np.exp(model2.params[1:])
-print(odds_ratio) # 각 변수의 회귀계수별 오즈비
-```
+> >
+> > ```python
+> > print(model2.llf) # 우도
+> > from sklearn.metrics import accuracy_score as ACC
+> > Y_pred = round(model2.predict(X_test))
+> > test_acc = ACC(Y_test, Y_pred)
+> > print(test_acc) # 검증데이터 Accuracy
+> > odds_ratio = np.exp(model2.params[1:])
+> > print(odds_ratio) # 각 변수의 회귀계수별 오즈비
+> > ```
 
 > **`MNLogit`**  
 > 。`다항로지스틱회귀`  

@@ -40,38 +40,38 @@ last_modified_at: 2026-07-18 18:26:00 +0900
 > 。`Amazon Linux`의 `레드햇 계열` `package manager : yum` 기반으로 설치 수행
 >
 > > **`도커` 설치**
-
-```linux
-sudo yum update -y   # 패키지 업데이트
-sudo yum install docker -y   # 도커 설치
-docker -v      # 도커버전 확인
-sudo systemctl docker start    # 도커 실행
-sudo systemctl enable docker   # EC2 인스턴스 부팅 시 자동실행하도록 설정
-sudo usermod -aG docker ec2-user  # 도커 권한 설정
-```
-
+> >
+> > ```linux
+> > sudo yum update -y   # 패키지 업데이트
+> > sudo yum install docker -y   # 도커 설치
+> > docker -v      # 도커버전 확인
+> > sudo systemctl docker start    # 도커 실행
+> > sudo systemctl enable docker   # EC2 인스턴스 부팅 시 자동실행하도록 설정
+> > sudo usermod -aG docker ec2-user  # 도커 권한 설정
+> > ```
+> >
 > > 。이후 `EC2 인스턴스` 재접속 후 `Docker` 사용
 > >
 > > ![](/assets/images/velog/2ff82752163a37fc4061094989006ecaf435ec26e6f39adb95300a9d2616250a.png)
 >
 > > **`도커 컴포즈` 설치**  
 > > 。`GitHub Release`에서 `바이너리`를 다운로드 후 설치
-
-```
-sudo curl -L "https://github.com/docker/compose/releases/download/1.23.2/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose && \
-sudo chmod +x /usr/local/bin/docker-compose && \
-sudo ln -s /usr/local/bin/docker-compose /usr/bin/docker-compose
-```
-
+> >
+> > ```
+> > sudo curl -L "https://github.com/docker/compose/releases/download/1.23.2/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose && \
+> > sudo chmod +x /usr/local/bin/docker-compose && \
+> > sudo ln -s /usr/local/bin/docker-compose /usr/bin/docker-compose
+> > ```
+> >
 > > ![](/assets/images/velog/41086623b3c61c5ed605c714467c612ff07316e8862f23bdf294f261924ebce7.png)
 >
 > > **설치여부 확인**
-
-```
-docker -v
-docker-compose version
-systemctl status docker     # 실행확인
-```
+> >
+> > ```
+> > docker -v
+> > docker-compose version
+> > systemctl status docker     # 실행확인
+> > ```
 
 > **`Github Actions`에 의해 `ECR`에 접근할 수 있도록 `IAM User 발급`**  
 > 。`ECR`에 `Docker Image` 전달 시 `Github Actions`에서 `ECR Repository`에 대해 접근할 수 있는 `권한`을 설정해야함.  
@@ -123,50 +123,50 @@ systemctl status docker     # 실행확인
 > **`CI/CD` 구축**
 >
 > > **기존 `EC2 인스턴스`에서 `8080 포트`로 실행중인 `서버` 종료**
-
-```
-lsof -i:8080
-kill 포트번호
-rm -rf 프로젝트명  # 기존 프로젝트 삭제
-```
+> >
+> > ```
+> > lsof -i:8080
+> > kill 포트번호
+> > rm -rf 프로젝트명  # 기존 프로젝트 삭제
+> > ```
 
 > > **`Spring Project`에서 `Dockerfile` 생성**  
 > > [Dockerfile](https://velog.io/@wjdtn747/Docker-%EB%8F%84%EC%BB%A4-%EC%9D%B4%EB%AF%B8%EC%A7%80-%EB%B9%8C%EB%93%9C-%EB%B0%8F-%EC%97%85%EB%A1%9C%EB%93%9C)
-
-```
-FROM eclipse-temurin:17-jdk-alpine
-COPY ./build/libs/*SNAPSHOT.jar project.jar
-ENTRYPOINT ["java", "-jar", "project.jar"]
-```
-
+> >
+> > ```
+> > FROM eclipse-temurin:17-jdk-alpine
+> > COPY ./build/libs/*SNAPSHOT.jar project.jar
+> > ENTRYPOINT ["java", "-jar", "project.jar"]
+> > ```
+> >
 > > ![](/assets/images/velog/583ca803f9ded3ff2db9cfdd3939c5ea857ef9664ce02ad5229c9a28af329405.png)
 >
 > > **`EC2 인스턴스`에서 `Private` 상태의 `ECR`에 접근할 수 있도록 권한 부여**  
 > > 。`EC2 인스턴스`에서 `Amazon ECR Docker Credential Helper`를 설치 및 인증 후 `Private` 상태의 `ECR 레포지토리`에 접근
 > >
 > > 。 `Amazon ECR Docker Credential Helper` 설치 [문서](https://github.com/awslabs/amazon-ecr-credential-helper)
-
-```
-sudo yum update -y
-sudo yum install amazon-ecr-credential-helper -y
-```
-
+> >
+> > ```
+> > sudo yum update -y
+> > sudo yum install amazon-ecr-credential-helper -y
+> > ```
+> >
 > > 。 `홈 디렉터리` ( `~` )로 이동 후 `.docker/config.json` `파일` 생성 및 `코드` 입력  
 > > ▶ [문서](https://github.com/awslabs/amazon-ecr-credential-helper) 내 다음 코드를 입력하도로 지시됨
-
-```
-cd ~
-mkdir .docker
-cd .docker
-vim config.json
-```
-
-```
-{
-	"credsStore": "ecr-login"
-}
-```
-
+> >
+> > ```
+> > cd ~
+> > mkdir .docker
+> > cd .docker
+> > vim config.json
+> > ```
+> >
+> > ```
+> > {
+> > 	"credsStore": "ecr-login"
+> > }
+> > ```
+> >
 > > ![](/assets/images/velog/5399a1ff48a472ef75c8ecd7c7d3a247e55b841b0ba997a40df689d9952c979b.png)
 >
 > > **`프로젝트` 내 `workflow 파일` 작성**  

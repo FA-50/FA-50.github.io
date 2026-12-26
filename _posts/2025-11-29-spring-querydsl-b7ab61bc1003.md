@@ -25,52 +25,52 @@ last_modified_at: 2026-12-20 12:02:19 +0900
 > > [POJO객체](/posts/spring-bean-mgaacfad-1662dc67b63b/)
 > >
 > > 。`@QueryProjection`을 `DTO`의 `생성자메서드`에 선언하여 `컴파일` 시 `QClass 클래스`가 등록되도록 설정
-
-```java
-public interface OrderProductResponse {
-	@Schema(name = "OrderProductResponse.Search")
-	record Search(
-		Long id,
-		Long orderId,
-		String productName,
-		Long quantity,
-		String receiverName,
-		OrderStatus orderStatus,
-		LocalDateTime deliveredAt
-	){
-		@QueryProjection
-		public Search{}
-	}
-}
-```
+> >
+> > ```java
+> > public interface OrderProductResponse {
+> > 	@Schema(name = "OrderProductResponse.Search")
+> > 	record Search(
+> > 		Long id,
+> > 		Long orderId,
+> > 		String productName,
+> > 		Long quantity,
+> > 		String receiverName,
+> > 		OrderStatus orderStatus,
+> > 		LocalDateTime deliveredAt
+> > 	){
+> > 		@QueryProjection
+> > 		public Search{}
+> > 	}
+> > }
+> > ```
 
 > > **`{도메인명}RepositoryCustom 인터페이스` + `{도메인명}RepositoryImpl 구현체` 생성**  
 > > 。`{도메인명}RepositoryImpl 구현체`는 `@Repository` 선언 및 `QueryDSL`에 대한 `Configuration`을 수행하는 `클래스`에서 정의한 `JPAQueryFactory객체`를 `의존성주입`
-
-```java
-public interface OrderProductRepositoryCustom {
-	Page<OrderProductResponse.Search> getOrderProductsByKeyword(Long userId, String keyword, Pageable pageable);
-}
-```
-
-```java
-@Repository
-@RequiredArgsConstructor
-public class OrderProductRepositoryImpl implements OrderProductRepositoryCustom {
-	private final JPAQueryFactory jpaQueryFactory;
-	@Override
-	public Page<OrderResponse.Search> getOrderProductsByKeyword(Long userId, String keyword, Pageable pageable) {
-		// 로직
-	}
-}
-```
+> >
+> > ```java
+> > public interface OrderProductRepositoryCustom {
+> > 	Page<OrderProductResponse.Search> getOrderProductsByKeyword(Long userId, String keyword, Pageable pageable);
+> > }
+> > ```
+> >
+> > ```java
+> > @Repository
+> > @RequiredArgsConstructor
+> > public class OrderProductRepositoryImpl implements OrderProductRepositoryCustom {
+> > 	private final JPAQueryFactory jpaQueryFactory;
+> > 	@Override
+> > 	public Page<OrderResponse.Search> getOrderProductsByKeyword(Long userId, String keyword, Pageable pageable) {
+> > 		// 로직
+> > 	}
+> > }
+> > ```
 
 > > **기존 `JpaRepository 인터페이스`를 `확장`하는 `Repository 인터페이스`에서 해당 `{도메인명}RepositoryCustom 인터페이스`를 확장**
-
-```java
-@Repository
-public interface OrderProductRepository extends JpaRepository<OrderProductEntity, Long>,  OrderProductRepositoryCustom  {}
-```
+> >
+> > ```java
+> > @Repository
+> > public interface OrderProductRepository extends JpaRepository<OrderProductEntity, Long>,  OrderProductRepositoryCustom  {}
+> > ```
 
 > **`{도메인명}RepositoryImpl 구현체`에서 내부로직 작성**  
 > 。내부 `Query`에 필요한 `QClass객체`를 `의존성주입`
@@ -82,199 +82,199 @@ public interface OrderProductRepository extends JpaRepository<OrderProductEntity
 >
 > 。`Pageable 객체`에 포함된 `page 번호`( `getOffset()` ) 및 `page`에 표현될 데이터수(`getPageSize()`)를 통해 해당 범위의 `데이터`만 가져오기  
 > ▶ 향후 return될 `Page객체`에는 해당 `데이터` + `데이터 총 갯수` + `Pageable객체`를 포함하여 생성 후 반환
-
-```java
-@Repository
-@RequiredArgsConstructor
-public class OrderProductRepositoryImpl implements OrderProductRepositoryCustom {
-	private final JPAQueryFactory jpaQueryFactory;
-	private final QMemberEntity qMember = QMemberEntity.memberEntity;
-	private final QOrderEntity qOrder =  QOrderEntity.orderEntity;
-	private final QOrderProductEntity qOrderProduct = QOrderProductEntity.orderProductEntity;
-	private final QProductEntity qProduct = QProductEntity.productEntity;
-	// 키워드가 null인지 판별 및 null이 아닌경우 해당 Product의 name에 keyword를 포함하는것을 찾음
-	public BooleanExpression containsProductName(String keyword){
-		return (Strings.isNotBlank(keyword))?
-			qProduct.name.containsIgnoreCase(keyword) : null;
-	}
-	@Override
-	public Page<OrderProductResponse.Search> getOrderProductsByKeyword(Long userId, String keyword, Pageable pageable) {
-		//
-		BooleanBuilder booleanBuilder = new BooleanBuilder()
-			.and(containsProductName(keyword))
-			.and(qMember.id.eq(userId));
-		//
-		List<OrderProductResponse.Search> searches = jpaQueryFactory
-			.select(new QOrderProductResponse_Search(
-				qOrderProduct.id,
-				qOrder.id,
-				qProduct.name,
-				qOrderProduct.quantity,
-				qOrder.receiver.name,
-				qOrder.orderStatus,
-				qOrder.deliveredAt
-			)).from(qMember)
-			.join(qOrder).on(qMember.id.eq(qOrder.member.id))
-			.join(qOrderProduct).on(qOrder.id.eq(qOrderProduct.order.id))
-			.join(qProduct).on(qOrderProduct.id.eq(qProduct.id))
-			.where(booleanBuilder)
-			.orderBy(qOrderProduct.id.desc())
-			.offset(pageable.getOffset())
-			.limit(pageable.getPageSize())
-			.fetch();
-		//
-		int total = jpaQueryFactory
-			.select(new QOrderProductResponse_Search(
-				qOrderProduct.id,
-				qOrder.id,
-				qProduct.name,
-				qOrderProduct.quantity,
-				qOrder.receiver.name,
-				qOrder.orderStatus,
-				qOrder.deliveredAt
-			)).from(qMember)
-			.join(qOrder).on(qMember.id.eq(qOrder.member.id))
-			.join(qOrderProduct).on(qOrder.id.eq(qOrderProduct.order.id))
-			.join(qProduct).on(qOrderProduct.id.eq(qProduct.id))
-			.where(booleanBuilder).fetch().size();
-		//
-		Page<OrderProductResponse.Search> page =
-			new PageImpl<OrderProductResponse.Search>(searches, pageable, total);
-		//
-		return page;
-	}
-}
-```
-
+>
+> ```java
+> @Repository
+> @RequiredArgsConstructor
+> public class OrderProductRepositoryImpl implements OrderProductRepositoryCustom {
+> 	private final JPAQueryFactory jpaQueryFactory;
+> 	private final QMemberEntity qMember = QMemberEntity.memberEntity;
+> 	private final QOrderEntity qOrder =  QOrderEntity.orderEntity;
+> 	private final QOrderProductEntity qOrderProduct = QOrderProductEntity.orderProductEntity;
+> 	private final QProductEntity qProduct = QProductEntity.productEntity;
+> 	// 키워드가 null인지 판별 및 null이 아닌경우 해당 Product의 name에 keyword를 포함하는것을 찾음
+> 	public BooleanExpression containsProductName(String keyword){
+> 		return (Strings.isNotBlank(keyword))?
+> 			qProduct.name.containsIgnoreCase(keyword) : null;
+> 	}
+> 	@Override
+> 	public Page<OrderProductResponse.Search> getOrderProductsByKeyword(Long userId, String keyword, Pageable pageable) {
+> 		//
+> 		BooleanBuilder booleanBuilder = new BooleanBuilder()
+> 			.and(containsProductName(keyword))
+> 			.and(qMember.id.eq(userId));
+> 		//
+> 		List<OrderProductResponse.Search> searches = jpaQueryFactory
+> 			.select(new QOrderProductResponse_Search(
+> 				qOrderProduct.id,
+> 				qOrder.id,
+> 				qProduct.name,
+> 				qOrderProduct.quantity,
+> 				qOrder.receiver.name,
+> 				qOrder.orderStatus,
+> 				qOrder.deliveredAt
+> 			)).from(qMember)
+> 			.join(qOrder).on(qMember.id.eq(qOrder.member.id))
+> 			.join(qOrderProduct).on(qOrder.id.eq(qOrderProduct.order.id))
+> 			.join(qProduct).on(qOrderProduct.id.eq(qProduct.id))
+> 			.where(booleanBuilder)
+> 			.orderBy(qOrderProduct.id.desc())
+> 			.offset(pageable.getOffset())
+> 			.limit(pageable.getPageSize())
+> 			.fetch();
+> 		//
+> 		int total = jpaQueryFactory
+> 			.select(new QOrderProductResponse_Search(
+> 				qOrderProduct.id,
+> 				qOrder.id,
+> 				qProduct.name,
+> 				qOrderProduct.quantity,
+> 				qOrder.receiver.name,
+> 				qOrder.orderStatus,
+> 				qOrder.deliveredAt
+> 			)).from(qMember)
+> 			.join(qOrder).on(qMember.id.eq(qOrder.member.id))
+> 			.join(qOrderProduct).on(qOrder.id.eq(qOrderProduct.order.id))
+> 			.join(qProduct).on(qOrderProduct.id.eq(qProduct.id))
+> 			.where(booleanBuilder).fetch().size();
+> 		//
+> 		Page<OrderProductResponse.Search> page =
+> 			new PageImpl<OrderProductResponse.Search>(searches, pageable, total);
+> 		//
+> 		return page;
+> 	}
+> }
+> ```
+>
 > > **`Service Layer`에서 `서비스코드` 작성**
-
-```java
-@RequiredArgsConstructor
-@Service
-@Transactional	 // 트랜잭션의 원자성 보장
-public class MemberServiceImpl implements MemberService {
-	private final OrderProductRepository orderProductRepository;
-	@Override
-	@Transactional
-	public Page<OrderProductResponse.Search> getOrderProducts(
-		String keyword,
-		Pageable pageable,
-		Long memberId
-	){
-		return orderProductRepository.getOrderProductsByKeyword(
-			memberId,
-			keyword,
-			pageable
-		);
-	}
-}
-```
+> >
+> > ```java
+> > @RequiredArgsConstructor
+> > @Service
+> > @Transactional	 // 트랜잭션의 원자성 보장
+> > public class MemberServiceImpl implements MemberService {
+> > 	private final OrderProductRepository orderProductRepository;
+> > 	@Override
+> > 	@Transactional
+> > 	public Page<OrderProductResponse.Search> getOrderProducts(
+> > 		String keyword,
+> > 		Pageable pageable,
+> > 		Long memberId
+> > 	){
+> > 		return orderProductRepository.getOrderProductsByKeyword(
+> > 			memberId,
+> > 			keyword,
+> > 			pageable
+> > 		);
+> > 	}
+> > }
+> > ```
 
 > > **`@ModelAttribute`에 의해 `바인딩`될 `Paging` 관련  `DTO` 작성 및 `컨트롤러` 정의**  
 > > 。해당 `DTO 객체`를 `컨트롤러`의 `매개변수`에 선언  
 > > ▶ `/orders?page=숫자1&size=숫자2`로 `Query String`을 전달하는 경우 해당 `DTO객체`의 `Field`로 `바인딩`
-
-```java
-public record Paging(
-	@Min(value = 1, message = "Page 번호는 1 이하이어야합니다.") int page,
-	@Range(min = 1, max = 20, message = "size는 1 이상 20 이하이어야합니다.") int size
-) {
-	public Pageable getPageable() { return PageRequest.of(page - 1, size); }
-}
-```
-
-```java
-// /orders?keyword=문자열&page=숫자&size=숫자 전달되는 경우
-	@GetMapping("/orders")
-	@ResponseStatus(HttpStatus.OK)
-	public ApiResult<Page<OrderProductResponse.Search>> getOrders(
-		@RequestParam String keyword,
-		@ModelAttribute Paging paging,
-		@AuthenticationPrincipal DefaultCurrentUser defaultCurrentUser
-	){
-		Pageable pageable = paging.toPageable();
-		Page<OrderProductResponse.Search> result = memberservice.getOrderProducts(
-			keyword,
-			pageable,
-			defaultCurrentUser.getId()
-		);
-		return ApiResult.ok(result);
-	}
-```
+> >
+> > ```java
+> > public record Paging(
+> > 	@Min(value = 1, message = "Page 번호는 1 이하이어야합니다.") int page,
+> > 	@Range(min = 1, max = 20, message = "size는 1 이상 20 이하이어야합니다.") int size
+> > ) {
+> > 	public Pageable getPageable() { return PageRequest.of(page - 1, size); }
+> > }
+> > ```
+> >
+> > ```java
+> > // /orders?keyword=문자열&page=숫자&size=숫자 전달되는 경우
+> > 	@GetMapping("/orders")
+> > 	@ResponseStatus(HttpStatus.OK)
+> > 	public ApiResult<Page<OrderProductResponse.Search>> getOrders(
+> > 		@RequestParam String keyword,
+> > 		@ModelAttribute Paging paging,
+> > 		@AuthenticationPrincipal DefaultCurrentUser defaultCurrentUser
+> > 	){
+> > 		Pageable pageable = paging.toPageable();
+> > 		Page<OrderProductResponse.Search> result = memberservice.getOrderProducts(
+> > 			keyword,
+> > 			pageable,
+> > 			defaultCurrentUser.getId()
+> > 		);
+> > 		return ApiResult.ok(result);
+> > 	}
+> > ```
 
 > > **`테스트코드` 작성**
-
-```java
-@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
-@Transactional
-@AutoConfigureMockMvc
-class MemberControllerTest {
-	@Autowired MemberRepository memberRepository;
-	@Autowired OrderRepository orderRepository;
-	@Autowired OrderProductRepository orderProductRepository;
-	@Autowired ProductRepository productRepository;
-	@Autowired MockMvc mockMvc;
-	@Autowired ObjectMapper objectMapper;
-	MemberEntity testMember;
-	OrderEntity testOrder;
-	OrderProductEntity testOrderProduct;
-	ProductEntity testProduct;
-	@BeforeEach
-	void setUp() throws Exception {
-		testMember = memberRepository.save(
-			MemberEntity.normalMember(
-				"wjdtn",
-				"1234",
-				"쩡수",
-				"wjdtn747@naver.com",
-				"010-7615-6014",
-				Gender.MALE,
-				LocalDate.now()
-			)
-		);
-		testProduct = productRepository.save(
-			ProductEntity.of(
-				"계란소시지상품",
-				10000L,
-				100L
-			)
-		);
-		testOrder = orderRepository.save(
-			OrderEntity.of(
-				new Receiver(
-					"이정수",
-					"주소",
-					"01076156131"
-				),
-				testMember
-			)
-		);
-		testOrderProduct = orderProductRepository.save(
-			OrderProductEntity.of(
-				4L,
-				testOrder,
-				testProduct
-			)
-		);
-	}
-	@Test
-	void 키워드_주문상품_검색_성공() throws Exception {
-		DefaultCurrentUser defaultCurrentUser = new DefaultCurrentUser(
-			testMember.getId(),
-			testMember.getLoginId()
-		);
-		mockMvc.perform(
-				get("/members/orders")
-					.with(user(defaultCurrentUser))
-					.param("keyword", "계란")
-					.param("page", "1")
-					.param("size", "10")
-			).andExpect(status().isOk())
-			.andExpect(jsonPath("$.data.content[0].id").value(testOrderProduct.getId()))
-			.andExpect(jsonPath("$.data.content[0].orderId").value(testOrder.getId()));
-	}
-}
-```
+> >
+> > ```java
+> > @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+> > @Transactional
+> > @AutoConfigureMockMvc
+> > class MemberControllerTest {
+> > 	@Autowired MemberRepository memberRepository;
+> > 	@Autowired OrderRepository orderRepository;
+> > 	@Autowired OrderProductRepository orderProductRepository;
+> > 	@Autowired ProductRepository productRepository;
+> > 	@Autowired MockMvc mockMvc;
+> > 	@Autowired ObjectMapper objectMapper;
+> > 	MemberEntity testMember;
+> > 	OrderEntity testOrder;
+> > 	OrderProductEntity testOrderProduct;
+> > 	ProductEntity testProduct;
+> > 	@BeforeEach
+> > 	void setUp() throws Exception {
+> > 		testMember = memberRepository.save(
+> > 			MemberEntity.normalMember(
+> > 				"wjdtn",
+> > 				"1234",
+> > 				"쩡수",
+> > 				"wjdtn747@naver.com",
+> > 				"010-7615-6014",
+> > 				Gender.MALE,
+> > 				LocalDate.now()
+> > 			)
+> > 		);
+> > 		testProduct = productRepository.save(
+> > 			ProductEntity.of(
+> > 				"계란소시지상품",
+> > 				10000L,
+> > 				100L
+> > 			)
+> > 		);
+> > 		testOrder = orderRepository.save(
+> > 			OrderEntity.of(
+> > 				new Receiver(
+> > 					"이정수",
+> > 					"주소",
+> > 					"01076156131"
+> > 				),
+> > 				testMember
+> > 			)
+> > 		);
+> > 		testOrderProduct = orderProductRepository.save(
+> > 			OrderProductEntity.of(
+> > 				4L,
+> > 				testOrder,
+> > 				testProduct
+> > 			)
+> > 		);
+> > 	}
+> > 	@Test
+> > 	void 키워드_주문상품_검색_성공() throws Exception {
+> > 		DefaultCurrentUser defaultCurrentUser = new DefaultCurrentUser(
+> > 			testMember.getId(),
+> > 			testMember.getLoginId()
+> > 		);
+> > 		mockMvc.perform(
+> > 				get("/members/orders")
+> > 					.with(user(defaultCurrentUser))
+> > 					.param("keyword", "계란")
+> > 					.param("page", "1")
+> > 					.param("size", "10")
+> > 			).andExpect(status().isOk())
+> > 			.andExpect(jsonPath("$.data.content[0].id").value(testOrderProduct.getId()))
+> > 			.andExpect(jsonPath("$.data.content[0].orderId").value(testOrder.getId()));
+> > 	}
+> > }
+> > ```
 
 > > **`Page<Entity Class>`** : `org.springframework.data.domain.Page`  
 > > 。 `클라이언트`에게 `페이징 요소`를 모두 포함한 최종 `페이징 결과`를 포함하여 `반환용도`로 활용되는 `인터페이스`

@@ -104,17 +104,17 @@ image:
 > > **`스레드객체.interrupt()`**  
 > > 。현재 실행중인 `스레드`에서 `인터럽트` ( `InterruptedException` )를 발생시켜서 `스레드`를 `Termination`  
 > > ▶ `스레드객체.stop()` 의 경우 동기화문제로 deprecated.
-
-```java
-public class StreamApi {
-	public static void main(String[] args) throws InterruptedException {
-		ThreadByClass t = new ThreadByClass("영상.mp4 ");
-		t.start(); // 스레드 생성 및 run() 실행
-		t.join(); // t 스레드가 끝날 때 까지 main 스레드 대기
-     	t.interrupt(); // t 스레드에 인터럽트예외를 발생시켜서 종료
-	}
-}
-```
+> >
+> > ```java
+> > public class StreamApi {
+> > 	public static void main(String[] args) throws InterruptedException {
+> > 		ThreadByClass t = new ThreadByClass("영상.mp4 ");
+> > 		t.start(); // 스레드 생성 및 run() 실행
+> > 		t.join(); // t 스레드가 끝날 때 까지 main 스레드 대기
+> >      	t.interrupt(); // t 스레드에 인터럽트예외를 발생시켜서 종료
+> > 	}
+> > }
+> > ```
 
 > **`Thread 클래스`를 활용하여 `스레드` 생성**
 >
@@ -187,10 +187,10 @@ t.start(); // 새 스레드를 생성하고 그 스레드에서 run()을 실행�
 >
 > > **`상속 제한` 해결**  
 > > 。`Thread 클래스`는 `단일 상속`의 문제가 존재하므로, `상속`이 제한되어 `Runnable 인터페이스`를 통해 `다중 상속`
-
-```JAVA
-class A extends SomeClass implements Runnable
-```
+> >
+> > ```JAVA
+> > class A extends SomeClass implements Runnable
+> > ```
 
 > > **`역할 분리`**  
 > > 。`Thread 클래스`는 `작업 내용`을 정의하면서 동시에 `실행 주체`로서 사용되지만, `Runnable 인터페이스`는 내부에 `작업 내용`만 정의하여 활용가능  
@@ -202,33 +202,33 @@ class A extends SomeClass implements Runnable
 > 。임의의 `Java Class`에서 `Runnable Interface`를 구현 후 부모 Class의 `public void run()` 메소드를 `오버라이딩`
 >
 > 。 해당 **`구현체`를 `Thread Class`의 `생성자`로 전달하여 `스레드` 생성** 및 `start()`를 호출하여 `Context Switching`
-
-```java
-class ThreadByInterface implements Runnable{
-    // Thread Class에서 method override
-    public void run(){
-        try{
-            while(true){
-                System.out.println("Thread");
-                Thread.sleep(500); // 0.5초 간격
-            }
-        }
-        // 스레드 종료 관측 시
-        catch(InterruptedException ie){
-            System.out.println("interrupted");
-        }
-    }
-}
-public class MyThread {
-    // 메인스레드 실행
-    public static void main(String[] args) throws Exception {
-        // ThreadByInterface객체를 활용해 Thread 객체 생성
-        Thread thread = new Thread(new ThreadByInterface());
-        thread.start(); // 메인스레드에서 다른 스레드로 Context Switch 발생
-        System.out.println("Thread started"); // Context Switch 이 완료되기전이므로 우선 실행
-    }
-}
-```
+>
+> ```java
+> class ThreadByInterface implements Runnable{
+>     // Thread Class에서 method override
+>     public void run(){
+>         try{
+>             while(true){
+>                 System.out.println("Thread");
+>                 Thread.sleep(500); // 0.5초 간격
+>             }
+>         }
+>         // 스레드 종료 관측 시
+>         catch(InterruptedException ie){
+>             System.out.println("interrupted");
+>         }
+>     }
+> }
+> public class MyThread {
+>     // 메인스레드 실행
+>     public static void main(String[] args) throws Exception {
+>         // ThreadByInterface객체를 활용해 Thread 객체 생성
+>         Thread thread = new Thread(new ThreadByInterface());
+>         thread.start(); // 메인스레드에서 다른 스레드로 Context Switch 발생
+>         System.out.println("Thread started"); // Context Switch 이 완료되기전이므로 우선 실행
+>     }
+> }
+> ```
 
 > **`익명 스레드` : `람다표현식` ( Lambda Expression )을 활용하여 `Runnable`을 통한 `스레드` 생성**  
 > 。`JAVA 1.8`부터 사용가능
@@ -237,29 +237,29 @@ public class MyThread {
 > ▶ `람다 표현식`을 통해 `Runnable`을 `상속`하는 `클래스`를 정의할 필요가 없다.
 >
 > 。 임의의 `Java Class`를 선언하는 방식보다 간결하게 표현 가능
-
-```java
-public class MyThread {
-    // 메인스레드 실행
-    public static void main(String[] args) throws Exception {
-        Runnable task = () -> {
-            try{
-                while(true){
-                    System.out.println("Thread");
-                    Thread.sleep(500); // 0.5초 간격
-                }
-            }
-            // 스레드 종료 관측 시
-            catch(InterruptedException ie){
-                System.out.println("interrupted");
-            }
-        };
-        Thread thread = new Thread(task);
-        thread.start(); // 메인스레드에서 다른 스레드로 Context Switch 발생
-        System.out.println("Thread started"); // Context Switch 이 완료되기전이므로 우선 실행
-    }
-}
-```
+>
+> ```java
+> public class MyThread {
+>     // 메인스레드 실행
+>     public static void main(String[] args) throws Exception {
+>         Runnable task = () -> {
+>             try{
+>                 while(true){
+>                     System.out.println("Thread");
+>                     Thread.sleep(500); // 0.5초 간격
+>                 }
+>             }
+>             // 스레드 종료 관측 시
+>             catch(InterruptedException ie){
+>                 System.out.println("interrupted");
+>             }
+>         };
+>         Thread thread = new Thread(task);
+>         thread.start(); // 메인스레드에서 다른 스레드로 Context Switch 발생
+>         System.out.println("Thread started"); // Context Switch 이 완료되기전이므로 우선 실행
+>     }
+> }
+> ```
 
 > **`Java`에서 `Non-Blocking`을 방지하기위해 `부모 스레드`의 실행을 대기시키는 방법**  
 > 。`스레드객체.join()` 을 통해 해당 `스레드`가 실행이 완료될때까지 `부모스레드`를 `Block`하여 대기.  
@@ -267,63 +267,63 @@ public class MyThread {
 >
 > 。 `부모 스레드`의 `Non-Blocking`을 통한 동시처리 방지  
 > ▶ `자식스레드`의 모든 실행이 끝나면 `메인스레드` 실행 재개
-
-```java
-public class MyThread {
-    // 메인스레드 실행
-    public static void main(String[] args) throws Exception {
-         // 자식스레드가 실행할 코드 정의 
-        System.out.println("메인스레드 실행");
-        Runnable task = () -> {
-            System.out.println("자식스레드 실행");
-        };
-        Thread thread = new Thread(task);
-        thread.start(); // 메인스레드에서 다른 스레드로 Context Switch 발생
-        try{
-            System.out.println("메인스레드 실행 Block");
-            thread.join();
-            System.out.println("자식스레드 실행완료 / 메인스레드 실행 재개");
-        }
-        // 스레드 종료 관측 시
-        catch(InterruptedException ie){
-            System.out.println("interrupted");
-        }
-        // Non-Blocking으로 자식스레드 모두 실행 시 메인스레드 실행
-        System.out.println("부모스레드 실행완료");
-    }
-}
-```
-
+>
+> ```java
+> public class MyThread {
+>     // 메인스레드 실행
+>     public static void main(String[] args) throws Exception {
+>          // 자식스레드가 실행할 코드 정의 
+>         System.out.println("메인스레드 실행");
+>         Runnable task = () -> {
+>             System.out.println("자식스레드 실행");
+>         };
+>         Thread thread = new Thread(task);
+>         thread.start(); // 메인스레드에서 다른 스레드로 Context Switch 발생
+>         try{
+>             System.out.println("메인스레드 실행 Block");
+>             thread.join();
+>             System.out.println("자식스레드 실행완료 / 메인스레드 실행 재개");
+>         }
+>         // 스레드 종료 관측 시
+>         catch(InterruptedException ie){
+>             System.out.println("interrupted");
+>         }
+>         // Non-Blocking으로 자식스레드 모두 실행 시 메인스레드 실행
+>         System.out.println("부모스레드 실행완료");
+>     }
+> }
+> ```
+>
 > ![](/assets/images/velog/2496ad0356854fd8c56cef074df55515bd4a4cc29f59e8f7f37e9b6ae68f3064.png)
 >
 > 。 `스레드객체.join()`을 통해 해당 `스레드` 작업이 완료될때까지 `부모스레드`(= `메인스레드` ) 의 실행을 `Block`
 
 > **`Java`에서 실행중인 `스레드`를 `Termination`하는 방법**  
 > 。`스레드객체.interrupt()`를 통해 `인터럽트`를 발생시켜서 `스레드`를 종료
-
-```java
-public class MyThread {
-    // 메인스레드 실행
-    public static void main(String[] args) throws Exception {
-        Runnable task = () -> {
-            try{
-                while(true){
-                    System.out.println("Thread");
-                    Thread.sleep(500); // 0.5초 간격으로 반복
-                }
-            }
-            // 스레드 종료 관측 시
-            catch(InterruptedException ie){
-                System.out.println("interrupted");
-            }
-        };
-        Thread thread = new Thread(task);
-        thread.start(); // 메인스레드에서 다른 스레드로 Context Switch 발생
-        Thread.sleep(2000); 
-        thread.interrupt(); // 2초후 스레드 객체에 인터럽트 발생
-        System.out.println("메인스레드 실행완료");
-    }
-}
-```
-
+>
+> ```java
+> public class MyThread {
+>     // 메인스레드 실행
+>     public static void main(String[] args) throws Exception {
+>         Runnable task = () -> {
+>             try{
+>                 while(true){
+>                     System.out.println("Thread");
+>                     Thread.sleep(500); // 0.5초 간격으로 반복
+>                 }
+>             }
+>             // 스레드 종료 관측 시
+>             catch(InterruptedException ie){
+>                 System.out.println("interrupted");
+>             }
+>         };
+>         Thread thread = new Thread(task);
+>         thread.start(); // 메인스레드에서 다른 스레드로 Context Switch 발생
+>         Thread.sleep(2000); 
+>         thread.interrupt(); // 2초후 스레드 객체에 인터럽트 발생
+>         System.out.println("메인스레드 실행완료");
+>     }
+> }
+> ```
+>
 > ![](/assets/images/velog/b07cbd3f388b6ffaca4df88f2ae08f6739953242a108df482eb389083dda8ea1.png)

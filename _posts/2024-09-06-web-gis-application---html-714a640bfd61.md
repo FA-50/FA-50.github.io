@@ -125,22 +125,22 @@ image:
 >
 > > **```<mark>```** :  
 > > 。인용문 중 하이라이트 부분 or 사용자 행동과 연관된 곳을 표시하는 태그
-
-```
-  <mark>인용문</mark>
-```
-
+> >
+> > ```
+> >   <mark>인용문</mark>
+> > ```
+> >
 > > => <mark>인용문</mark>
 >
 > > **```<abbr>```**  
 > > 。준말 / 머릿글자 표시  
 > > ```title = ""```  
 > > 。내부요소텍스트에 커서를 댈 경우 나오는 문장
-
-```
-  <abbr title="Hypertext Markup Language">HTML</abbr>
-```
-
+> >
+> > ```
+> >   <abbr title="Hypertext Markup Language">HTML</abbr>
+> > ```
+> >
 > > =>  <abbr title="Hypertext Markup Language">HTML</abbr>
 
 > **`목록`을 표현하는 태그**
@@ -197,13 +197,13 @@ image:
 > > 。```<dl>``` 밖에서 독립적으로 사용이 불가능.
 
 > 사용 례
-
-```
-  <dl>
-    <dt>용어</dt>
-    <dd>정의</dd>
-  </dl>
-```
+>
+> ```
+>   <dl>
+>     <dt>용어</dt>
+>     <dd>정의</dd>
+>   </dl>
+> ```
 
   <dl>
     <dt>용어</dt>
@@ -255,50 +255,50 @@ image:
 > > 。테이블의 푸터 부분
 
 > 예시
-
-```html
-  <head>
-  <link rel="stylesheet" href="https://showcases.yalco.kr/html-css/01-06/table.css">
-  <title>Document</title>
-</head>
-<body>
-  <table class="table">
-    <caption>안녕하세요</caption>
-    <thead>
-      <tr>
-        <th scope="col">b</th>
-        <th scope="col">c</th>
-        <th scope="col">c</th>
-        <th scope="col">c</th>
-      </tr>
-    </thead>
-      <tbody>
-        <tr>
-          <th scope="row">r</th>
-          <td colspan="2" rowspan="3">1</td>
-          <td>3</td>
-        </tr>
-        <tr>
-          <th scope="row">r</th>
-          <td>6</td>
-        </tr>
-        <tr>
-          <th scope="row">r</th>
-          <td>9</td>
-        </tr>
-      </tbody>
-      <tfoot>
-        <tr>
-          <th scope="row">r</th>
-          <td>10</td>
-          <td>11</td>
-          <td>12</td>
-        </tr>
-      </tfoot>
-  </table>
-</body>
-```
-
+>
+> ```html
+>   <head>
+>   <link rel="stylesheet" href="https://showcases.yalco.kr/html-css/01-06/table.css">
+>   <title>Document</title>
+> </head>
+> <body>
+>   <table class="table">
+>     <caption>안녕하세요</caption>
+>     <thead>
+>       <tr>
+>         <th scope="col">b</th>
+>         <th scope="col">c</th>
+>         <th scope="col">c</th>
+>         <th scope="col">c</th>
+>       </tr>
+>     </thead>
+>       <tbody>
+>         <tr>
+>           <th scope="row">r</th>
+>           <td colspan="2" rowspan="3">1</td>
+>           <td>3</td>
+>         </tr>
+>         <tr>
+>           <th scope="row">r</th>
+>           <td>6</td>
+>         </tr>
+>         <tr>
+>           <th scope="row">r</th>
+>           <td>9</td>
+>         </tr>
+>       </tbody>
+>       <tfoot>
+>         <tr>
+>           <th scope="row">r</th>
+>           <td>10</td>
+>           <td>11</td>
+>           <td>12</td>
+>         </tr>
+>       </tfoot>
+>   </table>
+> </body>
+> ```
+>
 > ![](/assets/images/velog/4833c2b8e0a45c6438498a31c07142336a036803d7874868cb0480a55ed6ecd1.png)
 
 > 기본 태그
@@ -388,22 +388,22 @@ image:
 >
 > **bootstrap의 ```class=""```** 관련  
 > 。해당 class들의 경우, bootstrap에서 사전에 정의된 JS , CSS class
-
-```html
-<nav class="navbar navbar-expand-md navbar-light bg-light mb-3 p-1">
-    <a class="navbar-brand m-1" href="https://velog.io/@wjdtn747/posts">wjdtn747</a>
-    <div class="collapse navbar-collapse">
-        <ul class="navbar-nav">
-            <li class="nav-item"><a class="nav-link" href="/login">Home</a></li>
-            <li class="nav-item"><a class="nav-link" href="/list-todo">Todos</a></li>
-        </ul>
-    </div>
-    <ul class="navbar-nav">
-        <li class="nav-item"><a class="nav-link" href="/logout">Logout</a></li>
-    </ul>
-</nav>
-```
-
+>
+> ```html
+> <nav class="navbar navbar-expand-md navbar-light bg-light mb-3 p-1">
+>     <a class="navbar-brand m-1" href="https://velog.io/@wjdtn747/posts">wjdtn747</a>
+>     <div class="collapse navbar-collapse">
+>         <ul class="navbar-nav">
+>             <li class="nav-item"><a class="nav-link" href="/login">Home</a></li>
+>             <li class="nav-item"><a class="nav-link" href="/list-todo">Todos</a></li>
+>         </ul>
+>     </div>
+>     <ul class="navbar-nav">
+>         <li class="nav-item"><a class="nav-link" href="/logout">Logout</a></li>
+>     </ul>
+> </nav>
+> ```
+>
 > > **```navbar-color```** : navbar 내부 글자색 설정 ( light, dark, ... etc )
 >
 > > **```bg-color```** : navbar 배경 색상 설정 ( light, dark, ... etc )
@@ -462,10 +462,10 @@ ex)
 >
 > > **`height = "픽셀단위정수"`**  
 > > 。`이미지 높이`
-
-```
-  <img src="https://velog.velcdn.com/images/wjdtn747/post/9c5cae95-d4a4-44a4-aefd-0bda07e3ff9f/image.png" alt = "이미지 설명" title="이미지" width=300 height=300>
-```
+> >
+> > ```
+> >   <img src="https://velog.velcdn.com/images/wjdtn747/post/9c5cae95-d4a4-44a4-aefd-0bda07e3ff9f/image.png" alt = "이미지 설명" title="이미지" width=300 height=300>
+> > ```
 
   <img src="https://velog.velcdn.com/images/wjdtn747/post/9c5cae95-d4a4-44a4-aefd-0bda07e3ff9f/image.png" alt = "이미지 설명" title="이미지" width=300 height=300>
 
@@ -498,19 +498,19 @@ ex)
 > > 。```<iframe>```사용 시 `최상위 프레임`으로 연결
 >
 > > **하나의 페이지에서 다른 페이지로 연결하는 경우.**
-
-```
-  <body>
-  <!-- a[href target] + tab -->
-  <a href="https://www.naver.com/" target="_self">
-    네이버로 이동
-  </a>
-  <a href="https://www.naver.com/" target="_blank">
-    <!-- _blank 에 의해 새탭으로 연결되는것 표시.-->
-    <img src="https://mml.pstatic.net/www/mobile/edit/20240320_1095/upload_17109012439022q3Q5.gif" alt="네이버(새탭)">
-  </a>
-</body>
-```
+> >
+> > ```
+> >   <body>
+> >   <!-- a[href target] + tab -->
+> >   <a href="https://www.naver.com/" target="_self">
+> >     네이버로 이동
+> >   </a>
+> >   <a href="https://www.naver.com/" target="_blank">
+> >     <!-- _blank 에 의해 새탭으로 연결되는것 표시.-->
+> >     <img src="https://mml.pstatic.net/www/mobile/edit/20240320_1095/upload_17109012439022q3Q5.gif" alt="네이버(새탭)">
+> >   </a>
+> > </body>
+> > ```
 
   <body>
   <!-- a[href target] + tab -->
@@ -526,24 +526,24 @@ ex)
 > > **동일 페이지에서 다른 ID가 부여된 태그로 이동하는 경우**  
 > > 。**```<a> 속성```**에 **`href = "#ID값"`** 정의  
 > > ▶ `태그 요소 ID`는 반드시 고유
-
-```
-  <body>
-  <a href="#ID_5">
-    <em>기울임&요소로 이동.</em>
-  </a>
-  <p id="ID_1">id : 1</p>
-  <p id="ID_2">id : 2</p>
-  <p id="ID_3">id : 3</p>
-  <p id="ID_4">id : 4</p>
-  <p id="ID_5">id : 5</p>
-  <p id="ID_6">id : 6</p>
-  <p id="ID_7">id : 7</p>
-  <p id="ID_8">id : 8</p>
-  <p id="ID_9">id : 9</p>
-  <p id="ID_10">id : 10</p>
-</body>
-```
+> >
+> > ```
+> >   <body>
+> >   <a href="#ID_5">
+> >     <em>기울임&요소로 이동.</em>
+> >   </a>
+> >   <p id="ID_1">id : 1</p>
+> >   <p id="ID_2">id : 2</p>
+> >   <p id="ID_3">id : 3</p>
+> >   <p id="ID_4">id : 4</p>
+> >   <p id="ID_5">id : 5</p>
+> >   <p id="ID_6">id : 6</p>
+> >   <p id="ID_7">id : 7</p>
+> >   <p id="ID_8">id : 8</p>
+> >   <p id="ID_9">id : 9</p>
+> >   <p id="ID_10">id : 10</p>
+> > </body>
+> > ```
 
   <body>
   <a href="#ID_5">
@@ -569,11 +569,11 @@ ex)
 > ▶ `외부 웹사이트, 동영상, 지도, 문서`등을 포함 가능.
 >
 > 。`보안상위험 / 사용성저하 / 검색최적화제한 / 브라우저 과부하` 때문에 잘 사용하지않음
-
-```html
-<iframe src="https://www.google.com/maps/embed?pb=..." width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
-```
-
+>
+> ```html
+> <iframe src="https://www.google.com/maps/embed?pb=..." width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+> ```
+>
 > ▶ 구글 지도 포함 시 사용하는 경우.
 >
 > > **`src="호출할 웹사이트 주소"`**
@@ -581,12 +581,12 @@ ex)
 > > **`width="픽셀단위"`** : ```<iframe>``` 테두리 너비
 >
 > > **`height="픽셀단위"`** : ```<iframe>``` 테두리 높이
-
-```
- <iframe src="https://www.naver.com/" frameborder="0" width="560" height="315"
-    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-    allowfullscreen></iframe>
-```
+> >
+> > ```
+> >  <iframe src="https://www.naver.com/" frameborder="0" width="560" height="315"
+> >     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+> >     allowfullscreen></iframe>
+> > ```
 
 > **`<video>`**
 >
@@ -620,18 +620,18 @@ ex)
 >
 > **```href="tel:전화번호"```, ```href="mailto:이메일주소"```** :  
 > 。`a태그`의 **`href`** 속성에 ```tel:전화번호```, ```mailto:이메일주소```를 입력하여 `링크` 정의.
-
-```
-<body>
-  <h1>Contacts</h1>
-  <address>
-    웹사이트 주소 : <a href="https://velog.io/@wjdtn747">https://velog.io/@wjdtn747</a>
-    학교 : 서울시립대학교
-    전화 : <a href="tel:010-7615-0619">010-7615-0619</a><br>
-    이메일 : <a href="mailto:wjdtn747@naver.com">wjdtn747@naver.com</a>
-  </address>
-</body>
-```
+>
+> ```
+> <body>
+>   <h1>Contacts</h1>
+>   <address>
+>     웹사이트 주소 : <a href="https://velog.io/@wjdtn747">https://velog.io/@wjdtn747</a>
+>     학교 : 서울시립대학교
+>     전화 : <a href="tel:010-7615-0619">010-7615-0619</a><br>
+>     이메일 : <a href="mailto:wjdtn747@naver.com">wjdtn747@naver.com</a>
+>   </address>
+> </body>
+> ```
 
   <body>
   <h1>Contacts</h1>
@@ -660,15 +660,15 @@ ex)
 > `태그요소` 하단에 여백 생성
 >
 > 。 `disabled` : 명시된 `태그요소`의 기능을 비활성화.
-
-```
-  <fieldset class="mb-3"> <!--class 속성의 mb-3은 fieldset간 여백 생성.-->
-                    <form:label path="description">Description</form:label>
-                    <form:input type="text" path="description" required="required"/>
-                    <form:errors path="description" cssClass="text-warning"/>
-                </fieldset>
-```
-
+>
+> ```
+>   <fieldset class="mb-3"> <!--class 속성의 mb-3은 fieldset간 여백 생성.-->
+>                     <form:label path="description">Description</form:label>
+>                     <form:input type="text" path="description" required="required"/>
+>                     <form:errors path="description" cssClass="text-warning"/>
+>                 </fieldset>
+> ```
+>
 > > **```<legend>```**  
 > > 。```<fieldset>```요소의 제목 or 설명.
 
@@ -711,13 +711,13 @@ http://127.0.0.1:5500/WebGIS.html?date=2024-09-04&checkboxseries=check1&checkbox
 > >
 > > **`for = "<input>의 ID"`**  
 > > 。```<input>```과 `<label>`을 `바인딩` 및 클릭 영역 확장.
-
-```
-  <form autocomplete="on">
-    <label for="ID1">text</label>
-    <input type="text" id="ID1" placeholder="5자 이하" maxlength="5">
-  </form>
-```
+> >
+> > ```
+> >   <form autocomplete="on">
+> >     <label for="ID1">text</label>
+> >     <input type="text" id="ID1" placeholder="5자 이하" maxlength="5">
+> >   </form>
+> > ```
 
 <form autocomplete="on">
     <label for="ID1">text</label>
@@ -731,11 +731,11 @@ http://127.0.0.1:5500/WebGIS.html?date=2024-09-04&checkboxseries=check1&checkbox
 > 。**```button```** : 기본 동작 없음.  
 > 。**```submit```** : 제출  
 > 。**```reset```** : 초기화
-
-```
-  <button type="submit">submit</button>
-  <button type="reset">reset</button>
-```
+>
+> ```
+>   <button type="submit">submit</button>
+>   <button type="reset">reset</button>
+> ```
 
   <button type="submit">submit</button>
   <button type="reset">reset</button>
@@ -753,16 +753,16 @@ http://127.0.0.1:5500/WebGIS.html?date=2024-09-04&checkboxseries=check1&checkbox
 > ▶ `event객체.target`를 통해 이벤트를 수행한 `HTML 태그요소`를 `JS 객체`로서 가져올 수 있다.
 >
 > ex) 클릭하면 console에 메세지를 출력하는 버튼 생성하는 경우
-
-```html
-  <button onclick="click1()">클릭</button>
-  <script>
-    function click1(){
-      console.log("you clicked me.")
-    }
-  </script>
-```
-
+>
+> ```html
+>   <button onclick="click1()">클릭</button>
+>   <script>
+>     function click1(){
+>       console.log("you clicked me.")
+>     }
+>   </script>
+> ```
+>
 > 。생성된 버튼을 클릭하면 `브라우저 콘솔`에서 정의된 `메세지`가 `출력`
 
 > **```<input>```** :  
@@ -1022,28 +1022,28 @@ http://127.0.0.1:5500/WebGIS.html?date=2024-09-04&checkboxseries=check1&checkbox
 > > **```value= ""```**  : 서버에 실제 전달할 값  
 > > **```selected```** : `드롭다운리스트`에서 default로 선택되는 `옵션`를 지정  
 > > 。활용 례
-
-```
-<label for="shopping">select</label>
-    <select id="shopping" multiple>
-      <optgroup label="1~3">
-        <option value="1" selected>1</option>
-        <option value="2">2</option>
-        <option value="3">3</option>
-      </optgroup>
-      <optgroup label="4~6">
-        <option value="4">4</option>
-        <option value="5">5</option>
-        <option value="6">6</option>
-      </optgroup>
-      <optgroup label="7~9">
-        <option value="7">7</option>
-        <option value="8">8</option>
-        <option value="9">9</option>
-      </optgroup>
-  </select>
-```
-
+> >
+> > ```
+> > <label for="shopping">select</label>
+> >     <select id="shopping" multiple>
+> >       <optgroup label="1~3">
+> >         <option value="1" selected>1</option>
+> >         <option value="2">2</option>
+> >         <option value="3">3</option>
+> >       </optgroup>
+> >       <optgroup label="4~6">
+> >         <option value="4">4</option>
+> >         <option value="5">5</option>
+> >         <option value="6">6</option>
+> >       </optgroup>
+> >       <optgroup label="7~9">
+> >         <option value="7">7</option>
+> >         <option value="8">8</option>
+> >         <option value="9">9</option>
+> >       </optgroup>
+> >   </select>
+> > ```
+> >
 > > 。Drop down list
 > >
 > > ![](/assets/images/velog/d27a5d9f5672ad0531102cffd578ff01bd853f35333487ea09cd2efe4619ffed.png)
@@ -1055,11 +1055,11 @@ http://127.0.0.1:5500/WebGIS.html?date=2024-09-04&checkboxseries=check1&checkbox
 > **```<link>```** :  
 > 。현재 `html 문서`와 `외부 resource` 간 관계 명시.  
 > ex ) `html`에서 `css` 활용 시 ```<head>```에 ```<link>```를 사용해 연결.
-
-```
-  <link href="webjars/bootstrap/5.1.3/css/bootstrap.min.css" rel="stylesheet">
-```
-
+>
+> ```
+>   <link href="webjars/bootstrap/5.1.3/css/bootstrap.min.css" rel="stylesheet">
+> ```
+>
 > > **```rel = "참조파일역할"```** : relation  
 > > 。특정 파일 연결 시 현재 파일과 참조할 파일 간 관계 정의.  
 > > ex) ```rel = "stylesheet"```는 bootstrap.min.css가 css 역할을 수행함을 의미.
@@ -1074,11 +1074,11 @@ http://127.0.0.1:5500/WebGIS.html?date=2024-09-04&checkboxseries=check1&checkbox
 > 。`HTML 문서`내 ```js```를 활용 시 ```<body>``` 태그 최하단 위치.
 >
 > 。```js```파일을 ```html```에 활용 시 ```js```파일에 `특정 library`가 필요한 경우, `html`의 ```<head>```부분에 ```<script>```을 이용하여 import.
-
-```html
-   <script src="webjars/jquery/3.6.0/jquery.min.js"></script>
-```
-
+>
+> ```html
+>    <script src="webjars/jquery/3.6.0/jquery.min.js"></script>
+> ```
+>
 > > **```src = "script파일명포함경로"```** : source  
 > > 。`외부 Script 파일`을 불러오는 역할.
 >

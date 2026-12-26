@@ -25,12 +25,12 @@ image:
 > 。`shell script` 내 `변수` 선언 및 사용 시 `"$변수명"`을 통해 호출  
 > ▶ `변수 선언` 시 `변수명=값`으로 붙여서 선언  
 > ▶ `변수값 변경` 시 `let 변수명=값`
-
-```shell
-file_name="test.txt"
-// 파일이면 true
-if [ -f "$file_name" ]; then
-```
+>
+> ```shell
+> file_name="test.txt"
+> // 파일이면 true
+> if [ -f "$file_name" ]; then
+> ```
 
 > **`Shell 변수` 사용법 ( 선언 / 참조 / 해제 )**
 >
@@ -72,48 +72,48 @@ if [ -f "$file_name" ]; then
 > > ▶ `값 변경` 불가
 
 > **`예제`**
-
-```
-  vim testpractice.sh
-  -----------------------
-echo "script practice start"
-mkdir ~/mydir
-cd ~/mydir
-echo "hello world1" > file1.txt
-echo "hello world2" > file2.txt
-cp file1.txt file1_backup.txt
-mv file2.txt ./file2_rename.txt
-echo "script practice complete"
-```
-
+>
+> ```
+>   vim testpractice.sh
+>   -----------------------
+> echo "script practice start"
+> mkdir ~/mydir
+> cd ~/mydir
+> echo "hello world1" > file1.txt
+> echo "hello world2" > file2.txt
+> cp file1.txt file1_backup.txt
+> mv file2.txt ./file2_rename.txt
+> echo "script practice complete"
+> ```
+>
 > ![](/assets/images/velog/bb2889bfaa9f448dfcc597f6060a33026ef992a2ea3a835fa281d0039cc76cdd.png)
 
 > **`조건문`**  
 > 。`[ 조건 ]`처럼 조건 양옆에 띄어쓰기를 해야하고, `];`로 처리.
-
-```
-if [ 조건 ]; then 
-  실행할명령
-elif [ 조건 ]; then 
-  실행할명령
-else 
-  실행할명령
-fi
-```
-
-```shell
-filename="file1.txt"
-if [ 3 -lt 2 ];
-then echo "success1"
-elif [ -f "$filename" ];
-then
-echo "success2"
-cat "$filename"
-else
-echo "process end"
-fi
-```
-
+>
+> ```
+> if [ 조건 ]; then 
+>   실행할명령
+> elif [ 조건 ]; then 
+>   실행할명령
+> else 
+>   실행할명령
+> fi
+> ```
+>
+> ```shell
+> filename="file1.txt"
+> if [ 3 -lt 2 ];
+> then echo "success1"
+> elif [ -f "$filename" ];
+> then
+> echo "success2"
+> cat "$filename"
+> else
+> echo "process end"
+> fi
+> ```
+>
 > ▶ `현재디렉터리/file1.txt` 내용 출력
 >
 > > **`조건`** :
@@ -127,47 +127,47 @@ fi
 > > > ▶`파일`이면 `true` : `-f "$파일명"`
 
 > **`반복문`**
-
-```shell
-for 변수 in {항목들}
-do
-반복할명령들
-done
-```
-
+>
+> ```shell
+> for 변수 in {항목들}
+> do
+> 반복할명령들
+> done
+> ```
+>
 > 。`항목` : `{1..100}` : 1부터 100까지
-
-```shell
-rm -f /home/vagrant/result.txt
-filename="/home/vagrant/result.txt"
-sum=0
-for i in {1..10}
-do
-let sum=sum+i
-echo "hello world$i" >> "$filename"
-done
-echo "sum : $sum"
-```
-
+>
+> ```shell
+> rm -f /home/vagrant/result.txt
+> filename="/home/vagrant/result.txt"
+> sum=0
+> for i in {1..10}
+> do
+> let sum=sum+i
+> echo "hello world$i" >> "$filename"
+> done
+> echo "sum : $sum"
+> ```
+>
 > ![](/assets/images/velog/3ede438e28848c57758c791cb1489d58dea6d454991ca2c020fbcae51478cba6.png)
 
 > **`현재디렉터리`의 `파일 / 폴더 / 그외 파일` 갯수 출력하기**
-
-```shell
-file_count=0
-dir_count=0
-other_count=0
-for i in *
-do
-if [ -f "$i" ]; then
-let file_count=file_count+1
-elif [ -d "$i" ]; then
-let dir_count=dir_count+1
-else
-let other_count=other_count+1
-fi
-done
-echo "$file_count , $dir_count , $other_count"
-```
-
+>
+> ```shell
+> file_count=0
+> dir_count=0
+> other_count=0
+> for i in *
+> do
+> if [ -f "$i" ]; then
+> let file_count=file_count+1
+> elif [ -d "$i" ]; then
+> let dir_count=dir_count+1
+> else
+> let other_count=other_count+1
+> fi
+> done
+> echo "$file_count , $dir_count , $other_count"
+> ```
+>
 > ▶ 현재 디렉터리의 `파일 수, 폴더 수, 그외 파일 수` 출력

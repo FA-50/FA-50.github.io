@@ -21,14 +21,14 @@ image:
 >
 > 。`@EventListener`는 기본적으로 `동기처리`이므로 `비동기처리` 시 `메서드`에 `@Async`를 추가선언  
 > ▶ `Spring`에서 `비동기처리` 사용 시 `진입점 클래스`에 `@EnableAsync`를 추가선언
-
-```java
-	// 매개변수로 수신한 클래스객체를 전달
-	@EventListener(MessageEvent.class)
-	public void onMessage(MessageEvent messageEvent){
-		System.out.println(messageEvent.message());
-	}
-```
+>
+> ```java
+> 	// 매개변수로 수신한 클래스객체를 전달
+> 	@EventListener(MessageEvent.class)
+> 	public void onMessage(MessageEvent messageEvent){
+> 		System.out.println(messageEvent.message());
+> 	}
+> ```
 
 > **`Spring WebSocket` + `STOMP` 환경에서 발생하는 `이벤트 클래스`**  
 > 。`클라이언트`의 `연결 / 구독 상태`가 변경될 때 `Spring`이 발생시키는 `이벤트`  
@@ -37,20 +37,20 @@ image:
 > > **`SessionConnectEvent`**  
 > > 。`클라이언트`가 `WebSocket/STOMP 연결`을 요청하고자 `서버`에서 `CONNECT`를 수신한 시점에서 발생하는 `이벤트`  
 > > ▶ `클라이언트`가 `registry.addEndpoint("/helloworld").withSockJS()`에 정의된 `엔드포인트`로 연결을 요청한 `시점`
-
-```
-headers
- ├─ simpMessageType = CONNECT
- ├─ stompCommand = CONNECT
- │
- ├─ nativeHeaders
- │   ├─ accept-version = [1.2, 1.1, 1.0]
- │   └─ heart-beat = [10000, 10000]
- │
- ├─ simpSessionAttributes = {}
- ├─ simpHeartbeat = ...
- └─ simpSessionId = ntw3e3z0
-```
+> >
+> > ```
+> > headers
+> >  ├─ simpMessageType = CONNECT
+> >  ├─ stompCommand = CONNECT
+> >  │
+> >  ├─ nativeHeaders
+> >  │   ├─ accept-version = [1.2, 1.1, 1.0]
+> >  │   └─ heart-beat = [10000, 10000]
+> >  │
+> >  ├─ simpSessionAttributes = {}
+> >  ├─ simpHeartbeat = ...
+> >  └─ simpSessionId = ntw3e3z0
+> > ```
 
 > > **`SessionConnectedEvent`**  
 > > 。`STOMP 연결`이 성공적으로 성립되어 `서버`에서 `CONNECTED`가 처리된 시점에서 발생하는 `이벤트`  
@@ -59,31 +59,31 @@ headers
 > > 。해당 `WebSocket/STOMP 연결`에 대한 `세션`이 생성되어 `simpSessionId`가 제공됨
 > >
 > > 。`SessionConnectedEvent객체.getMessage().getHeaders().get("simpSessionId").toString()`를 통해 해당 `연결`된 `세션ID`를 가져올 수 있음.
-
-```
-headers
- ├─ simpMessageType = CONNECT_ACK
- ├─ simpConnectMessage = 이전 CONNECT 메시지
- └─ simpSessionId = ntw3e3z0
-```
+> >
+> > ```
+> > headers
+> >  ├─ simpMessageType = CONNECT_ACK
+> >  ├─ simpConnectMessage = 이전 CONNECT 메시지
+> >  └─ simpSessionId = ntw3e3z0
+> > ```
 
 > > **`SessionSubscribeEvent`**  
 > > 。`클라이언트`가 특정 `Destination`을 `구독`하여 `서버`에서 `SUBSCRIBE`을 수신한 시점에서 발생하는 `이벤트`  
 > > ▶ `클라이언트`가 `Message Broker`의 `Destination`으로 `구독`을 시작한 `시점`
-
-```
-headers
- ├─ simpMessageType = SUBSCRIBE
- ├─ stompCommand = SUBSCRIBE
- │
- ├─ nativeHeaders
- │   ├─ id = sub-0
- │   └─ destination = /topic/hello
- │
- ├─ simpSubscriptionId = sub-0
- ├─ simpSessionId = narm45qn
- └─ simpDestination = /topic/hello
-```
+> >
+> > ```
+> > headers
+> >  ├─ simpMessageType = SUBSCRIBE
+> >  ├─ stompCommand = SUBSCRIBE
+> >  │
+> >  ├─ nativeHeaders
+> >  │   ├─ id = sub-0
+> >  │   └─ destination = /topic/hello
+> >  │
+> >  ├─ simpSubscriptionId = sub-0
+> >  ├─ simpSessionId = narm45qn
+> >  └─ simpDestination = /topic/hello
+> > ```
 
 > > **`SessionUnsubscribeEvent`**  
 > > 。`클라이언트`가 기존 `구독`을 해제하여 `서버`에서 `UNSUBSCRIBE`를 수신한 시점에서 발생하는 `이벤트`  
@@ -94,17 +94,17 @@ headers
 > > ▶ `클라이언트`가 `WebSocket/STOMP 연결`을 종료한 `시점`
 > >
 > > 。`SessionDisconnectEvent객체.getMessage().getHeaders().get("simpSessionId").toString()`를 통해 해당 `연결 해제`된 `세션ID`를 가져올 수 있음.
-
-```
-SessionDisconnectEvent[
-    sessionId=narm45qn,
-    CloseStatus[
-        code=1000,
-        reason=null
-    ]
-]
-```
-
+> >
+> > ```
+> > SessionDisconnectEvent[
+> >     sessionId=narm45qn,
+> >     CloseStatus[
+> >         code=1000,
+> >         reason=null
+> >     ]
+> > ]
+> > ```
+> >
 > > ▶ `code=1000` : `연결`이 `정상 종료`되었다는 의미
 
 > **`이벤트 리스너` 예시**  
@@ -113,53 +113,53 @@ SessionDisconnectEvent[
 > 。`SessionID`를 저장하는 `자료구조 필드` ( = `ConcurrentHashMap` )를 정의 및 `연결 / 해제` 시 해당 `자료구조`에 `SessionID`를 `저장 / 삭제`  
 > ▶ `SessionConnectedEvent` 발생 시 `sessionMap.put(sessionId, sessionId);`를 통해 `세션ID` 저장  
 > ▶ `SessionDisconnectEvent` 발생 시 `sessionMap.remove(sessionId)`를 통해 `세션ID` 삭제
-
-```java
-import lombok.extern.slf4j.Slf4j;
-import org.springframework.context.event.EventListener;
-import org.springframework.stereotype.Component;
-import org.springframework.web.socket.messaging.*;
-import java.util.Set;
-import java.util.concurrent.ConcurrentHashMap;
-@Component
-@Slf4j
-public class StompEventListener {
-    private final ConcurrentHashMap<String, String> sessionMap = new ConcurrentHashMap<>();
-    //
-    public Set<String> getSessions() {
-        return sessionMap.keySet();
-    }
-    //
-    @EventListener(SessionConnectEvent.class)
-    public void listener(SessionConnectEvent sessionConnectEvent) {
-        log.info("sessionConnectEvent. {}", sessionConnectEvent);
-    }
-    //
-    @EventListener(SessionConnectedEvent.class)
-    public void listener(SessionConnectedEvent sessionConnectedEvent) {
-        log.info("sessionConnectedEvent. {}", sessionConnectedEvent);
-        String sessionId = sessionConnectedEvent.getMessage().getHeaders().get("simpSessionId").toString();
-        sessionMap.put(sessionId, sessionId);
-    }
-    //
-    @EventListener(SessionSubscribeEvent.class)
-    public void listener(SessionSubscribeEvent sessionSubscribeEvent) {
-        log.info("sessionSubscribeEvent. {}", sessionSubscribeEvent);
-    }
-    //
-    @EventListener(SessionUnsubscribeEvent.class)
-    public void listener(SessionUnsubscribeEvent sessionUnsubscribeEvent) {
-        log.info("sessionUnsubscribeEvent. {}", sessionUnsubscribeEvent);
-    }
-    //
-    @EventListener(SessionDisconnectEvent.class)
-    public void listener(SessionDisconnectEvent sessionDisconnectEvent) {
-        log.info("sessionDisconnectEvent. {}", sessionDisconnectEvent);
-        String sessionId = sessionDisconnectEvent.getMessage().getHeaders().get("simpSessionId").toString();
-        sessionMap.remove(sessionId);
-    }
-}
-```
+>
+> ```java
+> import lombok.extern.slf4j.Slf4j;
+> import org.springframework.context.event.EventListener;
+> import org.springframework.stereotype.Component;
+> import org.springframework.web.socket.messaging.*;
+> import java.util.Set;
+> import java.util.concurrent.ConcurrentHashMap;
+> @Component
+> @Slf4j
+> public class StompEventListener {
+>     private final ConcurrentHashMap<String, String> sessionMap = new ConcurrentHashMap<>();
+>     //
+>     public Set<String> getSessions() {
+>         return sessionMap.keySet();
+>     }
+>     //
+>     @EventListener(SessionConnectEvent.class)
+>     public void listener(SessionConnectEvent sessionConnectEvent) {
+>         log.info("sessionConnectEvent. {}", sessionConnectEvent);
+>     }
+>     //
+>     @EventListener(SessionConnectedEvent.class)
+>     public void listener(SessionConnectedEvent sessionConnectedEvent) {
+>         log.info("sessionConnectedEvent. {}", sessionConnectedEvent);
+>         String sessionId = sessionConnectedEvent.getMessage().getHeaders().get("simpSessionId").toString();
+>         sessionMap.put(sessionId, sessionId);
+>     }
+>     //
+>     @EventListener(SessionSubscribeEvent.class)
+>     public void listener(SessionSubscribeEvent sessionSubscribeEvent) {
+>         log.info("sessionSubscribeEvent. {}", sessionSubscribeEvent);
+>     }
+>     //
+>     @EventListener(SessionUnsubscribeEvent.class)
+>     public void listener(SessionUnsubscribeEvent sessionUnsubscribeEvent) {
+>         log.info("sessionUnsubscribeEvent. {}", sessionUnsubscribeEvent);
+>     }
+>     //
+>     @EventListener(SessionDisconnectEvent.class)
+>     public void listener(SessionDisconnectEvent sessionDisconnectEvent) {
+>         log.info("sessionDisconnectEvent. {}", sessionDisconnectEvent);
+>         String sessionId = sessionDisconnectEvent.getMessage().getHeaders().get("simpSessionId").toString();
+>         sessionMap.remove(sessionId);
+>     }
+> }
+> ```
 
 > **`@SendToUser({"/queue Destination1", "/queue Destination2", ...})`**  
 > 。`Spring WebSocket`에서 특정 `세션`의 `사용자`에게 `메시지`를 전송할 때 사용하는 `어노테이션`  
@@ -167,27 +167,27 @@ public class StompEventListener {
 >
 > 。보통 `/queue`라고 하는 `prefix`를 가진 `destination`을 설정  
 > ▶ `클라이언트`가 `/queue`로 `구독`을 수행하는 경우 `/user/queue/sessions`의 `메시지 브로커`로 `구독`을 수행 시 `@SendToUser("/queue/sessions")`로 설정 시 `메시지 브로커`를 통해 `구독자`에게 `메시지 발행` 시작
-
-```java
-	@MessageMapping({"/sessions"})
-    @SendToUser("/queue/sessions")
-    public ResSessionsDto sessions(
-            ReqDto reqDto,
-            MessageHeaders headers
-    ){
-        log.info("reqDto : {}", reqDto);
-        String sessionId = headers.get("simpSessionId").toString();
-        log.info("sessionId : {}", sessionId);
-        Set<String> sessions = stompEventListener.getSessions();
-        return new ResSessionsDto(
-                sessions.size(),
-                sessions.stream().toList(),
-                sessionId,
-                LocalDateTime.now()
-        );
-    }
-```
-
+>
+> ```java
+> 	@MessageMapping({"/sessions"})
+>     @SendToUser("/queue/sessions")
+>     public ResSessionsDto sessions(
+>             ReqDto reqDto,
+>             MessageHeaders headers
+>     ){
+>         log.info("reqDto : {}", reqDto);
+>         String sessionId = headers.get("simpSessionId").toString();
+>         log.info("sessionId : {}", sessionId);
+>         Set<String> sessions = stompEventListener.getSessions();
+>         return new ResSessionsDto(
+>                 sessions.size(),
+>                 sessions.stream().toList(),
+>                 sessionId,
+>                 LocalDateTime.now()
+>         );
+>     }
+> ```
+>
 > > **`EventListener`에서 `세션 연결` 시 `세션`**
 > >
 > > ![](/assets/images/velog/ad6d96bf7f2166efff12192fceb5066a5f778c2f846be23bce9749163a48f941.png)

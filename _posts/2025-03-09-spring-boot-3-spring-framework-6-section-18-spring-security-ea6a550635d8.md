@@ -179,12 +179,13 @@ ex ) 너무 복잡한 비밀번호 정책 대신, 다중 인증(MFA)을 도입�
 >- <br>
     <br>
 >- **Spring Security Dependency**
->```xml
-<dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-security</artifactId>
-</dependency>
->```
+> >
+> > ```xml
+> > <dependency>
+> >             <groupId>org.springframework.boot</groupId>
+> >             <artifactId>spring-boot-starter-security</artifactId>
+> > </dependency>
+> > ```
 >> **Spring Security 원리** [Spring MVC - Dispatcher Servlet](https://velog.io/@wjdtn747/Spring-Boot-3-Spring-Framework-6-%EC%A4%91%EA%B0%84-%EC%A0%95%EB%A6%AC)
   ![](/assets/images/velog/66e0d772a4f3e5476352970d568bdd90c2a5523ffabd9fbd8fc934af85dfea61.png)
 >>- 기존 `Spring Application`의 `Spring MVC` 디자인 패턴에서 `REST API` 호출을 위한 **`Dispatcher Servlet`으로 전송되는 모든 `HTTP Request`를 `Spring Security`가 Intercept하여 `Spring Filter Chain`을 통해 `HTTP Request`의 `Authorization`과 `Authentication`을 검증 후 `Dispatcher Servlet`으로 전달**하여 최종적으로 `Contoller`로 전달.
@@ -494,39 +495,39 @@ public class BasicAuthSecurityConfig {
            <span>
     。`InMemoryUserDetailsManager`는 인메모리 저장방식이므로 , 테스트환경에서만 적합하고, 배포환경에서는 부적합.
            ▶ 차후 `JDBC / JPA`를 활용한 `DB`에 자격증명을 저장 및 참조하는 방식을 사용.
->```java
-import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
-import org.springframework.security.core.userdetails.User;
-import org.springframework.security.core.userdetails.UserDetails;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
-import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.security.provisioning.InMemoryUserDetailsManager;
-// 생성한 자격증명의 role 지정 용도의 Enum
-enum roles { ADMIN,USER }
-@Configuration
-public class SpringSecurityConfig {
-    @Bean
-    public InMemoryUserDetailsManager inMemoryUserDetailsManager() {
-        // User Class의 User.roles() 설정용 Role은 Enum으로 설정하는게 좋다.
-        roles role1 = roles.USER;
-        roles role2 = roles.ADMIN;
-        return new InMemoryUserDetailsManager(
-            getUserDetails("wjdtn1","1234", role1),
-                getUserDetails("wjdtn2","4567", role2)
-        );
-    }
-    private UserDetails getUserDetails(String username, String password,roles role){
-        return User.builder().passwordEncoder((input)->
-            passwordEncoderB().encode(input)
-        ).username(username).password(password).roles(role.toString()).build();
-    }
-    @Bean
-    public PasswordEncoder passwordEncoderB() {
-        return new BCryptPasswordEncoder();
-    }
-}
->```
+> ```java
+> import org.springframework.context.annotation.Bean;
+> import org.springframework.context.annotation.Configuration;
+> import org.springframework.security.core.userdetails.User;
+> import org.springframework.security.core.userdetails.UserDetails;
+> import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+> import org.springframework.security.crypto.password.PasswordEncoder;
+> import org.springframework.security.provisioning.InMemoryUserDetailsManager;
+> // 생성한 자격증명의 role 지정 용도의 Enum
+> enum roles { ADMIN,USER }
+> @Configuration
+> public class SpringSecurityConfig {
+>     @Bean
+>     public InMemoryUserDetailsManager inMemoryUserDetailsManager() {
+>         // User Class의 User.roles() 설정용 Role은 Enum으로 설정하는게 좋다.
+>         roles role1 = roles.USER;
+>         roles role2 = roles.ADMIN;
+>         return new InMemoryUserDetailsManager(
+>             getUserDetails("wjdtn1","1234", role1),
+>                 getUserDetails("wjdtn2","4567", role2)
+>         );
+>     }
+>     private UserDetails getUserDetails(String username, String password,roles role){
+>         return User.builder().passwordEncoder((input)->
+>             passwordEncoderB().encode(input)
+>         ).username(username).password(password).roles(role.toString()).build();
+>     }
+>     @Bean
+>     public PasswordEncoder passwordEncoderB() {
+>         return new BCryptPasswordEncoder();
+>     }
+> }
+> ```
   。`BCryptPasswordEncoder`를 instance를 생성하여 `PasswordEncoder` type으로 `Spring Bean`으로서 return하는 Method( `passwordEncoderB()` )를 정의.
             <span>
   。`passwordEncoderB()`이 반환하는 `BCryptPasswordEncoder` instance의 `.encode(문자열)` method를 이용해 입력된 문자열을 input하여 `BCrypt hashing`을 통해 encode 된 문자열을 반환하는 람다식으로 `User.passwordEncoder()`의 생성자로 설정.
@@ -553,33 +554,34 @@ runtimeOnly 'org.postgresql:postgresql'
 ▶ `@Bean`을 선언하여 직접 `DataSource instance`를 생성하는 방법은 아래에서 소개.
                 <span>
 。Spring Boot가 자동으로 연결할 `DataSource`를 설정 시 `application.properties`에 기존에 정의된 `h2-db` 설정을 삭제해야한다
->>```
-spring.datasource.url=jdbc:postgresql://localhost:5432/GeoDB
-spring.datasource.username=postgres
-spring.datasource.password=wjd747
-spring.jpa.database-platform=org.hibernate.dialect.PostgresSQLDialect
-spring.jpa.show-sql=true
-spring.jpa.hibernate.ddl-auto=update
->>```
+> > ```
+> > spring.datasource.url=jdbc:postgresql://localhost:5432/GeoDB
+> > spring.datasource.username=postgres
+> > spring.datasource.password=wjd747
+> > spring.jpa.database-platform=org.hibernate.dialect.PostgresSQLDialect
+> > spring.jpa.show-sql=true
+> > spring.jpa.hibernate.ddl-auto=update
+> > ```
+> >
 >>- **`PostgreSQL DB`에 다음 구문을 입력하여 Table 생성**
   。해당 SQL 구문은 `org/springframework/security/core/userdetails/jdbc/users.ddl`의 `Spring Security`의 `JDBC` 기반 사용자인증을 위해 **자격증명을 저장하는 기본 테이블을 생성**하는 구문.
  。`users` : 사용자 ID, 사용자 PW 저장
  。`authorities` : 역할(권한) 을 저장.
  ▶ `authorities`는 자식으로서 `users`의 `username`를 외래키로서 참조 
                 [JdbcDaoImpl.DEFAULT_USER_SCHEMA_DDL_LOCATION](/posts/spring-boot-3-spring-framework-6-section-6-218cc9e03b87/)                  
->>```sql
-CREATE TABLE users (
-    username VARCHAR(50) NOT NULL PRIMARY KEY,
-    password VARCHAR(500) NOT NULL,
-    enabled BOOLEAN NOT NULL
-);
-CREATE TABLE authorities (
-    username VARCHAR(50) NOT NULL,
-    authority VARCHAR(50) NOT NULL,
-    CONSTRAINT fk_authorities_users FOREIGN KEY(username) REFERENCES users(username)
-);
-CREATE UNIQUE INDEX ix_auth_username ON authorities (username, authority);
->>``` 
+> > ```sql
+> > CREATE TABLE users (
+> >     username VARCHAR(50) NOT NULL PRIMARY KEY,
+> >     password VARCHAR(500) NOT NULL,
+> >     enabled BOOLEAN NOT NULL
+> > );
+> > CREATE TABLE authorities (
+> >     username VARCHAR(50) NOT NULL,
+> >     authority VARCHAR(50) NOT NULL,
+> >     CONSTRAINT fk_authorities_users FOREIGN KEY(username) REFERENCES users(username)
+> > );
+> > CREATE UNIQUE INDEX ix_auth_username ON authorities (username, authority);
+> > ``` 
   >>- **`Spring JDBC`의 `PostgreSQL DB` `DataSource` instance 생성하기** [DataSource Instance 생성](/posts/spring-boot-3-spring-framework-6-section-13-rest-api--db-14432c6a499b/)
   。`PostgreSQL`에서 `JdbcUserDetailsManager(DataSource객체)`을 통한 DB에 사용자 자격증명을 추가할때의 용도로 활용할 `DataSource` instance 정의하기. 
   ▶ 사용자 자격증명 저장이 필요없는 경우, 설정안해도 `application.properties`에서 `Spring Boot`에 자동연결설정된 `DataSource`를 활용하여 기본적으로 `CRUD`를 수행 가능.
@@ -625,58 +627,58 @@ CREATE UNIQUE INDEX ix_auth_username ON authorities (username, authority);
       <span>
 。`PasswordEncoder`의 해싱알고리즘 구현 Class ( = `BCryptPasswordEncoder` )의 생성자에 `Hashing` 작업량의 강도를 설정하는 숫자를 설정.
         ▶ 기본값 : 10
->>```java
-import com.zaxxer.hikari.HikariConfig;
-import com.zaxxer.hikari.HikariDataSource;
-import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
-import org.springframework.security.core.userdetails.User;
-import org.springframework.security.core.userdetails.UserDetails;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
-import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.security.provisioning.JdbcUserDetailsManager;
-import javax.sql.DataSource;
-// 생성한 자격증명의 role 지정 용도의 Enum
-enum roles { ADMIN,USER }
-@Configuration
-public class SpringSecurityConfig {
-    @Bean
-    public JdbcUserDetailsManager inMemoryUserDetailsManager() {
-        // User Class의 User.roles() 설정용 Role은 Enum으로 설정하는게 좋다.
-        roles role1 = roles.USER;
-        roles role2 = roles.ADMIN;
-        // PostgreSQL DB의 DataSource를 이용해 JdbcUserDetailsManager instance 생성.
-        JdbcUserDetailsManager userDetailsManager = new JdbcUserDetailsManager(pgdataSource());
-        // 생성한 JdbcUserDetailsManager instance에 UserDetails Instance 추가
-        userDetailsManager.createUser(getUserDetails("wjdtn1","1234", role1));
-        userDetailsManager.createUser(getUserDetails("wjdtn2","4567", role2));
-        // JdbcUserDetailsManager Instance를 Spring Bean으로서 반환
-        return userDetailsManager;
-    }
-    private UserDetails getUserDetails(String username, String password,roles role){
-      	// User.passwordEncoder(람다식)을 통해 input된 문자열을 PasswordEncoder 구현 Class를 통해
-        // `Hashing`으로 Encoding을 수행하여 Hash값을 반환.
-        return User.builder().passwordEncoder((input)->
-            passwordEncoderB().encode(input)
-        ).username(username).password(password).roles(role.toString()).build();
-    }
-    @Bean
-    public PasswordEncoder passwordEncoderB() {
-      	// PasswordEncoder 구현 Class의 생성자에 `Hashing` 작업량의 강도를 설정하는 숫자를 설정.
-        // 10이 기본값.
-        return new BCryptPasswordEncoder(10);
-    }
-    // PostgreSQL DB의 DataSource instance를 생성 후 반환.
-    @Bean
-    public DataSource pgdataSource() {
-        HikariConfig config = new HikariConfig();
-        config.setJdbcUrl("jdbc:postgresql://localhost:5432/GeoDB");
-        config.setUsername("postgres");
-        config.setPassword("wjd747");
-        return new HikariDataSource(config);
-    }
-}
->>```
+> > ```java
+> > import com.zaxxer.hikari.HikariConfig;
+> > import com.zaxxer.hikari.HikariDataSource;
+> > import org.springframework.context.annotation.Bean;
+> > import org.springframework.context.annotation.Configuration;
+> > import org.springframework.security.core.userdetails.User;
+> > import org.springframework.security.core.userdetails.UserDetails;
+> > import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+> > import org.springframework.security.crypto.password.PasswordEncoder;
+> > import org.springframework.security.provisioning.JdbcUserDetailsManager;
+> > import javax.sql.DataSource;
+> > // 생성한 자격증명의 role 지정 용도의 Enum
+> > enum roles { ADMIN,USER }
+> > @Configuration
+> > public class SpringSecurityConfig {
+> >     @Bean
+> >     public JdbcUserDetailsManager inMemoryUserDetailsManager() {
+> >         // User Class의 User.roles() 설정용 Role은 Enum으로 설정하는게 좋다.
+> >         roles role1 = roles.USER;
+> >         roles role2 = roles.ADMIN;
+> >         // PostgreSQL DB의 DataSource를 이용해 JdbcUserDetailsManager instance 생성.
+> >         JdbcUserDetailsManager userDetailsManager = new JdbcUserDetailsManager(pgdataSource());
+> >         // 생성한 JdbcUserDetailsManager instance에 UserDetails Instance 추가
+> >         userDetailsManager.createUser(getUserDetails("wjdtn1","1234", role1));
+> >         userDetailsManager.createUser(getUserDetails("wjdtn2","4567", role2));
+> >         // JdbcUserDetailsManager Instance를 Spring Bean으로서 반환
+> >         return userDetailsManager;
+> >     }
+> >     private UserDetails getUserDetails(String username, String password,roles role){
+> >       	// User.passwordEncoder(람다식)을 통해 input된 문자열을 PasswordEncoder 구현 Class를 통해
+> >         // `Hashing`으로 Encoding을 수행하여 Hash값을 반환.
+> >         return User.builder().passwordEncoder((input)->
+> >             passwordEncoderB().encode(input)
+> >         ).username(username).password(password).roles(role.toString()).build();
+> >     }
+> >     @Bean
+> >     public PasswordEncoder passwordEncoderB() {
+> >       	// PasswordEncoder 구현 Class의 생성자에 `Hashing` 작업량의 강도를 설정하는 숫자를 설정.
+> >         // 10이 기본값.
+> >         return new BCryptPasswordEncoder(10);
+> >     }
+> >     // PostgreSQL DB의 DataSource instance를 생성 후 반환.
+> >     @Bean
+> >     public DataSource pgdataSource() {
+> >         HikariConfig config = new HikariConfig();
+> >         config.setJdbcUrl("jdbc:postgresql://localhost:5432/GeoDB");
+> >         config.setUsername("postgres");
+> >         config.setPassword("wjd747");
+> >         return new HikariDataSource(config);
+> >     }
+> > }
+> > ```
 。`UserDetails` instance를 통해 사용자 자격증명 생성 시 `User.roles("역할")`의 경우 `Enum`으로 고정된 상수로서 참조하여 가져오는게 좋다. 
 ![](/assets/images/velog/9f1d9fd9236ffd8f72080b7771a7560514c3f0dd43d9b47cc480b32c738f9d7a.png)
 ![](/assets/images/velog/f6a889715ae9533cb8829ae70d69bca84deb13917303ad2c14cf48f2a817351f.png)
@@ -688,10 +690,10 @@ public class SpringSecurityConfig {
       <span>
  。`User.roles("역할명")`를 통해 설정된 역할의 경우 `authorities table`에서 `ROLE_역할명`으로 저장됨.
  ![](/assets/images/velog/7a41349841607e6f6e19f6c30f5427709ac6be8ec648e46fa3dfb33366e039cb.png)
->>```java
-User.builder().passwordEncoder((input)-> passwordEncoderB().encode(input) ).username(username).password(password)
-        .roles(role.toString(),"DEVELOPER").build();
->>```
+> > ```java
+> > User.builder().passwordEncoder((input)-> passwordEncoderB().encode(input) ).username(username).password(password)
+> >         .roles(role.toString(),"DEVELOPER").build();
+> > ```
 ▶ 사용자자격증명 당 복수 이상의 역할을 가질 수 있다.
 ![](/assets/images/velog/0fb3510720cb950b23e01aaf5eb67abbf29c54cbed710e40ac909bdab8ded98e.png)
 。이후 `DB`에 저장된 자격증명을 통해 `HTTP Basic Authentication`을 통해 `HTTP Request`를 전송 시 성공적으로 `HTTP Reponse`를 반환하여 Application의 Resource에 접근이 가능함을 확인 가능.

@@ -84,14 +84,14 @@ ex ) `Order Server`에서 `발행`된 `메시지`를 `상품 서버 / 주문통�
 > > ▶ `Group A`가 `Group B`의 `메시지`에 접근하더라도, 각 `Consumer Group`은 같은 `파티션` 내 각기 고유한 `offset 번호`를 가지므로 `메시지 중복처리`가 가능.
 
 > **`offset`의 `auto commit` 설정**
-
-```yml
-spring:
-  kafka:
-    consumer:
-      enable-auto-commit: true # false
-```
-
+>
+> ```yml
+> spring:
+>   kafka:
+>     consumer:
+>       enable-auto-commit: true # false
+> ```
+>
 > > **`offset 자동 커밋` : `enable.auto.commit = true`**  
 > > 。`메시지 수신` 이후 `정상처리여부`와 관계없이 주기적으로 `offset`을 `auto commit`하도록 설정  
 > > ▶ `서버 재시작` 시 `commit`된 `offset` 이후의 `메시지`만 읽음
@@ -123,14 +123,14 @@ spring:
 
 > **`offset`의 `자동초기화` 설정**  
 > 。새로운 `Consumer Group`이 처음 `Topic`을 구독하는 경우, 기존에 저장된 `offset 정보`가 없는 경우, 어디서부터 `메시지`를 읽을지 결정하는 `옵션`
-
-```yml
-spring:
-  kafka:
-    consumer:
-      auto-offset-reset: latest # earliest
-```
-
+>
+> ```yml
+> spring:
+>   kafka:
+>     consumer:
+>       auto-offset-reset: latest # earliest
+> ```
+>
 > > **`auto-offset-reset = earliest`**  
 > > 。`토픽` 내 가장 오래된 `메시지`부터 `읽음` 설정
 > >

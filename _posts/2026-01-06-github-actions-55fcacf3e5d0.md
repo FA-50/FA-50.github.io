@@ -29,22 +29,22 @@ image:
 > ▶ `CI`를 통해 `빌드`가 끝난뒤 해당 `서버`로 `결과`를 복사하는 `자동 배포` 구현 시 주로 사용
 >
 > 。해당 `라이브러리`를 활용하여 `명령어`를 입력 시 `with: script: | 명령어1 ...`로 입력
-
-```yml
-jobs:
-  JOB명:
-    name: Build
-    runs-on: ubuntu-latest
-    steps:
-      - name: Execute remote SSH commands using password
-        uses: appleboy/ssh-action@v1
-        with:
-          host: ${{ secrets.HOST }}
-          username: ${{ secrets.USERNAME }}
-          password: ${{ secrets.PASSWORD }}
-          port: ${{ secrets.PORT }}
-          script: whoami
-```
+>
+> ```yml
+> jobs:
+>   JOB명:
+>     name: Build
+>     runs-on: ubuntu-latest
+>     steps:
+>       - name: Execute remote SSH commands using password
+>         uses: appleboy/ssh-action@v1
+>         with:
+>           host: ${{ secrets.HOST }}
+>           username: ${{ secrets.USERNAME }}
+>           password: ${{ secrets.PASSWORD }}
+>           port: ${{ secrets.PORT }}
+>           script: whoami
+> ```
 
 > **`appleboy/scp-action`**              [공식문서 - SCP](https://github.com/marketplace/actions/scp-action)  
 > 。`Github Actions`에서 주로 `EC2 인스턴스`로 `빌드 파일` 전송 시 사용
@@ -97,12 +97,12 @@ jobs:
 >
 > 。`Repository`의 정보를 참고하여 `태깅`을 수행하기 위해서 `개발자`의 `Github Token`을 요구.  
 > [활용](/posts/github-actions-2f7cde7451f3/)
-
-```yml
-uses: mathieudutour/github-tag-action@v6.2
-with:
-  github_token: ${{ secrets.GITHUB_TOKEN }}
-```
+>
+> ```yml
+> uses: mathieudutour/github-tag-action@v6.2
+> with:
+>   github_token: ${{ secrets.GITHUB_TOKEN }}
+> ```
 
 > **`${{ secrets.GITHUB_TOKEN }}`**  
 > 。`Github Actions` 실행 시 자동으로 발급되는 `임시 토큰`  
@@ -119,15 +119,15 @@ with:
 > 。`with:` 의 `registry`에서 참조할 `레지스트리`를 설정
 >
 > 。만약, 해당 `워크플로우`를 실행한 `사용자`가 해당 `Github Repository`에서 적합한 `권한`이 없는 경우, `해당 단계`에서 실행하지 못한다.
-
-```yml
-- name: 레지스트리 ( GHCR ) 로그인
-  uses: docker/login-action@v4
-  with:
-  registry: ghcr.io
-  username: ${{ github.actor }}
-  password: ${{ secrets.GITHUB_TOKEN }}
-```
+>
+> ```yml
+> - name: 레지스트리 ( GHCR ) 로그인
+>   uses: docker/login-action@v4
+>   with:
+>   registry: ghcr.io
+>   username: ${{ github.actor }}
+>   password: ${{ secrets.GITHUB_TOKEN }}
+> ```
 
 > **`${{ github.actor }}`**  
 > 。`Workflow`를 실행시킨 `Github 사용자` 이름
@@ -143,19 +143,19 @@ with:
 > **`docker/metadata-action`**  
 > 。`도커 이미지`의 `이름 / 태그`를 자동으로 생성하는 `Github Hook`  
 > ▶ `개발자`가 직접 `태그`를 생성하지 않아도, `Github Repository 정보`를 기반으로 `태그`를 직접 생성
-
-```yml
-  - name: 메타데이터 추출
-    uses: docker/metadata-action@v6
-    # 식별용 식별자
-    id: meta
-    with:
-      images: ${{env.REGISTRY}}/${{github.repository}}
-      tags: |
-        type=sha
-        type=raw,value=latest
-```
-
+>
+> ```yml
+>   - name: 메타데이터 추출
+>     uses: docker/metadata-action@v6
+>     # 식별용 식별자
+>     id: meta
+>     with:
+>       images: ${{env.REGISTRY}}/${{github.repository}}
+>       tags: |
+>         type=sha
+>         type=raw,value=latest
+> ```
+>
 > > **`${{ github.repository }}`**  
 > > 。현재 `워크플로우`를 실행 중인 `계정명/Repository명`으로 제공  
 > > ex )  
@@ -195,25 +195,25 @@ ex ) ``type=raw,value=latest``인 경우, `image 속성`과 조합되어 `ghcr.i
 
 > **`docker/build-push-action`**  
 > 。`도커이미지`를 실제로 `빌드`하고 `도커 레지스트리`로 `Push`하는 `후크`
-
-```
-docker build -t <생성된 태그> .
-docker push <생성된 태그>
-```
-
+>
+> ```
+> docker build -t <생성된 태그> .
+> docker push <생성된 태그>
+> ```
+>
 > ▶ 내부에서 다음 `명령어`를 실행함으로써 `Push`를 수행.
-
-```yml
-- name: 빌드 및 이미지 푸시 수행
-  uses: docker/build-push-action@v7
-  with:
-  	file: .
-    context: .
-    push: true
-    # Step 6의 with에 정의한 산출물 : tags로서 설정 
-    tags: ${{ steps.meta.outputs.tags }}
-```
-
+>
+> ```yml
+> - name: 빌드 및 이미지 푸시 수행
+>   uses: docker/build-push-action@v7
+>   with:
+>   	file: .
+>     context: .
+>     push: true
+>     # Step 6의 with에 정의한 산출물 : tags로서 설정 
+>     tags: ${{ steps.meta.outputs.tags }}
+> ```
+>
 > > **`context` : `빌드 경로`**  
 > > ▶ `context: .` -> `docker build .`로서 현재 `Worker Instance 디렉토리`에서 `빌드` 및 `푸시`를 수행
 >

@@ -29,57 +29,57 @@ image:
 > >
 > > > **`Spring Security` dependency 정의** [Spring Security 적용](/posts/spring-boot-3-spring-framework-6-section-9-c311cbdcb52b/)  
 > > > 。`Maven`의 경우 `pom.xml`에 정의 후 reload.
-
-```xml
-<dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-security</artifactId>
-        </dependency>
-```
+> > >
+> > > ```xml
+> > > <dependency>
+> > >             <groupId>org.springframework.boot</groupId>
+> > >             <artifactId>spring-boot-starter-security</artifactId>
+> > >         </dependency>
+> > > ```
 
 > > > **개발용 자격증명의 Username과 Password 변경**  
 > > > 。`application.properties`에 다음 구문을 추가.
-
-```
-spring.security.user.name=user123
-spring.security.user.password=pw456
-```
-
+> > >
+> > > ```
+> > > spring.security.user.name=user123
+> > > spring.security.user.password=pw456
+> > > ```
+> > >
 > > > 。해당 구문 추가 후 로그인 시 변경된 개발용 자격증명에 로그인이 가능.
 > >
 > > > **`SecurityFilterChain`의 전반적인 Configuration 설정.** [ SecurityFilterChain ](/posts/spring-boot-3-spring-framework-6-section-9-5ihrz0nl-a2ca3e5d83f6/)  
 > > > 。`@Configuration`를 선언한 Class에서 `HttpSecurity` instance를 매개변수로하여 `SecurityFilterChain` type의 `Spring Bean instance`를 생성 및 return하는 `@Bean method`를 구현.  
 > > > ▶`HttpSecurity` instance에관련 Configuration을 설정 후 `HttpSecurity객체.build()`로 `SecurityFilterChain` instance를 생성
-
-```java
-import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
-import org.springframework.security.config.Customizer;
-import org.springframework.security.config.annotation.web.builders.HttpSecurity;
-import org.springframework.security.config.http.SessionCreationPolicy;
-import org.springframework.security.web.SecurityFilterChain;
-@Configuration
-public class pgSecurityConfiguration {
-    @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        // 모든 HTTP Request 중 인증된 HTTP Request에 대해 승인처리 설정
-       return http.authorizeHttpRequests(
-                auth->auth.anyRequest().authenticated()
-        )
-        // 인증되지않은 HTTP Request에 대해 Authorization Header를 요구.
-        .httpBasic(Customizer.withDefaults())
-        // Session을 stateless 상태
-        .sessionManagement(
-                session->session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
-        )
-        // CSRF 비활성화
-        .csrf(csrf->csrf.disable())
-        // SecurityFilterChain instance 생성
-         .build();
-    }
-}
-```
-
+> > >
+> > > ```java
+> > > import org.springframework.context.annotation.Bean;
+> > > import org.springframework.context.annotation.Configuration;
+> > > import org.springframework.security.config.Customizer;
+> > > import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+> > > import org.springframework.security.config.http.SessionCreationPolicy;
+> > > import org.springframework.security.web.SecurityFilterChain;
+> > > @Configuration
+> > > public class pgSecurityConfiguration {
+> > >     @Bean
+> > >     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+> > >         // 모든 HTTP Request 중 인증된 HTTP Request에 대해 승인처리 설정
+> > >        return http.authorizeHttpRequests(
+> > >                 auth->auth.anyRequest().authenticated()
+> > >         )
+> > >         // 인증되지않은 HTTP Request에 대해 Authorization Header를 요구.
+> > >         .httpBasic(Customizer.withDefaults())
+> > >         // Session을 stateless 상태
+> > >         .sessionManagement(
+> > >                 session->session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
+> > >         )
+> > >         // CSRF 비활성화
+> > >         .csrf(csrf->csrf.disable())
+> > >         // SecurityFilterChain instance 생성
+> > >          .build();
+> > >     }
+> > > }
+> > > ```
+> > >
 > > > 。`HttpSecurity` instance에 대해 일일이 설정하지않고, 연쇄적으로 설정을 구현하여 return.
 > > >
 > > > 。**인증이 된 모든 `Http Request`에 대해 승인**  
@@ -106,19 +106,19 @@ public class pgSecurityConfiguration {
 > > > **`API`를 호출하는 `Axios` instance의 `property`에 `Authorization header`를 포함하기** [Axios](/posts/spring-boot-3-spring-framework-6-section-16---application---2-backend-f43ee0cb2779/)  
 > > > 。`axios객체.get("URL" , { property })`  
 > > > ▶ `{ property }`는 `기본 URL` , `Header` , `timeout` 등을 지정가능하며, 이는 사전에 `axios.create({ property })`를 통해 axios instance를 생성 활용 가능.
-
-```java
-const apiClient = axios.create({
-  baseURL : "http://localhost:8080",
-  // axios instance에 기본 Header 설정
-  // axios instance를 이용해 API 호출시 해당 Header가 항상 포함.
-  headers: {                         
-    Authorization: "Basic dXNlcjEyMzpwdzQ1Ng==",
-  }
-})
-export const retrieveBean = (pathvariable) => apiClient.get(`/pg/hello-world-bean/${pathvariable}`);
-```
-
+> > >
+> > > ```java
+> > > const apiClient = axios.create({
+> > >   baseURL : "http://localhost:8080",
+> > >   // axios instance에 기본 Header 설정
+> > >   // axios instance를 이용해 API 호출시 해당 Header가 항상 포함.
+> > >   headers: {                         
+> > >     Authorization: "Basic dXNlcjEyMzpwdzQ1Ng==",
+> > >   }
+> > > })
+> > > export const retrieveBean = (pathvariable) => apiClient.get(`/pg/hello-world-bean/${pathvariable}`);
+> > > ```
+> > >
 > > > 。`headers`에 정의된 `{ }` 배열의 `Authorization`은 인코딩된 형태의 `Spring Security`에서 등록된 ID와 PW를 기입.  
 > > > **`headers`** :  `HTTP Request`의 `header` 객체.  
 > > > 。`Accept` , `Authorization` , `Content-Type` , `Origin` 등의 `HTTP Header`를 포함  
@@ -136,14 +136,14 @@ export const retrieveBean = (pathvariable) => apiClient.get(`/pg/hello-world-bea
 > > > ▶ 해당 `Preflight Request`의 `OPTIONS HTTP Method`가 `access control check`를 통과하지 못해 오류가 발생.
 > >
 > > > **`Spring Application`에서 `SecurityFilterChain`을 구현하는 `@Bean Method`의 `HttpSecurity` instance 에서 모든 Client에게 `OPTIONS HTTP Request`에 대한 Access를 허용하도록 설정**
-
-```java
-http.authorizeHttpRequests(
-                auth->auth.requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
-                        .anyRequest().authenticated()
-        )
-```
-
+> > >
+> > > ```java
+> > > http.authorizeHttpRequests(
+> > >                 auth->auth.requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+> > >                         .anyRequest().authenticated()
+> > >         )
+> > > ```
+> > >
 > > > 모든 `URL Pattern`의 `OPTIONS HTTP Method` 방식의 인증된 `HTTP Request`는 모두 허용.  
 > > > ▶  구현 시 `Preflight Request`의 `OPTIONS HTTP Method`가 접근허용 설정되어 오류가 발생하지 않는다.
 > > >
@@ -184,30 +184,30 @@ http.authorizeHttpRequests(
 > > >
 > > > > **`Spring`에서 `Authentication TEST` 용도의 API 생성**  
 > > > > 。`React`의 로그인 시 생성된 `Token`을 통해 `API`를 호출하여 `HTTP Request`의 `headers : { Authorization : "인코딩Token" }`에 포함된 `Token`이 유효한지 확인하는 용도
-
-```java
-// Authentication 용도의 API
-    @GetMapping(path="/basicauth")
-    public String basicAuthCheck(){
-        return "Success";
-    }   
-```
-
+> > > >
+> > > > ```java
+> > > > // Authentication 용도의 API
+> > > >     @GetMapping(path="/basicauth")
+> > > >     public String basicAuthCheck(){
+> > > >         return "Success";
+> > > >     }   
+> > > > ```
+> > > >
 > > > > 。 생성된 `Token`을 포함한 `HTTP Request`를 전송하여 API호출 시 `HTTP Response 200`을 받을 경우, `Token`은 유효.  
 > > > > ▶ 틀린 `ID`, `PW`를 입력하여 생성한 `Token`을 포함하여 전송 시 `HTTP Response 401`가 반환되어 `Token`이 유효하지 않은것을 확인 가능.  
 > > > > `401` : Resource에 유효한 자격증명이 없기 때문에 `HTTP Request`가 적용되지 않았음.
 > > >
 > > > > **`Spring`의 `Authentication TEST` 용도의 `API`호출을 위한 `Axios method` 생성**  
 > > > > 。`React Context`인 `AuthContext.js`에서 로그인 후 생성된 `Token`을 전달받아서 `Authorization Header`로 포함하여 `Spring`의 `Authentication TEST` 용도의 `API`를 호출.
-
-```jsx
- export const testApi = (token) => apiClient.get('/basicauth',{
-  headers : {
-    Authorization : token,
-  }
-})
-```
-
+> > > >
+> > > > ```jsx
+> > > >  export const testApi = (token) => apiClient.get('/basicauth',{
+> > > >   headers : {
+> > > >     Authorization : token,
+> > > >   }
+> > > > })
+> > > > ```
+> > > >
 > > > > 。`token`을 `Axios HTTP Method` 매개변수의 property로 `Authentication Header`를 설정
 > > >
 > > > > **기존 하드코딩 로그인 방식 대신 `API`를 활용해 `Token` 목적의 `HTTP Basic Authentication`를 통한 `Base64코드`를 생성하는 방식의 `Authentication` 기능을 구현하여 로그인하는 함수 작성하기**  
@@ -221,51 +221,51 @@ http.authorizeHttpRequests(
 > > > >
 > > > > 。 `변수 = await Promise`인 경우, `promise`가 resolve되었을 때 값이 변수에 저장됨  
 > > > > ▶ `HTTP Response`가 변수에 저장된다.
-
-```jsx
-  // AuthContext.js
-const [token, setToken] = useState(null)
-// await을 사용할 수 있도록 함수에 async를 선언.
-async function logIn(username, password){
-    // Base64로 인코딩된 ID와 PW 생성
-    // Basic Base64코드 로 전달.
-    const baCode = 'Basic ' + window.btoa(username + ':' + password)
-    // try ~ catch 구문으로 오류발생 시 false를 반환하도록 설정.
-    try{
-          // 비동기를 통해 다음 구문을 실행하기 전에 Callback Method를 모두 실행하도록 await 선언. 
-          // Axios HTTP Method를 수행할 경우 HTTP Resopnse를 return하여 response.status로 상태코드 조회 가능.
-          const response = await testAuthenticateApi(baCode)
-          if (response.status == 200){
-            setAuthState(true)
-            setUsername(username)
-            // 로그인이 된 경우 Context에 Token 저장
-            setToken(baCode)
-            return true
-          } else {
-            // 로그인 실패 시 WET코드를 방지하기위해 구현된 Logoutfunction() 사용.
-            Logoutfunction()
-            return false
-    }
-    } catch{
-      // 에러 발생시 구현된 Logoutfunction() 사용.
-      Logoutfunction()
-      return false
-    } 
-  }
-  // Logout Logic 구현
-  // 로그인에 실패하거나 로그아웃하는 경우우 Context의 Token을 Null로 설정
-  function Logoutfunction(){
-    setAuthState(false);
-    setToken(null)
-    setUsername(null)
-  }
-  return( 
-    <AuthContext.Provider value={ {AuthState,logIn,Logoutfunction,username,token}}>
-      {children}
-    </AuthContext.Provider>
-  )
-```
-
+> > > >
+> > > > ```jsx
+> > > >   // AuthContext.js
+> > > > const [token, setToken] = useState(null)
+> > > > // await을 사용할 수 있도록 함수에 async를 선언.
+> > > > async function logIn(username, password){
+> > > >     // Base64로 인코딩된 ID와 PW 생성
+> > > >     // Basic Base64코드 로 전달.
+> > > >     const baCode = 'Basic ' + window.btoa(username + ':' + password)
+> > > >     // try ~ catch 구문으로 오류발생 시 false를 반환하도록 설정.
+> > > >     try{
+> > > >           // 비동기를 통해 다음 구문을 실행하기 전에 Callback Method를 모두 실행하도록 await 선언. 
+> > > >           // Axios HTTP Method를 수행할 경우 HTTP Resopnse를 return하여 response.status로 상태코드 조회 가능.
+> > > >           const response = await testAuthenticateApi(baCode)
+> > > >           if (response.status == 200){
+> > > >             setAuthState(true)
+> > > >             setUsername(username)
+> > > >             // 로그인이 된 경우 Context에 Token 저장
+> > > >             setToken(baCode)
+> > > >             return true
+> > > >           } else {
+> > > >             // 로그인 실패 시 WET코드를 방지하기위해 구현된 Logoutfunction() 사용.
+> > > >             Logoutfunction()
+> > > >             return false
+> > > >     }
+> > > >     } catch{
+> > > >       // 에러 발생시 구현된 Logoutfunction() 사용.
+> > > >       Logoutfunction()
+> > > >       return false
+> > > >     } 
+> > > >   }
+> > > >   // Logout Logic 구현
+> > > >   // 로그인에 실패하거나 로그아웃하는 경우우 Context의 Token을 Null로 설정
+> > > >   function Logoutfunction(){
+> > > >     setAuthState(false);
+> > > >     setToken(null)
+> > > >     setUsername(null)
+> > > >   }
+> > > >   return( 
+> > > >     <AuthContext.Provider value={ {AuthState,logIn,Logoutfunction,username,token}}>
+> > > >       {children}
+> > > >     </AuthContext.Provider>
+> > > >   )
+> > > > ```
+> > > >
 > > > > 。입력한 ID와 PW를 통해 `Base64`로 생성한 `Token`을 `Authentication Header`로 포함하여 `API` 호출 후 return된 `HTTP Response`의 `Status Code`가 `200`일때, 로그인이 되도록 구현.
 > > > >
 > > > > 。추가로 `try~catch` 구문을 설정하여 오류 발생 시 `false`를 반환하도록 설정
@@ -278,18 +278,18 @@ async function logIn(username, password){
 > > > > ▶ 로그인에 실패하는 경우, `Context`의 저장된 `Token`이 `NULL`로 설정되어 `검사- Network - Fetch/XHR`의 `HTTP Request`에서 `Authentication Header`로 설정된 `Token`이 노출되지 않는다.
 > > >
 > > > > **해당 `logIn` 함수를 호출하고 있는 `LoginComponent.jsx`의 `logInStatus` 함수에도 `async / await`을 선언**
-
-```jsx
-async function logInStatus(){
-    if (await AuthContext.logIn(username,password)){
-      setShowSuccess(true)
-      navigate(`/welcome/${username}`)   
-    } else {
-      setShowSuccess(false)
-    }
-  }
-```
-
+> > > >
+> > > > ```jsx
+> > > > async function logInStatus(){
+> > > >     if (await AuthContext.logIn(username,password)){
+> > > >       setShowSuccess(true)
+> > > >       navigate(`/welcome/${username}`)   
+> > > >     } else {
+> > > >       setShowSuccess(false)
+> > > >     }
+> > > >   }
+> > > > ```
+> > > >
 > > > > ![](/assets/images/velog/9112f65fbd979e258f5330c22ef3dca783f2c2a34439c46fffecd8cc0064b9ed.png)
 > > > >
 > > > > 。 `Spring Application`에서 등록된 ID와 PW를 입력 시 `Base64`로 인코딩된 유효한 ``Base64코드`` ( `Basic Base64코드` )이 생성된 후 `Axios HTTP Method`에서 `Authentication Header`로서 포함되어 `Spirng`의 ` Authentication TEST` 용도의 `API`를 호출하여 `HTTP Response 200` 반환.
@@ -310,34 +310,34 @@ async function logInStatus(){
 > > > >
 > > > > > **`Axios HTTP Method`가 Return하는 `Promise`에 `async/await` 적용**  
 > > > > > 。`Axios HTTP Method`의 경우 `Promise`를 return하며 `Promise`는 `Callback Method`가 전부 실행완료되기전에 비동기로 다음 구문을 실행하는 특징을 지님.
-
-```jsx
-const baCode = 'Basic ' + window.btoa(username + ':' + password) 
-    testAuthenticateApi(baCode)
-    .then((response)=>{console.log("HTTP Response : "+response)}) // 
-    .catch((error)=>{console.log(error)})
-    .finally(()=>{console.log("실행완료")})
-    console.log("Next Code")
-```
-
+> > > > >
+> > > > > ```jsx
+> > > > > const baCode = 'Basic ' + window.btoa(username + ':' + password) 
+> > > > >     testAuthenticateApi(baCode)
+> > > > >     .then((response)=>{console.log("HTTP Response : "+response)}) // 
+> > > > >     .catch((error)=>{console.log(error)})
+> > > > >     .finally(()=>{console.log("실행완료")})
+> > > > >     console.log("Next Code")
+> > > > > ```
+> > > > >
 > > > > > ![](/assets/images/velog/78f523cc9464c39def4a63bb75ef03b61ee6b409cf77ef98e80af53861040152.png)
 > > > > >
 > > > > > 。`Promise`의 비동기( `AJAX` ) 특징으로 `Axios HTTP Method`보다 다음 구문인 `console.log("Next Code")`를 먼저 실행된 후 `then` - `finally` 순으로 실행됨을 확인 가능.  
 > > > > > ▶ 함수에 `async`를 선언 후 `await`을 사용하여 `Callback Method`를 모두 실행 한 후 다음 구문을 전개하도록 설정.
-
-```jsx
-// await을 사용할 수 있도록 함수에 async를 선언.
-async function logIn(username, password){
-    const baCode = 'Basic ' + window.btoa(username + ':' + password)
-    // 비동기를 통해 다음 구문을 실행하기 전에 Callback Method를 모두 실행하도록 await 선언. 
-    await testAuthenticateApi(baCode)
-    .then((response)=>{console.log("HTTP Response : "+response)})
-    .catch((error)=>{console.log(error)})
-    .finally(()=>{console.log("실행완료")})
-    console.log("Next Code")
-  }
-```
-
+> > > > >
+> > > > > ```jsx
+> > > > > // await을 사용할 수 있도록 함수에 async를 선언.
+> > > > > async function logIn(username, password){
+> > > > >     const baCode = 'Basic ' + window.btoa(username + ':' + password)
+> > > > >     // 비동기를 통해 다음 구문을 실행하기 전에 Callback Method를 모두 실행하도록 await 선언. 
+> > > > >     await testAuthenticateApi(baCode)
+> > > > >     .then((response)=>{console.log("HTTP Response : "+response)})
+> > > > >     .catch((error)=>{console.log(error)})
+> > > > >     .finally(()=>{console.log("실행완료")})
+> > > > >     console.log("Next Code")
+> > > > >   }
+> > > > > ```
+> > > > >
 > > > > > ![](/assets/images/velog/3fffe55a0167a5472435728c1d4c2bf472e2d99a23ff2ebf8b95aac25ab33bdc.png)
 > > > >
 > > > > > **`HTTP Basic Authentication`**  
@@ -350,19 +350,19 @@ async function logIn(username, password){
 > > > > > ▶ `TLS/SSL`을 사용하여 보안을 강화.
 > > > > >
 > > > > > 。`session`을 사용하지 않는 `stateless` 특징으로 `HTTP Request`마다 `Authentication` 정보를 포함해야한다.
-
-```jsx
-const baCode = 'Basic ' + window.btoa(username + ':' + password)
-testAuthenticateApi(baCode)
-    .then((response)=>{console.log(response)})
-    .catch((error)=>{console.log(error)})
-    .finally(()=>{console.log("실행완료")})   
-export const testAuthenticateApi = (token) => apiClient.get('/basicauth',{
-  headers : {
-    Authorization : token,
-  }
-})
-```
+> > > > >
+> > > > > ```jsx
+> > > > > const baCode = 'Basic ' + window.btoa(username + ':' + password)
+> > > > > testAuthenticateApi(baCode)
+> > > > >     .then((response)=>{console.log(response)})
+> > > > >     .catch((error)=>{console.log(error)})
+> > > > >     .finally(()=>{console.log("실행완료")})   
+> > > > > export const testAuthenticateApi = (token) => apiClient.get('/basicauth',{
+> > > > >   headers : {
+> > > > >     Authorization : token,
+> > > > >   }
+> > > > > })
+> > > > > ```
 
 > > > > > **`base64`**  
 > > > > > 。`Binary Data`를 `Text format`으로 변환하는 `Encoding` 방식  
@@ -404,75 +404,75 @@ export const testAuthenticateApi = (token) => apiClient.get('/basicauth',{
 > > > > 。각각의 `Axios HTTP Method`의 `property`에 `Authentication header`에 중복적으로 `Token`을 설정하는 방식이 아닌, 특정 `Axios instance`가 API호출 수행 시 `HTTP Request`를 Intercepting하여 `Authentication header`에 `Token`을 설정.
 > > > >
 > > > > > **`axios instance`를 생성하는 `axios.create()` 함수를 정의하는 `JS`파일( = `apiClient.js` )을 생성.**
-
-```jsx
-      //apiClient.js
-import axios from 'axios'
-export const apiClient = axios.create({
-  baseURL : "http://localhost:8080"
-})
-```
-
+> > > > >
+> > > > > ```jsx
+> > > > >       //apiClient.js
+> > > > > import axios from 'axios'
+> > > > > export const apiClient = axios.create({
+> > > > >   baseURL : "http://localhost:8080"
+> > > > > })
+> > > > > ```
+> > > > >
 > > > > > 。 해당 함수를 통해 생성된 `Axios instance`를 통해 로그인 시 `Axios Interceptor`를 활용해서 인증된 `Token`을 `Authorization Header`로 추가하는 기능을 구현.  
 > > > > > 。기존 `Axios HTTP Method`에서 해당 함수를 import하여 생성된 `Axios instance`를 사용하는걸로 refactoring을 수행.
-
-```jsx
-// TodoApiService.js
-import axios from 'axios'
-// Axios instance를 생성하여 반환하는는 함수를 import.
-import { apiClient } from './apiClient';
-export const retrieveDataApi = (username) => apiClient.get(`/pg/jpa/users/${username}/posts`);
-export const deleteDataByIdApi = (id) => apiClient.delete(`/pg/jpa/posts/${id}`); 
-export const retrievePostByPostIdApi = (username,id) => apiClient.get(`/pg/jpa/users/${username}/posts/${id}`)
-// todo가 HTTP Request Body로서 API 호출 수행.
-export const updatePostApi = (username, id, todo)=>apiClient.put(`/pg/jpa/users/${username}/posts/${id}` , todo)
-export const createPostApi = (username, todo)=>apiClient.post(`/pg/jpa/users/${username}/posts` , todo);
-export const testAuthenticateApi = (token) => axios.get('http://localhost:8080/basicauth',{
-  headers : {
-    Authorization : token,
-  }
-})
-```
+> > > > >
+> > > > > ```jsx
+> > > > > // TodoApiService.js
+> > > > > import axios from 'axios'
+> > > > > // Axios instance를 생성하여 반환하는는 함수를 import.
+> > > > > import { apiClient } from './apiClient';
+> > > > > export const retrieveDataApi = (username) => apiClient.get(`/pg/jpa/users/${username}/posts`);
+> > > > > export const deleteDataByIdApi = (id) => apiClient.delete(`/pg/jpa/posts/${id}`); 
+> > > > > export const retrievePostByPostIdApi = (username,id) => apiClient.get(`/pg/jpa/users/${username}/posts/${id}`)
+> > > > > // todo가 HTTP Request Body로서 API 호출 수행.
+> > > > > export const updatePostApi = (username, id, todo)=>apiClient.put(`/pg/jpa/users/${username}/posts/${id}` , todo)
+> > > > > export const createPostApi = (username, todo)=>apiClient.post(`/pg/jpa/users/${username}/posts` , todo);
+> > > > > export const testAuthenticateApi = (token) => axios.get('http://localhost:8080/basicauth',{
+> > > > >   headers : {
+> > > > >     Authorization : token,
+> > > > >   }
+> > > > > })
+> > > > > ```
 
 > > > > > **로그인하여 유효한 `Token`을 얻은 경우 `Axios interceptor`를 활용하여 API호출 시 `Authorization Header`를 추가하는 기능 구현하기**  
 > > > > > 。`apiClient.js`의 `apiClient` 함수를 통해 생성된 `axios instace`에 `Axios Request Interceptor`를 설정 할 경우, 해당 `apiClient`를 통해 생성된 `axios instance`를 이용하여 `Axios HTTP Method`를 통한 모든 API호출을 Intercepting하여 `Authorization Header`를 설정.
-
-```jsx
-    // AuthContext.js
-import { apiClient } from '../api/apiClient';
-		const response = await testAuthenticateApi(baToken)
-          if (response.status === 200){
-            setAuthState(true)
-            setUsername(username)
-            setToken(baCode)
-    		// apiClient로 생성된 instance의 모든 API호출을 
-    		// Intercepting하여 Authentication Header를 설정.
-            apiClient.interceptors.request.use(
-              (config)=>{
-                console.log('intercepting and adding a token')
-                config.headers.Authorization=baCode
-                return config
-              }
-            )
-            return true
-          } else {
-            Logoutfunction()
-            return false
-          }
-```
-
+> > > > >
+> > > > > ```jsx
+> > > > >     // AuthContext.js
+> > > > > import { apiClient } from '../api/apiClient';
+> > > > > 		const response = await testAuthenticateApi(baToken)
+> > > > >           if (response.status === 200){
+> > > > >             setAuthState(true)
+> > > > >             setUsername(username)
+> > > > >             setToken(baCode)
+> > > > >     		// apiClient로 생성된 instance의 모든 API호출을 
+> > > > >     		// Intercepting하여 Authentication Header를 설정.
+> > > > >             apiClient.interceptors.request.use(
+> > > > >               (config)=>{
+> > > > >                 console.log('intercepting and adding a token')
+> > > > >                 config.headers.Authorization=baCode
+> > > > >                 return config
+> > > > >               }
+> > > > >             )
+> > > > >             return true
+> > > > >           } else {
+> > > > >             Logoutfunction()
+> > > > >             return false
+> > > > >           }
+> > > > > ```
+> > > > >
 > > > > > ▶ `await`을 통해 `Promise`에서 성공적으로 반환된 `HTTP Response`를 `const response`로 인가.
 > > > > >
 > > > > > 。 `apiClient`로 생성한 `Axios instance`를 이용하여 `API호출` 시 해당 `Axios Request Interceptor`가 `HTTP Request`를 Server로 전송되기전에 Intercepting하여 `Configuration객체`를 Customize하여 `HTTP Request`의 `headers` 객체에 `{ Authorization : base64코드 }` 설정.
-
-```jsx
-// ApiService.js
-import { apiClient } from './apiClient';
-import axios from 'axios';
-export const retrieveBean = (pathvariable) => axios.get(`/pg/hello-world-bean/${pathvariable}`);
-export const retrieveBean = (pathvariable) => apiClient.get(`/pg/hello-world-bean/${pathvariable}`);
-```
-
+> > > > >
+> > > > > ```jsx
+> > > > > // ApiService.js
+> > > > > import { apiClient } from './apiClient';
+> > > > > import axios from 'axios';
+> > > > > export const retrieveBean = (pathvariable) => axios.get(`/pg/hello-world-bean/${pathvariable}`);
+> > > > > export const retrieveBean = (pathvariable) => apiClient.get(`/pg/hello-world-bean/${pathvariable}`);
+> > > > > ```
+> > > > >
 > > > > > ![](/assets/images/velog/b367969c6733f364b1d33c59c6c44c1acba9c407a825dc7ee65a811f63ad6fa1.png)
 > > > > >
 > > > > > ![](/assets/images/velog/2e4828ec76bde8708401baa9140e74bc857044ca4ff55a59ec759a1ee035c5a5.png)
@@ -504,19 +504,19 @@ export const retrieveBean = (pathvariable) => apiClient.get(`/pg/hello-world-bea
 > > > > >
 > > > > > > **`Axios HTTP Request Configuration 객체` 구조**  
 > > > > > > 。`Javascript`에서 `config.headers.Authorization = token`처럼 `HTTP Request`를 Intercepting하여 `config`을 통해 수정이 가능.
-
-```jsx
-{
-  "url": "/users",
-  "method": "get",
-  "headers": {
-    "Accept": "application/json, text/plain, */*"
-  },
-  "baseURL": "https://api.example.com",
-  "timeout": 5000
-}
-```
-
+> > > > > >
+> > > > > > ```jsx
+> > > > > > {
+> > > > > >   "url": "/users",
+> > > > > >   "method": "get",
+> > > > > >   "headers": {
+> > > > > >     "Accept": "application/json, text/plain, */*"
+> > > > > >   },
+> > > > > >   "baseURL": "https://api.example.com",
+> > > > > >   "timeout": 5000
+> > > > > > }
+> > > > > > ```
+> > > > > >
 > > > > > > > **`url`** : `HTTP Request`를 수행할 API의 `URL Parameter`
 > > > > > >
 > > > > > > > **`method`** : `HTTP Request`의 `HTTP Method`
@@ -546,11 +546,11 @@ export const retrieveBean = (pathvariable) => apiClient.get(`/pg/hello-world-bea
 > > > 。`JWT` 용도의 ``SecurityFilterChain``을 새로 구현하게되므로 기존에 구현된  `SecurityFilterChain`의 `Configuration Class`가 로딩되지 않도록 삭제하거나 `@Configuration`을 삭제하여 `Component Scan`에 의해 식별되지 않도록 설정
 > > >
 > > > 。`Spring Security` dependency 정의 시 개발용 자격증명을 임의로 설정하기위해 `application.properties`에서 작성한 다음 구문을 삭제.
-
-```
-spring.security.user.name=user123
-spring.security.user.password=pw456
-```
+> > >
+> > > ```
+> > > spring.security.user.name=user123
+> > > spring.security.user.password=pw456
+> > > ```
 
 > > -
 > >
@@ -563,239 +563,239 @@ spring.security.user.password=pw456
 > > > > ▶ 기존 `Application`의 `REST API`가 노출되어있으므로, `Application`을 `OAuth 2.0 Resource Server`로 설정하여 보호된 `REST API`를 제공하도록 설정됨.
 > > > >
 > > > > 。Dependency를 추가 시 **`OAuth 2.0 Token`** ( = `JWT` , `Opaque Token` 등 )을 검증하여 `Authenticated`된 `HTTP Request`만 허용하도록 설정됨.
-
-```xml
-<dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-oauth2-resource-server</artifactId>
-</dependency>
-```
+> > > >
+> > > > ```xml
+> > > > <dependency>
+> > > >             <groupId>org.springframework.boot</groupId>
+> > > >             <artifactId>spring-boot-starter-oauth2-resource-server</artifactId>
+> > > > </dependency>
+> > > > ```
 
 > > > > **`spring-boot-configuration-processor`**  
 > > > > 。`Spring Boot`에서 `@ConfigurationProperties`가 선언된 Class를 자동으로 문서화를 수행하고 `IDE`에서 자동완성기능을 제공하는 Library.  
 > > > > ▶ `META-INF/spring-configuration-metadata.json` 파일을 생성하여 문서를 자동화.
-
-```xml
-<dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-configuration-processor</artifactId>
-</dependency>
-```
+> > > >
+> > > > ```xml
+> > > > <dependency>
+> > > >             <groupId>org.springframework.boot</groupId>
+> > > >             <artifactId>spring-boot-configuration-processor</artifactId>
+> > > > </dependency>
+> > > > ```
 
 > > > **`JWT` Code**  
 > > > 。총 5개의 Class로 구성.
 > > >
 > > > > **`JwtTokenService`**
-
-```java
-import java.time.Instant;
-import java.time.temporal.ChronoUnit;
-import java.util.stream.Collectors;
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.GrantedAuthority;
-import org.springframework.security.oauth2.jwt.JwtClaimsSet;
-import org.springframework.security.oauth2.jwt.JwtEncoder;
-import org.springframework.security.oauth2.jwt.JwtEncoderParameters;
-import org.springframework.stereotype.Service;
-@Service
-public class JwtTokenService {
-    private final JwtEncoder jwtEncoder;
-    public JwtTokenService(JwtEncoder jwtEncoder) {
-        this.jwtEncoder = jwtEncoder;
-    }
-    public String generateToken(Authentication authentication) {
-        var scope = authentication
-                .getAuthorities()
-                .stream()
-                .map(GrantedAuthority::getAuthority)
-                .collect(Collectors.joining(" "));
-        var claims = JwtClaimsSet.builder()
-                .issuer("self")
-                .issuedAt(Instant.now())
-                .expiresAt(Instant.now().plus(90, ChronoUnit.MINUTES))
-                .subject(authentication.getName())
-                .claim("scope", scope)
-                .build();
-        return this.jwtEncoder
-                .encode(JwtEncoderParameters.from(claims))
-                .getTokenValue();
-    }
-}
-```
+> > > >
+> > > > ```java
+> > > > import java.time.Instant;
+> > > > import java.time.temporal.ChronoUnit;
+> > > > import java.util.stream.Collectors;
+> > > > import org.springframework.security.core.Authentication;
+> > > > import org.springframework.security.core.GrantedAuthority;
+> > > > import org.springframework.security.oauth2.jwt.JwtClaimsSet;
+> > > > import org.springframework.security.oauth2.jwt.JwtEncoder;
+> > > > import org.springframework.security.oauth2.jwt.JwtEncoderParameters;
+> > > > import org.springframework.stereotype.Service;
+> > > > @Service
+> > > > public class JwtTokenService {
+> > > >     private final JwtEncoder jwtEncoder;
+> > > >     public JwtTokenService(JwtEncoder jwtEncoder) {
+> > > >         this.jwtEncoder = jwtEncoder;
+> > > >     }
+> > > >     public String generateToken(Authentication authentication) {
+> > > >         var scope = authentication
+> > > >                 .getAuthorities()
+> > > >                 .stream()
+> > > >                 .map(GrantedAuthority::getAuthority)
+> > > >                 .collect(Collectors.joining(" "));
+> > > >         var claims = JwtClaimsSet.builder()
+> > > >                 .issuer("self")
+> > > >                 .issuedAt(Instant.now())
+> > > >                 .expiresAt(Instant.now().plus(90, ChronoUnit.MINUTES))
+> > > >                 .subject(authentication.getName())
+> > > >                 .claim("scope", scope)
+> > > >                 .build();
+> > > >         return this.jwtEncoder
+> > > >                 .encode(JwtEncoderParameters.from(claims))
+> > > >                 .getTokenValue();
+> > > >     }
+> > > > }
+> > > > ```
 
 > > > > **`JwtTokenResponse`**
-
-```java
-public record JwtTokenResponse(String token) {}
-```
+> > > >
+> > > > ```java
+> > > > public record JwtTokenResponse(String token) {}
+> > > > ```
 
 > > > > **`JwtTokenRequest`**
-
-```java
-public record JwtTokenRequest(String username, String password) {}
-```
+> > > >
+> > > > ```java
+> > > > public record JwtTokenRequest(String username, String password) {}
+> > > > ```
 
 > > > > **`JwtSecurityConfig`**
-
-```java
-import java.security.KeyPair;
-import java.security.KeyPairGenerator;
-import java.security.interfaces.RSAPrivateKey;
-import java.security.interfaces.RSAPublicKey;
-import java.util.UUID;
-import org.springframework.boot.autoconfigure.security.servlet.PathRequest;
-import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
-import org.springframework.http.HttpMethod;
-import org.springframework.security.authentication.AuthenticationManager;
-import org.springframework.security.authentication.ProviderManager;
-import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
-import org.springframework.security.config.Customizer;
-import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
-import org.springframework.security.config.annotation.web.builders.HttpSecurity;
-import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
-import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
-import org.springframework.security.config.annotation.web.configurers.oauth2.server.resource.OAuth2ResourceServerConfigurer;
-import org.springframework.security.config.http.SessionCreationPolicy;
-import org.springframework.security.core.userdetails.User;
-import org.springframework.security.core.userdetails.UserDetails;
-import org.springframework.security.core.userdetails.UserDetailsService;
-import org.springframework.security.oauth2.jwt.JwtDecoder;
-import org.springframework.security.oauth2.jwt.JwtEncoder;
-import org.springframework.security.oauth2.jwt.NimbusJwtDecoder;
-import org.springframework.security.oauth2.jwt.NimbusJwtEncoder;
-import org.springframework.security.provisioning.InMemoryUserDetailsManager;
-import org.springframework.security.web.SecurityFilterChain;
-import org.springframework.web.servlet.handler.HandlerMappingIntrospector;
-import com.nimbusds.jose.JOSEException;
-import com.nimbusds.jose.jwk.JWKSet;
-import com.nimbusds.jose.jwk.RSAKey;
-import com.nimbusds.jose.jwk.source.JWKSource;
-import com.nimbusds.jose.proc.SecurityContext;
-@Configuration
-@EnableWebSecurity
-@EnableMethodSecurity
-public class JwtSecurityConfig {
-    @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity, HandlerMappingIntrospector introspector) throws Exception {
-        // h2-console is a servlet
-        // https://github.com/spring-projects/spring-security/issues/12310
-        return httpSecurity
-                .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/authenticate").permitAll()
-                        .requestMatchers(PathRequest.toH2Console()).permitAll() // h2-console is a servlet and NOT recommended for a production
-                        .requestMatchers(HttpMethod.OPTIONS,"/**")
-                        .permitAll()
-                        .anyRequest()
-                        .authenticated())
-                .csrf(AbstractHttpConfigurer::disable)
-                .sessionManagement(session -> session.
-                        sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-                .oauth2ResourceServer(
-                        OAuth2ResourceServerConfigurer::jwt)
-                .httpBasic(
-                        Customizer.withDefaults())
-                .headers(header -> {header.
-                        frameOptions().sameOrigin();})
-                .build();
-    }
-    @Bean
-    public AuthenticationManager authenticationManager(
-            UserDetailsService userDetailsService) {
-        var authenticationProvider = new DaoAuthenticationProvider();
-        authenticationProvider.setUserDetailsService(userDetailsService);
-        return new ProviderManager(authenticationProvider);
-    }
-    @Bean
-    public UserDetailsService userDetailsService() {
-        UserDetails user = User.withUsername("in28minutes")
-                .password("{noop}dummy")
-                .authorities("read")
-                .roles("USER")
-                .build();
-        return new InMemoryUserDetailsManager(user);
-    }
-    @Bean
-    public JWKSource<SecurityContext> jwkSource() {
-        JWKSet jwkSet = new JWKSet(rsaKey());
-        return (((jwkSelector, securityContext)
-                -> jwkSelector.select(jwkSet)));
-    }
-    @Bean
-    JwtEncoder jwtEncoder(JWKSource<SecurityContext> jwkSource) {
-        return new NimbusJwtEncoder(jwkSource);
-    }
-    @Bean
-    JwtDecoder jwtDecoder() throws JOSEException {
-        return NimbusJwtDecoder
-                .withPublicKey(rsaKey().toRSAPublicKey())
-                .build();
-    }
-    @Bean
-    public RSAKey rsaKey() {
-        KeyPair keyPair = keyPair();
-        return new RSAKey
-                .Builder((RSAPublicKey) keyPair.getPublic())
-                .privateKey((RSAPrivateKey) keyPair.getPrivate())
-                .keyID(UUID.randomUUID().toString())
-                .build();
-    }
-    @Bean
-    public KeyPair keyPair() {
-        try {
-            var keyPairGenerator = KeyPairGenerator.getInstance("RSA");
-            keyPairGenerator.initialize(2048);
-            return keyPairGenerator.generateKeyPair();
-        } catch (Exception e) {
-            throw new IllegalStateException(
-                    "Unable to generate an RSA Key Pair", e);
-        }
-    }
-}
-```
+> > > >
+> > > > ```java
+> > > > import java.security.KeyPair;
+> > > > import java.security.KeyPairGenerator;
+> > > > import java.security.interfaces.RSAPrivateKey;
+> > > > import java.security.interfaces.RSAPublicKey;
+> > > > import java.util.UUID;
+> > > > import org.springframework.boot.autoconfigure.security.servlet.PathRequest;
+> > > > import org.springframework.context.annotation.Bean;
+> > > > import org.springframework.context.annotation.Configuration;
+> > > > import org.springframework.http.HttpMethod;
+> > > > import org.springframework.security.authentication.AuthenticationManager;
+> > > > import org.springframework.security.authentication.ProviderManager;
+> > > > import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
+> > > > import org.springframework.security.config.Customizer;
+> > > > import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
+> > > > import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+> > > > import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+> > > > import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
+> > > > import org.springframework.security.config.annotation.web.configurers.oauth2.server.resource.OAuth2ResourceServerConfigurer;
+> > > > import org.springframework.security.config.http.SessionCreationPolicy;
+> > > > import org.springframework.security.core.userdetails.User;
+> > > > import org.springframework.security.core.userdetails.UserDetails;
+> > > > import org.springframework.security.core.userdetails.UserDetailsService;
+> > > > import org.springframework.security.oauth2.jwt.JwtDecoder;
+> > > > import org.springframework.security.oauth2.jwt.JwtEncoder;
+> > > > import org.springframework.security.oauth2.jwt.NimbusJwtDecoder;
+> > > > import org.springframework.security.oauth2.jwt.NimbusJwtEncoder;
+> > > > import org.springframework.security.provisioning.InMemoryUserDetailsManager;
+> > > > import org.springframework.security.web.SecurityFilterChain;
+> > > > import org.springframework.web.servlet.handler.HandlerMappingIntrospector;
+> > > > import com.nimbusds.jose.JOSEException;
+> > > > import com.nimbusds.jose.jwk.JWKSet;
+> > > > import com.nimbusds.jose.jwk.RSAKey;
+> > > > import com.nimbusds.jose.jwk.source.JWKSource;
+> > > > import com.nimbusds.jose.proc.SecurityContext;
+> > > > @Configuration
+> > > > @EnableWebSecurity
+> > > > @EnableMethodSecurity
+> > > > public class JwtSecurityConfig {
+> > > >     @Bean
+> > > >     public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity, HandlerMappingIntrospector introspector) throws Exception {
+> > > >         // h2-console is a servlet
+> > > >         // https://github.com/spring-projects/spring-security/issues/12310
+> > > >         return httpSecurity
+> > > >                 .authorizeHttpRequests(auth -> auth
+> > > >                         .requestMatchers("/authenticate").permitAll()
+> > > >                         .requestMatchers(PathRequest.toH2Console()).permitAll() // h2-console is a servlet and NOT recommended for a production
+> > > >                         .requestMatchers(HttpMethod.OPTIONS,"/**")
+> > > >                         .permitAll()
+> > > >                         .anyRequest()
+> > > >                         .authenticated())
+> > > >                 .csrf(AbstractHttpConfigurer::disable)
+> > > >                 .sessionManagement(session -> session.
+> > > >                         sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+> > > >                 .oauth2ResourceServer(
+> > > >                         OAuth2ResourceServerConfigurer::jwt)
+> > > >                 .httpBasic(
+> > > >                         Customizer.withDefaults())
+> > > >                 .headers(header -> {header.
+> > > >                         frameOptions().sameOrigin();})
+> > > >                 .build();
+> > > >     }
+> > > >     @Bean
+> > > >     public AuthenticationManager authenticationManager(
+> > > >             UserDetailsService userDetailsService) {
+> > > >         var authenticationProvider = new DaoAuthenticationProvider();
+> > > >         authenticationProvider.setUserDetailsService(userDetailsService);
+> > > >         return new ProviderManager(authenticationProvider);
+> > > >     }
+> > > >     @Bean
+> > > >     public UserDetailsService userDetailsService() {
+> > > >         UserDetails user = User.withUsername("in28minutes")
+> > > >                 .password("{noop}dummy")
+> > > >                 .authorities("read")
+> > > >                 .roles("USER")
+> > > >                 .build();
+> > > >         return new InMemoryUserDetailsManager(user);
+> > > >     }
+> > > >     @Bean
+> > > >     public JWKSource<SecurityContext> jwkSource() {
+> > > >         JWKSet jwkSet = new JWKSet(rsaKey());
+> > > >         return (((jwkSelector, securityContext)
+> > > >                 -> jwkSelector.select(jwkSet)));
+> > > >     }
+> > > >     @Bean
+> > > >     JwtEncoder jwtEncoder(JWKSource<SecurityContext> jwkSource) {
+> > > >         return new NimbusJwtEncoder(jwkSource);
+> > > >     }
+> > > >     @Bean
+> > > >     JwtDecoder jwtDecoder() throws JOSEException {
+> > > >         return NimbusJwtDecoder
+> > > >                 .withPublicKey(rsaKey().toRSAPublicKey())
+> > > >                 .build();
+> > > >     }
+> > > >     @Bean
+> > > >     public RSAKey rsaKey() {
+> > > >         KeyPair keyPair = keyPair();
+> > > >         return new RSAKey
+> > > >                 .Builder((RSAPublicKey) keyPair.getPublic())
+> > > >                 .privateKey((RSAPrivateKey) keyPair.getPrivate())
+> > > >                 .keyID(UUID.randomUUID().toString())
+> > > >                 .build();
+> > > >     }
+> > > >     @Bean
+> > > >     public KeyPair keyPair() {
+> > > >         try {
+> > > >             var keyPairGenerator = KeyPairGenerator.getInstance("RSA");
+> > > >             keyPairGenerator.initialize(2048);
+> > > >             return keyPairGenerator.generateKeyPair();
+> > > >         } catch (Exception e) {
+> > > >             throw new IllegalStateException(
+> > > >                     "Unable to generate an RSA Key Pair", e);
+> > > >         }
+> > > >     }
+> > > > }
+> > > > ```
 
 > > > > **`JwtAuthenticationController`**
-
-```java
-import org.springframework.http.ResponseEntity;
-import org.springframework.security.authentication.AuthenticationManager;
-import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
-@RestController
-public class JwtAuthenticationController {
-    private final JwtTokenService tokenService;
-    private final AuthenticationManager authenticationManager;
-    public JwtAuthenticationController(JwtTokenService tokenService,
-                                       AuthenticationManager authenticationManager) {
-        this.tokenService = tokenService;
-        this.authenticationManager = authenticationManager;
-    }
-    @PostMapping("/authenticate")
-    public ResponseEntity<JwtTokenResponse> generateToken(
-            @RequestBody JwtTokenRequest jwtTokenRequest) {
-        var authenticationToken =
-                new UsernamePasswordAuthenticationToken(
-                        jwtTokenRequest.username(),
-                        jwtTokenRequest.password());
-        var authentication =
-                authenticationManager.authenticate(authenticationToken);
-        var token = tokenService.generateToken(authentication);
-        return ResponseEntity.ok(new JwtTokenResponse(token));
-    }
-}
-```
-
+> > > >
+> > > > ```java
+> > > > import org.springframework.http.ResponseEntity;
+> > > > import org.springframework.security.authentication.AuthenticationManager;
+> > > > import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+> > > > import org.springframework.web.bind.annotation.PostMapping;
+> > > > import org.springframework.web.bind.annotation.RequestBody;
+> > > > import org.springframework.web.bind.annotation.RestController;
+> > > > @RestController
+> > > > public class JwtAuthenticationController {
+> > > >     private final JwtTokenService tokenService;
+> > > >     private final AuthenticationManager authenticationManager;
+> > > >     public JwtAuthenticationController(JwtTokenService tokenService,
+> > > >                                        AuthenticationManager authenticationManager) {
+> > > >         this.tokenService = tokenService;
+> > > >         this.authenticationManager = authenticationManager;
+> > > >     }
+> > > >     @PostMapping("/authenticate")
+> > > >     public ResponseEntity<JwtTokenResponse> generateToken(
+> > > >             @RequestBody JwtTokenRequest jwtTokenRequest) {
+> > > >         var authenticationToken =
+> > > >                 new UsernamePasswordAuthenticationToken(
+> > > >                         jwtTokenRequest.username(),
+> > > >                         jwtTokenRequest.password());
+> > > >         var authentication =
+> > > >                 authenticationManager.authenticate(authenticationToken);
+> > > >         var token = tokenService.generateToken(authentication);
+> > > >         return ResponseEntity.ok(new JwtTokenResponse(token));
+> > > >     }
+> > > > }
+> > > > ```
+> > > >
 > > > > 。해당 `JWT` Java 파일들을 Spring 진입점 Class의 `Sub package`에 위치 지정 후 `JWT Token`을 생성하기 위해 `Talend API`로 `http://localhost:8080/authenticate`로 다음 구문을 `HTTP Request Body`로 포함하여 `POST HTTP Request`를 전송.
-
-```json
-{
-    "username" : "in28minutes",
-    "password" : "dummy"
-}
-```
-
+> > > >
+> > > > ```json
+> > > > {
+> > > >     "username" : "in28minutes",
+> > > >     "password" : "dummy"
+> > > > }
+> > > > ```
+> > > >
 > > > > ![](/assets/images/velog/3274b901237d89544fe463c0b6ae0bc1805e4db83c108653bbd87a12d384e74c.png)
 > > > >
 > > > > 。 `HTTP Request`를 전송 시 `Body`에 입력된 `username`과 `password`를 토대로 `JWT Token`이 생성되어 `HTTP Response Body`로 반환.  
@@ -817,12 +817,12 @@ public class JwtAuthenticationController {
 > >
 > > > **Spring의 `JWT Token`을 생성하는 `API`로 `ID`와 `PW`를 포함한 `POST HTTP Request`를 전달하여 `JWT Token`을 가져오는 `Axios HTTP Method` 구현.**  
 > > > 。`Spring`의 `"http://localhost:8080/authenticate"`로 Mapping된 API에 `Talend API Tester`로 `POST HTTP Request`에 `JSON format`으로 `ID`와 `PW`를 포함하여 전송 시 `JWT Token`이 생성되어 반환된 것과 동일한 원리.
-
-```jsx
-// Spring의 "localhost:8080/authenticate" 로 Mapping된 API로 
-// ID와 PW를 Object type으로 포함하여 호출하여 `JWT Token`을 가져온다.
-export const JWTAuthenticationApi = (username,password) => apiClient.post('/authenticate', { username , password } )
-```
+> > >
+> > > ```jsx
+> > > // Spring의 "localhost:8080/authenticate" 로 Mapping된 API로 
+> > > // ID와 PW를 Object type으로 포함하여 호출하여 `JWT Token`을 가져온다.
+> > > export const JWTAuthenticationApi = (username,password) => apiClient.post('/authenticate', { username , password } )
+> > > ```
 
 > > > **`AuthContext.js`에서 해당 `JWT Token`을 반환하는 `Axios HTTP Method`를 이용하는 로그인 기능 구현**  
 > > > 。기존 `HTTP Basic Authentication`으로 구현된 로그인기능의 `logIn()` 함수를 `Refactoring`.
@@ -833,37 +833,37 @@ export const JWTAuthenticationApi = (username,password) => apiClient.post('/auth
 > > > ▶ `JWT Token변수`는 `React Context`에 `Global State`로서 저장.
 > > >
 > > > 。`axios request interceptor`를 구현하여 해당 `Axios instance`로 API호출 시 `HTTP Request`가 Server로 전달되기 전 Intercepting하여 `Authorization header`를 `JWT Token변수`로 설정.
-
-```jsx
-     // AuthContext.js
-async function logIn(username , password){
-  try {
-    // Axios HTTP method에 ID와 PW를 전달하여 JWT Token을 HTTP Response로 가져온다.
-    const response = await JWTAuthenticationApi(username,password)
-    if (response.status == 200){
-      // "Bearer JWT토큰코드" JWT Token변수 설정.
-      const jwtToken = 'Bearer ' + response.data.token;
-      setAuthState(true)
-      setToken(jwtToken)
-      setUsername(username)
-      // axios instance를 통해 API 호출 시 Intercepting하여 Authentication Header를 JWT Token으로 설정.
-      apiClient.interceptors.request.use((config)=>{
-        console.log('intercepting and adding a token')
-        config.headers.Authorization=jwtToken
-        return config
-      })
-      return true
-    } else {
-      Logoutfunction()
-      return false
-    }
-  } catch {
-    Logoutfunction()
-    return false
-  }
-}
-```
-
+> > >
+> > > ```jsx
+> > >      // AuthContext.js
+> > > async function logIn(username , password){
+> > >   try {
+> > >     // Axios HTTP method에 ID와 PW를 전달하여 JWT Token을 HTTP Response로 가져온다.
+> > >     const response = await JWTAuthenticationApi(username,password)
+> > >     if (response.status == 200){
+> > >       // "Bearer JWT토큰코드" JWT Token변수 설정.
+> > >       const jwtToken = 'Bearer ' + response.data.token;
+> > >       setAuthState(true)
+> > >       setToken(jwtToken)
+> > >       setUsername(username)
+> > >       // axios instance를 통해 API 호출 시 Intercepting하여 Authentication Header를 JWT Token으로 설정.
+> > >       apiClient.interceptors.request.use((config)=>{
+> > >         console.log('intercepting and adding a token')
+> > >         config.headers.Authorization=jwtToken
+> > >         return config
+> > >       })
+> > >       return true
+> > >     } else {
+> > >       Logoutfunction()
+> > >       return false
+> > >     }
+> > >   } catch {
+> > >     Logoutfunction()
+> > >     return false
+> > >   }
+> > > }
+> > > ```
+> > >
 > > > ![](/assets/images/velog/9e9161a20cfffcbfd8446190d771fdb7f195c44ea142e80fbb43e5f923d80f68.png)
 > > >
 > > > ![](/assets/images/velog/95dc55c4b8c00b69c40ab563493a5119fb4caf4e62ba9b68d7c2a8f584bf0afc.png)

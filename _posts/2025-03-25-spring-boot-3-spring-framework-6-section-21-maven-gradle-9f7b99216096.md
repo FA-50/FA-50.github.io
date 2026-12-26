@@ -50,14 +50,14 @@ image:
 > > **`pom.xml`의 Dependency 원리**  
 > > 。 선행적으로 `spring-boot-starter-web`를 예로 들때,  `org.springframework.boot`팀이 `spring-boot-starter-web`의 이름의 Project를 JAR파일로서 생성하여 `Maven Central Repository`에 게시.  
 > > ▶ 해당 Project는 여러 `Version`을 가진다.
-
-```xml
-<dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-web</artifactId>
-</dependency>
-```
-
+> >
+> > ```xml
+> > <dependency>
+> >             <groupId>org.springframework.boot</groupId>
+> >             <artifactId>spring-boot-starter-web</artifactId>
+> > </dependency>
+> > ```
+> >
 > > `pom.xml`에 `groupId`와 `artifactId`, `version`을 정의함으로써 **자동으로 `Maven Central Repository`에서 게시되어 보관하는 특정 `Version`의 `Project`의 JAR파일을 현재 Project의 `Local Repository`에 자동으로 참조 및 다운로드하여 설치하여 `Local Repository`에 저장된 `JAR`파일을 현재 Project에서 활용.**
 > >
 > > 。임의로 `Spring Project`를 생성 및 `.JAR`로 배포하여  `Maven Central Repository`에 게시하는 경우, 다른 Project에서 단순히 `groupId`와 `artifactId`, `version`를 기입하는것만으로 게시된 `Project`를 Dependency로서 추가가능.
@@ -220,15 +220,15 @@ image:
 > > > **`spring-boot-starter-parent`**:  
 > > > 。Spring boot Project에서 `Parent POM` 역할을 수행하는 `POM`.  
 > > > ▶ 해당 `Parent POM`을 정의하여 사용하는 경우, `Maven Dependency` , `Plugin` 등을 자동으로 관리 할 수 있음.
-
-```xml
-<parent>
-        <groupId>org.springframework.boot</groupId>
-        <artifactId>spring-boot-starter-parent</artifactId>
-        <version>3.4.4</version>
-        <relativePath/> <!-- lookup parent from repository -->
-</parent>
-```
+> > >
+> > > ```xml
+> > > <parent>
+> > >         <groupId>org.springframework.boot</groupId>
+> > >         <artifactId>spring-boot-starter-parent</artifactId>
+> > >         <version>3.4.4</version>
+> > >         <relativePath/> <!-- lookup parent from repository -->
+> > > </parent>
+> > > ```
 
 > > > **`spring-boot-dependencies`**  
 > > > 。`spring-boot-starter-parent`의 상위 `POM`으로서 , 의존성관리기능을 수행.  

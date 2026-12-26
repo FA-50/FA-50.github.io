@@ -41,16 +41,16 @@ image:
 
 > **`Dockerfile` 지시문**  
 > 。다음 단계로 `Docker Image`의 `빌드`가 수행
-
-```dockerfile
-FROM openjdk:18.0-slim
-LABEL Author-"wjdtn747@naver.com"
-WORKDIR ./build/libs
-COPY ./*SNAPSHOT.jar app.jar
-EXPOSE 5000
-ENTRYPOINT ["java","-jar","/app.jar"]
-```
-
+>
+> ```dockerfile
+> FROM openjdk:18.0-slim
+> LABEL Author-"wjdtn747@naver.com"
+> WORKDIR ./build/libs
+> COPY ./*SNAPSHOT.jar app.jar
+> EXPOSE 5000
+> ENTRYPOINT ["java","-jar","/app.jar"]
+> ```
+>
 > > **`FROM 베이스이미지명:태그`** :  
 > > 。`Base image`로 부터 하나의 `Image Layer`를 생성  
 > > ▶ 예시는 `도커 허브`에서 `openjdk`라는 `Docker Repository`에서 `18.0-slim 태그`의 `도커이미지`를 `Base Image`로 설정
@@ -126,22 +126,22 @@ ENTRYPOINT ["java","-jar","/app.jar"]
 >
 > 。`JAVA`는 `JIT-Compiler` 기반 언어이므로 `컴파일` 후 `Application`을 `이미지` 내부로 전달하는데  `빌드` 시점의 `이미지`를 그대로 전달 시 불필요한 `파일 시스템`까지 추가로 전달하게 되는 단점이 존재.  
 > ▶ `빌드` 시점에서 생성되는 `JAR`을 제외한 가벼운 크기의 `도커이미지`를 추가 생성
-
-```yaml
-# 빌드 이미지 생성단계
-FROM gradle:9.5.1-jdk25 AS build
-WORKDIR /home/app
-COPY --chown=gradle:gradle . /home/app
-RUN chmod +x ./gradlew && ./gradlew build -x test
-# -------------------------
-# Build 단계에서 생성된 JAR을 이용
-FROM eclipse-temurin:25-jre
-VOLUME /tmp
-EXPOSE 8080
-COPY --from=build /home/app/build/libs/*.jar /app.jar
-ENTRYPOINT ["sh", "-c", "java -jar /app.jar"]
-```
-
+>
+> ```yaml
+> # 빌드 이미지 생성단계
+> FROM gradle:9.5.1-jdk25 AS build
+> WORKDIR /home/app
+> COPY --chown=gradle:gradle . /home/app
+> RUN chmod +x ./gradlew && ./gradlew build -x test
+> # -------------------------
+> # Build 단계에서 생성된 JAR을 이용
+> FROM eclipse-temurin:25-jre
+> VOLUME /tmp
+> EXPOSE 8080
+> COPY --from=build /home/app/build/libs/*.jar /app.jar
+> ENTRYPOINT ["sh", "-c", "java -jar /app.jar"]
+> ```
+>
 > 。각각 `gradle:7.6.0-jdk17`를 `Base Image`로 `도커이미지`를 빌드.
 >
 > 。`빌드단계`에서 생성된 `build`의 별칭( `FROM gradle:7.6.0-jdk17 AS build` )을 기반으로 `JAR파일`들을 생성
@@ -154,21 +154,21 @@ ENTRYPOINT ["sh", "-c", "java -jar /app.jar"]
 >
 > > **`Spring Project`를 `Git Repository`에 업로드** [업로드방법](/posts/github-5f821d2fc2f0/)  
 > > 。해당 `프로젝트 폴더`에 다음 내용이 정의된 `Dockerfile`을 생성
-
-```
-FROM gradle:7.6.0-jdk17 AS build
-WORKDIR /home/app
-COPY --chown=gradle:gradle . /home/app
-RUN chmod +x ./gradlew && ./gradlew build -x test
-# -------------------------
-# Build 단계에서 생성된 JAR을 이용
-FROM openjdk:18.0-slim
-VOLUME /tmp
-EXPOSE 8080
-COPY --from=build /home/app/build/libs/*.jar app.jar
-ENTRYPOINT ["sh", "-c", "java -jar /app.jar"]
-```
-
+> >
+> > ```
+> > FROM gradle:7.6.0-jdk17 AS build
+> > WORKDIR /home/app
+> > COPY --chown=gradle:gradle . /home/app
+> > RUN chmod +x ./gradlew && ./gradlew build -x test
+> > # -------------------------
+> > # Build 단계에서 생성된 JAR을 이용
+> > FROM openjdk:18.0-slim
+> > VOLUME /tmp
+> > EXPOSE 8080
+> > COPY --from=build /home/app/build/libs/*.jar app.jar
+> > ENTRYPOINT ["sh", "-c", "java -jar /app.jar"]
+> > ```
+> >
 > > ▶ `Local Machine 환경`에서 `JAR 파일`을 사전에 `빌드`하여 활용하지 않고도 `Docker Image`를 `빌드`할 수 있다.
 > >
 > > ![](/assets/images/velog/c060b13c647a5d987a37f7086c6ad3709d7e11d994b9c6d548918ffe7b04d99e.png)
@@ -237,15 +237,15 @@ ENTRYPOINT ["sh", "-c", "java -jar /app.jar"]
 > > `▶ Container : 172.17.0.2:8080`의 순서로 `포트포워딩`되어 `컨테이너`의 `Spring App`으로 접속. [컨테이너 네트워크 연결방식](/posts/docker-848416c11d8b/)
 >
 > > **해당 `포트번호`는 `도커 이미지` `빌드` 시 `Dockerfile`에서 `EXPOSE 명령어`에 의해 `도커`에 노출되도록 설정됨**
-
-```
-FROM openjdk:18.0-slim
-VOLUME /tmp
-EXPOSE 8080
-COPY --from=build /home/app/build/libs/*.jar app.jar
-ENTRYPOINT ["sh", "-c", "java -jar /app.jar"]
-```
-
+> >
+> > ```
+> > FROM openjdk:18.0-slim
+> > VOLUME /tmp
+> > EXPOSE 8080
+> > COPY --from=build /home/app/build/libs/*.jar app.jar
+> > ENTRYPOINT ["sh", "-c", "java -jar /app.jar"]
+> > ```
+> >
 > > ▶ `docker inspect 도커이미지명` 수행 시 `"8080/tcp"`로 노출
 >
 > > **`docker history 도커이미지명`**  

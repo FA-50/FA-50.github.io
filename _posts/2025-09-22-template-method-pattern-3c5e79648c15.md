@@ -48,60 +48,60 @@ image:
 >
 > > **`템플릿메소드` 실제 용례**  
 > > 。`단계`에 따른 `조건문`을 통해 `파일`을 로드한 다음 `파일형식`이 올바른지 판단하는 용도로서 사용가능
-
-```java
-public final void TemplateMethod(){
-		loadData(data);
-		if (isValidData(data)) {
-			processData(data);
-			saveData(data);
-		} else {
-			System.out.println("데이터 오류로 인한 중단");
-		}
-	}
-```
+> >
+> > ```java
+> > public final void TemplateMethod(){
+> > 		loadData(data);
+> > 		if (isValidData(data)) {
+> > 			processData(data);
+> > 			saveData(data);
+> > 		} else {
+> > 			System.out.println("데이터 오류로 인한 중단");
+> > 		}
+> > 	}
+> > ```
 
 > **`템플릿 메소드 패턴` 예시**
-
-```java
-// 추상클래스
-abstract class Template{
-	// 템플릿 메소드 : 
-	// 자식클래스에서 메소드 오버라이딩을 통한 수정이 불가능하고
-	// 단계가 고정되어 정해진 템플릿대로 반드시 실행
-	final void TemplateMethod(){
-		act1(); // 단계 1
-		act2(); // 단계 2
-		act3(); // 단계 3
-	}
-	// 단계를 정의할 메소드
-	void act1() {} // 자식클래스에서 메소드 오버라이딩 불가능
-	abstract void act2(); // 자식클래스에서 메소드 오버라이딩 가능
-	abstract void act3(); // 자식클래스에서 메소드 오버라이딩 가능
-}
-// 구체화 자식클래스 : 템플릿 클래스의 추상메소드를 메소드오버라이딩하여 구체화
-class SpecializationClass1 extends Template{
-	void act2() {
-		// 재정의
-	}
-	void act3() {
-		// 재정의
-	}
-}
-class SpecializationClass2 extends Template{
-	void act2() {
-		// 재정의
-	}
-	void act3() {
-		// 재정의
-	}
-}
-// 클라이언트
-public class testcase1  {
-	public static void main(String[] args) {
-		// 템플릿 클래스 객체 생성 및 템플릿 메소드 실행
-		Template c = new SpecializationClass1();
-		c.TemplateMethod();
-	}
-}
-```
+>
+> ```java
+> // 추상클래스
+> abstract class Template{
+> 	// 템플릿 메소드 : 
+> 	// 자식클래스에서 메소드 오버라이딩을 통한 수정이 불가능하고
+> 	// 단계가 고정되어 정해진 템플릿대로 반드시 실행
+> 	final void TemplateMethod(){
+> 		act1(); // 단계 1
+> 		act2(); // 단계 2
+> 		act3(); // 단계 3
+> 	}
+> 	// 단계를 정의할 메소드
+> 	void act1() {} // 자식클래스에서 메소드 오버라이딩 불가능
+> 	abstract void act2(); // 자식클래스에서 메소드 오버라이딩 가능
+> 	abstract void act3(); // 자식클래스에서 메소드 오버라이딩 가능
+> }
+> // 구체화 자식클래스 : 템플릿 클래스의 추상메소드를 메소드오버라이딩하여 구체화
+> class SpecializationClass1 extends Template{
+> 	void act2() {
+> 		// 재정의
+> 	}
+> 	void act3() {
+> 		// 재정의
+> 	}
+> }
+> class SpecializationClass2 extends Template{
+> 	void act2() {
+> 		// 재정의
+> 	}
+> 	void act3() {
+> 		// 재정의
+> 	}
+> }
+> // 클라이언트
+> public class testcase1  {
+> 	public static void main(String[] args) {
+> 		// 템플릿 클래스 객체 생성 및 템플릿 메소드 실행
+> 		Template c = new SpecializationClass1();
+> 		c.TemplateMethod();
+> 	}
+> }
+> ```

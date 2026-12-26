@@ -95,34 +95,34 @@ image:
 > > 。`catch block`에서 발생하는 모든 `Exception`을 catch하려면 괄호안에 exception type을 정의 안하면 되지만, 발생하는 `Exception`에 대한 정보를 알 수 없다.
 > >
 > > 。`Catch` 문 작성 시 위계적으로 하위의 `exception type`부터 차례로 작성.
-
-```java
-internal class Program
-{
-    static void Main(string[] args)
-    {
-        try
-        {
-            int var1 = 5, var2 = 0;
-            var1 /= var2;
-        } catch ( OverflowException e )
-        {
-            Console.WriteLine(e.Message);
-        } catch ( DivideByZeroException e )
-        {
-            Console.WriteLine(e.Message);
-        } catch ( ArithmeticException e )
-        {
-            Console.WriteLine(e.Message);
-        } catch ( Exception e )
-        {
-      // 위에서 처리하지 못한 나머지 모든 예외를 해결
-  			Console.WriteLine(e.Message);
-        }
-    }
-}
-```
-
+> >
+> > ```java
+> > internal class Program
+> > {
+> >     static void Main(string[] args)
+> >     {
+> >         try
+> >         {
+> >             int var1 = 5, var2 = 0;
+> >             var1 /= var2;
+> >         } catch ( OverflowException e )
+> >         {
+> >             Console.WriteLine(e.Message);
+> >         } catch ( DivideByZeroException e )
+> >         {
+> >             Console.WriteLine(e.Message);
+> >         } catch ( ArithmeticException e )
+> >         {
+> >             Console.WriteLine(e.Message);
+> >         } catch ( Exception e )
+> >         {
+> >       // 위에서 처리하지 못한 나머지 모든 예외를 해결
+> >   			Console.WriteLine(e.Message);
+> >         }
+> >     }
+> > }
+> > ```
+> >
 > > 。`OverflowException`은 해당 예외를 처리할 수 있는 filter가 아니다.  
 > > 。`DivedeByZeroException -> ArithmeticException -> System.Exception` 순으로 위계 구성.
 >
@@ -132,64 +132,64 @@ internal class Program
 > >
 > > 。`finally` 없이도 안전하게 `비용`이 높은 `자원`이 정리되는 특징이 존재  
 > > ▶ `Connection객체.close()`할 필요가 없다.
-
-```java
-try (
-			Connection connection = DriverManager
-				.getConnection(
-					URL,
-					USERNAME,
-					PASSWORD
-				);
-			) {
-   //
-   // 실행코드 정의
-   //
-		} catch (SQLException e) {
-   // 예외처리
-		}
-```
+> >
+> > ```java
+> > try (
+> > 			Connection connection = DriverManager
+> > 				.getConnection(
+> > 					URL,
+> > 					USERNAME,
+> > 					PASSWORD
+> > 				);
+> > 			) {
+> >    //
+> >    // 실행코드 정의
+> >    //
+> > 		} catch (SQLException e) {
+> >    // 예외처리
+> > 		}
+> > ```
 
 > > **`메소드명 throws 예외`** :  
 > > 。`예외`가 발생할 `메서드` 내부에서 `예외`를 처리하지 않고, `호출자`에게 `예외 처리`를 위임하는 방식  
 > > ▶ `호출자`는 반드시 `try ~ catch` 또는 `throws`로 다시 위임하여 `예외처리`를 수행해야함.
 > >
 > > 。 선언된 `Method`에서 **특정 `예외`가 발생할 수 있음을 알려주는 역할**을 수행.
-
-```java
-public class ExceptionStart2 {
-    // 메서드 옆에 throws를 붙여 예외가 발생할 수 있음을 알림
-    public static void calculate() throws ArithmeticException {
-        int result = 10 / 0;
-        System.out.println(result);
-    }
-    //
-    public static void main(String[] args) {
-    // 호출자에서 예외처리 구문 작성
-        try {
-            calculate(); // 코드 호출
-        } catch (ArithmeticException e) {
-            System.out.println("메인에서 대신 처리함: " + e.getMessage());
-        }
-    }
-}
-```
+> >
+> > ```java
+> > public class ExceptionStart2 {
+> >     // 메서드 옆에 throws를 붙여 예외가 발생할 수 있음을 알림
+> >     public static void calculate() throws ArithmeticException {
+> >         int result = 10 / 0;
+> >         System.out.println(result);
+> >     }
+> >     //
+> >     public static void main(String[] args) {
+> >     // 호출자에서 예외처리 구문 작성
+> >         try {
+> >             calculate(); // 코드 호출
+> >         } catch (ArithmeticException e) {
+> >             System.out.println("메인에서 대신 처리함: " + e.getMessage());
+> >         }
+> >     }
+> > }
+> > ```
 
 > **`예외`를 의도적으로 발생하는 방법** : **Exception Throwing**
 >
 > > **`throw keyword`** :  
 > > 。사용자가 의도적으로 `Exception` Instance를 생성 및 `예외` 발생.  
 > > ▶ **`throw new 예외클래스()`**를 통해 `예외` 발생
-
-```java
-// push method
-    public int push(int x) throws OverflowIntStackException{
-        if ( ptr >= capacity ){ // 최대용량보다 stack pointer가 많을 경우 예외 호출
-            throw new OverflowIntStackException(); 
-        }
-        return stk[ptr++] = x;
-    }
-```
+> >
+> > ```java
+> > // push method
+> >     public int push(int x) throws OverflowIntStackException{
+> >         if ( ptr >= capacity ){ // 최대용량보다 stack pointer가 많을 경우 예외 호출
+> >             throw new OverflowIntStackException(); 
+> >         }
+> >         return stk[ptr++] = x;
+> >     }
+> > ```
 
 > **`Standard Exception`, `Custom Exception`**
 
@@ -205,23 +205,23 @@ public class ExceptionStart2 {
 > >
 > > 。**`Checked Exception`의 발생이 예상되는 `메서드`에서 `컴파일 시점`에서 `try~catch` , `throws` 등의 `예외처리`를 반드시 선언하도록 강제**  
 > > ▶ 주로 `파일입출력` / `네트워크 연결` 등에서 발생
-
-```java
- public static void kk() {
-		try {
-			throw new Exception();
-		} catch(Exception e) {
-			// 예외처리
-		}
-	}
-```
-
-```java
- public static void kk() throws Exception {
-	throw new Exception();	
-}
-```
-
+> >
+> > ```java
+> >  public static void kk() {
+> > 		try {
+> > 			throw new Exception();
+> > 		} catch(Exception e) {
+> > 			// 예외처리
+> > 		}
+> > 	}
+> > ```
+> >
+> > ```java
+> >  public static void kk() throws Exception {
+> > 	throw new Exception();	
+> > }
+> > ```
+> >
 > > 。 `Checked Exception`에 해당하는 `Exception`을 호출 시 반드시 `예외처리구문`을 적용해야하므로 불편하여 실무에서 주로 `Unchecked Exception`을 사용.  
 > > ▶ 단 **`로직` 내에서 해당 `Exception`을 처리할 수 있는 방법이 명확하게 규정되어있는 경우에만 해당 방식대로 `예외처리코드`를 작성하여 `Checked Exception`을 통해 `예외처리`를 강제**텍스트
 >
@@ -236,20 +236,20 @@ public class ExceptionStart2 {
 > >
 > > 。**실무에서 `Checked Exception` 정의 시 주로 `RuntimeException`을 `상속`한 `Unchecked Exception`을 주로 활용**한다. [활용례](/posts/exception-d633530239ee/)  
 > > ▶ 만약 `Checked Exception` ( ex. `Exception` )을 `상속` 시 해당 상속한 `커스텀 Exception`을 발생하는 `메서드`에 항상 `예외처리 구문` ( `try ~ catch`, `throws` 등 )을 선언해야하므로 불편하고 `코드`가 복잡해지는 단점이 존재.
-
-```java
-@Getter
-public class CustomException extends RuntimeException {
-	private HttpStatus status;
-	private String message;
-	public CustomException(String message) { super(message); }
-	public CustomException(ErrorCode errorCode) {
-		super(errorCode.getMessage());
-		this.message = errorCode.getMessage();
-		this.status = errorCode.getStatus();
-	}
-}
-```
+> >
+> > ```java
+> > @Getter
+> > public class CustomException extends RuntimeException {
+> > 	private HttpStatus status;
+> > 	private String message;
+> > 	public CustomException(String message) { super(message); }
+> > 	public CustomException(ErrorCode errorCode) {
+> > 		super(errorCode.getMessage());
+> > 		this.message = errorCode.getMessage();
+> > 		this.status = errorCode.getStatus();
+> > 	}
+> > }
+> > ```
 
 > > **`Checked Exception`, `Unchecked Exception`은 `컴파일` / `런타임` 시점의 발생의 구분이 아니다.**  
 > > 。`JAVA`에서 발생하는 `Exception`의 경우 모두 `Runtime` 시점에서 발생하며 단지 `Checked Exception`은 `컴파일` 시 `예외 처리`를 강제하는 차이만 존재.
@@ -265,19 +265,19 @@ public class CustomException extends RuntimeException {
 > > **`RuntimeException`을 사용하기보다, 구체화한 `CustomException`을 직접 정의하여 사용하는 것이 좋다.**  
 > > 。`실무`에서는 `DDD`에 의해 `Exception Class명`을 통해 `예외`를 확인하기 위해 `커스텀 Exception`을 정의하여 `에러발생`을 구체화  
 > > ▶ `개발자`가 정의한 `고정된 상수`를 반환하도록 설정하여 `템플릿화`
-
-```java
-public class CouldNotFindSuchOrderException extends RuntimeException {
-    private static final String MESSAGE = "해당 주문은 존재하지 않습니다.";
-    public CouldNotFindSuchOrderException() {
-        super(MESSAGE);
-    }
-    public CouldNotFindSuchOrderException(Throwable cause) {
-        super(MESSAGE, cause);
-    }
-}
-```
-
+> >
+> > ```java
+> > public class CouldNotFindSuchOrderException extends RuntimeException {
+> >     private static final String MESSAGE = "해당 주문은 존재하지 않습니다.";
+> >     public CouldNotFindSuchOrderException() {
+> >         super(MESSAGE);
+> >     }
+> >     public CouldNotFindSuchOrderException(Throwable cause) {
+> >         super(MESSAGE, cause);
+> >     }
+> > }
+> > ```
+> >
 > > ▶ `RuntimeException` 을 상속하므로, `Unchecked Exception`  
 > > 。`결제 시 잔액 부족`, `로그인 실패` 등 `구체적인 예외` 생성 시 `Custom Exception`을 정의하여 생성  
 > > ▶ `Exception 클래스`를 상속해서 `예외` 생성
@@ -288,42 +288,42 @@ public class CouldNotFindSuchOrderException extends RuntimeException {
 > > **`Custom Exception` 활용 예시**
 > >
 > > > **`Custom Exception` 정의**
-
-```java
-public class NotEnoughMoneyException extends RuntimeException {
-//    
-    // 예외 발생 시 함께 전달하고 싶은 구체적인 데이터
-    private int errorCode;       // 에러 코드 (예: 4001)
-    private int currentBalance;  // 현재 잔액
-    private int requestAmount;   // 출금 요청 금액
-//
-    // 매개변수가 4개 생성자 (자유롭게 정의 가능)
-    public NotEnoughMoneyException(String message, int errorCode, int currentBalance, int requestAmount) {
-        super(message); // 문자열 메시지는 부모 쪽으로 올려보냄
-        this.errorCode = errorCode;
-        this.currentBalance = currentBalance;
-        this.requestAmount = requestAmount;
-    }
-//
-    // 에러를 처리하는 곳에서 값을 꺼내볼 수 있도록 Getter 제공
-    public int getErrorCode() { return errorCode; }
-    public int getCurrentBalance() { return currentBalance; }
-    public int getRequestAmount() { return requestAmount; }
-}
-```
+> > >
+> > > ```java
+> > > public class NotEnoughMoneyException extends RuntimeException {
+> > > //    
+> > >     // 예외 발생 시 함께 전달하고 싶은 구체적인 데이터
+> > >     private int errorCode;       // 에러 코드 (예: 4001)
+> > >     private int currentBalance;  // 현재 잔액
+> > >     private int requestAmount;   // 출금 요청 금액
+> > > //
+> > >     // 매개변수가 4개 생성자 (자유롭게 정의 가능)
+> > >     public NotEnoughMoneyException(String message, int errorCode, int currentBalance, int requestAmount) {
+> > >         super(message); // 문자열 메시지는 부모 쪽으로 올려보냄
+> > >         this.errorCode = errorCode;
+> > >         this.currentBalance = currentBalance;
+> > >         this.requestAmount = requestAmount;
+> > >     }
+> > > //
+> > >     // 에러를 처리하는 곳에서 값을 꺼내볼 수 있도록 Getter 제공
+> > >     public int getErrorCode() { return errorCode; }
+> > >     public int getCurrentBalance() { return currentBalance; }
+> > >     public int getRequestAmount() { return requestAmount; }
+> > > }
+> > > ```
 
 > > > **`Custom Exception` 적용**
-
-```java
-public class Account {
-    private int balance = 10000;
-//
-    public void withdraw(int amount) {
-        if (balance < amount) {
-            // 예외를 던짐 -> 해당 메서드를 호출하는 측에서 try-catch로 처리해야함.
-            throw new NotEnoughMoneyException("잔액 부족 에러 발생", 4001, balance, amount);
-        }
-        balance -= amount; // 위에서 throw로 예외 발생 시 그 아래 코드는 생략됨.
-    }
-}
-```
+> > >
+> > > ```java
+> > > public class Account {
+> > >     private int balance = 10000;
+> > > //
+> > >     public void withdraw(int amount) {
+> > >         if (balance < amount) {
+> > >             // 예외를 던짐 -> 해당 메서드를 호출하는 측에서 try-catch로 처리해야함.
+> > >             throw new NotEnoughMoneyException("잔액 부족 에러 발생", 4001, balance, amount);
+> > >         }
+> > >         balance -= amount; // 위에서 throw로 예외 발생 시 그 아래 코드는 생략됨.
+> > >     }
+> > > }
+> > > ```

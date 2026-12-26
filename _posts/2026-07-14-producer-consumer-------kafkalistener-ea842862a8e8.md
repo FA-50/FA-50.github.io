@@ -12,37 +12,37 @@ last_modified_at: 2026-12-11 16:27:04 +0900
 ---
 
 > **`docker-compose.yml` 정의**
-
-```yml
-version: '3.8'
-services:
-  kafka:
-    image: apache/kafka:3.7.0
-    container_name: kafka
-    ports:
-      - "9092:9092"
-    env_file:
-      - .env
-    restart: unless-stopped
-```
+>
+> ```yml
+> version: '3.8'
+> services:
+>   kafka:
+>     image: apache/kafka:3.7.0
+>     container_name: kafka
+>     ports:
+>       - "9092:9092"
+>     env_file:
+>       - .env
+>     restart: unless-stopped
+> ```
 
 > **`.env 파일` 정의**  
 > 。`단일 노드 Kafka` 구성
-
-```
-KAFKA_NODE_ID=1
-KAFKA_PROCESS_ROLES=broker,controller
-KAFKA_LISTENERS=PLAINTEXT://:9092,CONTROLLER://:9093
-KAFKA_ADVERTISED_LISTENERS=PLAINTEXT://localhost:9092
-KAFKA_CONTROLLER_LISTENER_NAMES=CONTROLLER
-KAFKA_CONTROLLER_QUORUM_VOTERS=1@localhost:9093
-KAFKA_LOG_DIRS=/tmp/kraft-combined-logs
-KAFKA_AUTO_CREATE_TOPICS_ENABLE="true"
-KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR=1
-KAFKA_NUM_PARTITIONS=4
-KAFKA_LOG_RETENTION_HOURS=168
-```
-
+>
+> ```
+> KAFKA_NODE_ID=1
+> KAFKA_PROCESS_ROLES=broker,controller
+> KAFKA_LISTENERS=PLAINTEXT://:9092,CONTROLLER://:9093
+> KAFKA_ADVERTISED_LISTENERS=PLAINTEXT://localhost:9092
+> KAFKA_CONTROLLER_LISTENER_NAMES=CONTROLLER
+> KAFKA_CONTROLLER_QUORUM_VOTERS=1@localhost:9093
+> KAFKA_LOG_DIRS=/tmp/kraft-combined-logs
+> KAFKA_AUTO_CREATE_TOPICS_ENABLE="true"
+> KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR=1
+> KAFKA_NUM_PARTITIONS=4
+> KAFKA_LOG_RETENTION_HOURS=168
+> ```
+>
 > > **`KAFKA_NODE_ID=1`** :  
 > > 。`Kafka 브로커`의 `고유 ID` 지정  
 > > ▶ 여러 `브로커`를 운영 시 각각 다른 값을 가져야함.
@@ -110,37 +110,37 @@ KAFKA_LOG_RETENTION_HOURS=168
 > > **`application.yml` 정의**  
 > > 。`발행`할 `카프카`를 지정하기 위해 `자바 프로젝트`가 `로컬환경`이 아닌, 동일한 `도커네트워크` 내 존재하는 경우 `카프카컨테이너명:9092` 지정  
 > > ▶ 해당 값은 `Config 클래스`에 전달되어 `ProducerFactory 스프링빈` 생성 시 활용
-
-```yml
-spring:
-  kafka:
-#    kafka서버의 url
-    bootstrap-servers: localhost:9092
-```
+> >
+> > ```yml
+> > spring:
+> >   kafka:
+> > #    kafka서버의 url
+> >     bootstrap-servers: localhost:9092
+> > ```
 
 > > **`KafkaProducerConfig` 정의**  
 > > 。`Kafka 브로커`에 `메시지`를 발행하는 `KafkaTemplate 객체`를 `Spring Bean`으로 등록
-
-```java
-@Configuration
-public class KafkaProducerConfig {
-    @Value("${spring.kafka.bootstrap-servers}")
-    private String kafkaServer;
-    @Bean
-    public ProducerFactory<String, Object> producerFactory(){
-        Map<String, Object> config = new HashMap<>();
-        config.put(ProducerConfig.BOOTSTRAP_SERVERS_CONFIG, kafkaServer);
-//        key와 value(메시지)에 대한 직렬화 방식 지정
-        config.put(ProducerConfig.KEY_SERIALIZER_CLASS_CONFIG, StringSerializer.class);
-        config.put(ProducerConfig.VALUE_SERIALIZER_CLASS_CONFIG, StringSerializer.class);
-        return new DefaultKafkaProducerFactory<>(config);
-    }
-    @Bean
-    public KafkaTemplate<String, Object> kafkaTemplate(){
-        return new KafkaTemplate<>(producerFactory());
-    }
-}
-```
+> >
+> > ```java
+> > @Configuration
+> > public class KafkaProducerConfig {
+> >     @Value("${spring.kafka.bootstrap-servers}")
+> >     private String kafkaServer;
+> >     @Bean
+> >     public ProducerFactory<String, Object> producerFactory(){
+> >         Map<String, Object> config = new HashMap<>();
+> >         config.put(ProducerConfig.BOOTSTRAP_SERVERS_CONFIG, kafkaServer);
+> > //        key와 value(메시지)에 대한 직렬화 방식 지정
+> >         config.put(ProducerConfig.KEY_SERIALIZER_CLASS_CONFIG, StringSerializer.class);
+> >         config.put(ProducerConfig.VALUE_SERIALIZER_CLASS_CONFIG, StringSerializer.class);
+> >         return new DefaultKafkaProducerFactory<>(config);
+> >     }
+> >     @Bean
+> >     public KafkaTemplate<String, Object> kafkaTemplate(){
+> >         return new KafkaTemplate<>(producerFactory());
+> >     }
+> > }
+> > ```
 
 > > **`ProducerFactory`** :  
 > > 。`Spring Kafka`에서 지원하는 `Kafka 연결`을 위한 `객체`
@@ -156,56 +156,56 @@ public class KafkaProducerConfig {
 >
 > > **`Producer Service 클래스` 정의**  
 > > 。전송할 `데이터`를 포함한 `객체`를 `JSON 문자열`로 변환 및 `KafkaTemplate 객체`를 통해 `카프카 브로커`의 특정 `토픽`에 송신
-
-```java
-@Service
-@Transactional
-@RequiredArgsConstructor
-public class ProducerService {
-    private final KafkaTemplate<String, Object> kafkaTemplate;
-    private final ObjectMapper objectMapper;
-    // 메세지의 시간 순서 보장을 위한 메시지 키를 지정하여 브로커로 메시지를 송신
-    public void kafkaMessageKeyCreate(
-            MemberDto dto,
-            Long id,
-            String topicName
-    ) {
-        try {
-            System.out.println(dto);
-            // DTO를 JSON 문자열로 변환
-            String data = objectMapper.writeValueAsString(dto);
-            // 전달할 브로커의 토픽명 / 메시지 키 / JSON 데이터 설정
-            kafkaTemplate.send(topicName, String.valueOf(id), data);
-        } catch (JsonProcessingException e) {
-            throw new RuntimeException(e);
-        }
-    }
-}
-```
+> >
+> > ```java
+> > @Service
+> > @Transactional
+> > @RequiredArgsConstructor
+> > public class ProducerService {
+> >     private final KafkaTemplate<String, Object> kafkaTemplate;
+> >     private final ObjectMapper objectMapper;
+> >     // 메세지의 시간 순서 보장을 위한 메시지 키를 지정하여 브로커로 메시지를 송신
+> >     public void kafkaMessageKeyCreate(
+> >             MemberDto dto,
+> >             Long id,
+> >             String topicName
+> >     ) {
+> >         try {
+> >             System.out.println(dto);
+> >             // DTO를 JSON 문자열로 변환
+> >             String data = objectMapper.writeValueAsString(dto);
+> >             // 전달할 브로커의 토픽명 / 메시지 키 / JSON 데이터 설정
+> >             kafkaTemplate.send(topicName, String.valueOf(id), data);
+> >         } catch (JsonProcessingException e) {
+> >             throw new RuntimeException(e);
+> >         }
+> >     }
+> > }
+> > ```
 
 > > **`KafkaTemplate객체.send("토픽명", "메시지키", "JSON")`**  
 > > 。`카프카 브로커`에 `메시지`를 `발행`하는 `메서드`
 >
 > > **`Producer Controller` 정의**  
 > > 。`HTTP Request Body`를 수신하는 경우 해당 `객체`를 `Producer Service`를 통해 `Kafka 브로커`의 `토픽`으로 전송
-
-```java
-@RestController
-@RequiredArgsConstructor
-@RequestMapping("/producer")
-public class ProducerController {
-    private final ProducerService producerService;
-//
-    @PostMapping("/message/create/key/{id}/{topicName}")
-    public void messageCreateKey(
-            @RequestBody MemberDto dto,
-            @PathVariable Long id,
-            @PathVariable String topicName
-            ){
-        producerService.kafkaMessageKeyCreate(dto, id, topicName);
-    }
-}
-```
+> >
+> > ```java
+> > @RestController
+> > @RequiredArgsConstructor
+> > @RequestMapping("/producer")
+> > public class ProducerController {
+> >     private final ProducerService producerService;
+> > //
+> >     @PostMapping("/message/create/key/{id}/{topicName}")
+> >     public void messageCreateKey(
+> >             @RequestBody MemberDto dto,
+> >             @PathVariable Long id,
+> >             @PathVariable String topicName
+> >             ){
+> >         producerService.kafkaMessageKeyCreate(dto, id, topicName);
+> >     }
+> > }
+> > ```
 
 > **`로그 서버` 용도의 `Consumer Server` 정의**
 >
@@ -217,50 +217,50 @@ public class ProducerController {
 > >
 > > 。`Consumer Group`을 식별하는 `Group ID`들을 정의  
 > > ▶  동일 `Group ID`를 지닌 `Consumer`들은 `메시지`를 분담해서 `Consume`
-
-```yml
-server:
-  port: 8082
-spring:
-  kafka:
-    bootstrap-servers: localhost:9092
-    consumer:
-      member-topic-log-group-id: member-topic-log-group
-      order-topic-log-group-id: order-topic-log-group
-#      true: 메시지를 poll해온 이후에 실패가 나더라도, 주기적으로 offset commit 수행.  컨슈머의 default설정은 true.
-#      false: 메시지가 성공일 경우에만 자동 commit. 실패이면 commit 수행하지 않음.
-#      enable-auto-commit: false
-```
+> >
+> > ```yml
+> > server:
+> >   port: 8082
+> > spring:
+> >   kafka:
+> >     bootstrap-servers: localhost:9092
+> >     consumer:
+> >       member-topic-log-group-id: member-topic-log-group
+> >       order-topic-log-group-id: order-topic-log-group
+> > #      true: 메시지를 poll해온 이후에 실패가 나더라도, 주기적으로 offset commit 수행.  컨슈머의 default설정은 true.
+> > #      false: 메시지가 성공일 경우에만 자동 commit. 실패이면 commit 수행하지 않음.
+> > #      enable-auto-commit: false
+> > ```
 
 > > **`KafkaConsumerConfig` 정의**  
 > > 。`Kafka 브로커`에서 `메시지`를 `구독`하는 `KafkaListener`에 대한 설정을 수행
-
-```java
-@Configuration
-public class KafkaConsumerConfig {
-    @Value("${spring.kafka.bootstrap-servers}")
-    private String kafkaServer;
-    //
-    @Bean
-    public ConsumerFactory<String, Object> consumerFactory(){
-        Map<String, Object> config = new HashMap<>();
-        config.put(ConsumerConfig.BOOTSTRAP_SERVERS_CONFIG, kafkaServer);
-        config.put(ConsumerConfig.KEY_DESERIALIZER_CLASS_CONFIG, StringDeserializer.class);
-        config.put(ConsumerConfig.VALUE_DESERIALIZER_CLASS_CONFIG, StringDeserializer.class);
-        return new DefaultKafkaConsumerFactory<>(config);
-    }
-    //
-    @Bean
-    public ConcurrentKafkaListenerContainerFactory<String, String> kafkaListener(){
-        ConcurrentKafkaListenerContainerFactory<String, String> listener
-                = new ConcurrentKafkaListenerContainerFactory<>();
-        listener.setConsumerFactory(consumerFactory());
-////        수동커밋을 위한 설정.
-//        listener.getContainerProperties().setAckMode(ContainerProperties.AckMode.MANUAL);
-        return listener;
-    }
-}
-```
+> >
+> > ```java
+> > @Configuration
+> > public class KafkaConsumerConfig {
+> >     @Value("${spring.kafka.bootstrap-servers}")
+> >     private String kafkaServer;
+> >     //
+> >     @Bean
+> >     public ConsumerFactory<String, Object> consumerFactory(){
+> >         Map<String, Object> config = new HashMap<>();
+> >         config.put(ConsumerConfig.BOOTSTRAP_SERVERS_CONFIG, kafkaServer);
+> >         config.put(ConsumerConfig.KEY_DESERIALIZER_CLASS_CONFIG, StringDeserializer.class);
+> >         config.put(ConsumerConfig.VALUE_DESERIALIZER_CLASS_CONFIG, StringDeserializer.class);
+> >         return new DefaultKafkaConsumerFactory<>(config);
+> >     }
+> >     //
+> >     @Bean
+> >     public ConcurrentKafkaListenerContainerFactory<String, String> kafkaListener(){
+> >         ConcurrentKafkaListenerContainerFactory<String, String> listener
+> >                 = new ConcurrentKafkaListenerContainerFactory<>();
+> >         listener.setConsumerFactory(consumerFactory());
+> > ////        수동커밋을 위한 설정.
+> > //        listener.getContainerProperties().setAckMode(ContainerProperties.AckMode.MANUAL);
+> >         return listener;
+> >     }
+> > }
+> > ```
 
 > > **`ConsumerFactory`** :  
 > > 。`Spring Kafka`에서 지원하는 `Consumer`의 `Kafka 연결`을 위한 `연결 객체`  
@@ -276,33 +276,33 @@ public class KafkaConsumerConfig {
 > >
 > > 。`@KafkaListener`에 각각의 `Topic`을 `구독`하도록 정의 및 `메서드`에서 수신한 `메시지`를 처리하는 `비즈니스 로직` / `DB 로직`을 정의하여 활용  
 > > ▶ `브로커`의 `토픽`을 `Listen`하면서 `메시지 수신` 시 선언된 `메서드`를 자동으로 실행
-
-```java
-@Service
-@Transactional
-public class KafkaService {
-    private final ObjectMapper objectMapper;
-    public KafkaService(ObjectMapper objectMapper) {
-        this.objectMapper = objectMapper;
-    }
-    @KafkaListener(
-            topics = "member-topic",
-            groupId = "${spring.kafka.consumer.member-topic-log-group-id}", // yml에서 불러오기
-            containerFactory = "kafkaListener"
-    )
-    public void consumer1(String message) {
-        System.out.println("member-topic-log-group 메시지 수신 : " + message);
-    }
-    @KafkaListener(
-            topics = "order-topic",
-            groupId = "${spring.kafka.consumer.order-topic-log-group-id}",
-            containerFactory = "kafkaListener"
-    )
-    public void consumer2(String message) {
-        System.out.println("order-topic-log-group 메시지 수신 : " + message);
-    }
-}
-```
+> >
+> > ```java
+> > @Service
+> > @Transactional
+> > public class KafkaService {
+> >     private final ObjectMapper objectMapper;
+> >     public KafkaService(ObjectMapper objectMapper) {
+> >         this.objectMapper = objectMapper;
+> >     }
+> >     @KafkaListener(
+> >             topics = "member-topic",
+> >             groupId = "${spring.kafka.consumer.member-topic-log-group-id}", // yml에서 불러오기
+> >             containerFactory = "kafkaListener"
+> >     )
+> >     public void consumer1(String message) {
+> >         System.out.println("member-topic-log-group 메시지 수신 : " + message);
+> >     }
+> >     @KafkaListener(
+> >             topics = "order-topic",
+> >             groupId = "${spring.kafka.consumer.order-topic-log-group-id}",
+> >             containerFactory = "kafkaListener"
+> >     )
+> >     public void consumer2(String message) {
+> >         System.out.println("order-topic-log-group 메시지 수신 : " + message);
+> >     }
+> > }
+> > ```
 
 > **`@KafkaListener`**  
 > 。`Spring Kafka`에서 `Kafka Consumer`를 생성하는 `어노테이션`  

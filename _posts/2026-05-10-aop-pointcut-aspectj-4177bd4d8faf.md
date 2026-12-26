@@ -22,17 +22,17 @@ last_modified_at: 2026-12-15 21:54:25 +0900
 > > ▶ `Advice 어노테이션`에 선언된 `Pointcut`을  `@Pointcut Method`의 경로로 통일하여 관리
 > >
 > > 。`src/main/java` 이하 `디렉토리경로`를 입력
-
-```java
- @Pointcut("execution(* com.example.service.*.*(..))")
-public void allService(){}
- //
-@Before("allService()")
-public void log(){}
-@After("allService()")
-public void after(){}
-```
-
+> >
+> > ```java
+> >  @Pointcut("execution(* com.example.service.*.*(..))")
+> > public void allService(){}
+> >  //
+> > @Before("allService()")
+> > public void log(){}
+> > @After("allService()")
+> > public void after(){}
+> > ```
+> >
 > > ▶ `인터셉트 범위`가 변경되더라도 **모든 ``Advice 어노테이션``의 `Pointcut`을 수정하는게 아닌, 간단히 `@Pointcut`에 정의된 `Pointcut`을 수정**
 
 > **`AspectJ Pointcut` 표현식**  
@@ -62,10 +62,10 @@ ex )  `execution(* 패키지명.*.*(..))"` : 특정 `Package`의 1단계 하위 
 >
 > > **`"@annotation(Annotation경로)"`** :  
 > > 。특정 `어노테이션`이 붙은 `메서드`를 호출 시 `인터셉트`하는 `Pointcut 문법`
-
-```java
-@Pointcut("@annotation(com.example.LogExecution)")
-public void TracktimePointcut(){}
-```
-
+> >
+> > ```java
+> > @Pointcut("@annotation(com.example.LogExecution)")
+> > public void TracktimePointcut(){}
+> > ```
+> >
 > > ▶ `@LogExecution`이 선언된 `메서드`를 호출 시 `인터셉트`

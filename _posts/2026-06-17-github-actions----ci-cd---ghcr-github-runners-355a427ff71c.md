@@ -34,22 +34,22 @@ image:
 > 。`feature -> dev`로 `Pull Request`를 수행하는 시점
 
 > **`Pull Request` 수행 시 `테스트`를 수행하므로, `H2 DB`를 구동하는 `테스트 용도`의 `application.yml`을 `src/test/resources`에서 생성**
-
-```yml
-spring:
-  sql:
-    init:
-      mode: never
-  h2:
-    console:
-      enabled: true
-  datasource:
-    url: jdbc:h2:mem:testdb;MODE=MySQL;NON_KEYWORDS=USER;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
-    username: sa
-    password:
-    driver-class-name: org.h2.Driver
-```
-
+>
+> ```yml
+> spring:
+>   sql:
+>     init:
+>       mode: never
+>   h2:
+>     console:
+>       enabled: true
+>   datasource:
+>     url: jdbc:h2:mem:testdb;MODE=MySQL;NON_KEYWORDS=USER;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+>     username: sa
+>     password:
+>     driver-class-name: org.h2.Driver
+> ```
+>
 > ▶ `테스트 구동` 시 `테스트 환경`은 독립되어있으므로 `application.yml`을 `src/test/resources` 내에서 정의
 
 > **`Pull Request` 시 `CI` 구현** :  
@@ -58,33 +58,33 @@ spring:
 > 。원래 `CI`의 경우 `테스트 ~ 도커이미지 Push`까지 수행하지만 `dev`에 대해 `Pull Request`를 수행하는 경우 `테스트`를 수행하도록 설정하여 `dev 브랜치`에 대해 무결성을 보장
 >
 > 。`Github Actions`의 `워커 인스턴스`에서 `CI`를 수행하므로, `gradle`과 `JAVA`를 `워커 인스턴스`에 설치해서 환경을 구성해야한다.
-
-```yml
-name: test-setting.yml
-on:
-  pull_request:
-    branches:
-      - dev
-      - main
-jobs:
-  code-test: # Job
-    name: 코드 테스트
-    runs-on: ubuntu-latest # Worker Insatance에 OS 설정
-    steps:
-      - name: 브랜치의 소스코드 체크아웃 실행 # Step 1
-        uses: actions/checkout@v6
-      - name: 테스트용 JDK 설치 # Step 2
-        uses: actions/setup-java@v5
-        with:
-          distribution: 'temurin'
-          java-version: '25'
-      - name: gradlew 권한 설정 # Step 3
-        run: chmod +x ./gradlew
-      - name: 테스트 실행 # Step 4
-        run: ./gradlew test --no-daemon
-		env:
-    	  SPRING_PROFILES_ACTIVE: test
-```
+>
+> ```yml
+> name: test-setting.yml
+> on:
+>   pull_request:
+>     branches:
+>       - dev
+>       - main
+> jobs:
+>   code-test: # Job
+>     name: 코드 테스트
+>     runs-on: ubuntu-latest # Worker Insatance에 OS 설정
+>     steps:
+>       - name: 브랜치의 소스코드 체크아웃 실행 # Step 1
+>         uses: actions/checkout@v6
+>       - name: 테스트용 JDK 설치 # Step 2
+>         uses: actions/setup-java@v5
+>         with:
+>           distribution: 'temurin'
+>           java-version: '25'
+>       - name: gradlew 권한 설정 # Step 3
+>         run: chmod +x ./gradlew
+>       - name: 테스트 실행 # Step 4
+>         run: ./gradlew test --no-daemon
+> 		env:
+>     	  SPRING_PROFILES_ACTIVE: test
+> ```
 
 > **`Step` 순서**
 
@@ -127,11 +127,11 @@ jobs:
 > 。사전에 `GHCR Registry`에 `도커이미지`를 `푸시`하는 경우, `인스턴스` 내에서 `GHCR 레지스트리`로 로그인을 수행해야함.
 >
 > 。`root 계정`인 경우
-
-```
- sudo docker login ghcr.io -u FA-50
-```
-
+>
+> ```
+>  sudo docker login ghcr.io -u FA-50
+> ```
+>
 > ▶ 이후 `깃허브`에서 발급한 `PAT` 입력
 >
 > > **`PAT`을 발급 시 `repo / write:packages`에 대한 `권한`을 허용**
@@ -139,15 +139,15 @@ jobs:
 > **`CI / CD` 구현 :**  
 > 。**`main 브랜치`로 `push`하는 시점**에서 `CI / CD`를 수행하도록 `Workflow`의 `Job`을 구성  
 > ▶ `Push = Merge`이므로 `Push`하는 시점이 `Merge`하는 시점
-
-```yml
-name: Build and Release Docker Image
-on:
-  push:
-    branches:
-      - main
-```
-
+>
+> ```yml
+> name: Build and Release Docker Image
+> on:
+>   push:
+>     branches:
+>       - main
+> ```
+>
 > 。`Workflow 파일`에 `RELEASE / DEPLOYMENT`로 2개의 `FLOW`를 수행하도록 구성  
 > ▶ `CI` : `RELEASE`를 수행 /  `CD` : `DEPLOYMENT`를 수행
 >
@@ -172,61 +172,61 @@ on:
 >
 > 1. **`Job 1` : `도커이미지 빌드` 및 `푸시`**  
 > 。`env: REGISTRY: ghcr.io` : `yml파일` 내 여러 부분에서 사용되는 부분이므로, `환경변수`로 사용.
-
-```yml
-env:
-  REGISTRY: ghcr.io
-jobs:
-  build-push-image: # Job 1
-    name: 도커이미지 빌드 및 푸시
-	# OS 설정
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      packages: write
-      attestations: write
-      id-token: write
-    steps:
-      # Step 1
-      - name: Repository로부터 Worker Instance로 파일을 checkout
-        uses: actions/checkout@v6
-      # Step 2
-      - name: gradlew 권한 설정
-        run: chmod +x ./gradlew
-      # Step 3
-      - name: JDK 설정
-        uses: actions/setup-java@v5
-        with:
-          distribution: 'temurin'
-          java-version: '25'
-      # Step 4
-      - name: Gradle을 통한 JAR파일 빌드
-        run: ./gradlew build -x test
-      # Step 5
-      - name: 레지스트리 ( GHCR ) 로그인
-        uses: docker/login-action@v4
-        with:
-          registry: ${{ env.REGISTRY }}
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-      # Step 6
-      - name: 메타데이터 추출
-        uses: docker/metadata-action@v6
-        id: meta
-        with:
-          images: ${{env.REGISTRY}}/${{github.repository}}
-          tags: |
-            type=sha
-            type=raw,value=latest
-      # Step 7
-      - name: 빌드 및 이미지 푸시 수행 ( Step 6의 태깅을 기반으로 도커이미지에 태깅 적용 )
-        uses: docker/build-push-action@v7
-        with:
-          context: .
-          push: true
-          # Step 6의 with에 정의한 산출물 : tags로서 설정 
-          tags: ${{ steps.meta.outputs.tags }}
-```
+>
+> ```yml
+> env:
+>   REGISTRY: ghcr.io
+> jobs:
+>   build-push-image: # Job 1
+>     name: 도커이미지 빌드 및 푸시
+> 	# OS 설정
+>     runs-on: ubuntu-latest
+>     permissions:
+>       contents: read
+>       packages: write
+>       attestations: write
+>       id-token: write
+>     steps:
+>       # Step 1
+>       - name: Repository로부터 Worker Instance로 파일을 checkout
+>         uses: actions/checkout@v6
+>       # Step 2
+>       - name: gradlew 권한 설정
+>         run: chmod +x ./gradlew
+>       # Step 3
+>       - name: JDK 설정
+>         uses: actions/setup-java@v5
+>         with:
+>           distribution: 'temurin'
+>           java-version: '25'
+>       # Step 4
+>       - name: Gradle을 통한 JAR파일 빌드
+>         run: ./gradlew build -x test
+>       # Step 5
+>       - name: 레지스트리 ( GHCR ) 로그인
+>         uses: docker/login-action@v4
+>         with:
+>           registry: ${{ env.REGISTRY }}
+>           username: ${{ github.actor }}
+>           password: ${{ secrets.GITHUB_TOKEN }}
+>       # Step 6
+>       - name: 메타데이터 추출
+>         uses: docker/metadata-action@v6
+>         id: meta
+>         with:
+>           images: ${{env.REGISTRY}}/${{github.repository}}
+>           tags: |
+>             type=sha
+>             type=raw,value=latest
+>       # Step 7
+>       - name: 빌드 및 이미지 푸시 수행 ( Step 6의 태깅을 기반으로 도커이미지에 태깅 적용 )
+>         uses: docker/build-push-action@v7
+>         with:
+>           context: .
+>           push: true
+>           # Step 6의 with에 정의한 산출물 : tags로서 설정 
+>           tags: ${{ steps.meta.outputs.tags }}
+> ```
 
 > **`runs-on`** :  
 > 。해당 `깃허브 워크플로우`를 실행하는 `Github Worker Instance`를 `ubuntu 환경`으로서 실행하도록 설정
@@ -258,16 +258,16 @@ jobs:
 > 。`with:` 의 `registry`에서 참조할 `레지스트리`를 설정
 >
 > 。만약, 해당 `워크플로우`를 실행한 `사용자`가 해당 `Github Repository`에서 적합한 `권한`이 없는 경우, `해당 단계`에서 `푸시`를 실패하여 실행하지 못한다.
-
-```yml
-- name: 레지스트리 ( GHCR ) 로그인
-  uses: docker/login-action@v4
-  with:
-  registry: ${{ env.REGISTRY }}
-  username: ${{ github.actor }}
-  password: ${{ secrets.GITHUB_TOKEN }}
-```
-
+>
+> ```yml
+> - name: 레지스트리 ( GHCR ) 로그인
+>   uses: docker/login-action@v4
+>   with:
+>   registry: ${{ env.REGISTRY }}
+>   username: ${{ github.actor }}
+>   password: ${{ secrets.GITHUB_TOKEN }}
+> ```
+>
 > ▶ `env.REGISTRY`는 상단의 `env: REGISTRY`로 등록한 `ghcr.io`이 제공되어 설정  
 > -
 >
@@ -290,18 +290,18 @@ jobs:
 > >
 > > 。`id 속성`을 정의하여 다른 `Step`에서 `식별`되어 `태깅 데이터`를 가져가도록 설정  
 > > ▶ `${{ steps.meta.outputs.tags }}`
-
-```yml
-  - name: 메타데이터 추출
-    uses: docker/metadata-action@v6
-    # 식별용 식별자
-    id: meta
-    with:
-      images: ${{env.REGISTRY}}/${{github.repository}}
-      tags: |
-        type=sha
-        type=raw,value=latest
-```
+> >
+> > ```yml
+> >   - name: 메타데이터 추출
+> >     uses: docker/metadata-action@v6
+> >     # 식별용 식별자
+> >     id: meta
+> >     with:
+> >       images: ${{env.REGISTRY}}/${{github.repository}}
+> >       tags: |
+> >         type=sha
+> >         type=raw,value=latest
+> > ```
 
 > > **`with: images`** : `${{ env.REGISTRY }}/${{ github.repository }}` :  
 > > ▶ `tags`에 `ghcr.io/FA-50/ci-cd-test-2`로 제공
@@ -340,17 +340,17 @@ ex ) ``type=raw,value=latest``인 경우, `image 속성`과 조합되어 `ghcr.i
 > > **`Job1 - Step 7.`**  
 > > 。`레포지토리`에서 `Github Workflow`로 `checkout`한 `Dockerfile`을 실행해서 `이미지 빌드`를 수행 및 `Docker Registry`( = `ghcr`)로 `이미지 푸시`를 수행  
 > > ▶ `Step 6`의 `Output`을 기반으로 `이미지 태깅`을 적용
-
-```yml
-- name: 빌드 및 이미지 푸시 수행
-  uses: docker/build-push-action@v7
-  with:
-  	file: ./Dockerfile
-    context: .
-    push: true
-    # Step 6의 with에 정의한 산출물 : tags로서 설정 
-    tags: ${{ steps.meta.outputs.tags }}
-```
+> >
+> > ```yml
+> > - name: 빌드 및 이미지 푸시 수행
+> >   uses: docker/build-push-action@v7
+> >   with:
+> >   	file: ./Dockerfile
+> >     context: .
+> >     push: true
+> >     # Step 6의 with에 정의한 산출물 : tags로서 설정 
+> >     tags: ${{ steps.meta.outputs.tags }}
+> > ```
 
 > > **`context` : `빌드 경로`**  
 > > ▶ `context: .` -> `docker build .`로서 현재 `Worker Instance 디렉토리`에서 `빌드` 및 `푸시`를 수행
@@ -388,47 +388,47 @@ ex ) ``type=raw,value=latest``인 경우, `image 속성`과 조합되어 `ghcr.i
 > > **`Spring 프로젝트`에서 `application-prod.yml` 설정**  
 > > 。`EC2 인스턴스` 내 실행 시 `운영환경`이므로, `.env.production`를 `import` 하도록 설정  
 > > ▶ `도커이미지 빌드` 시 `프로필 : production`으로 실행하도록 설정
-
-```yml
-spring:
-  datasource:
-    url: ${DB_URL}
-    username: ${DB_USERNAME}
-    password: ${DB_PASSWORD}
-    driver-class-name: com.mysql.cj.jdbc.Driver
-  config:
-    import: optional:file:.env.production[.properties]
-  application:
-    name: shooong-backend
-  jpa:
-    hibernate:
-      ddl-auto: create-drop
-custom:
-  BASE_URL: ${BASE_URL}
-  appkey: ${BASE_64_KEY}
-  validations:
-    access: ${ACCESSTOKENTIME}
-    refresh: ${REFRESHTOKENTIME}
-```
+> >
+> > ```yml
+> > spring:
+> >   datasource:
+> >     url: ${DB_URL}
+> >     username: ${DB_USERNAME}
+> >     password: ${DB_PASSWORD}
+> >     driver-class-name: com.mysql.cj.jdbc.Driver
+> >   config:
+> >     import: optional:file:.env.production[.properties]
+> >   application:
+> >     name: shooong-backend
+> >   jpa:
+> >     hibernate:
+> >       ddl-auto: create-drop
+> > custom:
+> >   BASE_URL: ${BASE_URL}
+> >   appkey: ${BASE_64_KEY}
+> >   validations:
+> >     access: ${ACCESSTOKENTIME}
+> >     refresh: ${REFRESHTOKENTIME}
+> > ```
 
 > > **`Spring 프로젝트`에 `운영환경`을 구동하는 `Dockerfile` 생성**  
 > > 。`멀티스테이지빌드`를 통해 `JAR파일 빌드`를 수행
-
-```java
-# 빌드 이미지 생성단계
-FROM gradle:9.5.1-jdk25 AS build
-WORKDIR /home/app
-COPY --chown=gradle:gradle . /home/app
-RUN chmod +x ./gradlew && ./gradlew build -x test
-# -------------------------
-# Build 단계에서 생성된 JAR을 이용
-FROM eclipse-temurin:25-jre
-VOLUME /tmp
-EXPOSE 8080
-COPY --from=build /home/app/build/libs/*.jar /app.jar
-ENTRYPOINT ["sh", "-c", "java -Dspring.profiles.default=prod -jar /app.jar"]
-```
-
+> >
+> > ```java
+> > # 빌드 이미지 생성단계
+> > FROM gradle:9.5.1-jdk25 AS build
+> > WORKDIR /home/app
+> > COPY --chown=gradle:gradle . /home/app
+> > RUN chmod +x ./gradlew && ./gradlew build -x test
+> > # -------------------------
+> > # Build 단계에서 생성된 JAR을 이용
+> > FROM eclipse-temurin:25-jre
+> > VOLUME /tmp
+> > EXPOSE 8080
+> > COPY --from=build /home/app/build/libs/*.jar /app.jar
+> > ENTRYPOINT ["sh", "-c", "java -Dspring.profiles.default=prod -jar /app.jar"]
+> > ```
+> >
 > > 。 `1차 스테이지`를 통해 `build/libs` 내부 `빌드`된 모든 `JAR 파일`들을 `2차 스테이지`에서 생성될 `도커이미지` 내 `app.jar`로서 복사 및 `도커 컨테이너` 실행 시점에서 `java -jar /app.jar`이 실행되어 `어플리케이션` 실행.
 > >
 > > 。`도커 컨테이너` 실행 시 `-Dspring.profiles.default=prod`를 설정하여 `프로필 : 운영환경`으로 실행하도록 수행
@@ -438,19 +438,19 @@ ENTRYPOINT ["sh", "-c", "java -Dspring.profiles.default=prod -jar /app.jar"]
 >
 > > **`Workflow 파일`에서 `Github Runners`를 통해 `EC2 인스턴스`에 `명령`을 전달하는 `Job`을 정의**  
 > > 。`EC2 인스턴스` 내 `docker-compose.yml`을 종료 후 `이미지` 업데이트 및 다시 사용하도록 설정
-
-```yml
-deploy:
-  runs-on: self-hosted
-  needs: build-push-image
-  steps:
-    - name: 배포
-      run: |
-        cd /home/ubuntu
-        sudo docker compose down
-        sudo docker compose pull
-        sudo docker compose up -d
-```
+> >
+> > ```yml
+> > deploy:
+> >   runs-on: self-hosted
+> >   needs: build-push-image
+> >   steps:
+> >     - name: 배포
+> >       run: |
+> >         cd /home/ubuntu
+> >         sudo docker compose down
+> >         sudo docker compose pull
+> >         sudo docker compose up -d
+> > ```
 
 > **`runs-on: self-hosted`** : `Github`에서 제공하는 `Worker Instance`가 아닌, `사용자`의 `Github Runners Host 환경`에서 `Job`을 실행하도록 설정.  
 > ▶ `EC2 인스턴스` 내 `Github Runners`에서 해당 `명령`을 실행하여 `셸스크립트`를 실행하도록 설정
@@ -461,89 +461,89 @@ deploy:
 > > 。`운영 환경`이므로, `.env.production 파일`을 `환경변수`로서 참고하도록 설정
 > >
 > > 。[Nginx Proxy Manager](/posts/route-53-11718daf6667/) 관련
-
-```yml
-name: demo
-services:
-  lb:
-    image: jc21/nginx-proxy-manager:latest
-    container_name: nginx
-    ports:
-      - "80:80"
-      - "443:443"
-      - "81:81"
-    volumes:
-      - lb_data:/data
-      - lb_data:/etc/letsencrypt
-    networks:
-      - blognetwork
-  backend:
-    image: ghcr.io/fa-50/blog-practice:latest
-    container_name: blog-backend
-    depends_on:
-      - db
-    env_file:
-      - .env.production
-    networks:
-      - blognetwork
-  db:
-    image: mysql:latest
-    container_name: blog-mysql
-    volumes:
-      - mysql_data:/var/lib/mysql
-    env_file:
-      - .env.production
-    networks:
-      - blognetwork
-volumes:
-  mysql_data:
-  lb_data:
-networks:
-  blognetwork:
-    driver: bridge
-```
-
+> >
+> > ```yml
+> > name: demo
+> > services:
+> >   lb:
+> >     image: jc21/nginx-proxy-manager:latest
+> >     container_name: nginx
+> >     ports:
+> >       - "80:80"
+> >       - "443:443"
+> >       - "81:81"
+> >     volumes:
+> >       - lb_data:/data
+> >       - lb_data:/etc/letsencrypt
+> >     networks:
+> >       - blognetwork
+> >   backend:
+> >     image: ghcr.io/fa-50/blog-practice:latest
+> >     container_name: blog-backend
+> >     depends_on:
+> >       - db
+> >     env_file:
+> >       - .env.production
+> >     networks:
+> >       - blognetwork
+> >   db:
+> >     image: mysql:latest
+> >     container_name: blog-mysql
+> >     volumes:
+> >       - mysql_data:/var/lib/mysql
+> >     env_file:
+> >       - .env.production
+> >     networks:
+> >       - blognetwork
+> > volumes:
+> >   mysql_data:
+> >   lb_data:
+> > networks:
+> >   blognetwork:
+> >     driver: bridge
+> > ```
+> >
 > > 。이떄, `테스트`를 수행하는 경우, `docker compose down -v`를 통해 `테스트`를 수행해야 `Volume`으로 인한 에러 발생을 막을 수 있다.
 >
 > > **`.env 파일` 정의**  
 > > 。`docker-compose.yml`이 있는 `디렉토리`에 `.env.production 파일` 생성
-
-```yml
-# 어플리케이션 DB설정
-DB_URL=jdbc:mysql://db:3306/abcd
-DB_USERNAME=root
-DB_PASSWORD=wjd747
-TEST_DB_URL=jdbc:h2:mem:testdb;MODE=MySQL;NON_KEYWORDS=USER;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
-#
-# 구글 OAuth
-GOOGLE_CLIENT_ID=키명
-GOOGLE_CLIENT_SECRET.KEY=키명
-#
-# 네이버 OAuth
-NAVER_CLIENT_ID=키명
-NAVER_CLIENT_SECRET_KEY=키명
-#
-# JWT Secret Key
-BASE_URL=http://localhost:3000
-BASE_64_UUID_KEY=키명
-ACCESS_TOKEN_TIME=900000
-REFRESH_TOKEN_TIME=604800000
-#
-# s3
-S3_BUCKET_NAME=teaback-assetbox
-S3_ACCESS_KEY=키명
-S3_SECRET_KEY=키명
-S3_REGION=ap-northeast-2
-#
-# Redis
-REDIS_HOST=redis
-REDIS_PORT=6379
-#
-# MySQL
-MYSQL_DATABASE=abcd
-MYSQL_ROOT_PASSWORD=wjd747
-```
-
+> >
+> > ```yml
+> > # 어플리케이션 DB설정
+> > DB_URL=jdbc:mysql://db:3306/abcd
+> > DB_USERNAME=root
+> > DB_PASSWORD=wjd747
+> > TEST_DB_URL=jdbc:h2:mem:testdb;MODE=MySQL;NON_KEYWORDS=USER;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+> > #
+> > # 구글 OAuth
+> > GOOGLE_CLIENT_ID=키명
+> > GOOGLE_CLIENT_SECRET.KEY=키명
+> > #
+> > # 네이버 OAuth
+> > NAVER_CLIENT_ID=키명
+> > NAVER_CLIENT_SECRET_KEY=키명
+> > #
+> > # JWT Secret Key
+> > BASE_URL=http://localhost:3000
+> > BASE_64_UUID_KEY=키명
+> > ACCESS_TOKEN_TIME=900000
+> > REFRESH_TOKEN_TIME=604800000
+> > #
+> > # s3
+> > S3_BUCKET_NAME=teaback-assetbox
+> > S3_ACCESS_KEY=키명
+> > S3_SECRET_KEY=키명
+> > S3_REGION=ap-northeast-2
+> > #
+> > # Redis
+> > REDIS_HOST=redis
+> > REDIS_PORT=6379
+> > #
+> > # MySQL
+> > MYSQL_DATABASE=abcd
+> > MYSQL_ROOT_PASSWORD=wjd747
+> > ```
+> >
 > > ▶ `Spring 프로젝트` 내 `application.yml`과 `MySQL 컨테이너`에서 필요한 `환경변수`를 정의
 > >
 > > 。`서비스 URL` 기입 시 `루프백 IP` 대신 `컨테이너명`으로 등록
@@ -585,93 +585,93 @@ MYSQL_ROOT_PASSWORD=wjd747
 
 > **`Workflow 파일` 결과본**  
 > 。`태깅 - 이미지 빌드 및 푸시 - 배포`의 3가지 `Job`으로 구성
-
-```yml
-name: build and release docker image
-on:
-  push:
-    branches:
-      - main
-env:
-  REGISTRY: ghcr.io
-jobs:
-  tagging:
-    name: 태깅 수행
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    outputs:
-      tag_name: ${{ steps.tag_version.outputs.new_version }}
-    steps:
-      - uses: actions/checkout@v6
-      - name: 버저닝 및 태깅
-        id: tag_version
-        uses: mathieudutour/github-tag-action@v6.2
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-      - name: Release
-        uses: ncipollo/release-action@v1
-        with:
-          tag: ${{ steps.tag_version.outputs.new_tag }}
-          name: ${{ steps.tag_version.outputs.new_tag }}
-          body: ${{ steps.tag_version.outputs.changelog }}
-  build-push-image: # Job 1
-    name: 도커이미지 빌드 및 푸시
-    runs-on: ubuntu-latest
-    needs: tagging
-    permissions:
-      contents: read
-      packages: write
-      attestations: write
-      id-token: write
-    steps:
-      # Step 1
-      - name: Repository로부터 Worker Instance로 파일을 checkout
-        uses: actions/checkout@v6
-      # Step 2
-      - name: gradlew 권한 설정
-        run: chmod +x ./gradlew
-      # Step 3
-      - name: JDK 설정
-        uses: actions/setup-java@v5
-        with:
-          distribution: 'temurin'
-          java-version: '25'
-      # Step 4
-      - name: Gradle을 통한 JAR파일 빌드
-        run: ./gradlew build -x test
-      # Step 5
-      - name: 레지스트리 ( GHCR ) 로그인
-        uses: docker/login-action@v4
-        with:
-          registry: ${{ env.REGISTRY }}
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-      # Step 6
-      - name: 메타데이터 추출
-        uses: docker/metadata-action@v6
-        id: meta
-        with:
-          images: ${{ env.REGISTRY }}/${{ github.repository }}
-          tags: |
-            type=raw,value=${{ needs.tagging.outputs.tag_name }}
-            type=raw,value=latest
-      # Step 7
-      - name: 빌드 및 이미지 푸시 수행 ( Step 6의 태깅을 기반으로 도커이미지에 태깅 적용 )
-        uses: docker/build-push-action@v7
-        with:
-          context: .
-          push: true
-          # Step 6의 with에 정의한 산출물 : tags로서 설정
-          tags: ${{ steps.meta.outputs.tags }}
-  deploy:
-    runs-on: self-hosted
-    needs: build-push-image
-    steps:
-      - name: 배포
-        run: |
-          cd /home/ubuntu
-          sudo docker compose down
-          sudo docker compose pull
-          sudo docker compose up -d
-```
+>
+> ```yml
+> name: build and release docker image
+> on:
+>   push:
+>     branches:
+>       - main
+> env:
+>   REGISTRY: ghcr.io
+> jobs:
+>   tagging:
+>     name: 태깅 수행
+>     runs-on: ubuntu-latest
+>     permissions:
+>       contents: write
+>     outputs:
+>       tag_name: ${{ steps.tag_version.outputs.new_version }}
+>     steps:
+>       - uses: actions/checkout@v6
+>       - name: 버저닝 및 태깅
+>         id: tag_version
+>         uses: mathieudutour/github-tag-action@v6.2
+>         with:
+>           github_token: ${{ secrets.GITHUB_TOKEN }}
+>       - name: Release
+>         uses: ncipollo/release-action@v1
+>         with:
+>           tag: ${{ steps.tag_version.outputs.new_tag }}
+>           name: ${{ steps.tag_version.outputs.new_tag }}
+>           body: ${{ steps.tag_version.outputs.changelog }}
+>   build-push-image: # Job 1
+>     name: 도커이미지 빌드 및 푸시
+>     runs-on: ubuntu-latest
+>     needs: tagging
+>     permissions:
+>       contents: read
+>       packages: write
+>       attestations: write
+>       id-token: write
+>     steps:
+>       # Step 1
+>       - name: Repository로부터 Worker Instance로 파일을 checkout
+>         uses: actions/checkout@v6
+>       # Step 2
+>       - name: gradlew 권한 설정
+>         run: chmod +x ./gradlew
+>       # Step 3
+>       - name: JDK 설정
+>         uses: actions/setup-java@v5
+>         with:
+>           distribution: 'temurin'
+>           java-version: '25'
+>       # Step 4
+>       - name: Gradle을 통한 JAR파일 빌드
+>         run: ./gradlew build -x test
+>       # Step 5
+>       - name: 레지스트리 ( GHCR ) 로그인
+>         uses: docker/login-action@v4
+>         with:
+>           registry: ${{ env.REGISTRY }}
+>           username: ${{ github.actor }}
+>           password: ${{ secrets.GITHUB_TOKEN }}
+>       # Step 6
+>       - name: 메타데이터 추출
+>         uses: docker/metadata-action@v6
+>         id: meta
+>         with:
+>           images: ${{ env.REGISTRY }}/${{ github.repository }}
+>           tags: |
+>             type=raw,value=${{ needs.tagging.outputs.tag_name }}
+>             type=raw,value=latest
+>       # Step 7
+>       - name: 빌드 및 이미지 푸시 수행 ( Step 6의 태깅을 기반으로 도커이미지에 태깅 적용 )
+>         uses: docker/build-push-action@v7
+>         with:
+>           context: .
+>           push: true
+>           # Step 6의 with에 정의한 산출물 : tags로서 설정
+>           tags: ${{ steps.meta.outputs.tags }}
+>   deploy:
+>     runs-on: self-hosted
+>     needs: build-push-image
+>     steps:
+>       - name: 배포
+>         run: |
+>           cd /home/ubuntu
+>           sudo docker compose down
+>           sudo docker compose pull
+>           sudo docker compose up -d
+> ```

@@ -20,90 +20,90 @@ last_modified_at: 2026-11-04 01:17:06 +0900
 > > 。`.get()` / `.post()` / `.put()` / `.delete()` / ``.patch()`` 가 존재.
 >
 > > **`Spring Bean`으로 등록**
-
-```java
-@Configuration
-public class RestClientConfig {
-    @Bean
-    public RestClient restClient() {
-        return RestClient.create();
-    }
-}
-```
+> >
+> > ```java
+> > @Configuration
+> > public class RestClientConfig {
+> >     @Bean
+> >     public RestClient restClient() {
+> >         return RestClient.create();
+> >     }
+> > }
+> > ```
 
 > > **`BaseURL`까지 등록하는 경우**
-
-```java
-	@Bean
-    public RestClient kakaoRestClient() {
-        return RestClient.builder()
-                .baseUrl(kakaoProperties.baseUrl())
-                .defaultHeader(
-                        HttpHeaders.AUTHORIZATION,
-                        "KakaoAK " + kakaoProperties.restApiKey()
-                ).build();
-    }
-```
+> >
+> > ```java
+> > 	@Bean
+> >     public RestClient kakaoRestClient() {
+> >         return RestClient.builder()
+> >                 .baseUrl(kakaoProperties.baseUrl())
+> >                 .defaultHeader(
+> >                         HttpHeaders.AUTHORIZATION,
+> >                         "KakaoAK " + kakaoProperties.restApiKey()
+> >                 ).build();
+> >     }
+> > ```
 
 > **`GET 요청`**
-
-```java
-UserResponse response = restClient.get()
-        .uri("http://localhost:8081/users/1")
-        .retrieve()
-        .body(UserResponse.class);
-```
-
+>
+> ```java
+> UserResponse response = restClient.get()
+>         .uri("http://localhost:8081/users/1")
+>         .retrieve()
+>         .body(UserResponse.class);
+> ```
+>
 > 。`get()` : `GET 요청`  
 > 。`uri(URI)` : `URI 주소`  
 > 。`retrieve().body(객체)` : 해당 `객체`로 변환하여 응답을 받는 경우 정의
 >
 > > **`Query Parameter`**
-
-```java
-List<UserResponse> users =
-        restClient.get().uri
-  (uriBuilder -> uriBuilder
-                        .path("/users")
-                        .queryParam("page", 1)
-                        .queryParam("size", 20)
-                        .build())
-                .retrieve()
-                .body(new ParameterizedTypeReference<>() {});
-```
+> >
+> > ```java
+> > List<UserResponse> users =
+> >         restClient.get().uri
+> >   (uriBuilder -> uriBuilder
+> >                         .path("/users")
+> >                         .queryParam("page", 1)
+> >                         .queryParam("size", 20)
+> >                         .build())
+> >                 .retrieve()
+> >                 .body(new ParameterizedTypeReference<>() {});
+> > ```
 
 > **`POST 요청`**
-
-```java
-UserResponse response = restClient.post()
-                .uri("http://localhost:8081/users")
-                .body(request)
-                .retrieve()
-                .body(UserResponse.class);
-```
-
+>
+> ```java
+> UserResponse response = restClient.post()
+>                 .uri("http://localhost:8081/users")
+>                 .body(request)
+>                 .retrieve()
+>                 .body(UserResponse.class);
+> ```
+>
 > > **`JWT`를 같이 요청하는 경우**
-
-```java
-UserResponse response = restClient.get()
-        .uri("http://localhost:8081/users")
-        .header("Authorization", "Bearer " + token)
-        .retrieve()
-        .body(UserResponse.class);
-```
+> >
+> > ```java
+> > UserResponse response = restClient.get()
+> >         .uri("http://localhost:8081/users")
+> >         .header("Authorization", "Bearer " + token)
+> >         .retrieve()
+> >         .body(UserResponse.class);
+> > ```
 
 > **`Generic` 적용**
-
-```java
-private <T, V> V requestToAi(
-            String endpoint,
-            T data,
-            Class<V> respType
-    ){
-        return restClient.post()
-                .uri(aiBaseUrl + endpoint)
-                .body(data)
-                .retrieve()
-                .body(respType);
-    }
-```
+>
+> ```java
+> private <T, V> V requestToAi(
+>             String endpoint,
+>             T data,
+>             Class<V> respType
+>     ){
+>         return restClient.post()
+>                 .uri(aiBaseUrl + endpoint)
+>                 .body(data)
+>                 .retrieve()
+>                 .body(respType);
+>     }
+> ```

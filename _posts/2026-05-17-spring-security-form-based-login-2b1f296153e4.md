@@ -76,22 +76,22 @@ last_modified_at: 2026-12-05 20:18:58 +0900
 
 > **`formLogin()` 관련 설정**  
 > 。`Spring Securirt`의 `HTML` 기반 `<form> 로그인` 관련 설정을 수행 시 사용하는 `메서드`
-
-```java
-httpSecurity.formLogin(
-                form ->{
-                  form.usernameParameter("loginAccount")
-                  .passwordParameter("loginPwd")
-                  .loginPage("/login-page")
-                  .loginProcessingUrl("/login")
-                  .successForwardUrl("/")
-                  .defaultSuccessUrl("/") 
-                  .failureUrl("/login-page?error=true")
-                  .failureForwardUrl("/login-page?error=true");
-                }
-)
-```
-
+>
+> ```java
+> httpSecurity.formLogin(
+>                 form ->{
+>                   form.usernameParameter("loginAccount")
+>                   .passwordParameter("loginPwd")
+>                   .loginPage("/login-page")
+>                   .loginProcessingUrl("/login")
+>                   .successForwardUrl("/")
+>                   .defaultSuccessUrl("/") 
+>                   .failureUrl("/login-page?error=true")
+>                   .failureForwardUrl("/login-page?error=true");
+>                 }
+> )
+> ```
+>
 > > **`form객체.usernameParameter("<Input> ID명")`** : `기본 : "username"`  
 > > 。`로그인 요청` 시 `<form> 태그` 내 `ID값`을 읽어올 `<input> 태그 ID`를 지정하는 `메서드`  
 > > ▶ `<input type="text" name="<Input> ID명">`
@@ -132,16 +132,16 @@ httpSecurity.formLogin(
 > > ▶ `URL 주소`는 고정하고, `페이지`만 변경
 
 > **`logout()` 관련 설정**
-
-```java
-httpSecurity.logout(logOutConfig->{
-                    logOutConfig.logoutUrl("/logout") // 로그아웃 URL
-                            .invalidateHttpSession(true) // 로그아웃 시 Session을 없앨건지 여부 설정
-                            .deleteCookies("JSESSIONID") // 해당 쿠키를 삭제
-                            .clearAuthentication(true); // 인증정보 삭제 여부 결정
-                })
-```
-
+>
+> ```java
+> httpSecurity.logout(logOutConfig->{
+>                     logOutConfig.logoutUrl("/logout") // 로그아웃 URL
+>                             .invalidateHttpSession(true) // 로그아웃 시 Session을 없앨건지 여부 설정
+>                             .deleteCookies("JSESSIONID") // 해당 쿠키를 삭제
+>                             .clearAuthentication(true); // 인증정보 삭제 여부 결정
+>                 })
+> ```
+>
 > > **`logoutConfig.logoutUrl("/URL명")`**  
 > > 。`로그아웃` 수행 시 `기본 로그아웃 페이지 URL` ( = `/logout` )이 아닌, `커스텀 로그아웃 페이지 URL`을 지정하는 `메서드`
 >

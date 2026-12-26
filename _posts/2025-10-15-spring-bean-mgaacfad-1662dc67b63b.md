@@ -31,20 +31,20 @@ image:
 > > ▶ `Java Bean` $\in$ `POJO`
 >
 > > **`Java Bean` 특징**
-
-```java
-class JavaBean implements Serializable {
-    private int age;
-    public JavaBean(){}
-    public int getAge(){
-        return this.age;
-    }
-    public void setAge(int a){
-        this.age = a;
-    }
-}
-```
-
+> >
+> > ```java
+> > class JavaBean implements Serializable {
+> >     private int age;
+> >     public JavaBean(){}
+> >     public int getAge(){
+> >         return this.age;
+> >     }
+> >     public void setAge(int a){
+> >         this.age = a;
+> >     }
+> > }
+> > ```
+> >
 > > 。 모든 `필드`는 `private`로 구성되며 오직 `메소드`로서 `getter` & `setter`로 접근 가능  
 > > ▶  **`캡슐화`**
 > >
@@ -92,25 +92,25 @@ class JavaBean implements Serializable {
 >
 > 。`DB Entity`와는 다른 개념  
 > ▶ `Entity`는 오직 `Class`를 활용하여 구현
-
-```java
-@Getter
-@NoArgsConstructor
-@AllArgsConstructor
-public class Member {
-	private Long id;
-	// 유저로 부터 받는 부분
-	private String loginId;
-	private String password;
-	private String name;
-	private String email;
-	private String mobile;
-	private Gender gender;
-	private LocalDate birthday;
-	private LocalDateTime createdAt;
-	private LocalDateTime updatedAt;
-}
-```
+>
+> ```java
+> @Getter
+> @NoArgsConstructor
+> @AllArgsConstructor
+> public class Member {
+> 	private Long id;
+> 	// 유저로 부터 받는 부분
+> 	private String loginId;
+> 	private String password;
+> 	private String name;
+> 	private String email;
+> 	private String mobile;
+> 	private Gender gender;
+> 	private LocalDate birthday;
+> 	private LocalDateTime createdAt;
+> 	private LocalDateTime updatedAt;
+> }
+> ```
 
 > **`DTO` ( Data Transfer Object )**  
 > 。`계층`( 레이어 )간 데이터 교환에서 데이터를 전송하는 객체를 의미하는 `POJO`
@@ -132,17 +132,17 @@ public class Member {
 
 > > **`DTO` 수가 많아지면 `Mapper Class`를 정의하여 `유지보수성` 증진**  
 > > 。`Entity` 수정 시 동시에 `DTO`를 수정해야하므로, `DTO`가 많은 경우 `유지보수성`이 떨어지는 단점이 존재
-
-```java
-public class MemberMapper {
-    public static MemberDetails toMemberDetails(Member member){
-        return MemberDetails
-                // 필드 설정
-                .builder().build();
-    }
-}
-```
-
+> >
+> > ```java
+> > public class MemberMapper {
+> >     public static MemberDetails toMemberDetails(Member member){
+> >         return MemberDetails
+> >                 // 필드 설정
+> >                 .builder().build();
+> >     }
+> > }
+> > ```
+> >
 > > ▶ `Entity -> DTO`로 변환하는 `책임`을 지닌 `Mapper 객체`를 정의하여 `정적 팩토리 메서드 패턴`을 통해 변환을 수행
 >
 > > **`DTO`에 `Spring Bean`을 사용하지 못하는 이유**  
@@ -152,99 +152,99 @@ public class MemberMapper {
 >
 > > **1. `기능` 별로 `요청`과 `응답`의 `DTO`를 각각 생성**  
 > > 。`불변`을 위해 주로 `Record`로 선언
-
-```java
- // Bean에 대해 Validation 을 수행
-public record MemberCreateRequest(
-	@NotBlank
- 	String loginId,
-	// 최소 8자 이상 대문자 소문자 숫자 특수문자 포함
-	@NotBlank
-	@Pattern(regexp="^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[!@#$%^])[A-Za-z\\d!@#$%^]{8,}$")
-	String password,
-	@NotBlank
-	String name,
-	@NotBlank
-	@Pattern(regexp="^[0-9A-Za-z._%+-]+@[0-9A-Za-z.-]+\\.[A-Za-z]{2,6}$")
-	String email,
-	@NotBlank
-	@Pattern(regexp="^(0\\d{1,2})-(\\d{3,4})-(\\d{4})$")
-	String mobile,
-	@NotNull
-	Gender gender,
-	@NotNull
-	LocalDate birthday
-) { }
-```
-
+> >
+> > ```java
+> >  // Bean에 대해 Validation 을 수행
+> > public record MemberCreateRequest(
+> > 	@NotBlank
+> >  	String loginId,
+> > 	// 최소 8자 이상 대문자 소문자 숫자 특수문자 포함
+> > 	@NotBlank
+> > 	@Pattern(regexp="^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[!@#$%^])[A-Za-z\\d!@#$%^]{8,}$")
+> > 	String password,
+> > 	@NotBlank
+> > 	String name,
+> > 	@NotBlank
+> > 	@Pattern(regexp="^[0-9A-Za-z._%+-]+@[0-9A-Za-z.-]+\\.[A-Za-z]{2,6}$")
+> > 	String email,
+> > 	@NotBlank
+> > 	@Pattern(regexp="^(0\\d{1,2})-(\\d{3,4})-(\\d{4})$")
+> > 	String mobile,
+> > 	@NotNull
+> > 	Gender gender,
+> > 	@NotNull
+> > 	LocalDate birthday
+> > ) { }
+> > ```
+> >
 > > 。 `Member`를 생성하는 `기능`의 `요청`에 사용되는 `DTO`
 >
 > > **2. `요청 / 응답`을 각각 `클래스`로 분할 및 `기능 별 DTO`를 `Record` 또는 `Static Nested Class`로 구현**  
 > > 。`Nested Class`의 경우에도 기본적으로 `default`로 설정되어있으므로 다른 `패키지`의 `클래스`에서 `DTO`로서 사용 할 수 있으므로 `public`으로 명시적으로 선언
 > >
 > > 。`Swagger`를 통한 `API 문서화`를 수행하는 경우 `API 문서`에서 동일한 명칭의 `DTO` 간 충돌이 발생할 수 있으므로 `@Schema(name = "API 문서내 이름")`으로 별칭을 부여해야한다.
-
-```java
-public class ProductRequest {
-	@Schema(name = "ProductReqpuest.Create")
-	public record Create(
-		@NotBlank String name,
-		@NotNull Long price,
-		@NotNull Long quantity
-	){}
-	@Getter
-	@AllArgsConstructor
-    @Schema(name = "ProductReqpuest.Update")
-	public static class Update{
-		@NotBlank
-		private String name;
-		@NotNull
-		private Long price;
-		@NotNull
-		private Long quantity;
-	}
-}
-```
-
+> >
+> > ```java
+> > public class ProductRequest {
+> > 	@Schema(name = "ProductReqpuest.Create")
+> > 	public record Create(
+> > 		@NotBlank String name,
+> > 		@NotNull Long price,
+> > 		@NotNull Long quantity
+> > 	){}
+> > 	@Getter
+> > 	@AllArgsConstructor
+> >     @Schema(name = "ProductReqpuest.Update")
+> > 	public static class Update{
+> > 		@NotBlank
+> > 		private String name;
+> > 		@NotNull
+> > 		private Long price;
+> > 		@NotNull
+> > 		private Long quantity;
+> > 	}
+> > }
+> > ```
+> >
 > > 。`요청`의 `DTO`를 포함하는 역할의 `클래스` 내 각 `기능별 DTO`를 구현
-
-```java
-	@PostMapping
-	@ResponseStatus(HttpStatus.CREATED)
-	public void create(@RequestBody @Valid ProductRequest.Create request){
-		productService.create(
-			request.getName(),
-			request.getPrice(),
-			request.getQuantity()
-		);
-	}
-```
-
+> >
+> > ```java
+> > 	@PostMapping
+> > 	@ResponseStatus(HttpStatus.CREATED)
+> > 	public void create(@RequestBody @Valid ProductRequest.Create request){
+> > 		productService.create(
+> > 			request.getName(),
+> > 			request.getPrice(),
+> > 			request.getQuantity()
+> > 		);
+> > 	}
+> > ```
+> >
 > > ▶ 사용하는쪽은 다음처럼 `클래스.중첩클래스명`로서 `Type`을 선언하여 사용
 >
 > > **3. `요청 / 응답`을 각각 `인터페이스`로 분할 및 `기능 별 DTO`를 `Record` 또는 `Class`로 내부에 구현**  
 > > 。`인터페이스` 내부에 `DTO`로 활용할 `Record` 또는 `클래스`를 정의
-
-```java
-public interface MemberResponse {
-    @Schema(name = "ProductReqpuest.Details")
-	record Details(
-		String loginId,
-		String name,
-		String email
-	){
-		// 정적 팩토리 메서드
-		public static Details of(MemberEntity memberEntity){
-			return new Details(
-				memberEntity.getLoginId(),
-				memberEntity.getName(),
-				memberEntity.getEmail()
-			);
-		}
-	}
-}
-```
-
+> >
+> > ```java
+> > public interface MemberResponse {
+> >     @Schema(name = "ProductReqpuest.Details")
+> > 	record Details(
+> > 		String loginId,
+> > 		String name,
+> > 		String email
+> > 	){
+> > 		// 정적 팩토리 메서드
+> > 		public static Details of(MemberEntity memberEntity){
+> > 			return new Details(
+> > 				memberEntity.getLoginId(),
+> > 				memberEntity.getName(),
+> > 				memberEntity.getEmail()
+> > 			);
+> > 		}
+> > 	}
+> > }
+> > ```
+> >
 > > ▶ `클라이언트`에게 `DB Entity 객체` 반환 시 `연관관계 객체` 등 모든 `field`를 포함해서 반환하면 안되므로 `정적 팩토리 메서드`를 통해 `DTO`를 생성하여 반환
 > >
 > > 。사용하는 쪽은 `인터페이스명.내부클래스`로 `Data Type`으로 설정하여 사용

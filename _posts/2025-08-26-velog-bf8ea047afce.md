@@ -21,59 +21,59 @@ last_modified_at: 2026-12-20 01:47:42 +0900
 > > ▶ `병합정렬`에서 `버블정렬`의 `swap`을 카운트
 >
 > > **코드구현**
-
-```java
-import java.io.BufferedReader;
-import java.io.InputStreamReader;
-import java.io.IOException;
-import java.util.StringTokenizer;
-class Sort{
-	static int[] buffer;
-	static int count = 0;
-	public static void swap(int[] A, int idx1 , int idx2) {
-		int temp = A[idx1] ; A[idx1] = A[idx2]; A[idx2]= temp;
-	}
-	public static void mergeSort(int[] A) {
-		int N = A.length;
-		buffer = new int[N];
-		__mergeSort(A,0,N-1);
-		buffer = null;
-	}
-	public static void __mergeSort(int[] A, int left, int right) {
-		if ( right - left < 1 ) return;
-		if ( left < right ) {
-			int center = (left + right)/2;
-			__mergeSort(A,left, center);
-			__mergeSort(A,center+1,right);
-			int p = 0; int i;
-			for(i = left; i <= center ; i++) {
-				buffer[p++] = A[i];
-			}
-			int j = 0; int k = left;
-			while( i <= right && j < p ) {
-				if ( A[i] <= buffer[j] ) {
-					count = count + p - j; // swap 횟수 측정
-					A[k++] = A[i++];
-				}else {
-					A[k++] = buffer[j++];
-				}
-			}
-			while( j < p ) A[k++] = buffer[j++]; 
-		}
-	}
-}
-public class testcase1 {
-	public static void main(String[] args) throws IOException {
-		BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
-		StringTokenizer st = new StringTokenizer(br.readLine());
-		int N = Integer.parseInt(st.nextToken());
-		int[] A = new int[N];
-		st = new StringTokenizer(br.readLine());
-		for( int i = 0 ; i < N ; i++ ) A[i] = Integer.parseInt(st.nextToken());
-		Sort.mergeSort(A);
-		System.out.println(Sort.count);
-	}
-}
-```
-
+> >
+> > ```java
+> > import java.io.BufferedReader;
+> > import java.io.InputStreamReader;
+> > import java.io.IOException;
+> > import java.util.StringTokenizer;
+> > class Sort{
+> > 	static int[] buffer;
+> > 	static int count = 0;
+> > 	public static void swap(int[] A, int idx1 , int idx2) {
+> > 		int temp = A[idx1] ; A[idx1] = A[idx2]; A[idx2]= temp;
+> > 	}
+> > 	public static void mergeSort(int[] A) {
+> > 		int N = A.length;
+> > 		buffer = new int[N];
+> > 		__mergeSort(A,0,N-1);
+> > 		buffer = null;
+> > 	}
+> > 	public static void __mergeSort(int[] A, int left, int right) {
+> > 		if ( right - left < 1 ) return;
+> > 		if ( left < right ) {
+> > 			int center = (left + right)/2;
+> > 			__mergeSort(A,left, center);
+> > 			__mergeSort(A,center+1,right);
+> > 			int p = 0; int i;
+> > 			for(i = left; i <= center ; i++) {
+> > 				buffer[p++] = A[i];
+> > 			}
+> > 			int j = 0; int k = left;
+> > 			while( i <= right && j < p ) {
+> > 				if ( A[i] <= buffer[j] ) {
+> > 					count = count + p - j; // swap 횟수 측정
+> > 					A[k++] = A[i++];
+> > 				}else {
+> > 					A[k++] = buffer[j++];
+> > 				}
+> > 			}
+> > 			while( j < p ) A[k++] = buffer[j++]; 
+> > 		}
+> > 	}
+> > }
+> > public class testcase1 {
+> > 	public static void main(String[] args) throws IOException {
+> > 		BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+> > 		StringTokenizer st = new StringTokenizer(br.readLine());
+> > 		int N = Integer.parseInt(st.nextToken());
+> > 		int[] A = new int[N];
+> > 		st = new StringTokenizer(br.readLine());
+> > 		for( int i = 0 ; i < N ; i++ ) A[i] = Integer.parseInt(st.nextToken());
+> > 		Sort.mergeSort(A);
+> > 		System.out.println(Sort.count);
+> > 	}
+> > }
+> > ```
+> >
 > > ▶ 오류가 나오는데 이유를 모르겠음.

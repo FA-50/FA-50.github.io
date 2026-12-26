@@ -57,14 +57,14 @@ image:
 > > 。`EBS` : `8GiB`
 >
 > > **`EC2 인스턴스`에서 `JDK`, `git` 등 설치**
-
-```
-sudo yum update
-sudo yum install git
-sudo yum install java-17-amazon-corretto-devel
-java -version
-```
-
+> >
+> > ```
+> > sudo yum update
+> > sudo yum install git
+> > sudo yum install java-17-amazon-corretto-devel
+> > java -version
+> > ```
+> >
 > > ![](/assets/images/velog/2999014551974ba57654ad57983bd9c4697457d604a7dd9ba1701951e0c55c7d.png)
 >
 > > **`EC2 인스턴스`에서 `Git 계정` 관련 `인증정보` 등록 및 `스프링 프로젝트`를 `git clone`**  
@@ -80,14 +80,14 @@ java -version
 > >
 > > 。`cd ~` 입력 후 `ls -a`를 통해 `숨김폴더` 확인 시 해당 `인증정보`가 `.git-credentials`라는 `파일`에 저장됨을 확인가능.  
 > > ▶ 단. **해당 파일에 `토큰` 정보가 저장되므로 다른사람에 의해 확인이 가능하여 보안상의 문제점이 존재.**
-
-```
-git config --global credential.helper store 
-   # `GitHub 계정`이 인증될 경우 해당 EC2 인스턴스에 인증정보를 저장
-git clone https://github.com/FA-50/Github-Actions-Practice.git
-  # 이후 GitHub 로그인 수행
-```
-
+> >
+> > ```
+> > git config --global credential.helper store 
+> >    # `GitHub 계정`이 인증될 경우 해당 EC2 인스턴스에 인증정보를 저장
+> > git clone https://github.com/FA-50/Github-Actions-Practice.git
+> >   # 이후 GitHub 로그인 수행
+> > ```
+> >
 > > ![](/assets/images/velog/e7ad916d4d1a1945bbc1b731dec2f3bcfa015303c73136df8816c40edb0b95ff.png)
 > >
 > > 。이후 `GitHub` 관련 작업을 수행할때마다 해당 `EC2 인스턴스`에 저장된 `인증정보`로 작업을 수행하여 `로그인`을 수행하지 않아도됨.  
@@ -95,24 +95,24 @@ git clone https://github.com/FA-50/Github-Actions-Practice.git
 >
 > > **`스프링 프로젝트`를 `빌드`하기**  
 > > 。`빌드` 시 `gradlew`에 `권한`부여
-
-```
-cd Github-Actions-Practice
-chmod +x gradlew # 권한부여
-./gradlew clean build # 빌드
-```
+> >
+> > ```
+> > cd Github-Actions-Practice
+> > chmod +x gradlew # 권한부여
+> > ./gradlew clean build # 빌드
+> > ```
 
 > > **`빌드` 완료 후 `JAR 파일`을 실행하여 `Spring 서버` 구동**  
 > > 。`plain`이 아닌 `JAR 파일`을 실행
-
-```
-cd /home/ec2-user/Github-Actions-Practice/build/libs
-nohup java -jar cicdproject2-0.0.1-SNAPSHOT.jar & 
-        # 백그라운드에서 jar 구동
-sudo lsof -i:8080 
-        # 8080 포트에서 실행중인지 확인
-```
-
+> >
+> > ```
+> > cd /home/ec2-user/Github-Actions-Practice/build/libs
+> > nohup java -jar cicdproject2-0.0.1-SNAPSHOT.jar & 
+> >         # 백그라운드에서 jar 구동
+> > sudo lsof -i:8080 
+> >         # 8080 포트에서 실행중인지 확인
+> > ```
+> >
 > > ▶ `&`는 `end`
 > >
 > > ![](/assets/images/velog/6a9b991b71cc300a249d0f33aa0fb0a1bd3e0aae584037d09b50f6890ba50611.png)
@@ -122,11 +122,11 @@ sudo lsof -i:8080
 > > 。 이후 해당 `EC2 IP주소:포트번호` 접속 시 해당 `포트번호`를 `점유`중인 `스프링 서버`에 접속됨을 확인가능
 >
 > > **구동중인 `서버 어플리케이션` 종료**
-
-```
-sudo fuser -k -n tcp 8080 || true
-```
-
+> >
+> > ```
+> > sudo fuser -k -n tcp 8080 || true
+> > ```
+> >
 > > `TCP 8080포트`에서 `프로세스`가 구동중인 경우에만 종료  
 > > ▶ 구동중이지 않은 경우 성공처리하여 무시
 
@@ -144,33 +144,33 @@ sudo fuser -k -n tcp 8080 || true
 > > ▶ `개발자`가 `소스코드`를 작성 후 `git push`를 수행 시 `테스트 코드`를 통과하지 않을 경우 `재빌드`를 차단
 > >
 > > 。`run` 대신 `with: script`로 `명령어`를 입력
-
-```yml
-name: Deploy To EC2
-on:
-  push:
-    branches:
-      - main
-jobs:
-  Deploy1:
-    runs-on: ubuntu-latest
-    steps:
-      - name: (스텝1) GitHub Actions에서 SSH를 통해 EC2 접속
-        uses: appleboy/ssh-action@v1
-        with:
-          host: ${{ secrets.EC2_HOST }}
-          username: ${{ secrets.EC2_USERNAME }}
-          key: ${{ secrets.EC2_PRIVATE_KEY }}
-          script_stop: true
-          script: |
-            sudo chown -R ec2-user /home/ec2-user/Github-Actions-Practice || true
-            cd /home/ec2-user/Github-Actions-Practice
-            git pull origin main
-            ./gradlew clean build
-            sudo fuser -k -n tcp 8080 || true
-            nohup java -jar build/libs/*SNAPSHOT.jar > ./output.log 2>&1 & 
-```
-
+> >
+> > ```yml
+> > name: Deploy To EC2
+> > on:
+> >   push:
+> >     branches:
+> >       - main
+> > jobs:
+> >   Deploy1:
+> >     runs-on: ubuntu-latest
+> >     steps:
+> >       - name: (스텝1) GitHub Actions에서 SSH를 통해 EC2 접속
+> >         uses: appleboy/ssh-action@v1
+> >         with:
+> >           host: ${{ secrets.EC2_HOST }}
+> >           username: ${{ secrets.EC2_USERNAME }}
+> >           key: ${{ secrets.EC2_PRIVATE_KEY }}
+> >           script_stop: true
+> >           script: |
+> >             sudo chown -R ec2-user /home/ec2-user/Github-Actions-Practice || true
+> >             cd /home/ec2-user/Github-Actions-Practice
+> >             git pull origin main
+> >             ./gradlew clean build
+> >             sudo fuser -k -n tcp 8080 || true
+> >             nohup java -jar build/libs/*SNAPSHOT.jar > ./output.log 2>&1 & 
+> > ```
+> >
 > > `sudo chown -R ec2-user /home/ec2-user/Github-Actions-Practice`  
 > > ▶ `ec2-user` 에 `권한` 부여
 > >

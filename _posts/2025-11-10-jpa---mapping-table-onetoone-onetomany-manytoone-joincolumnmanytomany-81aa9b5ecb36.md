@@ -50,12 +50,12 @@ image:
 > **`DB Entity`간 `연관관계` 시 주의사항**
 >
 > > **`DB Entity`가 `영속화`되기전인 `비영속 상태`인 경우 `POJO`와 차이가 없다.**
-
-```java
-@OneToMany(mappedBy="member", fetch = FetchType.EAGER)
-private List<OrderEntity> orders = new ArrayList<>();
-```
-
+> >
+> > ```java
+> > @OneToMany(mappedBy="member", fetch = FetchType.EAGER)
+> > private List<OrderEntity> orders = new ArrayList<>();
+> > ```
+> >
 > > 。다음처럼 `DB Entity Class`의 `연관관계`를 정의하는 `field`가 정의되어 있을때, **해당 `field`는 `DB Entity 객체`가 `save(DBEntity객체)`를 통해 `영속성 컨텍스트`에 등록되어 `영속화`된 시점에서 `DB`에 `Query`를 전달하여 `연관관계`의 `초기화`를 수행**한다.  
 > > ▶ `FetchType.EAGER`의 경우 `DB`에서 `List<OrderEntity>`를 가져와서 `초기화`  
 > > ▶ `FetchType.LAZY`의 경우 `Hibernate`에 의해 `프록시객체`를 생성하여 `초기화`
@@ -64,14 +64,14 @@ private List<OrderEntity> orders = new ArrayList<>();
 > > ▶ 이러한 ** 다른 `Entity`와 `의존성`이 존재하지 않는 상태의 `비영속 상태`인 경우 `단위테스트`가 가능**
 >
 > > **`부모 Entity`가 먼저 `영속성 컨텍스트`에 등록된 후 `자식 Entity`를 `영속성 컨텍스트`에 등록**
-
-```java
-// 자식 Entity 이므로 외래키 Field에 @ManyToOne을 선언
-	@ManyToOne(fetch = FetchType.LAZY)
-	@JoinColumn(name="memberId") // DB Table의 외래키 field명 설정
-	private MemberEntity member;
-```
-
+> >
+> > ```java
+> > // 자식 Entity 이므로 외래키 Field에 @ManyToOne을 선언
+> > 	@ManyToOne(fetch = FetchType.LAZY)
+> > 	@JoinColumn(name="memberId") // DB Table의 외래키 field명 설정
+> > 	private MemberEntity member;
+> > ```
+> >
 > > 。`부모 Entity`가 `EntityManager.save()`를 통해 `영속성 컨텍스트`에 등록되기 전 `자식 Entity`가 등록될 경우 `자식 Entity Class` 내 `FK Field`의 `부모 Entity 객체`가 정의되지 않으므로 오류가 발생한다.  
 > > ▶ 반드시 `부모 Entity`를 먼저 등록
 
@@ -91,13 +91,13 @@ private List<OrderEntity> orders = new ArrayList<>();
 >
 > 。`부모 Entity`에서는 `@OneToOne(mappedBy="자식테이블연관필드명")`으로 설정  
 > ▶ `cascade = CascadeType.ALL` 등의 `제약조건`을 추가 설정 가능
-
-```java
-    // 자식 Entity
-	@OneToOne
-	@JoinColumn(name = "order_product_id", nullable = false)
-	private OrderProductEntity orderProduct;
-```
+>
+> ```java
+>     // 자식 Entity
+> 	@OneToOne
+> 	@JoinColumn(name = "order_product_id", nullable = false)
+> 	private OrderProductEntity orderProduct;
+> ```
 
 > **`@OneToMany(mappedBy="자식Entity의 @ManyToOne필드명")`**  
 > 。 `DB Entity`간 `양방향 관계` 설정 시 **`부모 Entity`의 `Field`에 선언하는 `어노테이션`**  
@@ -139,20 +139,20 @@ private List<OrderEntity> orders = new ArrayList<>();
 > 。`의존관계 주인 테이블`의 `FK 필드`에서  `@JoinColumn`을 지정하지 않는 경우, `Hibernate`에 의해 임의의 `필드명`으로 설정됨.
 
 > **`@JoinColumn` 예시**
-
-```java
-	@ManyToOne
-	@JoinColumn(
-		name = "route_id",
-		nullable = false,
-		foreignKey = @ForeignKey(
-		name = "fk_routelink_route",
-		foreignKeyDefinition = "FOREIGN KEY(route_id) REFERENCES route(id) ON DELETE CASCADE"
-		)
-	)
-	private Route route;
-```
-
+>
+> ```java
+> 	@ManyToOne
+> 	@JoinColumn(
+> 		name = "route_id",
+> 		nullable = false,
+> 		foreignKey = @ForeignKey(
+> 		name = "fk_routelink_route",
+> 		foreignKeyDefinition = "FOREIGN KEY(route_id) REFERENCES route(id) ON DELETE CASCADE"
+> 		)
+> 	)
+> 	private Route route;
+> ```
+>
 > 。 다음의 경우 `@ForeignKey` 를 통해 설정된 `FK`로 `Order Entity`의 `DB Table`에서 `user_id`라는 명칭으로 `FK Field`가 생성  
 > ▶ `영속성 컨텍스트`를 통해 `Entity`를 삭제하는 경우가 아닌 `JPQL` 또는 `Native SQL`을 통해 삭제를 수행 시 다음처럼 `@ForeignKey`를 통해 `DB Table`에 직접 `제약조건`을 설정.  
 > ▶ `영속성 컨텍스트`를 통해 삭제 시 `@OneToMany(cascade = CascadeType.ALL,orphanRemoval = true)` 를 정의
@@ -168,13 +168,13 @@ private List<OrderEntity> orders = new ArrayList<>();
 > > ▶ 정의하지 않는 경우 `부모테이블 PK`를 참조하도록 지정
 > >
 > > 。`부모 테이블`에서 `PK` 이외의 `컬럼`을 `참조` 시 설정하는 `속성`
-
-```java
-	@ManyToOne(cascade = CascadeType.ALL)
-    @JoinColumn(name = "item_code", referencedColumnName = "code")
-    private Item item;
-```
-
+> >
+> > ```java
+> > 	@ManyToOne(cascade = CascadeType.ALL)
+> >     @JoinColumn(name = "item_code", referencedColumnName = "code")
+> >     private Item item;
+> > ```
+> >
 > > ▶ `자식테이블`의 `item_code 컬럼`이 `부모테이블`의 `code 컬럼`을 `의존`
 
 > **`@ManyToOne`, `@OneToMany`에서 `연관관계`의 `Entity`의 `초기화 전략`**  
@@ -207,59 +207,59 @@ private List<OrderEntity> orders = new ArrayList<>();
 > 。`자식 Entity`는 `부모 Entity`의 `FK Column`을 가진다.
 >
 > 。`자식 Entity Class`에서만 `부모 Entity Data Type`을 참조하는 `Field`에 `@OneToOne`을 선언
-
-```java
-@Getter
-@Entity(name = "review")
-@NoArgsConstructor(access = PROTECTED)
-public class ReviewEntity extends BaseEntity {
-	@Column(nullable = false)
-	@Enumerated(EnumType.STRING)
-	private ReviewStatus status;
-	@Column(nullable = false)
-	private String content;
-          // 자식Entity 클래스에서 1:1 관계 정의
-	@OneToOne
-	@JoinColumn(name = "order_product_id", nullable = false)
-	private OrderProductEntity orderProduct;
-	public void update(String content){ this.content = content; }
-	public void delete(){ this.status = ReviewStatus.REMOVED; }
-	protected ReviewEntity(String content, ReviewStatus status) {
-		ValidationUtil.validateNotNullAndBlank(content,"내용");
-		this.status = status;
-		this.content = content;
-	}
-	public static ReviewEntity create(final String content){
-		return new ReviewEntity(content, ReviewStatus.ENABLED);
-	}
-	public void mapToOrderProduct(OrderProductEntity orderProduct){
-		this.orderProduct = orderProduct;
-	}
-}
-```
+>
+> ```java
+> @Getter
+> @Entity(name = "review")
+> @NoArgsConstructor(access = PROTECTED)
+> public class ReviewEntity extends BaseEntity {
+> 	@Column(nullable = false)
+> 	@Enumerated(EnumType.STRING)
+> 	private ReviewStatus status;
+> 	@Column(nullable = false)
+> 	private String content;
+>           // 자식Entity 클래스에서 1:1 관계 정의
+> 	@OneToOne
+> 	@JoinColumn(name = "order_product_id", nullable = false)
+> 	private OrderProductEntity orderProduct;
+> 	public void update(String content){ this.content = content; }
+> 	public void delete(){ this.status = ReviewStatus.REMOVED; }
+> 	protected ReviewEntity(String content, ReviewStatus status) {
+> 		ValidationUtil.validateNotNullAndBlank(content,"내용");
+> 		this.status = status;
+> 		this.content = content;
+> 	}
+> 	public static ReviewEntity create(final String content){
+> 		return new ReviewEntity(content, ReviewStatus.ENABLED);
+> 	}
+> 	public void mapToOrderProduct(OrderProductEntity orderProduct){
+> 		this.orderProduct = orderProduct;
+> 	}
+> }
+> ```
 
 > **`1:N 연관관계` 구현 예시**
 >
 > > **부모 `Entity`**  
 > > 。`Member`와 `Order`의 `연관관계 = 1:N`  
 > > ▶ `Member`는 `부모 Entity`이므로 여러 `자식 Entity 객체`가 정의된 `List<OrderEntity> Field`에 `@OneToMany` 선언
-
-```java
-@Getter
-@Entity
-@Table(name="Member")
-public class MemberEntity extends BaseEntity {
-    // 부모 Entity이므로 여러 자식 Entity 객체를 가진다
-	@OneToMany(mappedBy="member")
-	private List<OrderEntity> orders = new ArrayList<>();
-    // 자식 Entity객체가 생성 시 부모 Entity의 List 필드에 넣는
-    // 매핑용 메서드
-    public void mapToOrder(OrderEntity order){
-		orders.add(order);
-	}
-}
-```
-
+> >
+> > ```java
+> > @Getter
+> > @Entity
+> > @Table(name="Member")
+> > public class MemberEntity extends BaseEntity {
+> >     // 부모 Entity이므로 여러 자식 Entity 객체를 가진다
+> > 	@OneToMany(mappedBy="member")
+> > 	private List<OrderEntity> orders = new ArrayList<>();
+> >     // 자식 Entity객체가 생성 시 부모 Entity의 List 필드에 넣는
+> >     // 매핑용 메서드
+> >     public void mapToOrder(OrderEntity order){
+> > 		orders.add(order);
+> > 	}
+> > }
+> > ```
+> >
 > > 。 `@OneToMany`는 `default`로 `(fetch = FetchType.LAZY)`이므로 `MemberEntity`가 생성되더라도 `List<OrderEntity>`는 `DB`에서 가져오지않고 `프록시 객체`로 채워짐  
 > > ▶ `List<OrderEntity>`를 사용하는 시점에서 `DB`에서 해당 `OrderEntity객체`를 가져와서 `orders`로 할당
 
@@ -269,101 +269,101 @@ public class MemberEntity extends BaseEntity {
 > >
 > > > **`자식Entity객체`가 생성 된 경우 `양방향관계`의 `부모 Entity`의 `@OneToMany List<> 필드`에도 생성된 `Entity 객체`를 추가해야한다.**  
 > > > 。해당 `mapping`용 `메서드` ( `mapTo??()` )를 `부모Entity` 내 구현하여 추후 `Mapping Table` 용도의 `Entity 객체`가 새로 생성된 경우 해당 `메서드`를 통해 반영
-
-```java
-// 매핑용 메서드
-    public void mapToOrder(OrderEntity order){
-		this.orders.add(order); // 부모 List<자식> 필드에 자식 객체 추가
-          order.setMember(this); // 자식객체의 부모 필드에 부모 객체 추가
-	}
-```
+> > >
+> > > ```java
+> > > // 매핑용 메서드
+> > >     public void mapToOrder(OrderEntity order){
+> > > 		this.orders.add(order); // 부모 List<자식> 필드에 자식 객체 추가
+> > >           order.setMember(this); // 자식객체의 부모 필드에 부모 객체 추가
+> > > 	}
+> > > ```
 
 > > > **`자식 Entity 객체`를 생성 시 해당 `Entity객체` 내부의 `static factory method`를 통해 `Entity객체`를 생성하면서 `부모 Entity`의 `매핑용메서드`를 호출하여 전달**
-
-```java
-   // 자식 Entity 이므로 외래키 Field에 @ManyToOne을 선언
-	@ManyToOne(fetch = FetchType.LAZY)
-	@JoinColumn(name="memberId") // DB Table의 외래키 field명 설정
-	private MemberEntity member;
-	private OrderEntity(Receiver receiver, LocalDateTime deliveredAt, MemberEntity member, OrderStatus orderStatus) {
-		this.receiver = receiver;
-		this.deliveredAt = deliveredAt;
-		this.member = member;
-		this.orderStatus = orderStatus;
-	}
-	 // 정적 팩토리 메서드
-	public static OrderEntity of(Receiver receiver, MemberEntity member){
-		var order = new OrderEntity(
-			receiver,
-			LocalDateTime.now().plusDays(3),
-			member,
-			OrderStatus.PENDING
-		);
-		member.mapToOrder(order); // 부모 Entity 객체에 생성된 OrderEntity객체 추가
-		return order;
-	}
-```
-
+> > >
+> > > ```java
+> > >    // 자식 Entity 이므로 외래키 Field에 @ManyToOne을 선언
+> > > 	@ManyToOne(fetch = FetchType.LAZY)
+> > > 	@JoinColumn(name="memberId") // DB Table의 외래키 field명 설정
+> > > 	private MemberEntity member;
+> > > 	private OrderEntity(Receiver receiver, LocalDateTime deliveredAt, MemberEntity member, OrderStatus orderStatus) {
+> > > 		this.receiver = receiver;
+> > > 		this.deliveredAt = deliveredAt;
+> > > 		this.member = member;
+> > > 		this.orderStatus = orderStatus;
+> > > 	}
+> > > 	 // 정적 팩토리 메서드
+> > > 	public static OrderEntity of(Receiver receiver, MemberEntity member){
+> > > 		var order = new OrderEntity(
+> > > 			receiver,
+> > > 			LocalDateTime.now().plusDays(3),
+> > > 			member,
+> > > 			OrderStatus.PENDING
+> > > 		);
+> > > 		member.mapToOrder(order); // 부모 Entity 객체에 생성된 OrderEntity객체 추가
+> > > 		return order;
+> > > 	}
+> > > ```
+> > >
 > > > ▶ `생성자`는 `캡슐화`되어있고 `정적 팩토리 메서드`에 의해 `객체 생성`이 대리로 수행되며 해당 `메서드` 내에서 생성된 `OrderEntity 객체`를 `OrderEntity객체` 내 `@ManyToOne`으로 선언된 `부모 Entity`의 `@OneToMany List<> 필드`에 추가
 > >
 > > > **`편의 메서드`**  
 > > > 。`연관관계 객체` 간 `필드 초기화` 역할의 `메서드`  
 > > > ▶ `protected`로 설정하여 `외부 패키지`에서 접근하지 못하도록 설정
-
-```java
- public Member(
-		String name,
-		String password,
-		String email,
-		Address address
-	){
-		this.name = name;
-		this.password = password;
-		this.email = email;
-		addresses.add(address);
-		address.setMember(this);
-	}
-	// 편의 메서드
-	protected void setAddress(Address address) {
-		if(address != null){
-			this.addresses.add(address);
-			address.setMember(this);
-		}
-	}
-```
+> > >
+> > > ```java
+> > >  public Member(
+> > > 		String name,
+> > > 		String password,
+> > > 		String email,
+> > > 		Address address
+> > > 	){
+> > > 		this.name = name;
+> > > 		this.password = password;
+> > > 		this.email = email;
+> > > 		addresses.add(address);
+> > > 		address.setMember(this);
+> > > 	}
+> > > 	// 편의 메서드
+> > > 	protected void setAddress(Address address) {
+> > > 		if(address != null){
+> > > 			this.addresses.add(address);
+> > > 			address.setMember(this);
+> > > 		}
+> > > 	}
+> > > ```
 
 > > **자식 `Entity`**  
 > > 。`Order`는 `자식 Entity`이므로 단일 `부모 Entity 객체`가 정의된 `MemberEntity Field`에 `@ManyToOne`과 `@JoinColumn` 선언
-
-```java
-@Entity
-@Getter
-@Table(name = "Orders")
-public class OrderEntity extends BaseEntity {
-	// 자식 Entity 이므로 외래키 Field에 @ManyToOne을 선언
-	@ManyToOne(fetch = FetchType.LAZY)
-	@JoinColumn(name="memberId") // DB Table의 외래키 field명 설정
-	private MemberEntity member;
-   	private OrderEntity(Receiver receiver, LocalDateTime deliveredAt, MemberEntity member, OrderStatus orderStatus) {
-		this.receiver = receiver;
-		this.deliveredAt = deliveredAt;
-		this.member = member;
-		this.orderStatus = orderStatus;
-	}
-	 // 정적 팩토리 메서드
-	public static OrderEntity of(Receiver receiver, MemberEntity member){
-		var order = new OrderEntity(
-			receiver,
-			LocalDateTime.now().plusDays(3),
-			member,
-			OrderStatus.PENDING
-		);
-		member.mapToOrder(order); // 부모 Entity 객체에 생성된 OrderEntity객체 추가
-		return order;
-	}
-}
-```
-
+> >
+> > ```java
+> > @Entity
+> > @Getter
+> > @Table(name = "Orders")
+> > public class OrderEntity extends BaseEntity {
+> > 	// 자식 Entity 이므로 외래키 Field에 @ManyToOne을 선언
+> > 	@ManyToOne(fetch = FetchType.LAZY)
+> > 	@JoinColumn(name="memberId") // DB Table의 외래키 field명 설정
+> > 	private MemberEntity member;
+> >    	private OrderEntity(Receiver receiver, LocalDateTime deliveredAt, MemberEntity member, OrderStatus orderStatus) {
+> > 		this.receiver = receiver;
+> > 		this.deliveredAt = deliveredAt;
+> > 		this.member = member;
+> > 		this.orderStatus = orderStatus;
+> > 	}
+> > 	 // 정적 팩토리 메서드
+> > 	public static OrderEntity of(Receiver receiver, MemberEntity member){
+> > 		var order = new OrderEntity(
+> > 			receiver,
+> > 			LocalDateTime.now().plusDays(3),
+> > 			member,
+> > 			OrderStatus.PENDING
+> > 		);
+> > 		member.mapToOrder(order); // 부모 Entity 객체에 생성된 OrderEntity객체 추가
+> > 		return order;
+> > 	}
+> > }
+> > ```
+> >
 > > 。`@ManyToOne`는 `default`로 `(fetch = FetchType.EAGER)`이므로 `OrderEntity`가 생성 시 `MemberEntity`도 함께 `DB`에서 가져와서 할당  
 > > ▶ `(fetch = FetchType.LAZY)`로 따로 설정가능
 > >
@@ -385,83 +385,83 @@ public class OrderEntity extends BaseEntity {
 > > **`Mapping Table` 역할의 `DB Entity` 정의**  
 > > 。`Mapping Table`이므로 양쪽 `부모 Entity`를 각각 참조하는 `fk field` 선언  
 > > ▶ `@ManyToOne + @JoinColumn`으로 선언한다.
-
-```java
-@Entity
-@Getter
-@NoArgsConstructor
-@Table(name="OrderProduct")
-public class OrderProductEntity extends BaseEntity {
-	private Long quantity;
-	// Mapping Table이므로 양쪽 Table을 1:1로 참조하는 field를 갖는다.
-	@ManyToOne
-	@JoinColumn(name = "order_id")
-	private OrderEntity order;
-	@ManyToOne
-	@JoinColumn(name = "product_id")
-	private ProductEntity product;
-	private OrderProductEntity(Long quantity, OrderEntity order, ProductEntity product) {
-		this.quantity = quantity;
-		this.order = order;
-		this.product = product;
-	}
-	public static OrderProductEntity of(Long quantity, OrderEntity order, ProductEntity product){
-		OrderProductEntity orderProduct = new OrderProductEntity(quantity,order,product);
-		// OrderProduct 생성 시 각각 부모Entity인 ProductEntity , OrderEntity에 반영
-		order.mapToOrderProduct(orderProduct);
-		product.mapToOrderProduct(orderProduct);
-		return orderProduct;
-	}
-}
-```
+> >
+> > ```java
+> > @Entity
+> > @Getter
+> > @NoArgsConstructor
+> > @Table(name="OrderProduct")
+> > public class OrderProductEntity extends BaseEntity {
+> > 	private Long quantity;
+> > 	// Mapping Table이므로 양쪽 Table을 1:1로 참조하는 field를 갖는다.
+> > 	@ManyToOne
+> > 	@JoinColumn(name = "order_id")
+> > 	private OrderEntity order;
+> > 	@ManyToOne
+> > 	@JoinColumn(name = "product_id")
+> > 	private ProductEntity product;
+> > 	private OrderProductEntity(Long quantity, OrderEntity order, ProductEntity product) {
+> > 		this.quantity = quantity;
+> > 		this.order = order;
+> > 		this.product = product;
+> > 	}
+> > 	public static OrderProductEntity of(Long quantity, OrderEntity order, ProductEntity product){
+> > 		OrderProductEntity orderProduct = new OrderProductEntity(quantity,order,product);
+> > 		// OrderProduct 생성 시 각각 부모Entity인 ProductEntity , OrderEntity에 반영
+> > 		order.mapToOrderProduct(orderProduct);
+> > 		product.mapToOrderProduct(orderProduct);
+> > 		return orderProduct;
+> > 	}
+> > }
+> > ```
 
 > > **`편의 메서드`를 정의하여 `Mapping Table` 기준 양쪽 `부모 Entity` 정의**  
 > > 。`OrderEntity`와 `ProductEntity`는 `Mapping Table`에 대해 `1:N 관계`이므로  **`List<OrderProductEntity> 객체`를 가지는 `@OneToMany`이 선언된 `Field`를 정의**  
 > > ▶ 각각 `부모 Entity`이므로 `OrderProductEntity객체` 생성 시 해당 `@OneToMany 필드객체`로 추가하는 `메서드`도 구현
-
-```java
-@Getter
-@Entity
-@NoArgsConstructor
-@Table(name= "Product")
-public class ProductEntity extends BaseEntity {
-	private String name;
-	private Long price;
-	private Long stock;
-	@Enumerated(EnumType.STRING)
-	private ProductStatus status;
-    // Mapping Table 역할의 Entity와 1:N 관계에서 부모
-	@OneToMany(mappedBy="product")
-	private List<OrderProductEntity> orderProductEntities = new ArrayList<>();
-    // OrderProduct 생성 시 수작업으로 양방향 관계에 있는 Entity의
-	// @OneToMany가 선언된 List 필드에 추가해야한다.
-    public void mapToOrderProduct(OrderProductEntity orderProductEntity){
-		orderProductEntities.add(orderProductEntity);
-	}
-}
-```
-
-```java
-@Entity
-@Getter
-@Table(name = "Orders")
-public class OrderEntity extends BaseEntity {
-	@Embedded
-	private Receiver receiver;
-	@Enumerated(EnumType.STRING)
-	private OrderStatus orderStatus;
-	private LocalDateTime deliveredAt;
-	// Mapping Table 역할의 Entity와 1:N 관계에서 부모
-	@OneToMany(mappedBy = "order")
-	List<OrderProductEntity> orderProductEntities = new ArrayList<>();
-    // OrderProduct 생성 시 수작업으로 양방향 관계에 있는 Entity의
-	// @OneToMany가 선언된 List 필드에 추가해야한다.
-    public void mapToOrderProduct(OrderProductEntity orderProductEntity){
-		orderProductEntities.add(orderProductEntity);
-	}
-}
-```
-
+> >
+> > ```java
+> > @Getter
+> > @Entity
+> > @NoArgsConstructor
+> > @Table(name= "Product")
+> > public class ProductEntity extends BaseEntity {
+> > 	private String name;
+> > 	private Long price;
+> > 	private Long stock;
+> > 	@Enumerated(EnumType.STRING)
+> > 	private ProductStatus status;
+> >     // Mapping Table 역할의 Entity와 1:N 관계에서 부모
+> > 	@OneToMany(mappedBy="product")
+> > 	private List<OrderProductEntity> orderProductEntities = new ArrayList<>();
+> >     // OrderProduct 생성 시 수작업으로 양방향 관계에 있는 Entity의
+> > 	// @OneToMany가 선언된 List 필드에 추가해야한다.
+> >     public void mapToOrderProduct(OrderProductEntity orderProductEntity){
+> > 		orderProductEntities.add(orderProductEntity);
+> > 	}
+> > }
+> > ```
+> >
+> > ```java
+> > @Entity
+> > @Getter
+> > @Table(name = "Orders")
+> > public class OrderEntity extends BaseEntity {
+> > 	@Embedded
+> > 	private Receiver receiver;
+> > 	@Enumerated(EnumType.STRING)
+> > 	private OrderStatus orderStatus;
+> > 	private LocalDateTime deliveredAt;
+> > 	// Mapping Table 역할의 Entity와 1:N 관계에서 부모
+> > 	@OneToMany(mappedBy = "order")
+> > 	List<OrderProductEntity> orderProductEntities = new ArrayList<>();
+> >     // OrderProduct 생성 시 수작업으로 양방향 관계에 있는 Entity의
+> > 	// @OneToMany가 선언된 List 필드에 추가해야한다.
+> >     public void mapToOrderProduct(OrderProductEntity orderProductEntity){
+> > 		orderProductEntities.add(orderProductEntity);
+> > 	}
+> > }
+> > ```
+> >
 > > ![](/assets/images/velog/953bb6a0c7cc0df36d5fd9e5b25e1965b860eab186963ce9d08e2f631b16ab32.png)
 > >
 > > ▶ `Mapping Table`에 각각 `부모`인 `DB Table`을 참조하는 `FK Field`가 생성
@@ -470,37 +470,37 @@ public class OrderEntity extends BaseEntity {
 >
 > > ** `OrderProductEntity`가 생성 된 경우 `양방향관계`의 `부모 Entity`의 `@OneToMany List<> 필드`에도 생성된 `Entity 객체`를 추가해야한다.**  
 > > 。해당 `mapping`용 `메서드`를 `부모Entity` 내 구현하여 추후 `Mapping Table` 용도의 `Entity 객체`가 새로 생성된 경우 해당 `메서드`를 통해 반영
-
-```java
-      // 부모 Entity 내 반영
-public void mapToOrderProduct(OrderProductEntity orderProductEntity){
-		orderProductEntities.add(orderProductEntity);
-	}
-```
+> >
+> > ```java
+> >       // 부모 Entity 내 반영
+> > public void mapToOrderProduct(OrderProductEntity orderProductEntity){
+> > 		orderProductEntities.add(orderProductEntity);
+> > 	}
+> > ```
 
 > > **`자식 Entity 객체`를 생성 시 해당 `Entity객체` 내부의 `static factory method`를 통해 `Entity객체`를 생성하면서 `부모 Entity`의 `매핑용메서드`를 호출하여 전달**
-
-```java
-@ManyToOne
-	@JoinColumn(name = "order_id")
-	private OrderEntity order;
-	@ManyToOne
-	@JoinColumn(name = "product_id")
-	private ProductEntity product;
-	private OrderProductEntity(Long quantity, OrderEntity order, ProductEntity product) {
-		this.quantity = quantity;
-		this.order = order;
-		this.product = product;
-	}
-	public static OrderProductEntity of(Long quantity, OrderEntity order, ProductEntity product){
-		OrderProductEntity orderProduct = new OrderProductEntity(quantity,order,product);
-		// OrderProduct 생성 시 각각 부모Entity인 ProductEntity , OrderEntity에 반영
-		order.mapToOrderProduct(orderProduct);
-		product.mapToOrderProduct(orderProduct);
-		return orderProduct;
-	}
-```
-
+> >
+> > ```java
+> > @ManyToOne
+> > 	@JoinColumn(name = "order_id")
+> > 	private OrderEntity order;
+> > 	@ManyToOne
+> > 	@JoinColumn(name = "product_id")
+> > 	private ProductEntity product;
+> > 	private OrderProductEntity(Long quantity, OrderEntity order, ProductEntity product) {
+> > 		this.quantity = quantity;
+> > 		this.order = order;
+> > 		this.product = product;
+> > 	}
+> > 	public static OrderProductEntity of(Long quantity, OrderEntity order, ProductEntity product){
+> > 		OrderProductEntity orderProduct = new OrderProductEntity(quantity,order,product);
+> > 		// OrderProduct 생성 시 각각 부모Entity인 ProductEntity , OrderEntity에 반영
+> > 		order.mapToOrderProduct(orderProduct);
+> > 		product.mapToOrderProduct(orderProduct);
+> > 		return orderProduct;
+> > 	}
+> > ```
+> >
 > > ▶ `OrderProduct 객체` 생성 시 `연관관계`의 양쪽 `부모 Entity`의 `List 필드`에도 추가하는 `메서드` 실행
 
 > **```@ManyToMany```** `N:M` :  
@@ -508,21 +508,21 @@ public void mapToOrderProduct(OrderProductEntity orderProductEntity){
 >
 > 。`@ManyToMany`를 적용하는 경우 `Hibernate`는 자동으로 `Mapping table`을 생성.  
 > ▶ `@JoinTable`을 통해 해당 `Mapping Table`에 대한 설정을 수행
-
-```java
- // JPA는 @ManyToMany 지정 시 Hibernate가 자동으로 Mapping table을 생성.
-	// @JoinTable(name = "지정할매핑테이블이름", joinColumns(name="조인할ON컬럼명"))
-	@ManyToMany(fetch = FetchType.EAGER)
-	@JoinTable(
-		name = "products_categories",
-		joinColumns = @JoinColumn(name = "product_id"),
-		// 반대편에서 조인할 ON컬럼명
-		inverseJoinColumns = @JoinColumn(name = "category_id")
-	)
-	private List<Category> categories = new ArrayList<>();
-```
-
-```java
-  @ManyToMany(fetch = FetchType.EAGER, mappedBy = "categories")
-	private List<Product> products = new ArrayList<>();
-```
+>
+> ```java
+>  // JPA는 @ManyToMany 지정 시 Hibernate가 자동으로 Mapping table을 생성.
+> 	// @JoinTable(name = "지정할매핑테이블이름", joinColumns(name="조인할ON컬럼명"))
+> 	@ManyToMany(fetch = FetchType.EAGER)
+> 	@JoinTable(
+> 		name = "products_categories",
+> 		joinColumns = @JoinColumn(name = "product_id"),
+> 		// 반대편에서 조인할 ON컬럼명
+> 		inverseJoinColumns = @JoinColumn(name = "category_id")
+> 	)
+> 	private List<Category> categories = new ArrayList<>();
+> ```
+>
+> ```java
+>   @ManyToMany(fetch = FetchType.EAGER, mappedBy = "categories")
+> 	private List<Product> products = new ArrayList<>();
+> ```

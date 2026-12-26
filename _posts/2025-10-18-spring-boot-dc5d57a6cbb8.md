@@ -24,12 +24,12 @@ last_modified_at: 2026-11-09 01:00:10 +0900
 > > ▶ 모든 `Spring 프로젝트`는 `진입점 클래스`의 동등 또는 `하위클래스`로 지정해야한다.
 > >
 > > 。해당 `Annotation`이 선언된 `Configuration Class`로서 내부에 `@Bean Method`를 선언할 수 있음
-
-```java
-@SpringBootApplication
-public class Practice2Application {
-    public static void main(String[] args) {
-        SpringApplication.run(Practice2Application.class, args);
-    }
-}
-```
+> >
+> > ```java
+> > @SpringBootApplication
+> > public class Practice2Application {
+> >     public static void main(String[] args) {
+> >         SpringApplication.run(Practice2Application.class, args);
+> >     }
+> > }
+> > ```

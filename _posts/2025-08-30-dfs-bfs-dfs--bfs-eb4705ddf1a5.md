@@ -27,74 +27,74 @@ last_modified_at: 2026-11-03 11:53:04 +0900
 >
 > > **코드 구현**  
 > > 。`DFS` : 재귀함수 구현 / `BFS` : `Queue 자료구조` 이용 구현
-
-```java
-import java.io.BufferedReader;
-import java.io.InputStreamReader;
-import java.io.IOException;
-import java.util.StringTokenizer;
-import java.util.Queue;
-import java.util.ArrayList;
-import java.util.LinkedList;
-import java.util.Collections;
-public class testcase1  {
-	static ArrayList<Integer>[] A;
-	static boolean[] visited1, visited2;
-	static int N,M,V;
-	static StringBuffer sb1, sb2;
-	static Queue<Integer> queue = new LinkedList<>();
-	public static void main(String[] args) throws IOException {
-		BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
-		StringTokenizer st = new StringTokenizer(br.readLine());
-		N = Integer.parseInt(st.nextToken());
-		A = new ArrayList[N+1];
-		visited1 = new boolean[N+1];
-		visited2 = new boolean[N+1];
-		sb1 = new StringBuffer();
-		sb2 = new StringBuffer();
-		M = Integer.parseInt(st.nextToken());
-		V = Integer.parseInt(st.nextToken());
-		for( int i = 1 ; i <= N ; i++ ) A[i] = new ArrayList<Integer>();
-		for( int i = 0 ; i < M ; i++ ) {
-			st = new StringTokenizer(br.readLine());
-			int start = Integer.parseInt(st.nextToken());
-			int end = Integer.parseInt(st.nextToken());
-			A[start].add(end);
-			A[end].add(start);
-		}
-		for( int i = 1 ; i <= N ; i++ ) {
-			Collections.sort(A[i]);
-		}
-		DFS(V);
-		BFS(V);
-		System.out.println(sb1.toString());
-		System.out.println(sb2.toString());
-	}
-	public static void DFS(int node) {
-		visited1[node] = true;
-		sb1.append(node + " ");
-		for(int i : A[node]) {
-			if (!visited1[i]) {
-				DFS(i);
-			}
-		}
-	}
-	public static void BFS(int node) {
-		queue.add(node);
-		visited2[node] = true;
-		while ( !queue.isEmpty() ) {
-			int curr = queue.poll();
-			sb2.append(curr + " ");
-			for(int i : A[curr] ) {
-				if ( !visited2[i] ) {
-					visited2[i] = true;
-					queue.add(i);
-				}
-			}
-		}
-	}
-}
-```
-
+> >
+> > ```java
+> > import java.io.BufferedReader;
+> > import java.io.InputStreamReader;
+> > import java.io.IOException;
+> > import java.util.StringTokenizer;
+> > import java.util.Queue;
+> > import java.util.ArrayList;
+> > import java.util.LinkedList;
+> > import java.util.Collections;
+> > public class testcase1  {
+> > 	static ArrayList<Integer>[] A;
+> > 	static boolean[] visited1, visited2;
+> > 	static int N,M,V;
+> > 	static StringBuffer sb1, sb2;
+> > 	static Queue<Integer> queue = new LinkedList<>();
+> > 	public static void main(String[] args) throws IOException {
+> > 		BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+> > 		StringTokenizer st = new StringTokenizer(br.readLine());
+> > 		N = Integer.parseInt(st.nextToken());
+> > 		A = new ArrayList[N+1];
+> > 		visited1 = new boolean[N+1];
+> > 		visited2 = new boolean[N+1];
+> > 		sb1 = new StringBuffer();
+> > 		sb2 = new StringBuffer();
+> > 		M = Integer.parseInt(st.nextToken());
+> > 		V = Integer.parseInt(st.nextToken());
+> > 		for( int i = 1 ; i <= N ; i++ ) A[i] = new ArrayList<Integer>();
+> > 		for( int i = 0 ; i < M ; i++ ) {
+> > 			st = new StringTokenizer(br.readLine());
+> > 			int start = Integer.parseInt(st.nextToken());
+> > 			int end = Integer.parseInt(st.nextToken());
+> > 			A[start].add(end);
+> > 			A[end].add(start);
+> > 		}
+> > 		for( int i = 1 ; i <= N ; i++ ) {
+> > 			Collections.sort(A[i]);
+> > 		}
+> > 		DFS(V);
+> > 		BFS(V);
+> > 		System.out.println(sb1.toString());
+> > 		System.out.println(sb2.toString());
+> > 	}
+> > 	public static void DFS(int node) {
+> > 		visited1[node] = true;
+> > 		sb1.append(node + " ");
+> > 		for(int i : A[node]) {
+> > 			if (!visited1[i]) {
+> > 				DFS(i);
+> > 			}
+> > 		}
+> > 	}
+> > 	public static void BFS(int node) {
+> > 		queue.add(node);
+> > 		visited2[node] = true;
+> > 		while ( !queue.isEmpty() ) {
+> > 			int curr = queue.poll();
+> > 			sb2.append(curr + " ");
+> > 			for(int i : A[curr] ) {
+> > 				if ( !visited2[i] ) {
+> > 					visited2[i] = true;
+> > 					queue.add(i);
+> > 				}
+> > 			}
+> > 		}
+> > 	}
+> > }
+> > ```
+> >
 > > 。`BFS`에서 `Queue`에서 `poll`한 `노드`를 통해 `인접리스트`에서 `인접노드`를 `forEach()`한 후 `방문배열`에서 `false`인 경우 `방문배열`에 `true`로 기록하면서 `Queue`에 삽입을 반복  
 > > ▶ `Queue`가 빌때까지 반복

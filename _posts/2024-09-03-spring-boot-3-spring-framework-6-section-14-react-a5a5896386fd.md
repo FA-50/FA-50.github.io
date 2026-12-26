@@ -272,20 +272,21 @@ return (
 >>> **`JSX`에 CSS를 적용하는 방법**
 >>>- **`JSX` 태그의 `style` 속성에 정의**
  >>>>- 태그의 `style={스타일링Object객체}`에 직접 스타일링 코드를 작성.
->>>>```jsx
-<button style={{backgroundColor:"#00a5ab"}}>속성에 직접명시</button>
->>>>```
+> > > > ```jsx
+> > > > <button style={{backgroundColor:"#00a5ab"}}>속성에 직접명시</button>
+> > > > ```
+> > > >
 >>>>- `Object객체`로서 스타일링 코드를 작성하여 `style={Object객체}`으로 적용. 
   。`value`는 문자열 형식으로 작성.
   。`key`에서 설정할 스타일명은 기존 `CSS`의 스타일명에서 `-`부분 뒤에 있는 문자열을 대문자로 표현.
    ex) `font-size` ▶ `fontSize`
->>>>```jsx
-const btnStyle={
-  fontSize:"16px",
-  backgroundColor:"red"
-}  
-<button style={btnStyle}>style속성에 배열로명시</button>
->>>>```
+> > > > ```jsx
+> > > > const btnStyle={
+> > > >   fontSize:"16px",
+> > > >   backgroundColor:"red"
+> > > > }  
+> > > > <button style={btnStyle}>style속성에 배열로명시</button>
+> > > > ```
 ![](/assets/images/velog/b19cc222125938594d928c931d90e7fddd99685429214348aaddd652de9bb91f.png)
 >>>- <br>
                     <br>
@@ -400,33 +401,33 @@ export function useCounter() {
 }
 >>>>```
  。`Context`에 `Global State` 지정
->>>>```jsx
-import React from "react";
-import { CounterProvider } from "./CounterContext";
-import Counter from "./Counter";
-export default function App() {
-  return (
-    <CounterProvider>
-      <Counter />
-    </CounterProvider>
-  );
-}
->>>>```
+> > > > ```jsx
+> > > > import React from "react";
+> > > > import { CounterProvider } from "./CounterContext";
+> > > > import Counter from "./Counter";
+> > > > export default function App() {
+> > > >   return (
+> > > >     <CounterProvider>
+> > > >       <Counter />
+> > > >     </CounterProvider>
+> > > >   );
+> > > > }
+> > > > ```
  。Component 위계설정
->>>>```jsx
-import React from "react";
-import { useCounter } from "./CounterContext";
-export default function Counter() {
-  const { state, dispatch } = useCounter();
-  return (
-    <div>
-      <h2>Count: {state.count}</h2>
-      <button onClick={() => dispatch({ type: "INCREMENT" })}>+</button>
-      <button onClick={() => dispatch({ type: "DECREMENT" })}>-</button>
-    </div>
-  );
-}
->>>>```
+> > > > ```jsx
+> > > > import React from "react";
+> > > > import { useCounter } from "./CounterContext";
+> > > > export default function Counter() {
+> > > >   const { state, dispatch } = useCounter();
+> > > >   return (
+> > > >     <div>
+> > > >       <h2>Count: {state.count}</h2>
+> > > >       <button onClick={() => dispatch({ type: "INCREMENT" })}>+</button>
+> > > >       <button onClick={() => dispatch({ type: "DECREMENT" })}>-</button>
+> > > >     </div>
+> > > >   );
+> > > > }
+> > > > ```
 자식 Component에서 Context를 통해 State의 Update 수행                 
 >>-  <br>
          <br>
@@ -677,9 +678,10 @@ ex) ```npm install --save react-router-dom```
                   <br>
 >>- **```network read ECONNRESET```이 발생할 때 해결 방법**
 。```PowerShell```에 다음 구문을 입력 후 재시도.
->>```
-npm config set registry http://registry.npmjs.org/
->>```
+> > ```
+> > npm config set registry http://registry.npmjs.org/
+> > ```
+> >
 >- <br>
                   <br>
 >- **```Create React App```을 통해 생성된 React Application 둘러보기**
@@ -700,14 +702,14 @@ ex ) ```<title>Todo App</title>```로 수정 시 해당 Local URL tab의 이름�
 。React Application을 초기화 및 `App Component`를 렌더링하는 Module( = `js`파일 ).
 ▶ `App Component`로서 ```index.html```에 의해 호출되어 Application을** 동적으로 렌더링**
 。**```src/index.css```** : Application의 `VIEW` 전체에 대한 `Styling` 정보를 포함.
->>>```javascript
-const root = ReactDOM.createRoot(document.getElementById('root')); // index.html의 <div id="root"></div>로 접근.
-root.render(
-  <React.StrictMode> // App Component 정의
-    <App />  // App.js 의 App() Component를 가져옴.
-  </React.StrictMode>
-);
->>>```
+> > > ```javascript
+> > > const root = ReactDOM.createRoot(document.getElementById('root')); // index.html의 <div id="root"></div>로 접근.
+> > > root.render(
+> > >   <React.StrictMode> // App Component 정의
+> > >     <App />  // App.js 의 App() Component를 가져옴.
+> > >   </React.StrictMode>
+> > > );
+> > > ```
 **```<App />```** : 
 。```src/App.js```의 `App() Component`가 load되는 부분.
      ▶ 해당 태그의 양식은 `<Component이름/>`으로 작성
@@ -723,30 +725,30 @@ root.render(
 。**```src/App.css```** : 해당 App Component에 대한 `Styling `정보를 포함.
 。**```src/App.test.js```** : 해당 App Component에 대해서 `Unit Test`를 수행하는 Module.
 ▶ Spring의 경우, ```src/main/java``` 에 `production code`, ```src/test/java```에 `test code`가 따로 분리되어 존재하지만, **JavaScript는 `production code`와 `test code`가 함께 존재**
->>>```javascript
-import logo from './logo.svg';
-import './App.css';
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer">
-         My Todo Application Updated
-        </a>
-      </header>
-    </div>
-  );
-}
-export default App;
->>>```
+> > > ```javascript
+> > > import logo from './logo.svg';
+> > > import './App.css';
+> > > function App() {
+> > >   return (
+> > >     <div className="App">
+> > >       <header className="App-header">
+> > >         <img src={logo} className="App-logo" alt="logo" />
+> > >         <p>
+> > >           Edit <code>src/App.js</code> and save to reload.
+> > >         </p>
+> > >         <a
+> > >           className="App-link"
+> > >           href="https://reactjs.org"
+> > >           target="_blank"
+> > >           rel="noopener noreferrer">
+> > >          My Todo Application Updated
+> > >         </a>
+> > >       </header>
+> > >     </div>
+> > >   );
+> > > }
+> > > export default App;
+> > > ```
 。해당 Component의 ```<div>```태그 내용 수정 시 다음처럼 수정됨.
 ![](/assets/images/velog/6442174e33b43058b3a50b09bc20327807f3ccdb82350c7117d4e45b38f65361.png)
 >- <br>
@@ -822,42 +824,42 @@ function App() {
   );
 }
  >>```
->>```jsx
-import './App.css';
-import {Component} from 'react'
-// App() Component
-function App() { 
-  return (
-    <div className="App">
-      App() Component
-      <First/>
-      <Second/>
-    </div>
-  );
-}
-// App() Component의 자식 Function Component
-// Component 생성 시 function으로 선언.
-function First(){
-  return (
-      <div>
-        First() Component
-      </div>
-  )
-}
-// App() Component의 자식 Class Component
-// React Framework의 Component를 상속.
-// Rendering Method를 통해 태그요소를 return.
-class Second extends Component{
-  render() {
-    return(
-      <div>
-        Second() Component
-      </div>
-    )
-  };
-}
-export default App;
->>```
+> > ```jsx
+> > import './App.css';
+> > import {Component} from 'react'
+> > // App() Component
+> > function App() { 
+> >   return (
+> >     <div className="App">
+> >       App() Component
+> >       <First/>
+> >       <Second/>
+> >     </div>
+> >   );
+> > }
+> > // App() Component의 자식 Function Component
+> > // Component 생성 시 function으로 선언.
+> > function First(){
+> >   return (
+> >       <div>
+> >         First() Component
+> >       </div>
+> >   )
+> > }
+> > // App() Component의 자식 Class Component
+> > // React Framework의 Component를 상속.
+> > // Rendering Method를 통해 태그요소를 return.
+> > class Second extends Component{
+> >   render() {
+> >     return(
+> >       <div>
+> >         Second() Component
+> >       </div>
+> >     )
+> >   };
+> > }
+> > export default App;
+> > ```
 ![](/assets/images/velog/4ce8d40851c15778c3c7a80229ed1e894ec2d32c6e948a2879286c68e47926de.png)
   。다음처럼 `App.js`의 `App() Component`에 자식 Component가 포함되어 Page에 표현됨.
                           <span>
@@ -883,80 +885,82 @@ export default App;
 >>- **React Component 코드를 포함할 `.jsx` Module 생성 및 `App.js`에서 활용**
        。`src/components/특정디렉토리` 경로 아래에 React Component 코드를 포함한 `.jsx`파일을 생성.
       。 **`export Component명`** , **`import Export한Component명 from '컴포넌트경로'`** 활용.
->>```jsx
- //         src/components/practice1/First.jsx 
- // export를 통해 해당 Component를 다른 모듈에서 import하여 사용가능하도록 설정.
-export default function First(){
-  return (
-      <div>
-        First() Component
-      </div>
-  )
-}
->>```
->>```jsx
- //         src/components/practice2/Second.jsx
-// export를 통해 해당 Component를 다른 모듈에서 import하여 사용가능하도록 설정.
-export default function Second(){
-  return (
-    <div>
-      Second() Component
-    </div>
-  )
-}
->>```
+> > ```jsx
+> >  //         src/components/practice1/First.jsx 
+> >  // export를 통해 해당 Component를 다른 모듈에서 import하여 사용가능하도록 설정.
+> > export default function First(){
+> >   return (
+> >       <div>
+> >         First() Component
+> >       </div>
+> >   )
+> > }
+> > ```
+> >
+> > ```jsx
+> >  //         src/components/practice2/Second.jsx
+> > // export를 통해 해당 Component를 다른 모듈에서 import하여 사용가능하도록 설정.
+> > export default function Second(){
+> >   return (
+> >     <div>
+> >       Second() Component
+> >     </div>
+> >   )
+> > }
+> > ```
 。 `export Component명`의 선언하는 위치는 자유.
   ▶ `export function Component명(){}` 또는 `function Component명(){} export Component명`                          
->>```jsx
-import './App.css';
-        // 다른 React Component를 포함하는 모듈에서 Component를 import. 
-import First from './components/practice1/First';
-import Second from './components/practice2/Second';
-// App() Component
-function App() { +
-  return (
-    <div className="App">
-      App() Component
-      <First/>
-      <Second/>
-    </div>
-  );
-}
-export default App;
->>```
+> > ```jsx
+> > import './App.css';
+> >         // 다른 React Component를 포함하는 모듈에서 Component를 import. 
+> > import First from './components/practice1/First';
+> > import Second from './components/practice2/Second';
+> > // App() Component
+> > function App() { +
+> >   return (
+> >     <div className="App">
+> >       App() Component
+> >       <First/>
+> >       <Second/>
+> >     </div>
+> >   );
+> > }
+> > export default App;
+> > ```
 。이때, Import할 Component의 수가 많아지면 상단의 구문이 매우 복잡하므로, 이를 중계해서 처리하는 `.jsx` 파일을 하나 더 생성하여 처리하면 깔끔하다.
->>```jsx
- // Assemble.jsx
-// Named Import
-import {First, Second} from './practice1/First'
-// Default Import
-import Third from './practice2/Third'
-import Fourth from './practice2/Fourth'
-export default function Assemble(){
-  return(
-    <div>
-      <First/>
-      <Second/>
-      <Third/>
-      <Fourth/>
-    </div>
-  )
-}
->>```
->>```jsx
-  // App.js
-import './App.css';
-import Assemble from './components/Assemble'
-// App() Component
-function App() { 
-  return (
-    <div className="App">
-      <Assemble/>
-    </div>    
-  );
-}
-export default App;
->>```
+> > ```jsx
+> >  // Assemble.jsx
+> > // Named Import
+> > import {First, Second} from './practice1/First'
+> > // Default Import
+> > import Third from './practice2/Third'
+> > import Fourth from './practice2/Fourth'
+> > export default function Assemble(){
+> >   return(
+> >     <div>
+> >       <First/>
+> >       <Second/>
+> >       <Third/>
+> >       <Fourth/>
+> >     </div>
+> >   )
+> > }
+> > ```
+> >
+> > ```jsx
+> >   // App.js
+> > import './App.css';
+> > import Assemble from './components/Assemble'
+> > // App() Component
+> > function App() { 
+> >   return (
+> >     <div className="App">
+> >       <Assemble/>
+> >     </div>    
+> >   );
+> > }
+> > export default App;
+> > ```
 。 `App.js`에 import한 Component들을 중간에 `Assemble.jsx` 모듈을 하나 생성하여 정리하여 깔끔하게 정리.
                             <br>
 >>- **Component의 `export , import` 활용 례**
@@ -964,51 +968,53 @@ export default App;
      >>>- **`export default Component명`** :  
              。모듈에서 기본적으로 export할 `Default Component` 선언.
              ▶ 다른 모듈에서 참조 시 `import Component명 from '모듈경로'`로 중괄호 `{ }` 생략.
->>>```jsx
-  // 단일 Component를 Export.
-export default function First(){ 
-  return (
-      <div>
-        First() Component
-      </div> 
-  )
-}
->>>```
+> > > ```jsx
+> > >   // 단일 Component를 Export.
+> > > export default function First(){ 
+> > >   return (
+> > >       <div>
+> > >         First() Component
+> > >       </div> 
+> > >   )
+> > > }
+> > > ```
+> > >
 >>>- **`export Component명`** : 
         。모듈에서 다른 모듈로 복수 이상의 Component를 Export할 경우의 Component에 선언.
         。 동일한 `Module` 이내에 존재하는 Component를 참조 시에도 해당 `Component`는 export가 선언되어있어야한다. 
       ▶ 다른 모듈에서 받을때는 `import { Compnent명, ... }` 의 중괄호로 받아서 활용.
->>>```jsx
- // 복수의 Component를 Export.
-export function First(){ 
-  return (
-      <div>
-        First() Component
-      </div>
-  )
-}
-export function Second(){
-  return (
-    <div>
-      Second() Component
-    </div>
-  )
-}
->>>``` 
+> > > ```jsx
+> > >  // 복수의 Component를 Export.
+> > > export function First(){ 
+> > >   return (
+> > >       <div>
+> > >         First() Component
+> > >       </div>
+> > >   )
+> > > }
+> > > export function Second(){
+> > >   return (
+> > >     <div>
+> > >       Second() Component
+> > >     </div>
+> > >   )
+> > > }
+> > > ``` 
 .
 >>>- **`import Export한Component명 from '컴포넌트경로'`** : 
       。**`defalut import` : `import Export한Component명 from '컴포넌트경로'`** 
       。특정모듈의 `export default`가 선언된 Component를 Export할 경우의 import를 정의.
->>>```jsx
-import First from './components/practice1/First';
->>>```
+> > > ```jsx
+> > > import First from './components/practice1/First';
+> > > ```
+> > >
 >>>- **`named import` : `import { Component명1, Component명2 , ... } from '모듈경로'`** : 
         。특정 Module의 **복수 이상의 Component**를 import할 경우 중괄호 ( `{ }` ) 로 수신.
      ▶ **import에서 중괄호를 사용하지 않는 경우** `default import`로서 `export default`가 선언된 Component만 import.
     ▶ `{ Component명 }`이 선언된 경우 `export default Component`를 import하지 못한다.
->>>```jsx
-import {First, Second} from './components/practice1/First';
->>>```
+> > > ```jsx
+> > > import {First, Second} from './components/practice1/First';
+> > > ```
  >>- <BR>
       <BR>
 >>- **`JSX`에 `JS` 변수 전달하여 표현하기**
@@ -1051,35 +1057,35 @@ export default App;
  >>>- **```배열.map(람다식)```** : 
   。람다식의 매개변수를 배열의 요소로 받은 후 순회하면서 람다식에서 구현된 기능을 수행. 
   ▶ 실무에서 자주사용.
->>>```javascript
-const kv = {
-  properties:["naver","kakao","instagram"],
-  func : kv.properties.map((property)=>{
-    return property;
-  })
-}
-kv.func
->>>```
+> > > ```javascript
+> > > const kv = {
+> > >   properties:["naver","kakao","instagram"],
+> > >   func : kv.properties.map((property)=>{
+> > >     return property;
+> > >   })
+> > > }
+> > > kv.func
+> > > ```
   
 >- **리액트 실습 : `CSS`와 `State`를 활용하여 카운터 Application 구축 ** 
 。`css` 코드를 import하여 `className="CSS클래스명"`으로 CSS 스타일링 적용.
->```css
-.countBtn{
-  text-align:cetner;
-  background-color:green;
-  font-size:16px;
-  padding : 15px;
-  margin:10px;
-  color:white;
-  border-radius: 30px;
-  border-color:black;
-  border-width:5px;
-}
-.count{
-  font-size:150px;
-  padding:20px;
-}
->```
+> ```css
+> .countBtn{
+>   text-align:cetner;
+>   background-color:green;
+>   font-size:16px;
+>   padding : 15px;
+>   margin:10px;
+>   color:white;
+>   border-radius: 30px;
+>   border-color:black;
+>   border-width:5px;
+> }
+> .count{
+>   font-size:150px;
+>   padding:20px;
+> }
+> ```
 。**`onClick`** : `<button onClick={increment}>increment</button>`
 `JSX`에서 `<button>` 태그의 `onClick` 이벤트를 통해 Javascript 함수 사용 시 `onClick={JS함수명}`으로 작성.
    ▶ 기존 `HTML`에서는 `HTML`태그에 Javascript 함수 사용 시 `onclick="JS함수명()"`으로 문자열과 매개변수를 같이 표현해야했으나, `JSX`에서는 중괄호에 JS함수명만 기입하여 활용.
@@ -1087,47 +1093,47 @@ kv.func
 。**`State`** : `Hook( = useState )`를 활용한 `Functional Component`에서 상태( = 데이터 )를 저장.
   ▶ `useState(초기값)`을 통해 반환되는 **`현재State값`과 `StateUpdate함수`에서 `StateUpdate함수`로 State 변경 시 해당 State의 Component가 다시 Rendering**
        ▶ **`현재state값`**은 직접 수정하면 안되고 반드시 `StateUpdate함수`를 활용하여 수정.
->```jsx
-import './Counter.css'
-import {useState} from 'react'
-export default function Counter(){
-    // useState(초기값)을 통해 구조분해로 [현재State값 , StateUpdate함수] 도출
-  const [state,StateFunc] = useState(0)
-  function increment(){
-    StateFunc(
-      state+1
-    )
-  } ;
-  function decrement(){
-    StateFunc(
-      state-1
-    )
-  }
-  return (
-    <div className="Counter">
-      <div className="count">{state}</div>
-      <button className="countBtn" onClick={increment}>increment</button>
-      <button className="countBtn" onClick={decrement}>decrement</button>
-    </div>
-  )
-}                        
->```
+> ```jsx
+> import './Counter.css'
+> import {useState} from 'react'
+> export default function Counter(){
+>     // useState(초기값)을 통해 구조분해로 [현재State값 , StateUpdate함수] 도출
+>   const [state,StateFunc] = useState(0)
+>   function increment(){
+>     StateFunc(
+>       state+1
+>     )
+>   } ;
+>   function decrement(){
+>     StateFunc(
+>       state-1
+>     )
+>   }
+>   return (
+>     <div className="Counter">
+>       <div className="count">{state}</div>
+>       <button className="countBtn" onClick={increment}>increment</button>
+>       <button className="countBtn" onClick={decrement}>decrement</button>
+>     </div>
+>   )
+> }                        
+> ```
 。`JSX`에 변수는 중괄호 `{ }`로 반영.
 。 `현재State값`의 변경은 즉시 적용이 아닌 비동기적으로 처리됨.
 >- ![](/assets/images/velog/56fb496b88367ddf9abb1a65600eaba1ff090602f6f6e62f98cd4a624bfacde6.png)
 >>- **`React Component` instance는 고유의 `State`를 갖는다**           
      。동일한 Component를 instance로서 2개 구현 시 독립적인 `State`값을 가진다.
->>```jsx
- function App() { 
-  return (
-    <div className="App">
-      <Counter/>
-      <Counter/> // 자식 Component의 instance를 2개 구현
-    </div>
-  );
-}
-export default App;
->>```
+> > ```jsx
+> >  function App() { 
+> >   return (
+> >     <div className="App">
+> >       <Counter/>
+> >       <Counter/> // 자식 Component의 instance를 2개 구현
+> >     </div>
+> >   );
+> > }
+> > export default App;
+> > ```
 ![](/assets/images/velog/445e33a59782b2aa7e9f4117158257edc6bd8004d3fb5e6760233e3ead289b64.png)
 >- <br>
    <br>
@@ -1138,20 +1144,20 @@ export default App;
   <span>
  。자식 Component에서 `function Component명(임의의props이름){ 임의의props이름.key1 }`로 매개변수에 부모Component의 객체 `Props`를 수신.
 ▶ **구조분해( `Deconstruction` ) 활용** :  **`function Component명({key1,key2, ...}){ key1 }`로 매개변수에 중괄호( `{ }` )를 활용하여 `Object객체`가 아닌 구조분해된 `key:value`로 가져오는게 좋다.** 
->```jsx
-import './App.css';
-import Counter from "./components/counter/Counter"
-function App() { 
-  return (
-    <div className="App">
-      <Counter number={1}/>
-      <Counter number={2}/>
-      <Counter number={3}/>
-    </div>
-  );
-}
-export default App;
->```
+> ```jsx
+> import './App.css';
+> import Counter from "./components/counter/Counter"
+> function App() { 
+>   return (
+>     <div className="App">
+>       <Counter number={1}/>
+>       <Counter number={2}/>
+>       <Counter number={3}/>
+>     </div>
+>   );
+> }
+> export default App;
+> ```
 。부모 Component( = `App()` )에서 각각의 자식 Component instance( = `Counter()` )에 재각각 다른 `Props` 값을 전달.
 >```jsx
 // Counter.js
@@ -1347,16 +1353,17 @@ export default function TotalCounter() {
   ![](/assets/images/velog/b3affb0c4ee8d2d4cc20e55a195a7e9ec81d0bae8b0ee6face52ca166621e414.png)
 <br>
 >- **`prop`을 통해 전달된 부모 Component의 매개변수를 포함하는 함수를 `JSX`에서 화살표함수를 활용해 직접 호출**
->```jsx
-export default function Counter({num, TotalCount}){
-		function increment(){
-      		TotalCount(num) // 부모 Component State값 감소
-    	} ;
-	return (
-          <button className="countBtn" onClick={increment}>{"+"+String(num)}</button>
-    )
-}
->```
+> >
+> > ```jsx
+> > export default function Counter({num, TotalCount}){
+> > 		function increment(){
+> >       		TotalCount(num) // 부모 Component State값 감소
+> >     	} ;
+> > 	return (
+> >           <button className="countBtn" onClick={increment}>{"+"+String(num)}</button>
+> >     )
+> > }
+> > ```
   。기존 자식 Component에서는 부모 Component로부터 `property`로 전달된 **매개변수를 포함하는** 함수( = `TotalCount(num)` )를 사용하기 위해 추가적으로 함수 `increment()`를 구현하여 안에 포함했어야 했다.
           ▶ **따로 함수를 추가 구현할 필요없이 `JSX`에서 직접 사용하기 위해서는 화살표함수를 사용**.
           `onClick={()=>함수명(매개변수)}`
@@ -1368,16 +1375,16 @@ export default function Counter({num, TotalCount}){
 }
   >```
   ▶ `JSX`코드에서 `onClick`에 직접 람다식을 통해 매개변수가 포함된 함수를 추가.
->```jsx
-export default function Counter({num, TotalCount}){
-    return (
-      <div className="Counter">
-        <button className="countBtn" onClick={()=>TotalCount(num)}>{"+"+String(num)}</button>
-        <button className="countBtn" onClick={()=>TotalCount(-num)}>{"-"+String(num)}</button>
-      </div>
-    )
-}; 
->```
+> ```jsx
+> export default function Counter({num, TotalCount}){
+>     return (
+>       <div className="Counter">
+>         <button className="countBtn" onClick={()=>TotalCount(num)}>{"+"+String(num)}</button>
+>         <button className="countBtn" onClick={()=>TotalCount(-num)}>{"-"+String(num)}</button>
+>       </div>
+>     )
+> }; 
+> ```
 
           
           
@@ -1388,22 +1395,22 @@ export default function Counter({num, TotalCount}){
                   。`React Component Tree`에서 `부모Component` 내부에 포함된 다른 하위 `Component`의 Rendering을 수행하기 위한 목적.
           <span>
                   **`children`** : `React`에서 Component의 `JSX` 내부에 포함된 요소를 의미하는 `props`
->```jsx
-const MapComponent = ({ children }) => {
-    return (
-        <div id="map" style={{ width: '100%', height: '500px' }}>
-            {children} {/* App() Component의 <button>이 여기 렌더링됨 */}
-        </div>
-    );
-};
-const App = () => {
-    return (
-        <MapComponent>
-            <button style={{ position: 'absolute', top: 10, left: 10 }}>Zoom In</button>
-        </MapComponent>
-    );
-};
->```
+> ```jsx
+> const MapComponent = ({ children }) => {
+>     return (
+>         <div id="map" style={{ width: '100%', height: '500px' }}>
+>             {children} {/* App() Component의 <button>이 여기 렌더링됨 */}
+>         </div>
+>     );
+> };
+> const App = () => {
+>     return (
+>         <MapComponent>
+>             <button style={{ position: 'absolute', top: 10, left: 10 }}>Zoom In</button>
+>         </MapComponent>
+>     );
+> };
+> ```
  。`MapComponent` 의 내부에 버튼이 추가.
  <span>
           。 `MapComponent`의 `{children}`이 `App Component`의 `<button>`으로 설정되어 버튼이 추가됨.
@@ -1453,13 +1460,13 @@ const App = () => {
             
  > **`React` & `Openlayers` 연동 **
   。`npm install ol`을 통해 OpenLayers Dependency를 정의
->```javascript
-import React ,{useContext} from 'react'
-export const MapContext = React.createContext({});
-export const useMapContext = ()=>{
-  return useContext(MapContext)
-}
->```
+> ```javascript
+> import React ,{useContext} from 'react'
+> export const MapContext = React.createContext({});
+> export const useMapContext = ()=>{
+>   return useContext(MapContext)
+> }
+> ```
  ▶ `Openlayers`의 `Map` 객체를 `Global State`로서 관리하기 위한 `Context` 생성. 
 >```jsx
 import React, { useEffect,useState, useReducer} from 'react';

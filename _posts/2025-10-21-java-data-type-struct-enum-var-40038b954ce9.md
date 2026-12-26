@@ -55,15 +55,15 @@ last_modified_at: 2026-06-23 13:54:45 +0900
 > >
 > > 。`String` : `클래스`이지만, `primitive type`처럼 활용  
 > > ▶ `new String("문자") == "문자"`
-
-```java
-int num1 = 10000000000; // 정수 리터럴 값이 100억이므로 int 범위를 초과하여 오류 발생
-long num2 = 100L;
-long num3 = 100; // 컴파일러가 long -> int로 암시적형변환 (long)100;
-        //
-char ch2 = 'A';
-int chint = ch2; // 암시적 형변환으로 (int)가 붙여짐
-```
+> >
+> > ```java
+> > int num1 = 10000000000; // 정수 리터럴 값이 100억이므로 int 범위를 초과하여 오류 발생
+> > long num2 = 100L;
+> > long num3 = 100; // 컴파일러가 long -> int로 암시적형변환 (long)100;
+> >         //
+> > char ch2 = 'A';
+> > int chint = ch2; // 암시적 형변환으로 (int)가 붙여짐
+> > ```
 
 > > **`참조` : `Reference Type`**  
 > > 。`메모리 상 주소값`을 저장하는 `변수`  
@@ -102,13 +102,13 @@ int chint = ch2; // 암시적 형변환으로 (int)가 붙여짐
 >
 > 。`Stack` 영역에서 내장형 Data Type과 유사한 변수를 생성 가능.  
 > ▶ `Class`에서 변수 생성시 `heap`영역 메모리를 사용하나 `struct`에서 변수 생성 시 **`Stack`영역 메모리**를 사용.
-
-```java
-struct Employee {
-	public string firstName;
-	public int age;
-}
-```
+>
+> ```java
+> struct Employee {
+> 	public string firstName;
+> 	public int age;
+> }
+> ```
 
 > **열거형 : `enum` ( Enumeration )** : `접근제한자 enum enum명 { 변수 }`  
 > 。고정된 `상수 집합`을 정의 시 사용하는 Data Type.  
@@ -123,18 +123,18 @@ struct Employee {
 > ▶ `객체.valueOf()` : `String`을 받아서 해당하는 `객체`의 `데이터타입`으로 변환
 >
 > 。`enum`은 `String`으로 변환 시 `enum객체.name()`으로 변환
-
-```java
-enum Day {
-    SUNDAY, MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY;
-}
-public class EnumExample {
-    public static void main(String[] args) {
-        Day today = Day.WEDNESDAY;
-    }
-}
-```
-
+>
+> ```java
+> enum Day {
+>     SUNDAY, MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY;
+> }
+> public class EnumExample {
+>     public static void main(String[] args) {
+>         Day today = Day.WEDNESDAY;
+>     }
+> }
+> ```
+>
 > > **`Enum`의 `상수`에 `변수 필드`를 포함할 수 있음**  
 > > 。`Enum`에 `상수` : `AMERICANO`, `LATTE`가 존재  
 > > ▶ `상수( 매개변수1 , ... )`으로 `고유값`을 `생성자`로 전달  
@@ -167,44 +167,44 @@ enum Season {
 ```
 
 > > **`Lombok` 사용 시 다음처럼 `축약`이 가능**
-
-```java
-// enum 매핑 클래스
-@Getter
-@RequiredArgsContructor
-enum Season {
-    SPRING("봄"), SUMMER("여름"), FALL("가을"), WINTER("겨울");
-    // 문자열을 저장할 필드
-    private final String season;
-	// 생성자 (싱글톤)
-}
-```
+> >
+> > ```java
+> > // enum 매핑 클래스
+> > @Getter
+> > @RequiredArgsContructor
+> > enum Season {
+> >     SPRING("봄"), SUMMER("여름"), FALL("가을"), WINTER("겨울");
+> >     // 문자열을 저장할 필드
+> >     private final String season;
+> > 	// 생성자 (싱글톤)
+> > }
+> > ```
 
 > > **활용 예**
-
-```java
-public enum Menu {
-	AMERICANO(4500, 5000, Map.of("en", "Americano", "kr", "아메리카노")), // 상수
-	LATTE(5500, 6000, Map.of("en", "Latte", "kr", "라떼")); // 상수
-	private final int smallPrice; // 상수의 고유의 값을 저장할 field
-	private final int largePrice;
-	private final Map<String, String> name;
-	Menu(int smallPrice, int largePrice, Map<String, String> name) { // 생성자
-		this.smallPrice = smallPrice;
-		this.largePrice = largePrice;
-		this.name = name;
-	}
-	public int price(Size size) {
-		return switch (size) {
-			case SMALL -> smallPrice;
-			case LARGE -> largePrice;
-		};
-	}
-	public String getMenuName(String lang) {
-		return name.getOrDefault(lang, name.get("en"));
-	}
-}
-```
+> >
+> > ```java
+> > public enum Menu {
+> > 	AMERICANO(4500, 5000, Map.of("en", "Americano", "kr", "아메리카노")), // 상수
+> > 	LATTE(5500, 6000, Map.of("en", "Latte", "kr", "라떼")); // 상수
+> > 	private final int smallPrice; // 상수의 고유의 값을 저장할 field
+> > 	private final int largePrice;
+> > 	private final Map<String, String> name;
+> > 	Menu(int smallPrice, int largePrice, Map<String, String> name) { // 생성자
+> > 		this.smallPrice = smallPrice;
+> > 		this.largePrice = largePrice;
+> > 		this.name = name;
+> > 	}
+> > 	public int price(Size size) {
+> > 		return switch (size) {
+> > 			case SMALL -> smallPrice;
+> > 			case LARGE -> largePrice;
+> > 		};
+> > 	}
+> > 	public String getMenuName(String lang) {
+> > 		return name.getOrDefault(lang, name.get("en"));
+> > 	}
+> > }
+> > ```
 
 > **`var` : `type 추론`**  
 > 。`지역변수`의 `타입추론`을 위한 `키워드`로서 `변수 선언` 시 `타입 생략`을 가능하게한다.  

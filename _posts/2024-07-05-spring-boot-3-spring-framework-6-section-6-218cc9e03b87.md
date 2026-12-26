@@ -53,26 +53,26 @@ H2-Database ( In-Memory DB ) 기본 사용 설정하기.
 
 > 。Spring Framework Dependencies :  
 > `Spring Web` / `Spring Data JDBC` / `Spring Data JPA`의 starter와 `H2 DataBase`의 framework를 dependency로서 설정.
-
-```xml
-<dependency>
-    <groupId>org.springframework.boot</groupId>
-    <artifactId>spring-boot-starter-data-jdbc</artifactId>
-</dependency>
-<dependency>
-    <groupId>org.springframework.boot</groupId>
-    <artifactId>spring-boot-starter-data-jpa</artifactId>
-</dependency>
-<dependency>
-    <groupId>org.springframework.boot</groupId>
-    <artifactId>spring-boot-starter-web</artifactId>
-</dependency>
-<dependency>
-    <groupId>com.h2database</groupId>
-    <artifactId>h2</artifactId>
-    <scope>runtime</scope>
-</dependency>
-```
+>
+> ```xml
+> <dependency>
+>     <groupId>org.springframework.boot</groupId>
+>     <artifactId>spring-boot-starter-data-jdbc</artifactId>
+> </dependency>
+> <dependency>
+>     <groupId>org.springframework.boot</groupId>
+>     <artifactId>spring-boot-starter-data-jpa</artifactId>
+> </dependency>
+> <dependency>
+>     <groupId>org.springframework.boot</groupId>
+>     <artifactId>spring-boot-starter-web</artifactId>
+> </dependency>
+> <dependency>
+>     <groupId>com.h2database</groupId>
+>     <artifactId>h2</artifactId>
+>     <scope>runtime</scope>
+> </dependency>
+> ```
 
 - `H2 console`을 사용 설정 또는 `H2 DB`로 Access
 。`application.properties`로 진입해서 다음 구문으로 property 설정하여 H2-DB를 사용설정하기.
@@ -115,17 +115,17 @@ Application 초기화 시 정의된 DB Table에 삽입할 초기 데이터를 �
 
 > > **Application 구동 및 초기화 시 구현될 table 정의**  
 > > 。`sql`파일을 `src/main/resources/` 경로에 생성. ( 반드시 해당 경로에 존재해야함.)
-
-```sql
-     # schema.sql
-create table course(
-    id bigint not null,
-    name varchar(255) not null,
-    author varchar(255) not null,
-    primary key (id)
-);
-```
-
+> >
+> > ```sql
+> >      # schema.sql
+> > create table course(
+> >     id bigint not null,
+> >     name varchar(255) not null,
+> >     author varchar(255) not null,
+> >     primary key (id)
+> > );
+> > ```
+> >
 > > 。 `JDBC`, `JPA`, `Hibernate` 등의 기법을 사용하도록 table을 생성  
 > > ▶ `spring-boot-starter-data-jpa`를 활용 시 Application이 구동 및 **초기화될때 자동으로 `schema.sql`을 참조하여 H2-DataBase에 table 생성.**
 > >
@@ -176,46 +176,46 @@ create table course(
 > 。Query문 입력 시 `text-block`내에 SQL문을 입력.
 >
 > > **Spring JDBC을 활용해 DB Table에 data insert**
-
-```java
-   // CourseJdbcRepository.java
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.jdbc.core.JdbcTemplate;
-import org.springframework.stereotype.Repository;
-@Repository
-public class CourseJdbcRepository {
-    @Autowired // Field-base Dependency Injection 수행.
-    private JdbcTemplate jdbcTemplate;
-    private static String sqlinsert =
-            """
-                    insert into course values(2,'lee','머야');
-            """;
-    public void insert(){
-        jdbcTemplate.update(sqlinsert);
-    }
-}
-```
-
+> >
+> > ```java
+> >    // CourseJdbcRepository.java
+> > import org.springframework.beans.factory.annotation.Autowired;
+> > import org.springframework.jdbc.core.JdbcTemplate;
+> > import org.springframework.stereotype.Repository;
+> > @Repository
+> > public class CourseJdbcRepository {
+> >     @Autowired // Field-base Dependency Injection 수행.
+> >     private JdbcTemplate jdbcTemplate;
+> >     private static String sqlinsert =
+> >             """
+> >                     insert into course values(2,'lee','머야');
+> >             """;
+> >     public void insert(){
+> >         jdbcTemplate.update(sqlinsert);
+> >     }
+> > }
+> > ```
+> >
 > > 。해당 Class는 `DAO`객체로서 DB와 상호작용할 `Spring Bean` 용도로 사용하기위해 `@Repository` 선언.  
 > > 。`JdbcTemplate` Class 객체를 사용하여 Spring JDBC 사용.  
 > > ▶ `JdbcTemplate객체.update(sql)`을 통해 DB에 해당 SQL 구문을 적용.
-
-```java
-    // CourseJdbcCommandRunner.java
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.CommandLineRunner;
-import org.springframework.stereotype.Component;
-@Component
-public class CourseJdbcCommandRunner implements CommandLineRunner {
-    @Autowired
-    private CourseJdbcRepository cjcr;
-    @Override
-    public void run(String... args) throws Exception {
-        cjcr.insert();
-    }
-}
-```
-
+> >
+> > ```java
+> >     // CourseJdbcCommandRunner.java
+> > import org.springframework.beans.factory.annotation.Autowired;
+> > import org.springframework.boot.CommandLineRunner;
+> > import org.springframework.stereotype.Component;
+> > @Component
+> > public class CourseJdbcCommandRunner implements CommandLineRunner {
+> >     @Autowired
+> >     private CourseJdbcRepository cjcr;
+> >     @Override
+> >     public void run(String... args) throws Exception {
+> >         cjcr.insert();
+> >     }
+> > }
+> > ```
+> >
 > > 。해당 Class는 Application 구동 시 특정 `Spring Bean`을 실행하는 `CommandLineRunner ` interface를 상속.  
 > > 。`@Component` : Application 구동 시 `@SpringBootApplication`으로 선언한 Class가 `Component Scan`을 통해 해당 Class를 Spring Bean으로 식별하도록 함.  
 > > 。`CourseJdbcRepository` Class 객체를 `@Autowired`를 통해 `Field-base` 의존성 주입을 하여 `Spring Bean` instance 생성.  
@@ -233,16 +233,16 @@ public class CourseJdbcCommandRunner implements CommandLineRunner {
 > > > ▶ Spring Application 실행 시 `Spring Bean`은 `Component Scan`을 통해 자동으로 식별 및 생성되며 해당 `Spring Bean`은 `@Component`가 선언되어야한다.
 > > >
 > > > 。해당 Annotation이 선언된 Class는 `Spring Bean`이자 `Configuration Class`로서 내부에 `@Bean Method`를 선언할 수 있다.
-
-```java
-@SpringBootApplication
-public class Practice2Application {
-    public static void main(String[] args) {
-        SpringApplication.run(Practice2Application.class, args);
-    }
-}
-```
-
+> > >
+> > > ```java
+> > > @SpringBootApplication
+> > > public class Practice2Application {
+> > >     public static void main(String[] args) {
+> > >         SpringApplication.run(Practice2Application.class, args);
+> > >     }
+> > > }
+> > > ```
+> > >
 > > > 。
 > >
 > > > **`CommandLineRunner`** :  
@@ -252,46 +252,46 @@ public class Practice2Application {
 > > > 。해당 interface를 상속한 Class에서 구현해야하는 **`run()`** Method 제공.  
 > > > ▶ `run()` method는 `String` type의 가변 매개변수를 받는다.  
 > > > ▶ 해당 Method에 Application 구동 시 실행할 `Spring Bean` instance의 method 등을 서식.
-
-```java
-@Override
-public void run(String... args) throws Exception{ cjcr.insert() }
-```
-
+> > >
+> > > ```java
+> > > @Override
+> > > public void run(String... args) throws Exception{ cjcr.insert() }
+> > > ```
+> > >
 > > > 。`@Override`는 구현하지 않아도 되지만 다른 개발자가 파악하는 명시적 용도로 선언.
 >
 > > **Course class를 생성하여 Spring JDBC를 통해 data의 삽입을 용이하게 하기.**  
 > > 。 `CourseJdbcRepository` class에서 `JdbcTemplate`의 `update(sql)` method로 `INSERT` or `DELETE` or `UPDATE`를 수행하는 SQL문과 data를 포함하는 `Course` class의 instance를 통해 DB와 상호작용하는 method들을 생성
 > >
 > > 。 `CourseJdbcCommandRunner` class에서 data를 생성자로 넣어서 `Course` instance들을 생성한 후 해당 `Course` instance들을 `CourseJdbcRepository`의 method의 매개변수로 넣어서 DB에 반영.
-
-```java
-public class Course {
-    private long id;
-    private String name;
-    private String description;
-    public Course() {}
-    // update 용도의 Course instance 생성자
-    public Course( String name, long id) {
-        this.id = id;
-        this.name = name;
-    }
-    // insert 용도의 Course instance 생성자
-    public Course(long id, String name, String description) {
-        this.id = id;
-        this.name = name;
-        this.description = description;
-    }
-    public long getId() { return id; }
-    public String getName() { return name; }
-    public String getDescription() { return description; }
-    // SELECT 기능 존재 시 Setter 설정
-    public void setId(long id) { this.id = id; }
-    public void setName(String name) { this.name = name; }
-    public void setDescription(String description) { this.description = description; }
-}
-```
-
+> >
+> > ```java
+> > public class Course {
+> >     private long id;
+> >     private String name;
+> >     private String description;
+> >     public Course() {}
+> >     // update 용도의 Course instance 생성자
+> >     public Course( String name, long id) {
+> >         this.id = id;
+> >         this.name = name;
+> >     }
+> >     // insert 용도의 Course instance 생성자
+> >     public Course(long id, String name, String description) {
+> >         this.id = id;
+> >         this.name = name;
+> >         this.description = description;
+> >     }
+> >     public long getId() { return id; }
+> >     public String getName() { return name; }
+> >     public String getDescription() { return description; }
+> >     // SELECT 기능 존재 시 Setter 설정
+> >     public void setId(long id) { this.id = id; }
+> >     public void setName(String name) { this.name = name; }
+> >     public void setDescription(String description) { this.description = description; }
+> > }
+> > ```
+> >
 > > 。**매개변수가 존재하는 생성자 구축 시 , 기본생성자도 같이 정의해야한다.**  
 > > 。`SELECT`를 통해 `Course` data type으로서 결과값을 가져오게될 경우, Class에서 `setter method`를 정의.  
 > > 。data를 받아 DB에 넣기 위한 instance로 작용할 `Course` class 정의.  
@@ -300,72 +300,72 @@ public class Course {
 > >
 > > 。`insert` 용도의 Course instance의 생성자의 매개변수는 3개로 설정.  
 > > ▶ `insert into course values(?,?,?);`
-
-```java
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.jdbc.core.BeanPropertyRowMapper;
-import org.springframework.jdbc.core.JdbcTemplate;
-import org.springframework.stereotype.Repository;
-@Repository
-public class CourseJdbcRepository {
-    @Autowired // Field-base Dependency Injection 수행.
-    private JdbcTemplate jdbcTemplate;
-    private static String sqlinsert =
-            """
-                    insert into course values(?,?,?);
-            """;
-    private static String sqldelete =
-            """
-                    delete from course where id = ?;
-            """;
-    private static String sqlupdate =
-            """
-                    update course set name=? where id = ?;
-            """;
-    private static String sqlselect =
-            """
-                    select * from course where id = ?;    
-            """;
-    public void insert(Course cs){
-        jdbcTemplate.update(sqlinsert,cs.getId(),cs.getName(),cs.getDescription());
-    }
-    public void delete(long id){
-        jdbcTemplate.update(sqldelete,id);
-    }
-    public void update(Course cs){
-        jdbcTemplate.update(sqlupdate,cs.getName(),cs.getId());
-    }
-    public Course select(long id){
-        return jdbcTemplate.queryForObject(sqlselect,new BeanPropertyRowMapper<>(Course.class),id);
-    }
-}
-```
-
+> >
+> > ```java
+> > import org.springframework.beans.factory.annotation.Autowired;
+> > import org.springframework.jdbc.core.BeanPropertyRowMapper;
+> > import org.springframework.jdbc.core.JdbcTemplate;
+> > import org.springframework.stereotype.Repository;
+> > @Repository
+> > public class CourseJdbcRepository {
+> >     @Autowired // Field-base Dependency Injection 수행.
+> >     private JdbcTemplate jdbcTemplate;
+> >     private static String sqlinsert =
+> >             """
+> >                     insert into course values(?,?,?);
+> >             """;
+> >     private static String sqldelete =
+> >             """
+> >                     delete from course where id = ?;
+> >             """;
+> >     private static String sqlupdate =
+> >             """
+> >                     update course set name=? where id = ?;
+> >             """;
+> >     private static String sqlselect =
+> >             """
+> >                     select * from course where id = ?;    
+> >             """;
+> >     public void insert(Course cs){
+> >         jdbcTemplate.update(sqlinsert,cs.getId(),cs.getName(),cs.getDescription());
+> >     }
+> >     public void delete(long id){
+> >         jdbcTemplate.update(sqldelete,id);
+> >     }
+> >     public void update(Course cs){
+> >         jdbcTemplate.update(sqlupdate,cs.getName(),cs.getId());
+> >     }
+> >     public Course select(long id){
+> >         return jdbcTemplate.queryForObject(sqlselect,new BeanPropertyRowMapper<>(Course.class),id);
+> >     }
+> > }
+> > ```
+> >
 > > 。하드코딩을 통해 `insert`, `update`, `delete` , `select`를 수행하는 sql을 작성.  
 > > ▶ 매개변수의 `?`는 `JdbcTemplate`의 `update(sql,매개변수)` method의 매개변수에 값을 입력하여 전달.
 > >
 > > 。DB에 `SELECT`를 수행 시 return값이 존재하므로, `select()` method의 return type을 Spring Bean( `Course` 객체 )로 정의 및  `jdbcTemplate객체.queryForObject()`로 `SELECT`를 통해 반환된 data를 `Course`객체의 Spring Bean instance로 획득한다.  
 > > ▶ 결과값을 가져오게될 경우, Course class에서 `setter method`를 정의.
-
-```java
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.CommandLineRunner;
-import org.springframework.stereotype.Component;
-@Component
-public class CourseJdbcCommandRunner implements CommandLineRunner {
-    @Autowired
-    private CourseJdbcRepository cjcr;
-    @Override
-    public void run(String... args) throws Exception {
-        cjcr.insert(new Course(2,"Learn AWS","wjdtn747"));
-        cjcr.insert(new Course(3,"Learn JPA","wjdtn747"));
-        cjcr.delete(1);
-        cjcr.update(new Course("Learn JDBC",3));
-        System.out.println(cjcr.select(3));
-    }
-}
-```
-
+> >
+> > ```java
+> > import org.springframework.beans.factory.annotation.Autowired;
+> > import org.springframework.boot.CommandLineRunner;
+> > import org.springframework.stereotype.Component;
+> > @Component
+> > public class CourseJdbcCommandRunner implements CommandLineRunner {
+> >     @Autowired
+> >     private CourseJdbcRepository cjcr;
+> >     @Override
+> >     public void run(String... args) throws Exception {
+> >         cjcr.insert(new Course(2,"Learn AWS","wjdtn747"));
+> >         cjcr.insert(new Course(3,"Learn JPA","wjdtn747"));
+> >         cjcr.delete(1);
+> >         cjcr.update(new Course("Learn JDBC",3));
+> >         System.out.println(cjcr.select(3));
+> >     }
+> > }
+> > ```
+> >
 > > 。 application이 실행되자마자 `CommandLineRunner`의 `run()` method를 통해 table에 반영할 data를 `Course` instance에 넣어서 `CourseJdbcRepository`의 `insert()`, `delete()`,  `update()`, `select()` method를 실행함.
 > >
 > > ![](/assets/images/velog/7f2ee980e5fef7c0f91ba2c49819b7e664c7fc10066ff30a225f053924455c6d.png)
@@ -384,11 +384,11 @@ public class CourseJdbcCommandRunner implements CommandLineRunner {
 > > > `DAO` (Data Access Obejct) : DB에 접근하는 역할을 수행하는 객체
 > > >
 > > > 。DB연결, Query 실행, 결과처리, 예외처리 등을 간편하게 처리
-
-```java
-private JdbcTemplate springJdbcTemplate;
-```
-
+> > >
+> > > ```java
+> > > private JdbcTemplate springJdbcTemplate;
+> > > ```
+> > >
 > > > ▶ JdbcTemplate class 객체 선언
 > >
 > > > **JdbcTemplate Method**
@@ -397,12 +397,12 @@ private JdbcTemplate springJdbcTemplate;
 > > > > 。`JdbcTemplate` class의 `update` method를 통해 `INSERT / UPDATE / DELETE`의 SQL query를 활용하여 DB 수정.
 > > > >
 > > > > 。sql의 매개변수가 다음처럼 `?`로 표현된 경우, `update` method 매개변수에 sql 매개변수에 입력될 data를 정의.
-
-```java
-String sql = "insert into course values(?,?,?)";
-JdbcTemplate객체.update(sql, 1 , 2 , 3)
-```
-
+> > > >
+> > > > ```java
+> > > > String sql = "insert into course values(?,?,?)";
+> > > > JdbcTemplate객체.update(sql, 1 , 2 , 3)
+> > > > ```
+> > > >
 > > > > .
 > > >
 > > > > **`JdbcTemplate객체.queryForObject(SQL, new BeanPropertyRowMapper<>(Spring Bean) , 매개변수값 )`** :  
@@ -415,12 +415,12 @@ JdbcTemplate객체.update(sql, 1 , 2 , 3)
 > > > > 。개발자는 SQL 작성 및 전달할 매개변수를 직접 정의하여 mapping을 수행.  
 > > > > 。transaction을 위한 connection 동기화 및 Spring 예외 변환기를 자동 실행함.  
 > > > > 。**결과값을 가져오게될 경우, `SpringBean` class에서 반드시 `setter method`를 정의.**
-
-```java
-private JdbcTemplate jdbcTemplate;
-private static String sqlselect = " select * from course where id = ?;";   
-jdbcTemplate.queryForObject(sqlselect,new BeanPropertyRowMapper<>(Course.class),id);
-```
+> > > >
+> > > > ```java
+> > > > private JdbcTemplate jdbcTemplate;
+> > > > private static String sqlselect = " select * from course where id = ?;";   
+> > > > jdbcTemplate.queryForObject(sqlselect,new BeanPropertyRowMapper<>(Course.class),id);
+> > > > ```
 
 > > > -
 > > >
@@ -434,46 +434,46 @@ jdbcTemplate.queryForObject(sqlselect,new BeanPropertyRowMapper<>(Course.class),
 > > > > ▶ `RowMapper<Type>`을 사용하여 결과를 Class Instance로 Mapping.
 > > > >
 > > > > > **활용예시**
-
-```java
-public class PgGeoJSONTemplate {
-    private String geojson;
-    public PgGeoJSONTemplate(){}
-    public String getGeojson() {
-        return geojson;
-    }
-    public PgGeoJSONTemplate(String geojson) {
-        this.geojson = geojson;
-    }
-    public void setGeojson(String geojson) {
-        this.geojson = geojson;
-    }
-}
-```
-
+> > > > >
+> > > > > ```java
+> > > > > public class PgGeoJSONTemplate {
+> > > > >     private String geojson;
+> > > > >     public PgGeoJSONTemplate(){}
+> > > > >     public String getGeojson() {
+> > > > >         return geojson;
+> > > > >     }
+> > > > >     public PgGeoJSONTemplate(String geojson) {
+> > > > >         this.geojson = geojson;
+> > > > >     }
+> > > > >     public void setGeojson(String geojson) {
+> > > > >         this.geojson = geojson;
+> > > > >     }
+> > > > > }
+> > > > > ```
+> > > > >
 > > > > > 。 Return된 `SQL` 행 데이터를 포함할 Template 혹은 `DTO` 역할의 Class.  
 > > > > > ▶ `queryForObject()`에 의한 단일행데이터 반환 시 단일 Class instance 반환.  
 > > > > > ▶ `query()`에 의한 여러행데이터 반환 시 `List<Class객체>` 로 반환.
-
-```java
-import org.springframework.jdbc.core.RowMapper;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-public class GeoJSONRowMapper implements RowMapper<PgGeoJSONTemplate> {
-    public PgGeoJSONTemplate mapRow(ResultSet rs, int rowNum) throws SQLException {
-        PgGeoJSONTemplate template = new PgGeoJSONTemplate();
-        template.setGeojson(rs.getString("geojson"));
-        return template;
-    }
-}
-```
-
-```java
-public List<PgGeoJSONTemplate> createCourceGeoJSON(PgJdbcOptionTemplate option){
-	Object[] params = new Object[]{option.getFromnodeid(),option.getTonodeid(),option.getDistance()};
-	return jdbcTemplate.query(sqlpgrdijkstraGeoJSON,params,new GeoJSONRowMapper());
-    }
-```
+> > > > >
+> > > > > ```java
+> > > > > import org.springframework.jdbc.core.RowMapper;
+> > > > > import java.sql.ResultSet;
+> > > > > import java.sql.SQLException;
+> > > > > public class GeoJSONRowMapper implements RowMapper<PgGeoJSONTemplate> {
+> > > > >     public PgGeoJSONTemplate mapRow(ResultSet rs, int rowNum) throws SQLException {
+> > > > >         PgGeoJSONTemplate template = new PgGeoJSONTemplate();
+> > > > >         template.setGeojson(rs.getString("geojson"));
+> > > > >         return template;
+> > > > >     }
+> > > > > }
+> > > > > ```
+> > > > >
+> > > > > ```java
+> > > > > public List<PgGeoJSONTemplate> createCourceGeoJSON(PgJdbcOptionTemplate option){
+> > > > > 	Object[] params = new Object[]{option.getFromnodeid(),option.getTonodeid(),option.getDistance()};
+> > > > > 	return jdbcTemplate.query(sqlpgrdijkstraGeoJSON,params,new GeoJSONRowMapper());
+> > > > >     }
+> > > > > ```
 
 > > > > > **`RowMapper<ClassType>`**  
 > > > > > 。`Spring JDBC`에서 SQL Query의 결과를 Class 객체로 변환하는 `Interface`.  
@@ -482,22 +482,22 @@ public List<PgGeoJSONTemplate> createCourceGeoJSON(PgJdbcOptionTemplate option){
 > > > > > 。해당 Interface를 Class로 구현 및 해당 Class 객체를 `JdbcTemplate객체.query()`의 매개변수로 설정.
 > > > > >
 > > > > > 。`mapRow()` 구현메소드를 구현하여 매개변수로 전달되는 `ResultSet` 객체를 이용하여 SQL의 각 `Column`을 `Template`, `DTO` 역할의 Class 객체의 Field로 Mapping.
-
-```java
-import org.springframework.jdbc.core.RowMapper;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-public class GeoJSONRowMapper implements RowMapper<PgGeoJSONTemplate> {
-    public PgGeoJSONTemplate mapRow(ResultSet rs, int rowNum) throws SQLException {
-        PgGeoJSONTemplate template = new PgGeoJSONTemplate();
-      // SQL 데이터의 Column을 rs객체를 통해 가져와서
-      // template 역할 Class의 Field로 Mapping.
-        template.setGeojson(rs.getString("geojson")); 
-        return template;
-    }
-}
-```
-
+> > > > >
+> > > > > ```java
+> > > > > import org.springframework.jdbc.core.RowMapper;
+> > > > > import java.sql.ResultSet;
+> > > > > import java.sql.SQLException;
+> > > > > public class GeoJSONRowMapper implements RowMapper<PgGeoJSONTemplate> {
+> > > > >     public PgGeoJSONTemplate mapRow(ResultSet rs, int rowNum) throws SQLException {
+> > > > >         PgGeoJSONTemplate template = new PgGeoJSONTemplate();
+> > > > >       // SQL 데이터의 Column을 rs객체를 통해 가져와서
+> > > > >       // template 역할 Class의 Field로 Mapping.
+> > > > >         template.setGeojson(rs.getString("geojson")); 
+> > > > >         return template;
+> > > > >     }
+> > > > > }
+> > > > > ```
+> > > > >
 > > > > > > **`DTO`( Data Transfer Object )**  
 > > > > > > 。 계층 간 데이터 교환을 위해 사용하는 **Class의 instance**.  
 > > > > > > ▶ 주로 `Controller → Service → Repository` 또는 API 요청/응답에서 데이터를 전달하는 용도로 사용됩니다.
@@ -548,33 +548,33 @@ public class GeoJSONRowMapper implements RowMapper<PgGeoJSONTemplate> {
 >
 > > **JPA의 `ORM` 특징을 활용하여 Course class의 `Spring Bean`을 `DB Entity`로서 DB table로 mapping**  
 > > 。Course class에 Setter 메소드가 존재해야 `SELECT`를 통해 데이터를 가져올 수 있다.
-
-```java
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-@Entity(name="course")
-public class Course2 {
-    @Id
-    private long id;
-    @Column(name="name")
-    private String name1;
-    // DB table에서 동일 이름의 Column를 가지는 경우 따로 @Column을 정의 안해도 된다.
-    private String author;
-    public Course2(){};
-    public Course2(long id, String name1, String author) {
-        this.id = id;
-        this.name1 = name1;
-        this.author = author;
-    }
-    public long getId() { return id; }
-    public void setId(long id) { this.id = id; }
-    public String getName1() {  return name1; }
-    public void setName1(String name1) { this.name1 = name1; }
-    public String getAuthor() { return author; }
-    public void setAuthor(String author) { this.author = author; }
-}
-```
+> >
+> > ```java
+> > import jakarta.persistence.Column;
+> > import jakarta.persistence.Entity;
+> > import jakarta.persistence.Id;
+> > @Entity(name="course")
+> > public class Course2 {
+> >     @Id
+> >     private long id;
+> >     @Column(name="name")
+> >     private String name1;
+> >     // DB table에서 동일 이름의 Column를 가지는 경우 따로 @Column을 정의 안해도 된다.
+> >     private String author;
+> >     public Course2(){};
+> >     public Course2(long id, String name1, String author) {
+> >         this.id = id;
+> >         this.name1 = name1;
+> >         this.author = author;
+> >     }
+> >     public long getId() { return id; }
+> >     public void setId(long id) { this.id = id; }
+> >     public String getName1() {  return name1; }
+> >     public void setName1(String name1) { this.name1 = name1; }
+> >     public String getAuthor() { return author; }
+> >     public void setAuthor(String author) { this.author = author; }
+> > }
+> > ```
 
 - `@Entity` : Class와 DB table 간을 Mapping하는 `DB Entity`를 생성
  ▶ 이후 DB Table의 Column역할을 수행할 `DB Entity`의 Field에 `@Id`, `@Column`을 선언.
@@ -587,57 +587,57 @@ public class Course2 {
 > > 。사전에 DB Table과 Mapping된 `DB Entity` ( `Course2` )이 마련되어있어야한다.  
 > > 。Spring JDBC에서는 `JdbcTemplate`를 통해 DB와 상호작용을 수행한다면, JPA에서는 **`EntityManager`**를 통해 DB와 상호작용을 수행  
 > > 。JPA로 Query를 수행시, **`@Repository`**와 함께 **`@transactional`**을 선언!
-
-```java
- // CourseJpaRepository
-import jakarta.persistence.EntityManager;
-import jakarta.persistence.PersistenceContext;
-import jakarta.transaction.Transactional;
-import org.springframework.stereotype.Repository;
-@Transactional
-@Repository
-public class CourseJpaRepository {
-    @PersistenceContext
-    private EntityManager em;
-    public void insert(Course2 course){
-        em.merge(course);
-    }
-    public Course2 select(long id){
-        return em.find(Course2.class, id);
-    }
-    public void delete(long id){
-        Course2 c1 = em.find(Course2.class, id);
-        em.remove(c1);
-    }
-}
-```
-
+> >
+> > ```java
+> >  // CourseJpaRepository
+> > import jakarta.persistence.EntityManager;
+> > import jakarta.persistence.PersistenceContext;
+> > import jakarta.transaction.Transactional;
+> > import org.springframework.stereotype.Repository;
+> > @Transactional
+> > @Repository
+> > public class CourseJpaRepository {
+> >     @PersistenceContext
+> >     private EntityManager em;
+> >     public void insert(Course2 course){
+> >         em.merge(course);
+> >     }
+> >     public Course2 select(long id){
+> >         return em.find(Course2.class, id);
+> >     }
+> >     public void delete(long id){
+> >         Course2 c1 = em.find(Course2.class, id);
+> >         em.remove(c1);
+> >     }
+> > }
+> > ```
+> >
 > > 。`@Transactional` , `@Repository` : JPA를 활용한( `EntityManager` ) DB작업 수행 시 해당 Annotation을 Class에 선언.  
 > > 。`@PersistenceContext` : `EntityManager` Class의 instance를 해당 Field에 의존성주입하는데 사용하는 Annotation.  
 > > 。`em.merge(course)` : `@Entity`를 선언한 `DB Entity` instance를 전달받아서 해당 instance의 data를 DB Table로 insert.  
 > > 。`em.find(Course2.class, id)` : DB Table에서 해당 id를 가진 `DB Entity` instance를 반환.  
 > > 。`em.remove(c1)` : `em.find(Course2.class, id)`를 통해 얻은 `DB Entity` instance를 입력하여 DB Table의 해당 instance를 삭제.
-
-```java
-          // CourseCommandRunner
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.CommandLineRunner;
-import org.springframework.stereotype.Component;
-@Component
-public class CourseCommandRunner implements CommandLineRunner {
-    @Autowired
-    private CourseJpaRepository cjcr;
-    public void run(String... args) throws Exception {
-        cjcr.insert(new Course2(1,"Learn AWS jpa","wjdtn747"));
-        cjcr.insert(new Course2(2,"Learn JDBC jpa","wjdtn747"));
-        cjcr.insert(new Course2(3,"Learn JPA jpa","wjdtn747"));
-        cjcr.delete(2);
-        System.out.println(cjcr.select(1));
-        System.out.println(cjcr.select(3));
-    }
-}
-```
-
+> >
+> > ```java
+> >           // CourseCommandRunner
+> > import org.springframework.beans.factory.annotation.Autowired;
+> > import org.springframework.boot.CommandLineRunner;
+> > import org.springframework.stereotype.Component;
+> > @Component
+> > public class CourseCommandRunner implements CommandLineRunner {
+> >     @Autowired
+> >     private CourseJpaRepository cjcr;
+> >     public void run(String... args) throws Exception {
+> >         cjcr.insert(new Course2(1,"Learn AWS jpa","wjdtn747"));
+> >         cjcr.insert(new Course2(2,"Learn JDBC jpa","wjdtn747"));
+> >         cjcr.insert(new Course2(3,"Learn JPA jpa","wjdtn747"));
+> >         cjcr.delete(2);
+> >         System.out.println(cjcr.select(1));
+> >         System.out.println(cjcr.select(3));
+> >     }
+> > }
+> > ```
+> >
 > > 。`@Component` : `@SpringBootApplication`으로 선언한 진입점 Class를 통해 Application 구동 시 `Component Scan`을 통해 해당 Class를 Spring Bean으로 식별하도록 함.  
 > > 。`@Autowired` : CourseJpaRepository class의 instance를 Field에 의존성 주입. ( Field-based Injection )
 
@@ -660,12 +660,12 @@ spring.jpa.show-sql=true
 > > > ▶ `@Repository`가 선언된 Class를 Spring의 Data Access 예외변환 기능과 함께 Spring Bean으로 등록하는 역할을 수행.
 > >
 > > > **`EntityManager`** :
-
-```java
-@PersistenceContext // 선언 시 `EntityManager` Class의 instance를 주입
-private EntityManager em;
-```
-
+> > >
+> > > ```java
+> > > @PersistenceContext // 선언 시 `EntityManager` Class의 instance를 주입
+> > > private EntityManager em;
+> > > ```
+> > >
 > > > 。`JPA`를 활용해서 DB Table과 Mapping된 `DB Entity` 간 CRUD 작업을 수행하기 위한 method 제공.  
 > > > ▶ Spring JDBC에서의 `JdbcTemplate`와 유사한 기능 수행.
 > > >
@@ -689,14 +689,14 @@ private EntityManager em;
 > > > **`@PersistenceContext`** :  
 > > > 。`DB Entity` 개체에 대하여 Spring Bean의 `@Autowired` 역할을 수행.  
 > > > ▶ `EntityManager` Class의 instance를 주입하는데 사용하는 Annotation.
-
-```java
-@Autowired // Field-base Dependency Injection 수행.
-private JdbcTemplate jdbcTemplate;
-@PersistenceContext 
-private EntityManager em;
-```
-
+> > >
+> > > ```java
+> > > @Autowired // Field-base Dependency Injection 수행.
+> > > private JdbcTemplate jdbcTemplate;
+> > > @PersistenceContext 
+> > > private EntityManager em;
+> > > ```
+> > >
 > > > .
 > >
 > > > **`@Transactional`** : 선언적 트랜잭션  
@@ -734,29 +734,29 @@ public interface CourseSpirngDataJpaRepository extends JpaRepository<Course,Long
 ```
 
 > > **`JpaRepository`를 상속한 Interface를 Field-based Injection 및 `DB Entity`를 이용해 DB와 상호작용.**
-
-```java
-    // CourseCommandRunner.java
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.CommandLineRunner;
-import org.springframework.stereotype.Component;
-@Component
-public class CourseCommandRunner implements CommandLineRunner {
-    @Autowired
-    private CourseSpringDataJpaRepository rp;
-    public void run(String... args) throws Exception {
-        rp.save(new Course2(1,"Learn AWS jpa","wjdtn747"));
-        rp.save(new Course2(2,"Learn JDBC jpa","wjdtn747"));
-        rp.save(new Course2(3,"Learn JPA jpa","wjdtn747"));
-        rp.deleteById(2l); // Integer를 Long type으로 형변환.
-        System.out.println(rp.findById(1l));
-        System.out.println(rp.findById(3l));
-        System.out.println(rp.findAll());
-        System.out.println(rp.count());
-    }
-}
-```
-
+> >
+> > ```java
+> >     // CourseCommandRunner.java
+> > import org.springframework.beans.factory.annotation.Autowired;
+> > import org.springframework.boot.CommandLineRunner;
+> > import org.springframework.stereotype.Component;
+> > @Component
+> > public class CourseCommandRunner implements CommandLineRunner {
+> >     @Autowired
+> >     private CourseSpringDataJpaRepository rp;
+> >     public void run(String... args) throws Exception {
+> >         rp.save(new Course2(1,"Learn AWS jpa","wjdtn747"));
+> >         rp.save(new Course2(2,"Learn JDBC jpa","wjdtn747"));
+> >         rp.save(new Course2(3,"Learn JPA jpa","wjdtn747"));
+> >         rp.deleteById(2l); // Integer를 Long type으로 형변환.
+> >         System.out.println(rp.findById(1l));
+> >         System.out.println(rp.findById(3l));
+> >         System.out.println(rp.findAll());
+> >         System.out.println(rp.count());
+> >     }
+> > }
+> > ```
+> >
 > > 。`private CourseSpringDataJpaRepository rp` : `JpaRepository`를 상속한 Interface를 `@Autowired`로 Field-based Injection  
 > > 。`Interface객체.count()` : 특정 DB Table의 DB Entity의 갯수 확인  
 > > 。`Interface객체.findAll()` : JpaRepository를 통해 실행된 Query문을 Console에 표현.
@@ -777,27 +777,27 @@ public class CourseCommandRunner implements CommandLineRunner {
 > > ▶ `Custom Method`의 매개변수를 `Spring Bean`의 Field명과 동일하게 설정 시 `Spring Data JPA`가 자동으로 검색
 > >
 > > 。`JpaRepository`는 DB의 `Id`로 검색하는 `findById()`는 기본적으로 제공하지만, Field명으로 검색하는 기능은 구현이 되지 않았으므로, Custom Method를 구현.
-
-```java
-import org.springframework.data.jpa.repository.JpaRepository;
-import java.util.List;
-public interface CourseSpringDataJpaRepository extends JpaRepository<Course2, Long> {
-    List<Course2> findByAuthor(String author);
-    List<Course2> findByname1(String name1);
-}
-```
-
-```java
-        // CourseCommandRunner.java
-public void run(String... args) throws Exception {
-        rp.save(new Course2(1,"Learn AWS jpa","wjdtn747"));
-        rp.save(new Course2(2,"Learn JDBC jpa","wjdtn747"));
-        rp.save(new Course2(3,"Learn JPA jpa","wjdtn747"));
-        System.out.println(rp.findByname1("Learn AWS jpa"));
-        System.out.println(rp.findByAuthor("wjdtn747"));
-}
-```
-
+> >
+> > ```java
+> > import org.springframework.data.jpa.repository.JpaRepository;
+> > import java.util.List;
+> > public interface CourseSpringDataJpaRepository extends JpaRepository<Course2, Long> {
+> >     List<Course2> findByAuthor(String author);
+> >     List<Course2> findByname1(String name1);
+> > }
+> > ```
+> >
+> > ```java
+> >         // CourseCommandRunner.java
+> > public void run(String... args) throws Exception {
+> >         rp.save(new Course2(1,"Learn AWS jpa","wjdtn747"));
+> >         rp.save(new Course2(2,"Learn JDBC jpa","wjdtn747"));
+> >         rp.save(new Course2(3,"Learn JPA jpa","wjdtn747"));
+> >         System.out.println(rp.findByname1("Learn AWS jpa"));
+> >         System.out.println(rp.findByAuthor("wjdtn747"));
+> > }
+> > ```
+> >
 > > ![](/assets/images/velog/97a62e522b71703f158bf84b2425fab24fa85baa0117074bbfaf9affb930bad8.png)
 > >
 > > 。`rp.findByName1("Learn AWS jpa")`을 통해 해당하는 Entity를 총 1개 return.  
@@ -806,16 +806,16 @@ public void run(String... args) throws Exception {
 > > > **`JpaRepository<DBEntity class, id data Type>`** :  
 > > > 。Spring Data JPA에서 제공하는 Interface로서 `Spring JPA`의 `ORM`을 활용한 자동으로 Query를 생성하는 DB 상호작용 Method를 제공.  
 > > > ▶ `Spring JDBC`의 `JdbcTemplate`객체의 경우 직접 `SQL`을 작성하여 `JdbcTemplate객체.update(SQL)`로 상호작용한다면 `JpaRepository`는 자동으로 `Query`가 생성되는 Method를 제공.
-
-```java
-    public interface CourseSpirngDataJpaRepository extends JpaRepository<Course,Long> 
-```
-
-```java
-    @Autowired
-    private CourseSpringDataJpaRepository rp;
-```
-
+> > >
+> > > ```java
+> > >     public interface CourseSpirngDataJpaRepository extends JpaRepository<Course,Long> 
+> > > ```
+> > >
+> > > ```java
+> > >     @Autowired
+> > >     private CourseSpringDataJpaRepository rp;
+> > > ```
+> > >
 > > > ▶ 해당 Interface를 상속받는 Interface를 정의 후, 해당 Interface를 구현한 Field는 JPA에서 제공하는 Method를 사용 가능.
 > >
 > > > **`JpaRepository<DBEntity class, id data Type>` 구현 Method :**
@@ -836,20 +836,20 @@ public void run(String... args) throws Exception {
 > > > > ▶ 조회한 `DB Entity`가 존재하지 않을 수 있으므로 ( `null` 방지용 )
 > > > >
 > > > > `Optional<T>` : `null`값을 직접 다루는 대신 값이 존재할 수 있고 없을 수 있는 상황을 명확히 표현하는데 	사용하는 Class
-
-```java
-Optional<User> user = userRepository.findById(id);
-User user1 = userRepository.findById(id).get();
-```
-
+> > > >
+> > > > ```java
+> > > > Optional<User> user = userRepository.findById(id);
+> > > > User user1 = userRepository.findById(id).get();
+> > > > ```
+> > > >
 > > > > 。**`JpaRepository객체.findById(ID).get()`** : `findById()`로 조회된 Data를 Spring Bean instance를 return
 > > > >
 > > > > 。`JpaRepository`는 DB의 `Id`로 검색하는 `findById()`는 기본적으로 제공하지만, Field명으로 검색하는 기능은 구현이 되지 않았으므로, Custom Method를 구현해야함.
-
-```java
-List<Course2> findByname1(String name1)
-```
-
+> > > >
+> > > > ```java
+> > > > List<Course2> findByname1(String name1)
+> > > > ```
+> > > >
 > > > > .
 > > >
 > > > > **`JpaRepository객체.count()`** : 특정 DB Table의 `DB Entity`의 갯수 확인
@@ -857,14 +857,14 @@ List<Course2> findByname1(String name1)
 > > > > **`JpaRepository객체.findAll()`** :  
 > > > > 。`@Entity`를 통해 특정 Spring Bean과 Mapping된 `DB Table`에 존재하는 모든 Data를 해당 `Spring Bean` Class의 Spring Bean intance로서 `List<SpringBean>`로 return.  
 > > > > 。`JpaRepository`를 통해 실행된 Query문을 Console에 표현하는 역할도 수행.
-
-```java
-@GetMapping(path="/jpa/users")
-    public List<User> ListAllUsers(){
-        List<User> users = userRepository.findAll();
-        return users;
-    }
-```
+> > > >
+> > > > ```java
+> > > > @GetMapping(path="/jpa/users")
+> > > >     public List<User> ListAllUsers(){
+> > > >         List<User> users = userRepository.findAll();
+> > > >         return users;
+> > > >     }
+> > > > ```
 
 > > > > **`JpaRepository객체.getReferenceById()`** :  
 > > > > 。DB Table에서 ID에 해당하는 Spring Bean을 return.
@@ -874,17 +874,17 @@ List<Course2> findByname1(String name1)
 > > ▶ 주로 Test 환경에서 가벼운 `Embedded DB`를 설정 시 사용됨.
 > >
 > > 。`@Configuration`을 선언한 `Configuration Class`에서 `DataSource` type으로 `EmbeddedDatabaseBuilder` 객체를 `build`하여 반환하는 `@Bean Method` 정의.
-
-```java
-	@Bean
-    public DataSource dataSource() {
-        return new EmbeddedDatabaseBuilder()
-                .setType(EmbeddedDatabaseType.H2)
-                .addScript(JdbcDaoImpl.DEFAULT_USER_SCHEMA_DDL_LOCATION)
-                .build();
-    }
-```
-
+> >
+> > ```java
+> > 	@Bean
+> >     public DataSource dataSource() {
+> >         return new EmbeddedDatabaseBuilder()
+> >                 .setType(EmbeddedDatabaseType.H2)
+> >                 .addScript(JdbcDaoImpl.DEFAULT_USER_SCHEMA_DDL_LOCATION)
+> >                 .build();
+> >     }
+> > ```
+> >
 > > ▶ `Spring Security`의 `JDBC` 기반 사용자인증을 위한 기본 테이블을 `H2-DB`에 자동으로 생성.
 > >
 > > > **`EmbeddedDatabase`** :  
@@ -908,20 +908,20 @@ List<Course2> findByname1(String name1)
 > > >
 > > > > **`users.ddl`** :  
 > > > > 。`JDBC` 기반 사용자인증을 수행 시 기본적으로 필요한 테이블을 생성하는 `SQL`이 포함됨.
-
-```sql
-CREATE TABLE users (
-    username VARCHAR(50) NOT NULL PRIMARY KEY,
-    password VARCHAR(500) NOT NULL,
-    enabled BOOLEAN NOT NULL
-);
-CREATE TABLE authorities (
-    username VARCHAR(50) NOT NULL,
-    authority VARCHAR(50) NOT NULL,
-    CONSTRAINT fk_authorities_users FOREIGN KEY(username) REFERENCES users(username)
-);
-CREATE UNIQUE INDEX ix_auth_username ON authorities (username, authority);
-```
+> > > >
+> > > > ```sql
+> > > > CREATE TABLE users (
+> > > >     username VARCHAR(50) NOT NULL PRIMARY KEY,
+> > > >     password VARCHAR(500) NOT NULL,
+> > > >     enabled BOOLEAN NOT NULL
+> > > > );
+> > > > CREATE TABLE authorities (
+> > > >     username VARCHAR(50) NOT NULL,
+> > > >     authority VARCHAR(50) NOT NULL,
+> > > >     CONSTRAINT fk_authorities_users FOREIGN KEY(username) REFERENCES users(username)
+> > > > );
+> > > > CREATE UNIQUE INDEX ix_auth_username ON authorities (username, authority);
+> > > > ```
 
 > **`JDBC` / `Spring JDBC` / `JPA` / `Spring Data JPA` 차이**
 

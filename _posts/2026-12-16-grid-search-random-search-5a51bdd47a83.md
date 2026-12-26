@@ -64,89 +64,89 @@ image:
 > > **해당 `데이터셋`에 대해 성능 가장 좋은 `모델` 도출하기**
 >
 > > **모델 종류**
-
-```python
-from sklearn.linear_model import LinearRegression
-from sklearn.tree import DecisionTreeRegressor
-from sklearn.ensemble import RandomForestRegressor, GradientBoostingRegressor
-from xgboost import XGBRFRegressor
-from lightgbm import LGBMRegressor
-```
-
-```python
-# 훈련/검증데이터 분리
-x_train, x_test, y_train, y_test = train_test_split(X,Y, test_size=0.3, random_state=2023)
-# 모델 훈련
-lr = LinearRegression().fit(x_train,y_train)
-dt = DecisionTreeRegressor(random_state=1).fit(x_train,y_train)
-rf = RandomForestRegressor(random_state=1).fit(x_train,y_train)
-gb = GradientBoostingRegressor(random_state=1).fit(x_train,y_train)
-xb = XGBRFRegressor(random_state=1).fit(x_train,y_train)
-lgbm = LGBMRegressor(random_state=1).fit(x_train,y_train)
-# 가장 성능 좋은 모델 추출
-from sklearn.metrics import r2_score as R2, root_mean_squared_error as RMSE
-models = [lr, dt, rf, gb, xb, lgbm]
-r2_score = []
-rmse_score = []
-for model in models:
-    y_pred = model.predict(x_test)
-    r2_score.append(round(R2(y_test, y_pred),5))
-    rmse_score.append(round(RMSE(y_test, y_pred),5))
-print(r2_score)
-print(rmse_score)
-```
-
+> >
+> > ```python
+> > from sklearn.linear_model import LinearRegression
+> > from sklearn.tree import DecisionTreeRegressor
+> > from sklearn.ensemble import RandomForestRegressor, GradientBoostingRegressor
+> > from xgboost import XGBRFRegressor
+> > from lightgbm import LGBMRegressor
+> > ```
+> >
+> > ```python
+> > # 훈련/검증데이터 분리
+> > x_train, x_test, y_train, y_test = train_test_split(X,Y, test_size=0.3, random_state=2023)
+> > # 모델 훈련
+> > lr = LinearRegression().fit(x_train,y_train)
+> > dt = DecisionTreeRegressor(random_state=1).fit(x_train,y_train)
+> > rf = RandomForestRegressor(random_state=1).fit(x_train,y_train)
+> > gb = GradientBoostingRegressor(random_state=1).fit(x_train,y_train)
+> > xb = XGBRFRegressor(random_state=1).fit(x_train,y_train)
+> > lgbm = LGBMRegressor(random_state=1).fit(x_train,y_train)
+> > # 가장 성능 좋은 모델 추출
+> > from sklearn.metrics import r2_score as R2, root_mean_squared_error as RMSE
+> > models = [lr, dt, rf, gb, xb, lgbm]
+> > r2_score = []
+> > rmse_score = []
+> > for model in models:
+> >     y_pred = model.predict(x_test)
+> >     r2_score.append(round(R2(y_test, y_pred),5))
+> >     rmse_score.append(round(RMSE(y_test, y_pred),5))
+> > print(r2_score)
+> > print(rmse_score)
+> > ```
+> >
 > > ![](/assets/images/velog/24d4144a75aba0ace0574a7a2bbeeefc0392792c24d53f170f855a31d0d84538.png)
 > >
 > > ▶ `LGBM`이 가장 좋게 도출
 >
 > > **`GridSearchCV`를 통해 `최적 파라미터` 찾기**  
 > > 。전달할 `비교 하이퍼파라미터` 선정
-
-```python
-param_grid = {
-    'learning_rate' : [0.1, 0.01, 0.001],
-    'colsample_bytree' : [0.5, 0.7],
-    'max_depth' : [20, 30, 40]
-}
-```
-
+> >
+> > ```python
+> > param_grid = {
+> >     'learning_rate' : [0.1, 0.01, 0.001],
+> >     'colsample_bytree' : [0.5, 0.7],
+> >     'max_depth' : [20, 30, 40]
+> > }
+> > ```
+> >
 > > ▶ `모델 생성자`에 들어갈 `후보 파라미터값`들을 설정
-
-```python
-from sklearn.model_selection import GridSearchCV
-model = LGBMRegressor(random_state=1)
-param_grid = {
-    'learning_rate' : [0.1, 0.01, 0.001],
-    'colsample_bytree' : [0.5, 0.7],
-    'max_depth' : [20, 30, 40]
-}
-cv_lgbmr = GridSearchCV(
-    estimator=model,
-    param_grid = param_grid,
-    cv = 5,
-    verbose = 1
-)
-cv_lgbmr.fit(x_train,y_train)
-print(cv_lgbmr.best_params_)
-# {'colsample_bytree': 0.5, 'learning_rate': 0.1, 'max_depth': 30}
-print(cv_lgbmr.best_score_) # 0.8127990353053264
-```
-
+> >
+> > ```python
+> > from sklearn.model_selection import GridSearchCV
+> > model = LGBMRegressor(random_state=1)
+> > param_grid = {
+> >     'learning_rate' : [0.1, 0.01, 0.001],
+> >     'colsample_bytree' : [0.5, 0.7],
+> >     'max_depth' : [20, 30, 40]
+> > }
+> > cv_lgbmr = GridSearchCV(
+> >     estimator=model,
+> >     param_grid = param_grid,
+> >     cv = 5,
+> >     verbose = 1
+> > )
+> > cv_lgbmr.fit(x_train,y_train)
+> > print(cv_lgbmr.best_params_)
+> > # {'colsample_bytree': 0.5, 'learning_rate': 0.1, 'max_depth': 30}
+> > print(cv_lgbmr.best_score_) # 0.8127990353053264
+> > ```
+> >
 > > ▶ `0.1 / 0.5 / 30`에서 가장 좋은 `퍼포먼스` 도출
 >
 > > **`최적 파라미터`로 `모델 재학습` 및 평가**
-
-```python
-model = LGBMRegressor(
-    learning_rate=0.1,
-    colsample_bytree=0.5,
-    max_depth=30,
-    random_state=1
-)
-model.fit(x_train,y_train)
-y_pred = model.predict(x_test)
-r2_sc = R2(y_test,y_pred)
-rmse_sc = RMSE(y_test,y_pred)
-print(r2_sc, rmse_sc) # 0.7964700894015745 2050.2107267200536
-```
+> >
+> > ```python
+> > model = LGBMRegressor(
+> >     learning_rate=0.1,
+> >     colsample_bytree=0.5,
+> >     max_depth=30,
+> >     random_state=1
+> > )
+> > model.fit(x_train,y_train)
+> > y_pred = model.predict(x_test)
+> > r2_sc = R2(y_test,y_pred)
+> > rmse_sc = RMSE(y_test,y_pred)
+> > print(r2_sc, rmse_sc) # 0.7964700894015745 2050.2107267200536
+> > ```

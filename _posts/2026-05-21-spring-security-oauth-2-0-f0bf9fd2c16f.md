@@ -58,58 +58,58 @@ image:
 > > **`application.yml 파일`에 [OAuth 2.0 설정 정보](/posts/spring--oauth-641e2639b54b/) 정의**  
 > > 。`google`은 `Spring OAuth`에서 공식 지원하는 `OAuth Provider`이므로 `application.yml` 설정이 간편  
 > > ▶ 공식 지원하지 않는 `kakao` 등의 `서비스`에 비해 설정량이 적다.
-
-```yml
-spring:
-  application:
-    name: demo-oauth2-trash
-  datasource:
-    driver-class-name: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://localhost:3306/bblog
-    username: ${dbUserId}
-    password: ${dbPassword}
-  jpa:
-    hibernate:
-      ddl-auto: create
-  security:
-    oauth2:
-      client:
-        registration:
-          google:
-          	client-name: Google
-            client-id: ${clientId}
-            client-secret: ${clientSecretKey}
-			redirect-uri: "{baseUrl}/{action}/oauth2/code/{registrationId}"
-            scope:
-              - email
-              - profile
-```
+> >
+> > ```yml
+> > spring:
+> >   application:
+> >     name: demo-oauth2-trash
+> >   datasource:
+> >     driver-class-name: com.mysql.cj.jdbc.Driver
+> >     url: jdbc:mysql://localhost:3306/bblog
+> >     username: ${dbUserId}
+> >     password: ${dbPassword}
+> >   jpa:
+> >     hibernate:
+> >       ddl-auto: create
+> >   security:
+> >     oauth2:
+> >       client:
+> >         registration:
+> >           google:
+> >           	client-name: Google
+> >             client-id: ${clientId}
+> >             client-secret: ${clientSecretKey}
+> > 			redirect-uri: "{baseUrl}/{action}/oauth2/code/{registrationId}"
+> >             scope:
+> >               - email
+> >               - profile
+> > ```
 
 > > **`Spring Security`에서 `@Configuration 클래스` 정의**
-
-```java
-@Configuration
-public class SecurityConfig {
-    @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http){
-        return http
-                .csrf(csrf -> csrf.disable())
-                .cors( cors -> cors.disable() )
-                .oauth2Login(Customizer.withDefaults())
-                .authorizeHttpRequests(
-                        auth -> auth
-                                .requestMatchers("/login", "/sign-up")
-                                .anonymous()
-                                .requestMatchers("/user/**")
-                                .hasAnyAuthority("USER", "ADMIN")
-                                .requestMatchers("/admin/**")
-                                .hasAuthority("ADMIN")
-                                .anyRequest()
-                                .authenticated()
-                ).build();
-    }
-}
-```
+> >
+> > ```java
+> > @Configuration
+> > public class SecurityConfig {
+> >     @Bean
+> >     public SecurityFilterChain securityFilterChain(HttpSecurity http){
+> >         return http
+> >                 .csrf(csrf -> csrf.disable())
+> >                 .cors( cors -> cors.disable() )
+> >                 .oauth2Login(Customizer.withDefaults())
+> >                 .authorizeHttpRequests(
+> >                         auth -> auth
+> >                                 .requestMatchers("/login", "/sign-up")
+> >                                 .anonymous()
+> >                                 .requestMatchers("/user/**")
+> >                                 .hasAnyAuthority("USER", "ADMIN")
+> >                                 .requestMatchers("/admin/**")
+> >                                 .hasAuthority("ADMIN")
+> >                                 .anyRequest()
+> >                                 .authenticated()
+> >                 ).build();
+> >     }
+> > }
+> > ```
 
 > **[`HTTPSecurity객체.oauth2Login(Customizer.withDefaults())`](/posts/spring--oauth-641e2639b54b/)**  
 > 。`Spring Security`에서 `Oauth 2.0 로그인 기능`을 활성화하는 `메서드`

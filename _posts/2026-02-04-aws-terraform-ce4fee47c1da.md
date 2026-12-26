@@ -48,42 +48,42 @@ image:
 > > 。`IAM -> 정책 -> 정책 생성`에서 `JSON`을 설정 후 다음을 설정
 > >
 > > ![](/assets/images/velog/c6b7c7bcdb61d5c6877ef7086c909f9726543bff32872adafb1dba9f4c123f84.png)
-
-```
-{
-    "Version": "2012-10-17",
-    "Statement": [
-        {
-            "Effect": "Allow",
-            "Action": [
-                "ec2:*",
-                "elasticloadbalancing:*",
-                "ecr:*",
-                "ssm:*",
-                "rds:*",
-                "iam:*",
-                "cloudwatch:*"
-            ],
-            "Resource": "*"
-        },
-        {
-            "Effect": "Allow",
-            "Action": [
-                "iam:CreateServiceLinkedRole"
-            ],
-            "Resource": "*",
-            "Condition": {
-                "StringEquals": {
-                    "iam:AWSServiceName": [
-                        "elasticloadbalancing.amazonaws.com"
-                    ]
-                }
-            }
-        }
-    ]
-}
-```
-
+> >
+> > ```
+> > {
+> >     "Version": "2012-10-17",
+> >     "Statement": [
+> >         {
+> >             "Effect": "Allow",
+> >             "Action": [
+> >                 "ec2:*",
+> >                 "elasticloadbalancing:*",
+> >                 "ecr:*",
+> >                 "ssm:*",
+> >                 "rds:*",
+> >                 "iam:*",
+> >                 "cloudwatch:*"
+> >             ],
+> >             "Resource": "*"
+> >         },
+> >         {
+> >             "Effect": "Allow",
+> >             "Action": [
+> >                 "iam:CreateServiceLinkedRole"
+> >             ],
+> >             "Resource": "*",
+> >             "Condition": {
+> >                 "StringEquals": {
+> >                     "iam:AWSServiceName": [
+> >                         "elasticloadbalancing.amazonaws.com"
+> >                     ]
+> >                 }
+> >             }
+> >         }
+> >     ]
+> > }
+> > ```
+> >
 > > ![](/assets/images/velog/c509653644e4d51b28fabefa31963b5f4f5cd1eded7d0c4376910695f545a65a.png)
 > >
 > > ▶ `정책`에 다음 `서비스`에 `접근 권한`을 부여
@@ -110,19 +110,19 @@ image:
 >
 > > **`Terraform`을 통해 생성 및 실행될 `EC2 인스턴스`에 `SSH 접속`을 위한 `SSH 키` 생성**  
 > > 。`프로젝트 경로`에서 다음 `코드`를 실행해서 `SSH 키` 용도의 `키`를 [비대칭 암호화](/posts/encoding-hashing-encryption---aes---rsa-8d293588b763/) 방식의 `RSA` 방식으로 생성
-
-```
-ssh-keygen -t rsa -b 4096 -f portfolio-key
-# 이 명령어는 다음 두 파일을 생성합니다:
-# - portfolio-key (프라이빗 키)
-# - portfolio-key.pub (퍼블릭 키)
-chmod 600 portfolio-key
-# 프라이빗 키의 권한을 600으로 변경 (보안을 위해 필수)
-cp portfolio-key portfolio-key.pem
-chmod 600 portfolio-key.pem
-# .pem 확장자로 복사 및 권한 부여 (AWS와의 호환성을 위해)
-```
-
+> >
+> > ```
+> > ssh-keygen -t rsa -b 4096 -f portfolio-key
+> > # 이 명령어는 다음 두 파일을 생성합니다:
+> > # - portfolio-key (프라이빗 키)
+> > # - portfolio-key.pub (퍼블릭 키)
+> > chmod 600 portfolio-key
+> > # 프라이빗 키의 권한을 600으로 변경 (보안을 위해 필수)
+> > cp portfolio-key portfolio-key.pem
+> > chmod 600 portfolio-key.pem
+> > # .pem 확장자로 복사 및 권한 부여 (AWS와의 호환성을 위해)
+> > ```
+> >
 > > ![](/assets/images/velog/2eaaed226d901fdb1d36ce9a40fd5304d87903b9da5113568c031bf9378a1d29.png)
 > >
 > > ▶ 이후 `프로젝트 경로` 내 다음 `파일`들이 생성됨을 확인가능  
@@ -139,11 +139,11 @@ chmod 600 portfolio-key.pem
 > > 。`환경변수 파일` 역할의 `terraform.tfvars 파일` 생성 후 다음 `DB 비밀번호`를 작성
 > >
 > > 。`terraform.tfvars`는 노출이 안되는 값으로 구성되어 `Git`에 `업로드`되면 안되므로 `.gitignore`에 설정되어있음.
-
-```
-db_password = "your-actual-password"
-```
-
+> >
+> > ```
+> > db_password = "your-actual-password"
+> > ```
+> >
 > > ![](/assets/images/velog/9bac7ab75b7671e7637550240936abacb2f6a4e288aafff4e902c59c015294d4.png)
 > >
 > > 。 해당 **`terraform.tfvars`에 작성된 `db_password`는 이후 `main.tf` 내에서 `MySQL`의 `RDS 비밀번호`로 설정되어 `terraform`에 의해 생성될 `RDS 비밀번호`로 설정**
@@ -155,21 +155,21 @@ db_password = "your-actual-password"
 > > **`프로젝트 경로`에서 `terraform 초기화`를 수행**  
 > > 。`Terraform`을 초기 실행 시 필요한 `플러그인` 및 `설정`을 다운로드하는 과정  
 > > ▶ `Terraform`이 필요한 `AWS 플러그인`을 자동으로 다운로드.
-
-```
-  terraform init
-```
-
+> >
+> > ```
+> >   terraform init
+> > ```
+> >
 > > ▶ `git init`처럼 이후 해당 `프로젝트`를 `terraform`에 의해 `IaC`로서 관리되도록 설정
 > >
 > > ![](/assets/images/velog/5d5e1d4462a038a80ee5906c26c801de106a140beccce55ad6a436d9dcd3a640.png)
 >
 > > **`Terraform`을 통해 `main.tf`에 정의된 각 `AWS 인프라`에 대한 `배포`를 수행**
-
-```
-  terraform apply
-```
-
+> >
+> > ```
+> >   terraform apply
+> > ```
+> >
 > > 。다음 명령어를 입력하여 `프로젝트` 내 `main.tf`에 정의된 `AWS 인프라`의 `인스턴스`들을 `배포`  
 > > ▶ **`VPC, 서브넷, 보안 그룹 생성, EC2 인스턴스 및 SSH 키 등록, RDS(MySQL) 데이터베이스 생성 및 비밀번호 적용, CloudWatch 설정 및 모니터링 활성화`**에 대한 내용이 정의됨
 > >
@@ -188,7 +188,7 @@ db_password = "your-actual-password"
 > > ▶ 단. 해당 경우에는 `RDS`가 `Public Subnet`으로 설정되어 외부에서 접근이 가능한 경우.
 >
 > > **`Terraform`을 통해 설치된 `AWS 인프라` 종료하기**
-
-```
-    terraform destroy
-```
+> >
+> > ```
+> >     terraform destroy
+> > ```

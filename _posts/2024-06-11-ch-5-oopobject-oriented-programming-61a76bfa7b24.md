@@ -16,10 +16,10 @@ last_modified_at: 2026-11-07 03:06:16 +0900
 > > **Abstract Class(추상클래스)** :  
 > > 。class의 위계구조(hierarchy)에서 상위에 존재하며 자신을 상속할 수 있도록 하는 틀 역할만을 수행.  
 > > 。Instance를 가질 수 없는 class임!
-
-```cs
-abstract class Animal{}
-```
+> >
+> > ```cs
+> > abstract class Animal{}
+> > ```
 
 - **Sealed Class**
 。상속을 못하는 최종 class로서 하위 class가 더 이상 존재하지 않는다.
@@ -34,12 +34,12 @@ abstract class Animal{}
 > **클래스 ( Class )** :  
 > 。실세계의 개체를 정의  
 > 。class로 개체 **instance**로 생성할 수 있다.
-
-```cs
-class Car{ }
-Car car1 = new Car(); // Car class의 개체 생성. 
-```
-
+>
+> ```cs
+> class Car{ }
+> Car car1 = new Car(); // Car class의 개체 생성. 
+> ```
+>
 > 。class를 개체화 하지 않고 사용 시 **static**으로 선언하여 사용.
 >
 > > Class 의 특징

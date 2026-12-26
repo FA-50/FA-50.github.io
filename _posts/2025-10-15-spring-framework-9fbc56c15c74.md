@@ -32,13 +32,13 @@ last_modified_at: 2026-11-09 05:47:34 +0900
 > 。이전까지는 `Java`를 통해 `JVM`을 활용하여 `객체`를 생성 시 `결합` 및 `관리`하는 코드를 `개발자`가 직접 작성
 >
 > 。`EJB 환경`에서는 다음 코드와 같이 개발됨
-
-```java
-MemberDB memberDB = new MemberDB();
-MemberService memberService = new MemberService(memberDB);
-memberService.join(1L, "정수");
-```
-
+>
+> ```java
+> MemberDB memberDB = new MemberDB();
+> MemberService memberService = new MemberService(memberDB);
+> memberService.join(1L, "정수");
+> ```
+>
 > 。개발자가 `객체`를 직접 생성 및 간 `강한결합`이 발생하여 `SOLID - DIP 원칙`을 위배하는 문제가 존재.
 >
 > ▶ `Spring`의 `IoC`는 `객체`를 `Spring Context`에 의해 자동으로 관리되도록 설정 및 `의존성주입`을 통한 `객체` 간 `Loose Coupling`을 제공하므로 객체간 `결합도`를 줄이고 유연한 구조 제공

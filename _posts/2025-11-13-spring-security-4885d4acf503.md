@@ -17,11 +17,11 @@ last_modified_at: 2026-11-29 22:38:23 +0900
 > ▶ 여러 `개발자`들에 의해서 관리되고 있음
 >
 > 。`Spring Security`를 통해 `보안`에 필요한 기능을 제공함으로써 개발자가 `보안 관련 logic`을 따로 작성할 필요는 없음.
-
-```java
-implementation 'org.springframework.boot:spring-boot-starter-security'
-```
-
+>
+> ```java
+> implementation 'org.springframework.boot:spring-boot-starter-security'
+> ```
+>
 > > **`Complete Mediation`** :  
 > > 。`Spring Security`의 `의존성`이 적용되는 경우 **`어플리케이션`의 모든 `Resource`가 보호되어 접근하는 모든 `API호출`에 대해 `Security Filter Chain`에 의한 `Authentication`을 수행**.  
 > > ▶ 기존에 `Controller Method`에 의해 정의된 `API` 외에도 존재하지않는 `API`를 호출하는 경우에도  `자격증명`을 요구.

@@ -18,20 +18,20 @@ image:
 
 > **`application.yml`**  
 > 。비밀번호는 `placeholder`로 지정하여 따로 `Edit Configuration - Environment Variable`에서 `PASSWORD:1234`로 지정
-
-```yaml
-spring:
-  application:
-    name: shopping
-  datasource:
-    url: jdbc:mysql://localhost:3306/testdb
-    username: root
-    password: ${PASSWORD}
-    driver-class-name: com.mysql.cj.jdbc.Driver
-# 해당 환경변수는 비밀번호이므로 yml에 저장하면 안되고
-# 따로 Edit Configuration - Environment Variable에서 PASSWORD:1234로 지정
-PASSWORD: 1234
-```
+>
+> ```yaml
+> spring:
+>   application:
+>     name: shopping
+>   datasource:
+>     url: jdbc:mysql://localhost:3306/testdb
+>     username: root
+>     password: ${PASSWORD}
+>     driver-class-name: com.mysql.cj.jdbc.Driver
+> # 해당 환경변수는 비밀번호이므로 yml에 저장하면 안되고
+> # 따로 Edit Configuration - Environment Variable에서 PASSWORD:1234로 지정
+> PASSWORD: 1234
+> ```
 
 > **`인텔리제이 - Datagrip`과 연동**
 >

@@ -15,14 +15,14 @@ last_modified_at: 2026-12-15 21:59:18 +0900
 > 。`Intellij` 환경에서 `JUnit`을 활용해보기.
 >
 > > **`JUnit 5` Dependency 정의**
-
-```xml
-<dependency>
-        <groupId>org.junit.jupiter</groupId>
-        <artifactId>junit-jupiter-api</artifactId>
-        <scope>test</scope>
-</dependency>
-```
+> >
+> > ```xml
+> > <dependency>
+> >         <groupId>org.junit.jupiter</groupId>
+> >         <artifactId>junit-jupiter-api</artifactId>
+> >         <scope>test</scope>
+> > </dependency>
+> > ```
 
 > > **`src/test` directory 생성 및 test폴더  설정.**
 > >
@@ -37,19 +37,19 @@ last_modified_at: 2026-12-15 21:59:18 +0900
 > > ▶ `Test 폴더`가 지정된 경우 다음처럼 초록색 폴더 `Icon`으로 지정된 것을 확인 가능.
 >
 > > **`src/main/하위Package`에서 `Java Class` 생성 후 `JUnit Test`를 수행할 Method 정의**
-
-```java
-public class MyMath {
-    int sum=0;
-    // 가변 매개변수로 가져오기
-    public int calculateSum(int... params){
-        for(int i=0;i<params.length;i++){
-            sum+=params[i];
-        }
-        return sum;
-    }
-}
-```
+> >
+> > ```java
+> > public class MyMath {
+> >     int sum=0;
+> >     // 가변 매개변수로 가져오기
+> >     public int calculateSum(int... params){
+> >         for(int i=0;i<params.length;i++){
+> >             sum+=params[i];
+> >         }
+> >         return sum;
+> >     }
+> > }
+> > ```
 
 > > **`src/test/하위Package`에 `Test Code`를 정의할 `Java Test Class` 작성하기**
 > >
@@ -67,27 +67,27 @@ public class MyMath {
 > > ▶ `Test Code`의 파일명은 `Class명Test`로 정의.
 >
 > > **`Java Test Class` 파일에 `Test Code` 작성**
-
-```java
-package com.wjdtn747.rest.webservices.juit_test.junittesting;
-import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.*;
-class MyMathTest {
-    @Test
-    void testMyMath1() {
-        MyMath myMath = new MyMath();
-       // 정답 예측값
-        assertEquals( myMath.calculateSum(1,2,3,4,5) , 15 );
-    }
-    @Test
-    void testMyMath2() {
-        MyMath myMath = new MyMath();
-       // 틀린 예측값
-        assertEquals( myMath.calculateSum(1,2,3,4,5) , 20 );
-    }
-}
-```
-
+> >
+> > ```java
+> > package com.wjdtn747.rest.webservices.juit_test.junittesting;
+> > import org.junit.jupiter.api.Test;
+> > import static org.junit.jupiter.api.Assertions.*;
+> > class MyMathTest {
+> >     @Test
+> >     void testMyMath1() {
+> >         MyMath myMath = new MyMath();
+> >        // 정답 예측값
+> >         assertEquals( myMath.calculateSum(1,2,3,4,5) , 15 );
+> >     }
+> >     @Test
+> >     void testMyMath2() {
+> >         MyMath myMath = new MyMath();
+> >        // 틀린 예측값
+> >         assertEquals( myMath.calculateSum(1,2,3,4,5) , 20 );
+> >     }
+> > }
+> > ```
+> >
 > > 。`Test`를 수행할 `Class instance`를 생성 및 해당 instance의 `Method`를 Test.
 > >
 > > 。`Spring`에서의 **`JUnit Test Method`는 `@Test`를 선언 및 반환값이 `void`이며 , 매개변수를 가지지 않음.**  
@@ -107,42 +107,42 @@ class MyMathTest {
 > **`Mockito` 실습**
 >
 > > **`Mockito` Dependency 정의**
-
-```xml
-<dependency>
-    <groupId>org.mockito</groupId>
-    <artifactId>mockito-core</artifactId>
-    <scope>test</scope>
-</dependency>
-```
+> >
+> > ```xml
+> > <dependency>
+> >     <groupId>org.mockito</groupId>
+> >     <artifactId>mockito-core</artifactId>
+> >     <scope>test</scope>
+> > </dependency>
+> > ```
 
 > > **`Mockito`를 활용한 Test를 수행할 Dependecy가 존재하는 `Java Class` 생성 후 Method 구현**  
 > > 。`src/main/java/하위패키지`에 위치
-
-```java
-  // src/main/java/com/wjdtn747/rest/webservices/mockito_test/findMaxValue.java
-interface DataService{
-    int[] retrieveAllData();
-}
-public class findMaxValue {
-    DataService dataService;
-    // Constructor-based Dependency Injection
-    findMaxValue(DataService dataService){
-        this.dataService = dataService;
-    }
-    public int findMaxValueFromData() {
-        int[] data = dataService.retrieveAllData();
-        int maxvalue = Integer.MIN_VALUE; // 초기값 설정
-        for (int value : data) { // data 배열의 요소를 하나씩 추출하여 value 변수로 인가
-            if (value > maxvalue) {
-                maxvalue = value;
-            }
-        }
-        return maxvalue;
-    }
-}
-```
-
+> >
+> > ```java
+> >   // src/main/java/com/wjdtn747/rest/webservices/mockito_test/findMaxValue.java
+> > interface DataService{
+> >     int[] retrieveAllData();
+> > }
+> > public class findMaxValue {
+> >     DataService dataService;
+> >     // Constructor-based Dependency Injection
+> >     findMaxValue(DataService dataService){
+> >         this.dataService = dataService;
+> >     }
+> >     public int findMaxValueFromData() {
+> >         int[] data = dataService.retrieveAllData();
+> >         int maxvalue = Integer.MIN_VALUE; // 초기값 설정
+> >         for (int value : data) { // data 배열의 요소를 하나씩 추출하여 value 변수로 인가
+> >             if (value > maxvalue) {
+> >                 maxvalue = value;
+> >             }
+> >         }
+> >         return maxvalue;
+> >     }
+> > }
+> > ```
+> >
 > > 。 해당 Class에서 `DataService interface`의 instance에 **생성자의존성주입**을 수행하므로 `dependency`가 구현됨.  
 > > ▶ 의존성주입을 구현하지 않으면 해당 instance에서 **`java.lang.NullPointerException` 오류 발생**.
 > >
@@ -153,27 +153,27 @@ public class findMaxValue {
 > > 。`src/main/java/하위패키지경로`의 `Java Class`와 동일한 `src/main/test`의 하위package경로에 `Test Class` 생성 후 `Test Method` 생성.
 > >
 > > 。`Test Method`에서 `Java Class` instance 생성 시 해당 Class의 의존성주입으로 인해 생성자에 `DataService interface`의 instance를 넣어야하므로, **`DataService interface` 역할을 가상으로 수행할 `Stub`을 생성**.
-
-```java
-    // src/test/java/com/wjdtn747/rest/webservices/mockito_test/findMaxValueTest.java
-import org.junit.jupiter.api.*;
-import static org.junit.jupiter.api.Assertions.*;
-class findMaxValueTest {
-    @Test
-    void test(){
-        findMaxValue findMaxValue = new findMaxValue(new DataServiceStub());
-        int result = findMaxValue.findMaxValueFromData();
-        assertEquals(9,result);
-    }
-}
-class DataServiceStub implements DataService{
-    @Override
-    public int[] retrieveAllData(){
-        return new int[]{1,2,3,4,5,6,7,8,9};
-    }
-}
-```
-
+> >
+> > ```java
+> >     // src/test/java/com/wjdtn747/rest/webservices/mockito_test/findMaxValueTest.java
+> > import org.junit.jupiter.api.*;
+> > import static org.junit.jupiter.api.Assertions.*;
+> > class findMaxValueTest {
+> >     @Test
+> >     void test(){
+> >         findMaxValue findMaxValue = new findMaxValue(new DataServiceStub());
+> >         int result = findMaxValue.findMaxValueFromData();
+> >         assertEquals(9,result);
+> >     }
+> > }
+> > class DataServiceStub implements DataService{
+> >     @Override
+> >     public int[] retrieveAllData(){
+> >         return new int[]{1,2,3,4,5,6,7,8,9};
+> >     }
+> > }
+> > ```
+> >
 > > 。`DataService interface`의 역할을 가상으로 수행하기위한 `Stub` 생성 시 원본 interface를 상속하고 기본 Method를 구현한 Class를 구현.  
 > > ▶ `Stub`은 **사전에 고정된 정의된 행동을 수행하는 가짜 객체**로서 해당 Method가 실행될 내용을 사전에 정의하여 정의된 행동을 수행하도록 설정.
 >
@@ -183,41 +183,41 @@ class DataServiceStub implements DataService{
 > > 。`when( Mock객체.실행할 Method ).thenReturn(해당 Method가 반환값)`을 통해 `DataService interface`에 구현 Method `retrieveAllData()` 를 실행 시 반환값을 설정.  
 > > ▶ `Mock`은 dummy객체로 구현하지 않으면 `Null`을 반환.  
 > > ▶ `stub`의 다른 반환값을 설정하기위해서 `Class`를 하나 더 생성해야하는 불편함을 해결할 수 있다.
-
-```java
-	@Test
-    void test2(){
-        // DataService interface의 Mock instance 생성
-        DataService dataServiceMock = mock(DataService.class);
-        // Mock의 retrieveAllData() method 실행 시 반환값을 정의.
-        when(dataServiceMock.retrieveAllData()).thenReturn(new int[] {1,2,3,4,5,6,7,8,9});
-        findMaxValue findMaxValue = new findMaxValue(dataServiceMock);
-        int result = findMaxValue.findMaxValueFromData();
-        assertEquals(9,result);
-    }
-```
+> >
+> > ```java
+> > 	@Test
+> >     void test2(){
+> >         // DataService interface의 Mock instance 생성
+> >         DataService dataServiceMock = mock(DataService.class);
+> >         // Mock의 retrieveAllData() method 실행 시 반환값을 정의.
+> >         when(dataServiceMock.retrieveAllData()).thenReturn(new int[] {1,2,3,4,5,6,7,8,9});
+> >         findMaxValue findMaxValue = new findMaxValue(dataServiceMock);
+> >         int result = findMaxValue.findMaxValueFromData();
+> >         assertEquals(9,result);
+> >     }
+> > ```
 
 > > **Annotation으로 구현된 `Mock`으로 `Java Class Method`를 Testing하는 `Test Method` 구현**
-
-```java
-@ExtendWith(MockitoExtension.class)
-class findMaxValueTest {
-    // Mock 객체 생성
-    // DataService dataServiceMock = mock(DataService.class); 와 같은역할 수행
-    @Mock
-    private DataService dataServiceMock;
-    // dataServiceMock이 의존성 주입.
-    // findMaxValue findMaxValue = new findMaxValue(dataServiceMock); 와 같은 역할 수행.
-    @InjectMocks
-    private findMaxValue findMaxValue;
-    @Test
-    void test3(){
-        when(dataServiceMock.retrieveAllData()).thenReturn(new int[] {1,2,3,4,5,6,7,8,9});
-        int result = findMaxValue.findMaxValueFromData();
-        assertEquals(9,result);
-    }
-```
-
+> >
+> > ```java
+> > @ExtendWith(MockitoExtension.class)
+> > class findMaxValueTest {
+> >     // Mock 객체 생성
+> >     // DataService dataServiceMock = mock(DataService.class); 와 같은역할 수행
+> >     @Mock
+> >     private DataService dataServiceMock;
+> >     // dataServiceMock이 의존성 주입.
+> >     // findMaxValue findMaxValue = new findMaxValue(dataServiceMock); 와 같은 역할 수행.
+> >     @InjectMocks
+> >     private findMaxValue findMaxValue;
+> >     @Test
+> >     void test3(){
+> >         when(dataServiceMock.retrieveAllData()).thenReturn(new int[] {1,2,3,4,5,6,7,8,9});
+> >         int result = findMaxValue.findMaxValueFromData();
+> >         assertEquals(9,result);
+> >     }
+> > ```
+> >
 > > 。`@Mock`으로 `DataService Interface`의 `Mock instance` 생성.  
 > > 。`@InjectMocks`로 테스트대상 객체인 `findMaxValue` instance에 `Mock instance`를 의존성주입.  
 > > 。`@ExtendWith(MockitoExtension.class)`를 `Test Class`에 선언하여 `Mockito Annotation`을 사용할 수 있도록 설정.
@@ -225,47 +225,47 @@ class findMaxValueTest {
 > > **`Mockito` 실습**
 > >
 > > > **하나의 반환값이 필요한 경우**
-
-```java
-import java.util.List;
-import static org.junit.Assert.*;
-import static org.mockito.Mockito.when;
-@ExtendWith(MockitoExtension.class)
-class findMaxValueTest {
-    // mock(List.class) 와 동일
-    @Mock
-    List listMock;
-    @Test
-    void test(){
-        // Mock객체.size() 요청 시 Null이 아닌 3을 반환하도록 설정.
-        when(listMock.size()).thenReturn(3);
-        assertEquals(3, listMock.size());
-    }
-}
-```
+> > >
+> > > ```java
+> > > import java.util.List;
+> > > import static org.junit.Assert.*;
+> > > import static org.mockito.Mockito.when;
+> > > @ExtendWith(MockitoExtension.class)
+> > > class findMaxValueTest {
+> > >     // mock(List.class) 와 동일
+> > >     @Mock
+> > >     List listMock;
+> > >     @Test
+> > >     void test(){
+> > >         // Mock객체.size() 요청 시 Null이 아닌 3을 반환하도록 설정.
+> > >         when(listMock.size()).thenReturn(3);
+> > >         assertEquals(3, listMock.size());
+> > >     }
+> > > }
+> > > ```
 
 > > > **여러개의 반환값이 필요한 경우**
-
-```java
-import java.util.List;
-import static org.junit.Assert.*;
-import static org.mockito.Mockito.when;
-@ExtendWith(MockitoExtension.class)
-class findMaxValueTest {
-	@Mock
-    List listMock2;
-    @Test
-    void test2(){
-        when(listMock2.get(0)).thenReturn(3).thenReturn(4).thenReturn(5);
-        assertEquals(null, listMock2.get(1));
-        assertEquals(3, listMock2.get(0));
-        assertEquals(4, listMock2.get(0));
-        assertEquals(5, listMock2.get(0));
-        assertEquals(5, listMock2.get(0));
-    }
-}
-```
-
+> > >
+> > > ```java
+> > > import java.util.List;
+> > > import static org.junit.Assert.*;
+> > > import static org.mockito.Mockito.when;
+> > > @ExtendWith(MockitoExtension.class)
+> > > class findMaxValueTest {
+> > > 	@Mock
+> > >     List listMock2;
+> > >     @Test
+> > >     void test2(){
+> > >         when(listMock2.get(0)).thenReturn(3).thenReturn(4).thenReturn(5);
+> > >         assertEquals(null, listMock2.get(1));
+> > >         assertEquals(3, listMock2.get(0));
+> > >         assertEquals(4, listMock2.get(0));
+> > >         assertEquals(5, listMock2.get(0));
+> > >         assertEquals(5, listMock2.get(0));
+> > >     }
+> > > }
+> > > ```
+> > >
 > > > 。각각 반복해서 `listMock2.get(0)` 호출 시 `3` , `4` , `5` , `5` 도출.  
 > > > 。`listMock2.get(1)` 호출 시 `null` return.  
 > > > ▶ **``when(listMock2.get(Mockito.anyInt())).thenReturn(3).thenReturn(4).thenReturn(5);``** 을 설정할 경우, `listMock2.get(1)` 호출 시 `3`을 return.

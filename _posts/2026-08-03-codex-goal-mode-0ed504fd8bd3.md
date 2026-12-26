@@ -51,29 +51,29 @@ image:
 > **`골 모드`로 작업 수행하기**
 >
 > > **`prompt.md` 생성**
-
-```md
-Node.js 내장 모듈만으로 정적 파일 서버를 만들어줘.
-//
-npm install, 외부 패키지, 프레임워크는 금지.
-//
-실행 형식은 node server.js public 8123.
-//
-server.js와 test.js를 작성해.
-//
-요구사항:
-- / 와 /index.html은 public/index.html 반환
-- 중첩 정적 파일 제공
-- 없는 파일은 404
-- ../, %2e%2e 경로 탈출 차단
-- GET, HEAD 지원
-- 그 외 메서드는 405
-- 주요 확장자의 Content-Type 처리
-//
-test.js는 child_process로 실제 서버를 띄워서 위
-요구사항을 충분히 검증해.
-//
-node test.js가 모두 통과하면 완료.
-```
+> >
+> > ```md
+> > Node.js 내장 모듈만으로 정적 파일 서버를 만들어줘.
+> > //
+> > npm install, 외부 패키지, 프레임워크는 금지.
+> > //
+> > 실행 형식은 node server.js public 8123.
+> > //
+> > server.js와 test.js를 작성해.
+> > //
+> > 요구사항:
+> > - / 와 /index.html은 public/index.html 반환
+> > - 중첩 정적 파일 제공
+> > - 없는 파일은 404
+> > - ../, %2e%2e 경로 탈출 차단
+> > - GET, HEAD 지원
+> > - 그 외 메서드는 405
+> > - 주요 확장자의 Content-Type 처리
+> > //
+> > test.js는 child_process로 실제 서버를 띄워서 위
+> > 요구사항을 충분히 검증해.
+> > //
+> > node test.js가 모두 통과하면 완료.
+> > ```
 
 > > **`/goal`을 통해 `골모드` 진입 및 `@prompt.md`을 입력하여 `파일`의 `프롬프트`를 실행**

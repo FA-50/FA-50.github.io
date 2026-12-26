@@ -123,21 +123,21 @@ last_modified_at: 2026-12-18 21:56:48 +0900
 > 。`Codex`가 위험하거나 `권한`이 필요한 행동을 수행하기 전에 `사용자`에게 물을지 결정하는 `설정`
 >
 > > **`신뢰된 명령`만 자동으로 허용하도록 설정**
-
-```
-approval_policy = "untrusted"
-```
-
+> >
+> > ```
+> > approval_policy = "untrusted"
+> > ```
+> >
 > > 。 알려진 안전한 `읽기 위주 명령`만 자동 실행하고, 나머지는 `승인 요청`
 > >
 > > 。처음 살펴보는 프로젝트나 신뢰하기 어려운 저장소를 분석할 때 사용할 수 있는 `보수적인 설정`
 >
 > > **`승인 요청` 없이 설정된 `권한 내`에서 작업을 수행** :
-
-```
-approval_policy = "never"
-```
-
+> >
+> > ```
+> > approval_policy = "never"
+> > ```
+> >
 > > 。`에이전트`가 작업 도중 `승인 요청` 없이 설정된 `권한 내`에서 작업을 최대한 수행  
 > > ▶ 위험할 수 있는 단점이 존재
 > >
@@ -148,19 +148,19 @@ approval_policy = "never"
 > > ▶ `true`로 설정된 `항목`은 필요 시 `승인 요청`을 표시하고, `false`인 `항목`은 `승인 요청`을 표시하지 않은 채 자동으로 거부하도록 설정
 > >
 > > 。`특정 종류`의 `권한 상승`을 막아야하는 `조직`과 `자동화 환경`에 유용
-
-```json
-approval_policy = {
-	 granular = { 
-		sandbox_approval = true, 
-		rules = true, 
-		mcp_elicitations = true, 
-		request_permissions = false, 
-		skill_approval = false 
-	} 
-}
-```
-
+> >
+> > ```json
+> > approval_policy = {
+> > 	 granular = { 
+> > 		sandbox_approval = true, 
+> > 		rules = true, 
+> > 		mcp_elicitations = true, 
+> > 		request_permissions = false, 
+> > 		skill_approval = false 
+> > 	} 
+> > }
+> > ```
+> >
 > > ▶ `샌드박스 경계, Rules, MCP`에 관한 `승인`은 물어보고, `추가 권한 요청`과 `스킬 스크립트`에 관한 `승인`은 자동으로 거부
 >
 > > **`approval_policy = "on-request"`** :  
@@ -172,12 +172,12 @@ approval_policy = {
 > > > ▶ `approvals_reviewer`를 따로 작성하지 않을 때 적용되는 `기본 설정`
 > > >
 > > > 。`삭제 / 배포 / 외부 전송`처럼 되돌리기 `어려운 작업`에 적합
-
-```
-approval_policy = "on-request"
-approvals_reviewer = "user"
-```
-
+> > >
+> > > ```
+> > > approval_policy = "on-request"
+> > > approvals_reviewer = "user"
+> > > ```
+> > >
 > > > ▶ `Codex`가 `허용 범위` 안의 일반적인 작업은 계속 진행하면서, `추가 권한`이 필요한 행동은 사용자가 직접 확인할 수 있음.
 > >
 > > > **`승인 요청`을 `검토 에이전트`에 의해 자동으로 검토**  
@@ -185,69 +185,69 @@ approvals_reviewer = "user"
 > > > ▶ `데이터 유출, 인증정보 탐색, 보안 약화, 파괴적인 행동` 등의 `위험`을 확인 뒤 `요청`을 승인 또는 거부
 > > >
 > > > 。`승인 요청`을 `검토`하는 `주체`만 교체하는 설정
-
-```
-approval_policy = "on-request"
-approvals_reviewer = "auto_review"
-```
+> > >
+> > > ```
+> > > approval_policy = "on-request"
+> > > approvals_reviewer = "auto_review"
+> > > ```
 
 > **`샌드박스` 설정**
 >
 > > **`읽기 전용`**  
 > > 。`코덱스`가 `파일 읽기` / `분석`을 수정할 수 있지만, `파일 수정`은 불가능  
 > > ▶ `설명 / 리뷰`에 적합
-
-```
-sandbox_mode = "read-only"
-```
+> >
+> > ```
+> > sandbox_mode = "read-only"
+> > ```
 
 > > **`작업 디렉토리` 내에서만 `수정 허용`**  
 > > 。`코덱스`가 현재 `작업 디렉토리` 내에서 `파일`을 생성하거나, `수정`할 수 있음.  
 > > ▶ 가장 많이 사용하는 `기본 형태`
-
-```
-sandbox_mode = "workspace-write"
-```
+> >
+> > ```
+> > sandbox_mode = "workspace-write"
+> > ```
 
 > > **`작업 디렉토리` 내에서만 `수정 가능` + `네트워크 차단`**  
 > > 。`에이전트`가 `프로젝트 파일`을 수정할수 있으면서, `인터넷 접속`을 막는 가장 무난한 `개발용 설정`  
 > > ▶ 평소에는 이 설정이 제일 균형이 좋음. 프로젝트 안에서는 작업할 수 있고, 인터넷 접근은 기본적으로 막혀 있으므로.
-
-```
-sandbox_mode = "workspace-write"
-[sandbox_workspace_write]
-network_access = false
-```
+> >
+> > ```
+> > sandbox_mode = "workspace-write"
+> > [sandbox_workspace_write]
+> > network_access = false
+> > ```
 
 > > **`작업 디렉토리` 내에서만 `수정 가능` + `네트워크 허용`**  
 > > 。`패키지 설치`, `외부 API 호출`, `원격 문서 접근` 등 `인터넷`이 필요한 작업까지 허용
-
-```
-sandbox_mode = "workspace-write"
-[sandbox_workspace_write]
-network_access = true
-```
+> >
+> > ```
+> > sandbox_mode = "workspace-write"
+> > [sandbox_workspace_write]
+> > network_access = true
+> > ```
 
 > > **`추가 디렉토리`도 수정 허용**  
 > > 。현재 `작업 디렉토리` 외 `디펙토리`도 `코덱스`가 수정할 수 있음  
 > > ▶ `앱 프로젝트` 또는 `공용 라이브러리` 수정 시 활용
-
-```
-sandbox_mode = "workspace-write"
-[sandbox_workspace_write]
-writable_roots = [
-  "/Users/YOU/code/shared-lib",
-  "/Users/YOU/.cache/my-build-tool"
-]
-network_access = false
-```
+> >
+> > ```
+> > sandbox_mode = "workspace-write"
+> > [sandbox_workspace_write]
+> > writable_roots = [
+> >   "/Users/YOU/code/shared-lib",
+> >   "/Users/YOU/.cache/my-build-tool"
+> > ]
+> > network_access = false
+> > ```
 
 > > **`샌드박스 해제`**
-
-```
-sandbox_mode = "danger-full-access"
-```
-
+> >
+> > ```
+> > sandbox_mode = "danger-full-access"
+> > ```
+> >
 > > 。`샌드박스`에 의한 제한을 사실상 종료  
 > > ▶ `로컬 시스템`을 넓게 수정할 수 있으므로, `격리환경`에서만 활용
 
@@ -255,13 +255,13 @@ sandbox_mode = "danger-full-access"
 >
 > > **`features.network_proxy`**  
 > > 。`명령`을 수행할 수 있는 `네트워크 접근`이 가능한 `도메인`을 설정하여 `접근`을 `제어`하는 코드
-
-```vscode
-[features.network_proxy]
-enabled = true
-domains = { "api.openai.com" = "allow", "example.com" = "deny" }
-allow_local_binding = false,
-```
+> >
+> > ```vscode
+> > [features.network_proxy]
+> > enabled = true
+> > domains = { "api.openai.com" = "allow", "example.com" = "deny" }
+> > allow_local_binding = false,
+> > ```
 
 > > **`model_reasoning_effort`**  
 > > 。`지원모델`에서 `추론 강도`를 조절하는 설정  

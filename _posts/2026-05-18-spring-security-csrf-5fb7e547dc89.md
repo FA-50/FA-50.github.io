@@ -66,11 +66,11 @@ last_modified_at: 2026-12-08 00:16:18 +0900
 > > ▶ **타 사이트에서 HTTP Request 시 `Cookie`가 전송되지 않도록 제한함으로써 `CSRF` 공격 방지용도로 활용**.
 > >
 > > 。Spring의 `application.yml`에서 다음을 설정.
-
-```
-server.servlet.session.cookie.same-site=strict
-```
-
+> >
+> > ```
+> > server.servlet.session.cookie.same-site=strict
+> > ```
+> >
 > > > **`same-site=strict`** :  
 > > > 。오직 동일한 사이트에서만 HTTP Request에 `Cookie`를 포함하여 전송.  
 > > > ▶ 가장 강력한 보안으로 사이트 간 모든 `HTTP Request`에는 `Cookie`를 미포함.
@@ -93,17 +93,17 @@ server.servlet.session.cookie.same-site=strict
 > ▶ `Spring Security`는 `CSRF Protection`이 기본적으로 활성화되어있으므로, 해당 method를 이용해 비활성화 설정이 가능.
 >
 > 。람다식의 매개변수로서 `CSRF` instance가 input.
-
-```java
-http.csrf(csrf->csrf.disable());
-```
-
+>
+> ```java
+> http.csrf(csrf->csrf.disable());
+> ```
+>
 > 。`HttpSecurity객체`의 `Filter chain`에서 `CSRF Protection`을 비활성화하도록 설정  
 > ▶ 다음 코드는 다음처럼 `메서드참조`로 축약이 가능
-
-```java
-.csrf(AbstractHttpConfigurer::disable)
-```
-
+>
+> ```java
+> .csrf(AbstractHttpConfigurer::disable)
+> ```
+>
 > 。 `Session`이 존재하지 않는 경우는 `비활성화`해도 되지만, `Session`이 존재하는 경우, 반드시 `CSRF protection`을 활성화해야한다.  
 > ▶ `Spring Security`에서는 default로 `CSRF protection` 활성화로 설정되어있으므로 `JWT 토큰`을 사용 시 비활성화

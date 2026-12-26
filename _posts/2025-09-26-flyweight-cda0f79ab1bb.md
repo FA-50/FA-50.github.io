@@ -46,52 +46,52 @@ image:
 > > 。`Flyweight Factory`의 `static 메소드`를 통해 `Flyweight 객체`를 가져와서 활용
 >
 > > **코드구현**
-
-```java
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Optional;
-// FlyWeight Interface
-interface IFlyWeight{
-	void print();
-}
-// Concrete FlyWeight Class
-class FlyWeight implements IFlyWeight{
-	private final String id; // 불변변수
-	public FlyWeight(String id) {
-		this.id = id;
-	}
-	@Override
-	public void print() {
-		System.out.println(id);
-	}
-}
-// FlyWeight Factory Class
-class FlyWeightFactory{
-	// static으로 자료구조 객체를 선언하여 사저에 인스턴스 생성 없이도가 해당 저장소를 공유하도록 설정
-	private static final Map<String, FlyWeight> map = new HashMap<>(); 
-	public static FlyWeight getFlyWeight(String id) {
-  		// Map에 저장된 플라이웨이트 객체를 키를 통해 검색
-  		// 없으면 Null 반환
-		FlyWeight someFlyweight = map.get(id);
-		Optional<FlyWeight> of = Optional.ofNullable(someFlyweight);
-		if( !of.isPresent() ) {
-			// 검색한 Flyweight 가 Null 인 경우 새로운 플라이웨이트 객체 생성 및 map에 저장
-			someFlyweight = new FlyWeight(id);
-			map.put(id , someFlyweight);
-			System.out.println("새로운 FlyWeight 객체 생성");
-		} else {
-			System.out.println("기존 객체 반환");
-		}
-		return someFlyweight;
-	}
-}
-// 클라이언트
-public class testcase1  {
-	public static void main(String[] args) {
-		FlyWeight flyWeightObj1 = FlyWeightFactory.getFlyWeight("일정수"); // 새로운 FlyWeight 객체 생성
-		FlyWeight flyWeightObj2 = FlyWeightFactory.getFlyWeight("이정수"); // 새로운 FlyWeight 객체 생성
-		FlyWeight flyWeightObj3 = FlyWeightFactory.getFlyWeight("일정수"); // 기존 객체 반환
-	}
-}
-```
+> >
+> > ```java
+> > import java.util.HashMap;
+> > import java.util.Map;
+> > import java.util.Optional;
+> > // FlyWeight Interface
+> > interface IFlyWeight{
+> > 	void print();
+> > }
+> > // Concrete FlyWeight Class
+> > class FlyWeight implements IFlyWeight{
+> > 	private final String id; // 불변변수
+> > 	public FlyWeight(String id) {
+> > 		this.id = id;
+> > 	}
+> > 	@Override
+> > 	public void print() {
+> > 		System.out.println(id);
+> > 	}
+> > }
+> > // FlyWeight Factory Class
+> > class FlyWeightFactory{
+> > 	// static으로 자료구조 객체를 선언하여 사저에 인스턴스 생성 없이도가 해당 저장소를 공유하도록 설정
+> > 	private static final Map<String, FlyWeight> map = new HashMap<>(); 
+> > 	public static FlyWeight getFlyWeight(String id) {
+> >   		// Map에 저장된 플라이웨이트 객체를 키를 통해 검색
+> >   		// 없으면 Null 반환
+> > 		FlyWeight someFlyweight = map.get(id);
+> > 		Optional<FlyWeight> of = Optional.ofNullable(someFlyweight);
+> > 		if( !of.isPresent() ) {
+> > 			// 검색한 Flyweight 가 Null 인 경우 새로운 플라이웨이트 객체 생성 및 map에 저장
+> > 			someFlyweight = new FlyWeight(id);
+> > 			map.put(id , someFlyweight);
+> > 			System.out.println("새로운 FlyWeight 객체 생성");
+> > 		} else {
+> > 			System.out.println("기존 객체 반환");
+> > 		}
+> > 		return someFlyweight;
+> > 	}
+> > }
+> > // 클라이언트
+> > public class testcase1  {
+> > 	public static void main(String[] args) {
+> > 		FlyWeight flyWeightObj1 = FlyWeightFactory.getFlyWeight("일정수"); // 새로운 FlyWeight 객체 생성
+> > 		FlyWeight flyWeightObj2 = FlyWeightFactory.getFlyWeight("이정수"); // 새로운 FlyWeight 객체 생성
+> > 		FlyWeight flyWeightObj3 = FlyWeightFactory.getFlyWeight("일정수"); // 기존 객체 반환
+> > 	}
+> > }
+> > ```

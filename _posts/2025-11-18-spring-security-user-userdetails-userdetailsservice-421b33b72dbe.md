@@ -25,22 +25,22 @@ last_modified_at: 2026-11-09 01:42:41 +0900
 > >
 > > 。[`세션 로그인`](/posts/spring-security-c788f85f0003/) 시 `@Service Class`에서 해당 `UserDetailsService 인터페이스`를 구현 후 해당 `구현 메서드`를 구현해야한다.  
 > > ▶ `JWT 로그인` 시는 구현할 필요가 없음.
-
-```java
-@Override
-    public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-        Optional<Member> memberByUserName = memberRepository.findMemberByUserName(username);
-        Member member = memberByUserName.orElseThrow(
-                () -> new UsernameNotFoundException("해당 회원을 찾을 수 없음")
-        );
-        return new CustomUserDetails(
-                member.getUserName(),
-                member.getPassword(),
-                member.getRole()
-        );
-    }
-```
-
+> >
+> > ```java
+> > @Override
+> >     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
+> >         Optional<Member> memberByUserName = memberRepository.findMemberByUserName(username);
+> >         Member member = memberByUserName.orElseThrow(
+> >                 () -> new UsernameNotFoundException("해당 회원을 찾을 수 없음")
+> >         );
+> >         return new CustomUserDetails(
+> >                 member.getUserName(),
+> >                 member.getPassword(),
+> >                 member.getRole()
+> >         );
+> >     }
+> > ```
+> >
 > > 。`검증` 수행 시 `AuthenticationProvider`에게 `DB`에서 가져온 `사용자 정보`를 포함한 `UserDetails DTO`를 생성 후 반환  
 > > ▶ `AutheticationProvider`는 해당 기능을 통해 `인증`에 필요한 `사용자 정보`를 포함하는 `UserDetails 구현체`를 전달 받아서 검증에 활용
 
@@ -60,43 +60,43 @@ last_modified_at: 2026-11-09 01:42:41 +0900
 > > ▶ `ID / PW / Authority` 외 더 필요한 정보를 추가 가능
 > >
 > > 。`JWT`를 통한 `검증` 시에도 `UserDetails 구현체`는 `DTO`로서 사용됨
-
-```java
-@RestController
-@RequestMapping("/api/profiles")
-public class ProfileController {
-    @GetMapping("/me")
-    public ResponseEntity<?> getMyProfile(
-@AuthenticationPrincipal CurrentUser currentUser
-) {
-        UUID userId = currentUser.getId();
-        String email = currentUser.getEmail();
-        return ResponseEntity.ok("유저 ID: " + userId + ", 이메일: " + email);
-    }
-}
-```
-
+> >
+> > ```java
+> > @RestController
+> > @RequestMapping("/api/profiles")
+> > public class ProfileController {
+> >     @GetMapping("/me")
+> >     public ResponseEntity<?> getMyProfile(
+> > @AuthenticationPrincipal CurrentUser currentUser
+> > ) {
+> >         UUID userId = currentUser.getId();
+> >         String email = currentUser.getEmail();
+> >         return ResponseEntity.ok("유저 ID: " + userId + ", 이메일: " + email);
+> >     }
+> > }
+> > ```
+> >
 > > ▶ `인증` 이후 `인메모리 DB`에 저장되며 `Controller`에 `@AuthenticationPrincipal`을 통해 해당 정보로 주입됨
 >
 > > **`Lombok`의 `@Getter`를 통해 `추상메서드`를 축약한 `커스텀 UserDetails 구현체` 생성 가능**  
 > > 。`UserDetails 인터페이스`를 `구현` 및 `UserDetails 구현 클래스` 생성 시 `추상메서드` : `getUsername(), getPassword(), getAuthorities()`에 따른 `usename / password / role 필드`만 반드시 정의하고, 나머지 `필드 정보`는 `DTO`로서 선택적으로 추가해서 정의
-
-```java
-@Getter
-@RequiredArgsConstructor
-public class CurrentUser implements UserDetails {
-    private final String username;
-    private final String password;
-    private final String role;
-    @Override
-    public Collection<? extends GrantedAuthority> getAuthorities() {
-        return List.of(
-                new SimpleGrantedAuthority("ROLE_" + this.role.name())
-        );
-    }
-}
-```
-
+> >
+> > ```java
+> > @Getter
+> > @RequiredArgsConstructor
+> > public class CurrentUser implements UserDetails {
+> >     private final String username;
+> >     private final String password;
+> >     private final String role;
+> >     @Override
+> >     public Collection<? extends GrantedAuthority> getAuthorities() {
+> >         return List.of(
+> >                 new SimpleGrantedAuthority("ROLE_" + this.role.name())
+> >         );
+> >     }
+> > }
+> > ```
+> >
 > > ▶ 나머지 `부정검사`를 수행하는 `구현메서드` : `isAccountNonExpired(), isAccountNonLocked(), isCredentialsNonExpired(), isEnabled()` 의 경우 선택적으로 `구현`
 > >
 > > > **[세션 로그인](/posts/spring-security-c788f85f0003/)에서의 `UserDetails 구현체`**  
@@ -116,13 +116,13 @@ public class CurrentUser implements UserDetails {
 > > **```User객체.passwordEncoder(input -> 패스워드인코더().encode(input))```** :  
 > > 。`Spring Bean`으로 사전등록한 특정 **`PasswordEncoder`( ex. `BCryptPasswordEncoder` )를 통해 `문자열`을 `인코딩`하여 반환하는 `함수형 인터페이스`를 정의**하여 해당 `UserDetails객체`의 `PasswordEncoder`를 설정  
 > > ▶ 사전에 `@Configuration Class`에서 `PasswordEncoder`의 `@Bean method`가 존재해야 사용가능
-
-```java
-	private UserDetails getUserDetails(String username, String password,roles role){
-        // User.passwordEncoder(람다식)을 통해 input된 문자열을 PasswordEncoder 구현 Class를 통해
-        // `Hashing`으로 Encoding을 수행하여 Hash값을 반환. 
-        return User.builder().passwordEncoder((input)->
-            passwordEncoderB().encode(input)
-        ).username(username).password(password).roles(role.toString(),"DEVELOPER").build();
-    }
-```
+> >
+> > ```java
+> > 	private UserDetails getUserDetails(String username, String password,roles role){
+> >         // User.passwordEncoder(람다식)을 통해 input된 문자열을 PasswordEncoder 구현 Class를 통해
+> >         // `Hashing`으로 Encoding을 수행하여 Hash값을 반환. 
+> >         return User.builder().passwordEncoder((input)->
+> >             passwordEncoderB().encode(input)
+> >         ).username(username).password(password).roles(role.toString(),"DEVELOPER").build();
+> >     }
+> > ```

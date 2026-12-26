@@ -22,80 +22,80 @@ image:
 > 。`@Value`는 `컴파일`이 아닌 `런타임`에 `값 할당`이 수행되므로 `final 변수`에는 선언 불가능하여 `불변성` 보장 불가능.  
 > ▶ `final 변수`는 `컴파일단계`에 값을 할당해야함  
 > ▶ `yml 파일`에서 가져온 `데이터`에 `불변성`을 보장하기 위해서는 `@ConfigurationProperties`를 활용한 방법을 사용
-
-```java
-@Value("${db.select}")
-private String select; // select = "mariadb" 로 설정
-```
-
+>
+> ```java
+> @Value("${db.select}")
+> private String select; // select = "mariadb" 로 설정
+> ```
+>
 > ▶ `db.select: mariadb`인 경우
 
 > **`@ConditionalOnProperty(prefix="prefix명" , name = "property명", value="property값")`**  
 > 。`applications.yml`에 정의된 변수와 값에 따라서 반환되는 `Spring Bean`의 `Spring Context` 등록여부를 결정
 >
 > 。`Spring Bean`으로 등록하는 기능이 없으므로 `@Bean` 또는 `@Component`와 함께 사용
-
-```java
-	@Bean
-    @ConditionalOnProperty(prefix = "db", name = "select", havingValue = "maridb")
-    public MariaDBJdbcConnector mariaDBJdbcConnector(){
-        return new MariaDBJdbcConnector();
-    }
-```
-
+>
+> ```java
+> 	@Bean
+>     @ConditionalOnProperty(prefix = "db", name = "select", havingValue = "maridb")
+>     public MariaDBJdbcConnector mariaDBJdbcConnector(){
+>         return new MariaDBJdbcConnector();
+>     }
+> ```
+>
 > ▶ `db.select=mariadb`인 경우 `Spring Bean`으로 등록
 
 > **`@ConfigurationProperties(prefix="prefix명")`**  
 > 。`application.yml`에 정의된 `property` 중 제공된 `prefix`를 가진 `property`만을 선별해서 `자바 클래스`의 각각의 `field`로 `mapping`한 `자바 객체`를 생성하는 `어노테이션`
 >
 > 。`진입점 클래스`에 `@ConfigurationPropertiesScan`를 선언하여 해당 `@ConfigurationProperties 클래스`를 식별하도록 해야한다.
-
-```yml
-# application.yml
-custom:
-  jwt:
-    secrets:
-      appkey: ${secret}
-      originkey: ${origin}
-    validations:
-      access: 1800000
-      refresh: 604800000
-```
-
-```java
-@SpringBootApplication
-@ConfigurationPropertiesScan
-public class JwtApplication {
-    public static void main(String[] args) {
-        SpringApplication.run(JwtApplication.class, args);
-    }
-}
-```
-
+>
+> ```yml
+> # application.yml
+> custom:
+>   jwt:
+>     secrets:
+>       appkey: ${secret}
+>       originkey: ${origin}
+>     validations:
+>       access: 1800000
+>       refresh: 604800000
+> ```
+>
+> ```java
+> @SpringBootApplication
+> @ConfigurationPropertiesScan
+> public class JwtApplication {
+>     public static void main(String[] args) {
+>         SpringApplication.run(JwtApplication.class, args);
+>     }
+> }
+> ```
+>
 > ▶ `진입점 클래스`에 `@ConfigurationPropertiesScan`를 선언
-
-```java
-@RequiredArgsConstructor
-@Getter
-@ConfigurationProperties(prefix = "custom.jwt")
-public class JwtProperties {
-    private final Validations validations;
-    private final Secrets secrets;
-    @Getter
-    @RequiredArgsConstructor
-    public static class Secrets{
-        private final String appkey;
-        private final String originkey;
-    }
-    @Getter
-    @RequiredArgsConstructor
-    public static class Validations{
-        private final Long access;
-        private final Long refresh;
-    }
-}
-```
-
+>
+> ```java
+> @RequiredArgsConstructor
+> @Getter
+> @ConfigurationProperties(prefix = "custom.jwt")
+> public class JwtProperties {
+>     private final Validations validations;
+>     private final Secrets secrets;
+>     @Getter
+>     @RequiredArgsConstructor
+>     public static class Secrets{
+>         private final String appkey;
+>         private final String originkey;
+>     }
+>     @Getter
+>     @RequiredArgsConstructor
+>     public static class Validations{
+>         private final Long access;
+>         private final Long refresh;
+>     }
+> }
+> ```
+>
 > ▶ `중첩 클래스`로 선언 시 `final 키워드`를 선언하여 `불변성`을 보장 가능
 >
 > 。`application.yml` 이하 `prefix`로 지정된 `custom.jwt` 이하 각 `속성`을 `필드`로 선언  
@@ -106,49 +106,49 @@ public class JwtProperties {
 > 。해당 `@ConfigurationProperties 클래스`는 보통 `~/properties 디렉토리` 내 저장
 >
 > > **`필드`가 `final`이 아닌 경우, `@Setter`을 설정해야 `yml파일`에서 자동으로 주입**
-
-```java
-@Getter
-@Setter
-@ConfigurationProperties(prefix = "custom.redis")
-public class RedisProperties {
-    private String host;
-    private String port;
-}
-```
+> >
+> > ```java
+> > @Getter
+> > @Setter
+> > @ConfigurationProperties(prefix = "custom.redis")
+> > public class RedisProperties {
+> >     private String host;
+> >     private String port;
+> > }
+> > ```
 
 > **`yml파일`에서 `property`를 가져올때 가져온 `값`의 `불변성`을 보장하는 방법**  
 > 。`@EnableConfigurationProperties`를 선언한 `Spring Bean`과 함께 사용 시 `application.yml`과 바인딩한 `불변객체`를 생성 가능  
 > ▶ `@Value`와 달리 `불변성` 보장
-
-```java
-// application.yml의 property와 데이터를 바인딩하는 클래스
-@ConfigurationProperties(prefix = "kt.techup")
-public record MappedByConfig(int id, String name, int age) { }
-@Getter
-@Component
-// @ConfigurationProperties 클래스를 Spring Bean으로 등록 및 선언된 클래스로 바인딩 수행
-@EnableConfigurationProperties(MappedByConfig.class)
-class PojoForConfig {
-	// application.yml의 property와 데이터를 바인딩한 불변객체
-	private final MappedByConfig mappedByConfig;
-	// 스프링빈 의존성주입
-	public PojoForConfig(MappedByConfig mappedByConfig) {
-		this.mappedByConfig = mappedByConfig;
-	}
-}
-@Component
-class Runner implements CommandLineRunner {
-	private PojoForConfig mc; // Spring Bean 의존성주입
-	public Runner(PojoForConfig mc) {
-		this.mc = mc;
-	}
-	public void run(String[] args) {
-		System.out.println(mc.getMappedByConfig().name()); // 불변객체에서 lee 출력
-	}
-}
-```
-
+>
+> ```java
+> // application.yml의 property와 데이터를 바인딩하는 클래스
+> @ConfigurationProperties(prefix = "kt.techup")
+> public record MappedByConfig(int id, String name, int age) { }
+> @Getter
+> @Component
+> // @ConfigurationProperties 클래스를 Spring Bean으로 등록 및 선언된 클래스로 바인딩 수행
+> @EnableConfigurationProperties(MappedByConfig.class)
+> class PojoForConfig {
+> 	// application.yml의 property와 데이터를 바인딩한 불변객체
+> 	private final MappedByConfig mappedByConfig;
+> 	// 스프링빈 의존성주입
+> 	public PojoForConfig(MappedByConfig mappedByConfig) {
+> 		this.mappedByConfig = mappedByConfig;
+> 	}
+> }
+> @Component
+> class Runner implements CommandLineRunner {
+> 	private PojoForConfig mc; // Spring Bean 의존성주입
+> 	public Runner(PojoForConfig mc) {
+> 		this.mc = mc;
+> 	}
+> 	public void run(String[] args) {
+> 		System.out.println(mc.getMappedByConfig().name()); // 불변객체에서 lee 출력
+> 	}
+> }
+> ```
+>
 > 。`record`를 활용하여 `yml파일`과 `데이터바인딩`을 설정한 `@ConfigurationProperties 클래스` 선언  
 > ▶ `Getter , Setter , 생성자`를 자동 정의
 >
@@ -162,21 +162,21 @@ class Runner implements CommandLineRunner {
 > **`@Profile`**  
 > 。특정 `환경`( `dev`, `qa` 등 )의 `프로필`이 `활성화`된 경우에만 선언된 `Spring Bean`을 등록하도록 조건을 설정하는 `어노테이션`  
 > ▶ `Spring Bean`으로 등록할 `클래스`에 선언
-
-```java
-@Component
-@Profile({"test", "qa"})
-class Runner implements CommandLineRunner {
-	private MappedByConfig mc;
-	public Runner(MappedByConfig mc) {
-		this.mc = mc;
-	}
-	public void run(String[] args) {
-		System.out.println(mc.toString()); // id=1, name=lee, age=28
-	}
-}
-```
-
+>
+> ```java
+> @Component
+> @Profile({"test", "qa"})
+> class Runner implements CommandLineRunner {
+> 	private MappedByConfig mc;
+> 	public Runner(MappedByConfig mc) {
+> 		this.mc = mc;
+> 	}
+> 	public void run(String[] args) {
+> 		System.out.println(mc.toString()); // id=1, name=lee, age=28
+> 	}
+> }
+> ```
+>
 > ▶ `qa`, `test` `환경`의 `프로필`인 경우에만 `Spring Bean`으로 등록하여 `CommanLineRunner` 실행
 >
 > > **선언방법**  

@@ -50,34 +50,34 @@ image:
 > 실습 : **`dev 환경`의 `로깅수준`을 `trace` , `prod 환경`의 `로깅수준`을 `info` 수준으로 설정해보기**  
 > 。profile 양식 : **`application-환경명.yml`**  
 > ▶ `src/main/resources`에 각 `환경`에 맞는 `프로필`을 각각 생성하여 property을 명기하여 각 `환경` 별 `Configuration`을 설정.
-
-```yml
-# application.yml
-spring:
-  profiles:
-    active: dev
-logging:
-  level:
-    org:
-      springframework: debug
-```
-
-```yml
-# application-dev.yml
-logging:
-  level:
-    org:
-      springframework: trace
-```
-
-```yml
-# application-prod.yml
-logging:
-  level:
-    org:
-      springframework: info
-```
-
+>
+> ```yml
+> # application.yml
+> spring:
+>   profiles:
+>     active: dev
+> logging:
+>   level:
+>     org:
+>       springframework: debug
+> ```
+>
+> ```yml
+> # application-dev.yml
+> logging:
+>   level:
+>     org:
+>       springframework: trace
+> ```
+>
+> ```yml
+> # application-prod.yml
+> logging:
+>   level:
+>     org:
+>       springframework: info
+> ```
+>
 > 。 각 `profile`의 `로깅수준`을 설정.  
 > ▶ `dev 환경`의 `프로필`을 활성화하여 `configuration`으로 구성하도록 설정
 >
@@ -88,13 +88,13 @@ logging:
 > **특정 `환경`의 `프로필`을 `활성화`하는 방법**
 >
 > > **`spring:profiles:active: 환경명`** :
-
-```yml
- spring:
-  profiles:
-    active: dev
-```
-
+> >
+> > ```yml
+> >  spring:
+> >   profiles:
+> >     active: dev
+> > ```
+> >
 > > 。`application.yml 파일`에서 특정 `환경`의 `profile`( `application-prod.yml` )을 `active` 상태로 설정하여 `configuration`을 사용하도록 설정.  
 > > ▶  `profile`을 설정하지 않으면 `application.yml`에 정의된 `configuration`을 사용.
 > >
@@ -114,21 +114,21 @@ logging:
 > **`@Profile`**  
 > 。특정 `환경`( `dev`, `qa` 등 )의 `프로필`이 `활성화`된 경우에만 선언된 `Spring Bean`을 등록하도록 조건을 설정하는 `어노테이션`  
 > ▶ `Spring Bean`으로 등록할 `클래스`에 선언
-
-```java
-@Component
-@Profile({"test", "qa"})
-class Runner implements CommandLineRunner {
-	private MappedByConfig mc;
-	public Runner(MappedByConfig mc) {
-		this.mc = mc;
-	}
-	public void run(String[] args) {
-		System.out.println(mc.toString()); // id=1, name=lee, age=28
-	}
-}
-```
-
+>
+> ```java
+> @Component
+> @Profile({"test", "qa"})
+> class Runner implements CommandLineRunner {
+> 	private MappedByConfig mc;
+> 	public Runner(MappedByConfig mc) {
+> 		this.mc = mc;
+> 	}
+> 	public void run(String[] args) {
+> 		System.out.println(mc.toString()); // id=1, name=lee, age=28
+> 	}
+> }
+> ```
+>
 > ▶ `qa`, `test` `환경`의 `프로필`인 경우에만 `Spring Bean`으로 등록하여 `CommanLineRunner` 실행
 >
 > > **선언방법**  
@@ -142,29 +142,29 @@ class Runner implements CommandLineRunner {
 > > 。해당 `환경`의 `프로필`이 `활성화`되지 않은 경우 `Spring Bean`으로 등록
 
 > **동일한 `인터페이스`를 갖는 `구현체`가 `Spring Bean`에 등록된 경우 특정 `활성화`된 `프로필`에 따라서 특정 `구현체`가 `Spring Bean`으로 등록되도록 설정하여 `의존성주입`이 되도록 설정**
-
-```java
-interface ProfileService {
-	void printProfile();
-}
-@Profile("dev")
-@Service
-class DevProfileService implements ProfileService {
-	@Override
-	public void printProfile() {
-		System.out.println("dev Profile Service Active.");
-	}
-}
-@Profile("local")
-@Service
-public class LocalProfileService implements ProfileService {
-	@Override
-	public void printProfile() {
-		System.out.println("local Profile Service Active.");
-	}
-}
-```
-
+>
+> ```java
+> interface ProfileService {
+> 	void printProfile();
+> }
+> @Profile("dev")
+> @Service
+> class DevProfileService implements ProfileService {
+> 	@Override
+> 	public void printProfile() {
+> 		System.out.println("dev Profile Service Active.");
+> 	}
+> }
+> @Profile("local")
+> @Service
+> public class LocalProfileService implements ProfileService {
+> 	@Override
+> 	public void printProfile() {
+> 		System.out.println("local Profile Service Active.");
+> 	}
+> }
+> ```
+>
 > ▶ 다음처럼 `활성화`한 `프로필`에 따라 특정 `Service Class`를 `Spring Bean`으로 등록하도록 하여 동일 `구현체` 간 `의존성 주입`의 충돌발생을 방지
 
 > **`@ActiveProfiles("환경명")`**  
@@ -172,14 +172,14 @@ public class LocalProfileService implements ProfileService {
 > ▶ 주로 `Test`를 수행 시 `Test 환경`에서 사용할 `Datasource` 등 `DB 환경설정`을 정의하는 `Profile`로 전환하는 용도로 사용
 >
 > 。`src/test`의 `Test Class`에 `클래스레벨`에 선언
-
-```java
-@DataJpaTest
-@ActiveProfiles("test")
-class ProductRepositoryTest {
-}
-```
-
+>
+> ```java
+> @DataJpaTest
+> @ActiveProfiles("test")
+> class ProductRepositoryTest {
+> }
+> ```
+>
 > 。 다음 `Test Class`의 `Test method` 실행 시 `application-test.yml`에 정의된 `DB 환경설정`을 기반으로 해당 `DB`에서 `JPA`를 통해 `Transaction Test`를 수행
 
 > **`Environment`** : `org.springframework.core.env`  

@@ -27,30 +27,30 @@ last_modified_at: 2026-12-02 00:11:08 +0900
 >
 > 。**`JwtDecoder Interface`의 구현체의 Instance를 생성하는 `@Bean Method`를 정의하여 `Encrypt`된 `JWT Token`을 `Decrypt` 후 유효성을 검증하는 역할을 수행**  
 > ▶ `JWT`를 `Decryption` 및 검증하는 용도로 활용되므로, `JWK URI`에서 `Key`를 가져와서 `Decrypt`를 수행하는 `JwtDecoder Instance`를 생성하여 반환.
-
-```java
-@Configuration
-public class JwtSecurityConfiguration {
-    @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-     	// OAuth2.0 Resorce Server를 통해 HTTP Request의 JWT를 Decryption하여 
-        return http.oauth2ResourceServer(oauth2 -> oauth2
-                        .jwt(jwt -> jwt
-                                .decoder(jwtDecoder())
-                        ))
-                // HttpSecurity instance를 생성한 후 return.
-                // HttpSecurity는 SecurityFilterChain interface의 구현 Class이므로
-     			// SecurityFilterChain의 instance로 활용이 가능.		
-                .build();
-    }
-     // JWT는 RSA로 Encrypt 된 상태이므로 JWK URI 에서 Key를 가져와서 
-     // Decrypt 및 유효성을 검증하는 JwtDecoder Instance를 생성하는 @Bean Method.
-    @Bean
-    public JwtDecoder jwtDecoder() {
-        return NimbusJwtDecoder.withJwkSetUri("https://auth-server-url/.well-known/jwks.json").build();
-    }
-}
-```
+>
+> ```java
+> @Configuration
+> public class JwtSecurityConfiguration {
+>     @Bean
+>     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+>      	// OAuth2.0 Resorce Server를 통해 HTTP Request의 JWT를 Decryption하여 
+>         return http.oauth2ResourceServer(oauth2 -> oauth2
+>                         .jwt(jwt -> jwt
+>                                 .decoder(jwtDecoder())
+>                         ))
+>                 // HttpSecurity instance를 생성한 후 return.
+>                 // HttpSecurity는 SecurityFilterChain interface의 구현 Class이므로
+>      			// SecurityFilterChain의 instance로 활용이 가능.		
+>                 .build();
+>     }
+>      // JWT는 RSA로 Encrypt 된 상태이므로 JWK URI 에서 Key를 가져와서 
+>      // Decrypt 및 유효성을 검증하는 JwtDecoder Instance를 생성하는 @Bean Method.
+>     @Bean
+>     public JwtDecoder jwtDecoder() {
+>         return NimbusJwtDecoder.withJwkSetUri("https://auth-server-url/.well-known/jwks.json").build();
+>     }
+> }
+> ```
 
 > **`OAuth2ResourceServerConfigurer`**  
 > 。`Spring Security`에서 `OAuth2.0 Resource Server`의 `Configuration`을 수행하는 용도로 사용.  
@@ -83,15 +83,15 @@ public class JwtSecurityConfiguration {
 >
 > 。`RSA`를 통해 `Encrypt`된 `JWT Token`을 `Decrypt` 시 **`Public Key`가 필요**하므로, `JWK URI` 에서 `Key`를 가져와서 `Decrypt`를 수행.  
 > ▶ `JWT Signature`의 검증을 수행하기 위해서 `Public Key`가 필요하므로 `JWK`를 활용한다.
-
-```java
- 	// JWT는 RSA로 Encrypt 된 상태이므로 JWK URI 에서 Key를 가져와서 
-     // Decrypt 및 유효성을 검증하는 JwtDecoder Instance를 생성하는 @Bean Method.
-    @Bean
-    public JwtDecoder jwtDecoder() {
-        return NimbusJwtDecoder.withJwkSetUri("https://auth-server-url/.well-known/jwks.json").build();
-    }
-```
+>
+> ```java
+>  	// JWT는 RSA로 Encrypt 된 상태이므로 JWK URI 에서 Key를 가져와서 
+>      // Decrypt 및 유효성을 검증하는 JwtDecoder Instance를 생성하는 @Bean Method.
+>     @Bean
+>     public JwtDecoder jwtDecoder() {
+>         return NimbusJwtDecoder.withJwkSetUri("https://auth-server-url/.well-known/jwks.json").build();
+>     }
+> ```
 
 > **`NimbusJwtDecoder`** :  
 > 。`Spring Security`에서 제공하는 `JWT Decoder`로서 `JWT`를 `Decrypt` 및 유효성 검증을 수행하며 **`JwtDecoder` Interface를 구현한 기본 Class**  

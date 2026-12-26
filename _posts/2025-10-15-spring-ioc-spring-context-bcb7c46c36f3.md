@@ -123,18 +123,18 @@ A b = new A() // HEAP에서 POJO로 생성
 > > ▶ `객체.refresh()`를 호출하지 않아도 자동으로 `Spring Bean`의 초기화가 수행됨
 > >
 > > 。해당 `Context 구현체`를 포함하는 `Class`에 `@ComponentScan("패키지경로")` 선언 시 해당 `패키지경로` 하위 `Spring Bean`들을 `Context 구현체`로 전부 식별 및 등록.
-
-```java
-@ComponentScan("com.ktcloud.springpractice")
-public class AAAA {
-    public static void main(String[] args) {
-        try( var springContext = new AnnotationConfigApplicationContext(AAAA.class)){
-            Arrays.stream(springContext.getBeanDefinitionNames()).forEach(System.out::println);
-        }
-    }
-}
-```
-
+> >
+> > ```java
+> > @ComponentScan("com.ktcloud.springpractice")
+> > public class AAAA {
+> >     public static void main(String[] args) {
+> >         try( var springContext = new AnnotationConfigApplicationContext(AAAA.class)){
+> >             Arrays.stream(springContext.getBeanDefinitionNames()).forEach(System.out::println);
+> >         }
+> >     }
+> > }
+> > ```
+> >
 > > 。 `com.ktcloud.springpractice` 하위 `Spring Bean`들이 전부 `springContext 구현체`로 등록
 > >
 > > ![](/assets/images/velog/76512a3a0e20ee9b0f41f15eb80c0f1473f3082ed9ee8a998f03070d31637151.png)

@@ -13,16 +13,16 @@ last_modified_at: 2026-12-15 21:54:44 +0900
 
 > **`View`**  
 > 。`JSP` , `Thymeleaf`와 같은 `템플릿 엔진`으로서 화면을 렌더링하는 역할을 수행
-
-```java
-@Bean
-    public SpringTemplateEngine templateEngine(ApplicationContext context, ITemplateResolver iTemplateResolver){
-        SpringTemplateEngine engine = new SpringTemplateEngine();
-        engine.setTemplateResolver(templateResolver(context));
-        return engine;
-    }
-```
-
+>
+> ```java
+> @Bean
+>     public SpringTemplateEngine templateEngine(ApplicationContext context, ITemplateResolver iTemplateResolver){
+>         SpringTemplateEngine engine = new SpringTemplateEngine();
+>         engine.setTemplateResolver(templateResolver(context));
+>         return engine;
+>     }
+> ```
+>
 > 。 아래에서 정의한 `ViewResolver`를 주입받아서 `TemplateEngine`을 생성 및 `Spring Bean`으로 등록
 
 > **`ViewResolver`**  
@@ -31,21 +31,21 @@ last_modified_at: 2026-12-15 21:54:44 +0900
 >
 > 。`SpringTemplateEngine 객체` 생성 시 활용되어 `Spring Bean`으로서 주입  
 > ▶ `Spring Boot`에서는 따로 `Bean`으로 지정하지 않아도 된다.
-
-```java
-	@Bean
-    public ITemplateResolver templateResolver(ApplicationContext applicationContext){
-        SpringResourceTemplateResolver resolver = new SpringResourceTemplateResolver();
-        resolver.setApplicationContext(applicationContext);
-        //
-        resolver.setPrefix("classpath:/templates/");
-        resolver.setSuffix(".html");
-        resolver.setTemplateMode(TemplateMode.HTML);
-        //
-        return resolver;
-    }
-```
-
+>
+> ```java
+> 	@Bean
+>     public ITemplateResolver templateResolver(ApplicationContext applicationContext){
+>         SpringResourceTemplateResolver resolver = new SpringResourceTemplateResolver();
+>         resolver.setApplicationContext(applicationContext);
+>         //
+>         resolver.setPrefix("classpath:/templates/");
+>         resolver.setSuffix(".html");
+>         resolver.setTemplateMode(TemplateMode.HTML);
+>         //
+>         return resolver;
+>     }
+> ```
+>
 > 。`prefix : classpath:/templates/` 및 `suffix : .html` 또는 `.jsp`를 설정하여 해당 `경로`의 `템플릿 파일`을 식별
 >
 > > **`"redirect:/URL"`**  
@@ -60,14 +60,14 @@ last_modified_at: 2026-12-15 21:54:44 +0900
 > > **`Spring Boot`에서 `View Resolver`에 의해 식별될 `템플릿 파일`의 `prefix / suffix` 설정**  
 > > 。`Spring Boot`는 `Auto Configuration`에 의해 `application.yml`의 사용자 설정을 기반으로 `자동설정`을 수행  
 > > ▶ `view resolver 경로` 설정용 `prefix / suffix` 설정
-
-```yml
-spring:
-  thymeleaf:
-    prefix: classpath:/templates
-    suffix: .html
-```
-
+> >
+> > ```yml
+> > spring:
+> >   thymeleaf:
+> >     prefix: classpath:/templates
+> >     suffix: .html
+> > ```
+> >
 > > 。 기본값 : `classpath:/templates/`  
 > > ▶ `classpath` : `src/main/resources` 예약어
 
@@ -91,11 +91,11 @@ spring:
 > **`Thymeleaf`**  
 > 。 `Spring Boot`의 기본 `Template Engine`  
 > ▶ `JSP`의 대체제로 많이 사용
-
-```java
-implementation 'org.springframework.boot:spring-boot-starter-thymeleaf'
-```
-
+>
+> ```java
+> implementation 'org.springframework.boot:spring-boot-starter-thymeleaf'
+> ```
+>
 > ▶ `thymeleaf 의존성` 정의 시 `src/main/resource` 내 `templates 디렉토리`와 `static 디렉토리`가 생성됨
 >
 > 。`View Resolver`에 의해 식별된 `HTML 템플릿` 내 `요소`들을 `렌더링`하면서 한줄씩 `버퍼`로 추가 및 `EOF` 도달 시 `flush`하면서 `Http Servlet Response`에 포함

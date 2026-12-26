@@ -23,15 +23,15 @@ last_modified_at: 2026-11-09 01:49:40 +0900
 > ▶ `property placeholder`를 통해 `${환경변수명}`으로 설정하여 `환경변수`로 입력되도록 설정
 >
 > > **`Auto Configuration`을 통해 `yml파일` 내 코드를 기반으로 `Spring Bean`이 생성 및 등록**
-
-```yml
-datasource:
-    url: jdbc:h2:mem:test-db;MODE=MYSQL;
-    username: sa
-    password:
-    driver-class-name: org.h2.Driver
-```
-
+> >
+> > ```yml
+> > datasource:
+> >     url: jdbc:h2:mem:test-db;MODE=MYSQL;
+> >     username: sa
+> >     password:
+> >     driver-class-name: org.h2.Driver
+> > ```
+> >
 > > ▶ `Spring Boot`의 `application.yml`에서 `spring.datasource`의 설정을 수행하는 경우, 해당 설정값을 기반으로 `DataSource 객체`가 생성되어 `Spring Bean`으로 등록
 >
 > > **`Spring`이 `configuration file`을 읽는 순서**  
@@ -50,13 +50,13 @@ datasource:
 >
 > 。`${}`를 통해 중요한 정보를 숨기는 역할을 수행.  
 > ▶ `외부 API Key` 등의 중요한 값은 `${}` 또는 `Github Secret`을 통해 관리
-
-```yml
-kt:
-  cloud: 11
-name: ${kt.cloud:12} # 11로 설정 및 kt.cloud가 없으면 12
-```
-
+>
+> ```yml
+> kt:
+>   cloud: 11
+> name: ${kt.cloud:12} # 11로 설정 및 kt.cloud가 없으면 12
+> ```
+>
 > > **`${프로퍼티명}`** : `프로퍼티`가 없는경우 에러
 >
 > > **`${프로퍼티명:대체값}`** : `프로퍼티`가 없는경우 `대체값`으로 설정
@@ -81,63 +81,63 @@ name: ${kt.cloud:12} # 11로 설정 및 kt.cloud가 없으면 12
 > > 。`spring: config: import:`에서 `optional.file.env.환경명[.properties]` 설정 시 `Spring App` 구동 시 자동으로 해당 `env 파일`의 `환경변수`가 적용됨
 > >
 > > 。`application.yml`
-
-```yaml
-spring:
-  config:
-  	# Application 구동 시 .env.production 파일이 자동으로 적용
-    import: optional:file:.env.production[.properties]
-custom:
-  jwt:
-    secrets:
-      app-key: ${base64UuidKey}
-      vanilla-key: ${vanillaKey}
-  validations:
-    access: ${accessTokenTime}
-    refresh: ${refreshTokenTime}
-```
-
+> >
+> > ```yaml
+> > spring:
+> >   config:
+> >   	# Application 구동 시 .env.production 파일이 자동으로 적용
+> >     import: optional:file:.env.production[.properties]
+> > custom:
+> >   jwt:
+> >     secrets:
+> >       app-key: ${base64UuidKey}
+> >       vanilla-key: ${vanillaKey}
+> >   validations:
+> >     access: ${accessTokenTime}
+> >     refresh: ${refreshTokenTime}
+> > ```
+> >
 > > ▶ `Application 구동` 시 `.env.production 파일`이 자동으로 적용
 > >
 > > 。`.env.환경명 파일`
-
-```
-base64UuidKey=MDE5ZTZlNjktOWFhMC03NjBiLWI5NWQtZGYwNDRhZGQxODA3LTAxOWU2ZWFkLWRhNjMtN2U4NC05NWM5LTA4ODQ2Y2MzMDQzOQ==
-vanilaKey=019e6e69-9aa0-760b-b95d-df044add1807-019e6ead-da63-7e84-95c9-08846cc30439
-accessTokenTime=900000
-refreshTokenTime=604800000
-```
+> >
+> > ```
+> > base64UuidKey=MDE5ZTZlNjktOWFhMC03NjBiLWI5NWQtZGYwNDRhZGQxODA3LTAxOWU2ZWFkLWRhNjMtN2U4NC05NWM5LTA4ODQ2Y2MzMDQzOQ==
+> > vanilaKey=019e6e69-9aa0-760b-b95d-df044add1807-019e6ead-da63-7e84-95c9-08846cc30439
+> > accessTokenTime=900000
+> > refreshTokenTime=604800000
+> > ```
 
 > **`classpath:/자원명`**  
 > 。해당 이름의 `자원`을 `프로젝트`의 `Class경로` 상에서 찾도록 하는 `키워드`
-
-```yml
-  thymeleaf:
-    prefix: classpath:/templates-${active.profiles}/
-```
-
+>
+> ```yml
+>   thymeleaf:
+>     prefix: classpath:/templates-${active.profiles}/
+> ```
+>
 > 。`active.profiles=dev`로 설정된 경우  
 > ▶ `prefix`는 `프로젝트 내 실제경로/template-dev/`로 설정
 
 > **`서버 포트 번호` 설정**  
 > 。`server:port:0`으로 설정 시 `Spring`이 임의로 `포트번호`를 할당  
 > ▶ `포트번호`의 중복을 방지가능.
-
-```yml
-server:
-  port: 0
-```
+>
+> ```yml
+> server:
+>   port: 0
+> ```
 
 > **`spring:config:import`**  
 > 。추가적인 `환경`이 정의된 `yml 파일`을 `어플리케이션`의 `런타임`에서 읽어와서 현재 `환경`에 `병합`하는 역할을 수행
 >
 > 。지정한 순서대로 로딩 및 뒷순서에 있는 `파일`이 우선순위가 더 높으므로 동일 `프로퍼티`에 대해 `덮어쓰기`가 수행
-
-```yml
-spring:
-  config:
-    import:
-      - classpath:common.yml
-      - optional:classpath:special.yml
-      - file:/etc/app/external.yml
-```
+>
+> ```yml
+> spring:
+>   config:
+>     import:
+>       - classpath:common.yml
+>       - optional:classpath:special.yml
+>       - file:/etc/app/external.yml
+> ```

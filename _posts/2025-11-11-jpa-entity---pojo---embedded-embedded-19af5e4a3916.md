@@ -21,35 +21,35 @@ image:
 >
 > > **`DB Entity`**  
 > > 。해당 `POJO Field`에 `@Embedded` 선언
-
-```java
-@Entity
-@Getter
-@Table(name = "Orders")
-public class OrderEntity extends BaseEntity {
-	@Embedded // POJO를 Entity 내부에 선언
-	private Receiver receiver;
-}
-```
+> >
+> > ```java
+> > @Entity
+> > @Getter
+> > @Table(name = "Orders")
+> > public class OrderEntity extends BaseEntity {
+> > 	@Embedded // POJO를 Entity 내부에 선언
+> > 	private Receiver receiver;
+> > }
+> > ```
 
 > > **`POJO`**  
 > > 。`클래스레벨`에서 `@Embeddable` 선언  
 > > ▶ `@Column`을 통해 각각 `DB Table`에서 표현될 `Column명`을 지정가능
-
-```java
-@Getter
-@Embeddable
-public class Receiver {
-	// order 테이블의 각 field로 매핑
-	@Column(name = "receiver_name")
-	private String name;
-	@Column(name = "receiver_address")
-	private String address;
-	@Column(name = "receiver_mobile")
-	private String mobile;
-}
-```
-
+> >
+> > ```java
+> > @Getter
+> > @Embeddable
+> > public class Receiver {
+> > 	// order 테이블의 각 field로 매핑
+> > 	@Column(name = "receiver_name")
+> > 	private String name;
+> > 	@Column(name = "receiver_address")
+> > 	private String address;
+> > 	@Column(name = "receiver_mobile")
+> > 	private String mobile;
+> > }
+> > ```
+> >
 > > ![](/assets/images/velog/e7d6f7679fab0c75f6b68dbcd5fd24ed5f7e5958d7cafd17a6126ffb0be6c947.png)
 > >
 > > ▶ `OrderEntity`가 `Mapping`한 `Orders 테이블`에 `POJO`에서 정의된 `field`가 `Column`으로 정의됨을 확인가능

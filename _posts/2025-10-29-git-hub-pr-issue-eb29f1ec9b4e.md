@@ -78,14 +78,14 @@ image:
 >
 > > **`Merge pull request`를 통해 `Merge` 이후 `로컬`에 `동기화` 및 `Branch` 삭제**  
 > > 。작업하던 `브랜치` 삭제 및 `동기화` 수행
-
-```
-  git push 원격저장소이름 --delete 원격브랜치이름
-  git switch main
-  git branch -d 브랜치이름
-  git pull
-```
-
+> >
+> > ```
+> >   git push 원격저장소이름 --delete 원격브랜치이름
+> >   git switch main
+> >   git branch -d 브랜치이름
+> >   git pull
+> > ```
+> >
 > > 또는 `GitHub - 레포지토리 - settings - PULL REQUESTS`에서 `Automatically delete head branches` 설정  
 > > ▶ `브랜치`가 `merge`되는 즉시 삭제
 > >

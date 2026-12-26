@@ -23,30 +23,30 @@ last_modified_at: 2026-12-11 16:27:05 +0900
 > 。`데이터베이스 생성` / `테이블/View 생성` / [DB사용자 생성](https://velog.io/@wjdtn747/DCL-DB%EA%B3%84%EC%A0%95-%EC%83%9D%EC%84%B1-GRANT-ROLLBACK) / `Index 생성`하는 명령어
 >
 > > **`데이터베이스 생성`**
-
-```sql
-create database 'kf16'@'localhost';
-```
+> >
+> > ```sql
+> > create database 'kf16'@'localhost';
+> > ```
 
 > **`DB 네이밍 컨벤션` : `계정명@도메인`**  
 > ▶ `원격지 접속`과 `로컬 접속` 구분용도  
 > ex ) `root@localhost`
 >
 > > **`테이블` 생성**
-
-```sql
-create table if exists employees(
-	empno int primary key comment '테이블 DDL 확인 시 참고할 주석',
-    empname char(10) unique,
-    title char(10) default '사원',
-    salary int check(salary < 60000),
-    supervisor int,
-    dno int references department(deptno)
-      on delete restrict
-      on update cascade
-) comment '테이블에 대한 주석';
-```
-
+> >
+> > ```sql
+> > create table if exists employees(
+> > 	empno int primary key comment '테이블 DDL 확인 시 참고할 주석',
+> >     empname char(10) unique,
+> >     title char(10) default '사원',
+> >     salary int check(salary < 60000),
+> >     supervisor int,
+> >     dno int references department(deptno)
+> >       on delete restrict
+> >       on update cascade
+> > ) comment '테이블에 대한 주석';
+> > ```
+> >
 > > 。**`테이블 네이밍 컨벤션` : `복수형`**
 > >
 > > 。 `외래키` 등의 `제약조건`은 따로 `ALTER`로 추가하는게 좋다.
@@ -55,12 +55,12 @@ create table if exists employees(
 > > ▶ 이후 `SHOW CREATE TABLE 테이블명` 시 출력되는 `SQL 쿼리` 내에서 확인 가능
 >
 > > **`인덱스` 생성**
-
-```sql
-  CREATE UNIQUE INDEX Stud_idx
-  ON 테이블명(속성명 ASC)
-```
-
+> >
+> > ```sql
+> >   CREATE UNIQUE INDEX Stud_idx
+> >   ON 테이블명(속성명 ASC)
+> > ```
+> >
 > > ▶ `속성값`을 `오름차순 정렬`하여 `stud_idx`의 `인덱스` 생성
 >
 > > **`DB 계정` 생성**
@@ -72,24 +72,24 @@ create table if exists employees(
 >
 > 。`도메인`( = `IP주소` )를 설정하여 해당 `사용자 계정`으로 접속할 수 있는 `IP대역`을 제한할 수 있다.  
 > ▶ `CREATE USER '유저이름'@'%'`를 설정 시 해당 계정으로 `로그인` 시 모든 `IP대역`으로 접근 가능
-
-```sql
- CREATE USER '유저명'@'도메인'
- IDENTIFIED BY '비밀번호'
-```
-
+>
+> ```sql
+>  CREATE USER '유저명'@'도메인'
+>  IDENTIFIED BY '비밀번호'
+> ```
+>
 > 。생성된 `USER 계정`은 `System DB : mysql` 내 `User Table` 내 저장됨
-
-```sql
-   SELECT
-      USER,
-      HOST
-      FROM
-        USER
-      WHERE
-        USER = '유저아이디';
-```
-
+>
+> ```sql
+>    SELECT
+>       USER,
+>       HOST
+>       FROM
+>         USER
+>       WHERE
+>         USER = '유저아이디';
+> ```
+>
 > ![](/assets/images/velog/9590dc9ed9d68764f88f6ad2e36000304d35eccc0bc86039dccb37857a826a0d.png)
 >
 > ▶ `데이터베이스:mysql`의 `테이블:user`에서  생성된 `유저 계정`이 해당 `DB`에 저장된 것을 확인 가능
@@ -109,33 +109,33 @@ create table if exists employees(
 > > > 。특정 조건의 `View`는 수정할 수 없고, 성능 이슈가 발생할 수 있음.
 > > >
 > > > 。`인덱스` 직접 생성이 불가능.
-
-```sql
-CREATE VIEW 뷰명 AS
-    SELECT *
-    FROM 테이블명;
-    ##
-SELECT *
-    FROM 뷰명;
-```
+> > >
+> > > ```sql
+> > > CREATE VIEW 뷰명 AS
+> > >     SELECT *
+> > >     FROM 테이블명;
+> > >     ##
+> > > SELECT *
+> > >     FROM 뷰명;
+> > > ```
 
 > > > **`VIEW`의 수정 및 삭제**
-
-```sql
-    -- 수정
-CREATE OR REPLACE VIEW 뷰_이름 AS
-    SELECT ...
-    -- 삭제
-DROP VIEW 뷰_이름
-```
+> > >
+> > > ```sql
+> > >     -- 수정
+> > > CREATE OR REPLACE VIEW 뷰_이름 AS
+> > >     SELECT ...
+> > >     -- 삭제
+> > > DROP VIEW 뷰_이름
+> > > ```
 
 > **`DROP`**  
 > 。`테이블 삭제`/ `Index 삭제` / `사용자 계정 삭제` 하는 명령어
-
-```sql
-drop table if exists department;
-```
-
+>
+> ```sql
+> drop table if exists department;
+> ```
+>
 > > **`사용자 계정 삭제`** : `DROP USER '계정명'@'도메인'`
 
 > **`ALTER`**  
@@ -145,42 +145,42 @@ drop table if exists department;
 > `ALTER TABLE 테이블명 ADD CONSTRAINT 제약조건명 제약조건`
 >
 > > **`기본키 제약조건` 추가**
-
-```sql
-alter table department add constraint pk_deptno
-    primary key(deptno);
-```
+> >
+> > ```sql
+> > alter table department add constraint pk_deptno
+> >     primary key(deptno);
+> > ```
 
 > > **`외래키 제약조건` 추가**
-
-```sql
-alter table employee add constraint fk_dno
-  foreign key(dno) references department (deptno)
-  	on delete restrict
-  	on update cascade;
-```
+> >
+> > ```sql
+> > alter table employee add constraint fk_dno
+> >   foreign key(dno) references department (deptno)
+> >   	on delete restrict
+> >   	on update cascade;
+> > ```
 
 > > **`테이블 제약조건` 삭제**
-
-```sql
-alter table employee drop constraint fk_dno;
-```
+> >
+> > ```sql
+> > alter table employee drop constraint fk_dno;
+> > ```
 
 > > **`인덱스` 수정**
-
-```sql
-alter unique index stud_idx on 테이블명(속성명 DESC)
-```
+> >
+> > ```sql
+> > alter unique index stud_idx on 테이블명(속성명 DESC)
+> > ```
 
 > > **`ADD COLUMN 컬럼명 데이터타입 옵션` : `컬럼` 추가**
-
-```sql
-ALTER TABLE 테이블명
-    ADD COLUMN 컬럼명 데이터타입 옵션;
---
-ALTER TABLE emp
-    ADD COLUMN dept_id BIGINT UNSIGNED NOT NULL;
-```
+> >
+> > ```sql
+> > ALTER TABLE 테이블명
+> >     ADD COLUMN 컬럼명 데이터타입 옵션;
+> > --
+> > ALTER TABLE emp
+> >     ADD COLUMN dept_id BIGINT UNSIGNED NOT NULL;
+> > ```
 
 > > **`MODIFY COLUMN 컬럼명 변경할데이터타입 옵션` : `컬럼`의 `명세` 변경**
 >

@@ -20,25 +20,25 @@ last_modified_at: 2026-12-11 16:30:15 +0900
 > > 。`Spring AOP`는 실제 `객체`가 아닌, `프록시 객체`를 대신 생성하여 원본 객체를 래핑한 후 `실행 시점`을 설정하여 `로깅 / 트랜잭션` 등의 `횡단 관심사`를 수행
 
 > **기존의 `프록시` 방식의 문제점**
-
-```java
-@Slf4j
-public class Distributor implements Provider{
-    private Provider provider;
-    private String result;
-    public Distributor(Provider provider){
-        this.provider = provider;
-    }
-    @Override
-    public String provide() throws Exception{
-        if(result == null){
-            this.result = provider.provide();
-        }
-        return this.result;
-    }
-}
-```
-
+>
+> ```java
+> @Slf4j
+> public class Distributor implements Provider{
+>     private Provider provider;
+>     private String result;
+>     public Distributor(Provider provider){
+>         this.provider = provider;
+>     }
+>     @Override
+>     public String provide() throws Exception{
+>         if(result == null){
+>             this.result = provider.provide();
+>         }
+>         return this.result;
+>     }
+> }
+> ```
+>
 > 。`컴파일` 이전에 다양한 `타입`의 `원본 클래스 객체`를 `캡슐화`하는 `프록시 클래스`를 각각 `수동`으로 정의해야하는 단점이 존재  
 > ▶ `동적 프록시 / CGLIB`를 사용하는 경우, `프록시 클래스`의 정의 없이 `런타임 환경`에서 `원본 객체`를 `캡슐화`하는 `프록시 객체`를 `동적`으로 `자동 생성` 가능.
 
@@ -54,12 +54,12 @@ public class Distributor implements Provider{
 > > 。`프록시객체`가 `프록시`할 `클래스타입`은 `인터페이스`이어야한다.
 > >
 > > 。과거 `서비스 계층`에서 `Service Interface`와 `Service Impl`을 나누는 이유.
-
-```java
-interface Service {}
-class ServiceImpl implements Service {} 
-```
-
+> >
+> > ```java
+> > interface Service {}
+> > class ServiceImpl implements Service {} 
+> > ```
+> >
 > > ▶ `Service 인터페이스`를 구현하는 `프록시 클래스`( `프록시 implements Service` )를 `런타임`에서 생성
 > >
 > > 。 `인터페이스`를 선행적으로 구현해야하는 단점이 존재  
@@ -68,78 +68,78 @@ class ServiceImpl implements Service {}
 > **`JDK 동적 프록시` 원리**
 >
 > > **`프록시 객체`의 `캡슐화` 대상이 되는 `인터페이스`와 `구체 클래스`( Concrete Class ) 정의**
-
-```java
-public interface PaymentService {
-    void payment();
-}
-@Slf4j
-public class ConcretePayment implements PaymentService{
-    @Override
-    public void payment() {
-        log.info("결제를 수행합니다.");
-    }
-}
-```
+> >
+> > ```java
+> > public interface PaymentService {
+> >     void payment();
+> > }
+> > @Slf4j
+> > public class ConcretePayment implements PaymentService{
+> >     @Override
+> >     public void payment() {
+> >         log.info("결제를 수행합니다.");
+> >     }
+> > }
+> > ```
 
 > > **`InvocationHandler 구현체` 정의**  
 > > 。`InvocationHandler`로부터 `invoke() 추상메서드`를 `오버라이딩`하여 `매개변수`의 `Method객체.invoke()`를 통해 `인터셉트` 한 `메서드 실행시점`을 정의 및 `실행 전후 로직`을 정의  
 > > ▶ `AOP`는 `횡단관심사 로직`을 해당 부분에서 정의
 > >
 > > 。이후 `Proxy.newProxyInstance`에 매개변수로 전달하여 `프록시객체` 생성 및 해당 `프록시 객체`가 메서드 호출 시 해당 `invoke()`에 의해 `인터셉트`
-
-```java
-@Slf4j
-@RequiredArgsConstructor
-public class PaymentHandler implements InvocationHandler {
-    private final PaymentService paymentService;
-    @Override
-    public Object invoke(
-            Object proxy,
-            Method method,
-            Object[] args
-    ) throws Throwable 
-        log.info("결제 전 로깅 수행");
-        // 반환값이 없는 경우 Null값으로 반환
-        Object invoke = method.invoke(
-                paymentService,
-                args
-        );
-        log.info("결제 후 로깅 수행");
-        return invoke;
-    }
-}
-```
+> >
+> > ```java
+> > @Slf4j
+> > @RequiredArgsConstructor
+> > public class PaymentHandler implements InvocationHandler {
+> >     private final PaymentService paymentService;
+> >     @Override
+> >     public Object invoke(
+> >             Object proxy,
+> >             Method method,
+> >             Object[] args
+> >     ) throws Throwable 
+> >         log.info("결제 전 로깅 수행");
+> >         // 반환값이 없는 경우 Null값으로 반환
+> >         Object invoke = method.invoke(
+> >                 paymentService,
+> >                 args
+> >         );
+> >         log.info("결제 후 로깅 수행");
+> >         return invoke;
+> >     }
+> > }
+> > ```
 
 > > **`Proxy.newProxyInstance()`를 통해 `프록시 객체`를 `런타임`에서 `동적`으로 생성**  
 > > 。`targetObject`는 `캡슐화`할 `원본 객체`에 해당
 > >
 > > 。`JDK 동적프록시`는 `Java Reflection`의 `Proxy.newProxyInstance()`를 통해 `런타임` 시점에서 `원본 객체`를 `캡슐화`하는 `프록시 객체`를 `동적`으로 생성  
 > > ▶ 해당 `원본 클래스`로 `캐스팅`한 `프록시 객체`를 생성
-
-```java
-public class PaymentServiceTests {
-    @Test
-    void t1(){
-        ConcretePayment targetObject = new ConcretePayment();
-        PaymentHandler paymentHandler = new PaymentHandler(targetObject);
-        // 프록시 생성
-        PaymentService paymentService = (PaymentService) Proxy.newProxyInstance(
-                PaymentService.class.getClassLoader(),
-                new Class[]{PaymentService.class},
-                paymentHandler
-        );
-        paymentService.payment();
-    }
-}
-```
-
-```
-13:18:08.092 [Test worker] INFO org.wjdtn747.aopproject.jdk_dynamic_proxy.s02.PaymentHandler -- 결제 전 로깅 수행
-13:18:08.096 [Test worker] INFO org.wjdtn747.aopproject.jdk_dynamic_proxy.s02.ConcretePayment -- 결제를 수행합니다.
-13:18:08.097 [Test worker] INFO org.wjdtn747.aopproject.jdk_dynamic_proxy.s02.PaymentHandler -- 결제 후 로깅 수행
-```
-
+> >
+> > ```java
+> > public class PaymentServiceTests {
+> >     @Test
+> >     void t1(){
+> >         ConcretePayment targetObject = new ConcretePayment();
+> >         PaymentHandler paymentHandler = new PaymentHandler(targetObject);
+> >         // 프록시 생성
+> >         PaymentService paymentService = (PaymentService) Proxy.newProxyInstance(
+> >                 PaymentService.class.getClassLoader(),
+> >                 new Class[]{PaymentService.class},
+> >                 paymentHandler
+> >         );
+> >         paymentService.payment();
+> >     }
+> > }
+> > ```
+> >
+> > ```
+> > 13:18:08.092 [Test worker] INFO org.wjdtn747.aopproject.jdk_dynamic_proxy.s02.PaymentHandler -- 결제 전 로깅 수행
+> > 13:18:08.096 [Test worker] INFO org.wjdtn747.aopproject.jdk_dynamic_proxy.s02.ConcretePayment -- 결제를 수행합니다.
+> > 13:18:08.097 [Test worker] INFO org.wjdtn747.aopproject.jdk_dynamic_proxy.s02.PaymentHandler -- 결제 후 로깅 수행
+> > ```
+> >
 > > ▶ `프록시객체`의 `메서드 호출` 시 `인터셉트` 후 `InvocationHandler 구현체` 내 정의된 `invoke() 메서드`의 `로직`을 수행
 
 > **`Proxy.newProxyInstance(ClassLoader객체, Class<?>[] interfaces,  InvocationHandler h)`**  
@@ -148,15 +148,15 @@ public class PaymentServiceTests {
 >
 > 。`컴파일 단계`에서 사전에 `프록시 클래스`를 정의할 필요 없이, `런타임`에서 동적으로 `프록시 객체`를 생성  
 > ▶ 사용자가 정의한 클래스에도 따로 `프록시 클래스`를 지정하지 않더라도, 동적으로 해당 클래스의 프록시객체를 생성
-
-```java
-MockService mockService = (MockService) Proxy.newProxyInstance(
-                MockService.class.getClassLoader(),
-                new Class[]{MockService.class},
-                handler
-        );
-```
-
+>
+> ```java
+> MockService mockService = (MockService) Proxy.newProxyInstance(
+>                 MockService.class.getClassLoader(),
+>                 new Class[]{MockService.class},
+>                 handler
+>         );
+> ```
+>
 > ▶ `MockService 구현체`로서의 `프록시 객체`를 생성되며  `프록시 implements 인터페이스` 형태로 생성됨.
 >
 > > **`ClassLoader객체`** :  
@@ -184,31 +184,31 @@ MockService mockService = (MockService) Proxy.newProxyInstance(
 > > ▶ `AOP Advice`의 `@Around 메서드`와 유사
 > >
 > > 。주로 `로깅` / `트랜잭션` 등의 `횡단관심사 코드`를 정의
-
-```java
-// Java Reflect의 Invocation Handler를 구현
-@Slf4j
-@RequiredArgsConstructor
-public class PaymentHandler implements InvocationHandler {
-    private final PaymentService paymentService;
-    @Override
-    public Object invoke(
-            Object proxy,
-            Method method,
-            Object[] args
-    ) throws Throwable {
-        log.info("결제 전 로깅 수행");
-        // 반환값이 없는 경우 Null값으로 반환
-        Object invoke = method.invoke(
-                paymentService,
-                args
-        );
-        log.info("결제 후 로깅 수행");
-        return invoke;
-    }
-}
-```
-
+> >
+> > ```java
+> > // Java Reflect의 Invocation Handler를 구현
+> > @Slf4j
+> > @RequiredArgsConstructor
+> > public class PaymentHandler implements InvocationHandler {
+> >     private final PaymentService paymentService;
+> >     @Override
+> >     public Object invoke(
+> >             Object proxy,
+> >             Method method,
+> >             Object[] args
+> >     ) throws Throwable {
+> >         log.info("결제 전 로깅 수행");
+> >         // 반환값이 없는 경우 Null값으로 반환
+> >         Object invoke = method.invoke(
+> >                 paymentService,
+> >                 args
+> >         );
+> >         log.info("결제 후 로깅 수행");
+> >         return invoke;
+> >     }
+> > }
+> > ```
+> >
 > > 。`InvocationHandler 구현체`에서 `메서드 오버라이딩` 후 `매개변수`의 `매서드객체.invoke(원본클래스객체, 매개변수)`를 설정하여 `인터셉트` 한 `메서드 실행시점`을 결정  
 > > ▶ `메서드 실행 전후`의 `로직`을 제어 가능
 > >

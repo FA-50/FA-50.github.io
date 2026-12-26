@@ -14,21 +14,21 @@ image:
 ---
 
 > **`Kafka Container` 환경변수 설정**
-
-```yml
-KAFKA_NODE_ID=1
-KAFKA_PROCESS_ROLES=broker,controller
-KAFKA_LISTENERS=PLAINTEXT://:9092,CONTROLLER://:9093
-KAFKA_ADVERTISED_LISTENERS=PLAINTEXT://localhost:9092
-KAFKA_CONTROLLER_LISTENER_NAMES=CONTROLLER
-KAFKA_CONTROLLER_QUORUM_VOTERS=1@localhost:9093
-KAFKA_LOG_DIRS=/tmp/kraft-combined-logs
-KAFKA_AUTO_CREATE_TOPICS_ENABLE="true"
-KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR=1
-KAFKA_NUM_PARTITIONS=4
-KAFKA_LOG_RETENTION_HOURS=168
-```
-
+>
+> ```yml
+> KAFKA_NODE_ID=1
+> KAFKA_PROCESS_ROLES=broker,controller
+> KAFKA_LISTENERS=PLAINTEXT://:9092,CONTROLLER://:9093
+> KAFKA_ADVERTISED_LISTENERS=PLAINTEXT://localhost:9092
+> KAFKA_CONTROLLER_LISTENER_NAMES=CONTROLLER
+> KAFKA_CONTROLLER_QUORUM_VOTERS=1@localhost:9093
+> KAFKA_LOG_DIRS=/tmp/kraft-combined-logs
+> KAFKA_AUTO_CREATE_TOPICS_ENABLE="true"
+> KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR=1
+> KAFKA_NUM_PARTITIONS=4
+> KAFKA_LOG_RETENTION_HOURS=168
+> ```
+>
 > 。`KAFKA_NUM_PARTITIONS=4` 이므로, 해당 `브로커`의 `총 파티션 수 = 4` 지정
 
 > **2대의 `Consumer Server`가 동일한 `Group ID`를 가지고 동일한 `Topic`을 `구독`하는 경우**  
@@ -43,64 +43,64 @@ KAFKA_LOG_RETENTION_HOURS=168
 >
 > > **`Consumer Server 1`의 `application.yml` /  `KafkaService` 정의**  
 > > 。`Consumer Server 2`의 `GroupID`와 동일하게 설정
-
-```yml
-server:
-  port: 8082
-spring:
-  kafka:
-    bootstrap-servers: localhost:9092
-    consumer:
-      member-topic-log-group-id: member-topic-log-group
-```
-
-```java
-@Service
-@Transactional
-@RequiredArgsConstructor
-public class KafkaService2 {
-    private final ObjectMapper objectMapper;
-    @KafkaListener(
-            topics = "member-topic",
-            groupId = "${spring.kafka.consumer.member-topic-log-group-id}",
-            containerFactory = "kafkaListener"
-    )
-    public void consumer1(String message) {
-        System.out.println("member-topic-log-group 메시지 수신 : " + message);
-    }
-}
-```
+> >
+> > ```yml
+> > server:
+> >   port: 8082
+> > spring:
+> >   kafka:
+> >     bootstrap-servers: localhost:9092
+> >     consumer:
+> >       member-topic-log-group-id: member-topic-log-group
+> > ```
+> >
+> > ```java
+> > @Service
+> > @Transactional
+> > @RequiredArgsConstructor
+> > public class KafkaService2 {
+> >     private final ObjectMapper objectMapper;
+> >     @KafkaListener(
+> >             topics = "member-topic",
+> >             groupId = "${spring.kafka.consumer.member-topic-log-group-id}",
+> >             containerFactory = "kafkaListener"
+> >     )
+> >     public void consumer1(String message) {
+> >         System.out.println("member-topic-log-group 메시지 수신 : " + message);
+> >     }
+> > }
+> > ```
 
 > > **`Consumer Server 2`의 `application.yml` / `KafkaService` 정의**  
 > > 。**`auto-offset-reset: latest`** : `Consumer Group`이 새롭게 `Topic`을 구독 시 새로 유입되는 `토픽`부터 `수신`하도록 설정
-
-```yml
-server:
-  port: 8083
-spring:
-  kafka:
-    bootstrap-servers: localhost:9092
-    consumer:
-      member-topic-log-group-id: member-topic-log-group
-      auto-offset-reset: latest
-```
-
-```java
-@Service
-@Transactional
-@RequiredArgsConstructor
-public class ConsumerService {
-    private final ObjectMapper objectMapper;
-    @KafkaListener(
-            topics = "member-topic",
-            groupId = "${spring.kafka.consumer.member-topic-log-group-id}",
-            containerFactory = "kafkaListener"
-    )
-    public void consumer1(String message) {
-        System.out.println("member-topic 메시지 수신 : " + message);
-    }
-}
-```
+> >
+> > ```yml
+> > server:
+> >   port: 8083
+> > spring:
+> >   kafka:
+> >     bootstrap-servers: localhost:9092
+> >     consumer:
+> >       member-topic-log-group-id: member-topic-log-group
+> >       auto-offset-reset: latest
+> > ```
+> >
+> > ```java
+> > @Service
+> > @Transactional
+> > @RequiredArgsConstructor
+> > public class ConsumerService {
+> >     private final ObjectMapper objectMapper;
+> >     @KafkaListener(
+> >             topics = "member-topic",
+> >             groupId = "${spring.kafka.consumer.member-topic-log-group-id}",
+> >             containerFactory = "kafkaListener"
+> >     )
+> >     public void consumer1(String message) {
+> >         System.out.println("member-topic 메시지 수신 : " + message);
+> >     }
+> > }
+> > ```
 
 > > **`Consumer Server 1, 2`를 동시 구동 및 `Producer Server`에서 `메시지 발행`을 수행**  
 > > 。`Consumer Server 1, 2`에서 `카프카 브로커`의 `member-topic`를 `구독`하는 경우, 해당 `토픽`에 `Producer Server`가 `topic`에 `메시지 발행`을 수행  
@@ -124,34 +124,34 @@ public class ConsumerService {
 >
 > > **`Consumer Server 2`의 `application.yml` / `KafkaService` 정의**  
 > > 。`Consumer Server 1`과 다른 `Group ID`를 가지도록 수정
-
-```yml
-server:
-  port: 8083
-spring:
-  kafka:
-    bootstrap-servers: localhost:9092
-    consumer:
-      member-topic-static-group-id: member-topic-static-group2
-      auto-offset-reset: latest
-```
-
-```java
-@Service
-@Transactional
-@RequiredArgsConstructor
-public class ConsumerService {
-    private final ObjectMapper objectMapper;
-    @KafkaListener(
-            topics = "member-topic",
-            groupId = "${spring.kafka.consumer.member-topic-static-group-id}",
-            containerFactory = "kafkaListener"
-    )
-    public void consumer1(String message) {
-        System.out.println("member-topic 메시지 수신 : " + message);
-    }
-}
-```
+> >
+> > ```yml
+> > server:
+> >   port: 8083
+> > spring:
+> >   kafka:
+> >     bootstrap-servers: localhost:9092
+> >     consumer:
+> >       member-topic-static-group-id: member-topic-static-group2
+> >       auto-offset-reset: latest
+> > ```
+> >
+> > ```java
+> > @Service
+> > @Transactional
+> > @RequiredArgsConstructor
+> > public class ConsumerService {
+> >     private final ObjectMapper objectMapper;
+> >     @KafkaListener(
+> >             topics = "member-topic",
+> >             groupId = "${spring.kafka.consumer.member-topic-static-group-id}",
+> >             containerFactory = "kafkaListener"
+> >     )
+> >     public void consumer1(String message) {
+> >         System.out.println("member-topic 메시지 수신 : " + message);
+> >     }
+> > }
+> > ```
 
 > > **`Consumer Server 1, 2`를 동시 구동 및 `Producer Server`에서 `메시지 발행`을 수행**  
 > > 。`Consumer Server 1, 2`에서 `카프카 브로커`의 `member-topic`를 `구독`하는 경우, 해당 `토픽`에 `Producer Server`가 `topic`에 `메시지 발행`을 수행  
@@ -172,18 +172,18 @@ public class ConsumerService {
 >
 > > **`auto-offset-reset: earliest`를 설정해서 `토픽` 내 가장 오래된 `메시지`부터 `읽음` 설정**  
 > > 。이때, `Group ID`를 새로 생성해야 과거의 `메시지`를 모두 가져올 수 있음.
-
-```yml
-server:
-  port: 8083
-spring:
-  kafka:
-    bootstrap-servers: localhost:9092
-    consumer:
-      member-topic-static-group-id: member-topic-static-group3
-      auto-offset-reset: earliest
-```
-
+> >
+> > ```yml
+> > server:
+> >   port: 8083
+> > spring:
+> >   kafka:
+> >     bootstrap-servers: localhost:9092
+> >     consumer:
+> >       member-topic-static-group-id: member-topic-static-group3
+> >       auto-offset-reset: earliest
+> > ```
+> >
 > > ![](/assets/images/velog/da27794a8b55cdb98eb6af811c9b3a1c5cf6752e575792e674dcd5ac7227e90f.png)
 > >
 > > ▶ 이후 `어플리케이션 재구동` 시 해당 `토픽` 내 저장된 가장 오래된 `데이터`부터 조회

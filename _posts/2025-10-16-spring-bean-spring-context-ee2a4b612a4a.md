@@ -15,13 +15,13 @@ last_modified_at: 2026-12-16 11:21:29 +0900
 > 。해당 3가지 방법을 수행하지않아 `Spring Bean`으로 등록되지 않은 `자바 객체`는 `POJO`
 >
 > > **`XML`에 `Spring Bean`을 등록**
-
-```xml
-<beans>
-  <bean id="memberService" class="com.example.MemberService"/>
-</beans>
-```
-
+> >
+> > ```xml
+> > <beans>
+> >   <bean id="memberService" class="com.example.MemberService"/>
+> > </beans>
+> > ```
+> >
 > > 。`XML`에 `Spring Bean`을 일일이 기입하여 등록
 >
 > > **`Annotation`을 선언하여 `Spring Bean`을 등록**  
@@ -38,51 +38,51 @@ last_modified_at: 2026-12-16 11:21:29 +0900
 > >
 > > ▶ 내부에 `@Bean`이 정의된 `Configuration Class`를 전달하여 `Spring Bean`을 등록  
 > > ▶ `Spring Bean`을 독립적으로 저장가능
-
-```java
-import org.springframework.context.annotation.AnnotationConfigApplicationContext;
-import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.Primary;
-interface GamingConsole{
-    String up();
-}
-class MarioGame implements GamingConsole{
-    public String up(){
-        return "Mario goes upside";
-    }
-}
-class SuperContraGame implements GamingConsole{
-    public String up(){
-        return "Character goes upside";
-    }
-}
-// Configuration class 선언
-@Configuration
-public class MemberService {
-    @Bean( name = "lee" )
-    public GamingConsole gm1(){
-        return new MarioGame();
-    }
-    @Bean
-    @Primary
-    public GamingConsole gm2(){
-        return new SuperContraGame();
-    }
-    public static void main(String[] args) {
-        // Spring Context 구현체 생성
-        try(var ct = new AnnotationConfigApplicationContext(MemberService.class)){
-            String result1 = ct.getBean(MarioGame.class).up(); // Class Type으로 Spring Bean 가져오기
-            String result2 = ct.getBean("lee", MarioGame.class).up(); // 스프링빈명칭으로 Spring Bean 가져오기
-            String result3 = ct.getBean(GamingConsole.class).up(); // Interface Type으로 Spring Bean 가져오기
-            System.out.println(result1); // "Mario goes upside"
-            System.out.println(result2); // "Mario goes upside"
-            System.out.println(result3); // "Character goes upside"
-        }
-    }
-}
-```
-
+> >
+> > ```java
+> > import org.springframework.context.annotation.AnnotationConfigApplicationContext;
+> > import org.springframework.context.annotation.Bean;
+> > import org.springframework.context.annotation.Configuration;
+> > import org.springframework.context.annotation.Primary;
+> > interface GamingConsole{
+> >     String up();
+> > }
+> > class MarioGame implements GamingConsole{
+> >     public String up(){
+> >         return "Mario goes upside";
+> >     }
+> > }
+> > class SuperContraGame implements GamingConsole{
+> >     public String up(){
+> >         return "Character goes upside";
+> >     }
+> > }
+> > // Configuration class 선언
+> > @Configuration
+> > public class MemberService {
+> >     @Bean( name = "lee" )
+> >     public GamingConsole gm1(){
+> >         return new MarioGame();
+> >     }
+> >     @Bean
+> >     @Primary
+> >     public GamingConsole gm2(){
+> >         return new SuperContraGame();
+> >     }
+> >     public static void main(String[] args) {
+> >         // Spring Context 구현체 생성
+> >         try(var ct = new AnnotationConfigApplicationContext(MemberService.class)){
+> >             String result1 = ct.getBean(MarioGame.class).up(); // Class Type으로 Spring Bean 가져오기
+> >             String result2 = ct.getBean("lee", MarioGame.class).up(); // 스프링빈명칭으로 Spring Bean 가져오기
+> >             String result3 = ct.getBean(GamingConsole.class).up(); // Interface Type으로 Spring Bean 가져오기
+> >             System.out.println(result1); // "Mario goes upside"
+> >             System.out.println(result2); // "Mario goes upside"
+> >             System.out.println(result3); // "Character goes upside"
+> >         }
+> >     }
+> > }
+> > ```
+> >
 > > 。`객체`를 생성하여 반환하는 method에 `@Bean`을 선언
 > >
 > > 。`Spring Context 구현체`에 `Configuration Class`를 매개변수로 전달하여 를 생성  
@@ -92,53 +92,53 @@ public class MemberService {
 > >
 > > **`@ComponentScan("경로")`** :  
 > > 。`Spring Context 구현체`( ex. `AnnotationConfigApplicationContext` )가 위치한 `Configuration Class`에 선언하여 정의한 `패키지 경로`의 하위에 있는 모든 `Spring Bean`을 `Spring Context 구현체`에 식별 및 `등록`되도록하는 `어노테이션`
-
-```java
-@Component
-@Qualifier("wjdtn")
-class SuperContraGame implements GamingConsole{
-    public String up(){
-        return "Character goes upside";
-    }
-}
-@Component
-class Runner {
-    private final GamingConsole gc2;
-    public Runner( @Qualifier("wjdtn") GamingConsole gc2){
-        this.gc2 = gc2;
-    }
-    public void run(){
-        System.out.println(gc2.up()); // Character goes upside
-    }
-}
-@Configuration
-@ComponentScan("com.ktcloud.springpractice")
-// 해당 패키지에 있는 어노테이션이 선언된 클래스들을 Spring Bean으로 등록
-public class AAAA {
-    public static void main(String[] args) {
-        try( var springContext = new AnnotationConfigApplicationContext(AAAA.class)){
-            springContext.getBean(Runner.class).run();
-        }
-    }
-}
-```
-
+> >
+> > ```java
+> > @Component
+> > @Qualifier("wjdtn")
+> > class SuperContraGame implements GamingConsole{
+> >     public String up(){
+> >         return "Character goes upside";
+> >     }
+> > }
+> > @Component
+> > class Runner {
+> >     private final GamingConsole gc2;
+> >     public Runner( @Qualifier("wjdtn") GamingConsole gc2){
+> >         this.gc2 = gc2;
+> >     }
+> >     public void run(){
+> >         System.out.println(gc2.up()); // Character goes upside
+> >     }
+> > }
+> > @Configuration
+> > @ComponentScan("com.ktcloud.springpractice")
+> > // 해당 패키지에 있는 어노테이션이 선언된 클래스들을 Spring Bean으로 등록
+> > public class AAAA {
+> >     public static void main(String[] args) {
+> >         try( var springContext = new AnnotationConfigApplicationContext(AAAA.class)){
+> >             springContext.getBean(Runner.class).run();
+> >         }
+> >     }
+> > }
+> > ```
+> >
 > > ▶ `ApplicationContext 구현체`에 `@Component`가 선언된 `SuperContraGame`와 `Runner`를 `Spring Bean`으로 등록
 
 > **`Spring Context 구현체`에서 `Spring Bean`를 가져오는 방법**
-
-```java
-// Spring Context 구현체 생성
-        try(var ct = new AnnotationConfigApplicationContext(MemberService.class)){
-            String result1 = ct.getBean(MarioGame.class).up(); // Class Type으로 Spring Bean 가져오기
-            String result2 = ct.getBean("lee", MarioGame.class).up(); // 스프링빈명칭으로 Spring Bean 가져오기
-            String result3 = ct.getBean(GamingConsole.class).up(); // Interface Type으로 Spring Bean 가져오기
-            System.out.println(result1); // "Mario goes upside"
-            System.out.println(result2); // "Mario goes upside"
-            System.out.println(result3); // "Character goes upside"
-        }
-```
-
+>
+> ```java
+> // Spring Context 구현체 생성
+>         try(var ct = new AnnotationConfigApplicationContext(MemberService.class)){
+>             String result1 = ct.getBean(MarioGame.class).up(); // Class Type으로 Spring Bean 가져오기
+>             String result2 = ct.getBean("lee", MarioGame.class).up(); // 스프링빈명칭으로 Spring Bean 가져오기
+>             String result3 = ct.getBean(GamingConsole.class).up(); // Interface Type으로 Spring Bean 가져오기
+>             System.out.println(result1); // "Mario goes upside"
+>             System.out.println(result2); // "Mario goes upside"
+>             System.out.println(result3); // "Character goes upside"
+>         }
+> ```
+>
 > > **`Class Type`으로 `Spring Bean`을 가져올 경우**
 > >
 > > **`SpringContext객체.getBean(클래스타입.class)`**

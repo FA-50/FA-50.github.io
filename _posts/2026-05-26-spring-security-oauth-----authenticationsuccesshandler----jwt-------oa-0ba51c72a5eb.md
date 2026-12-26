@@ -13,21 +13,21 @@ last_modified_at: 2026-11-17 09:39:06 +0900
 ---
 
 > **`서버 접속` 시 `OAuth Provider`의 `로그인 페이지`로 `리디렉션`하는 `컨트롤러` 정의하기**
-
-```java
-@Override
-    @GetMapping("/google/login")
-    public void redirectToGoogle(
-          @RequestParam(required = true) String redirect_uri,
-          @RequestParam(required = true) String state,
-          HttpServletResponse httpServletResponse
-    ) throws IOException {
-        OauthHolderSingleton instance = OauthHolderSingleton.getInstance();
-        instance.setRedirect_uri(redirect_uri);
-        instance.setState(state);
-        httpServletResponse.sendRedirect("/oauth2/authorization/google");
-    }
-```
+>
+> ```java
+> @Override
+>     @GetMapping("/google/login")
+>     public void redirectToGoogle(
+>           @RequestParam(required = true) String redirect_uri,
+>           @RequestParam(required = true) String state,
+>           HttpServletResponse httpServletResponse
+>     ) throws IOException {
+>         OauthHolderSingleton instance = OauthHolderSingleton.getInstance();
+>         instance.setRedirect_uri(redirect_uri);
+>         instance.setState(state);
+>         httpServletResponse.sendRedirect("/oauth2/authorization/google");
+>     }
+> ```
 
 > **`이벤트 핸들러` ( Event Hanlder )**  
 > 。`이벤트` 발생 시 `이벤트`에 대응하는 `로직`을 수행하는 `객체`  
@@ -38,33 +38,33 @@ last_modified_at: 2026-11-17 09:39:06 +0900
 > ▶ 가장 자주 사용되는 `AuthenticationSuccessHandler` 중 하나.
 >
 > 。해당 `이벤트 핸들러`를 `상속`하는 `이벤트 핸들러 클래스` 정의 및 `로그인`시 `토큰`을 `클라이언트`에게 `반환`하거나 `실패`를 알리는 `로직`을 작성
-
-```java
-public class Oauth2SuccessHandler extends SimpleUrlAuthenticationSuccessHandler {
-    @Override
-    public void onAuthenticationSuccess(HttpServletRequest request, HttpServletResponse response, Authentication authentication) throws IOException, ServletException {
-        super.onAuthenticationSuccess(request, response, authentication);
-    }
-}
-```
-
+>
+> ```java
+> public class Oauth2SuccessHandler extends SimpleUrlAuthenticationSuccessHandler {
+>     @Override
+>     public void onAuthenticationSuccess(HttpServletRequest request, HttpServletResponse response, Authentication authentication) throws IOException, ServletException {
+>         super.onAuthenticationSuccess(request, response, authentication);
+>     }
+> }
+> ```
+>
 > > **`onAuthenticationSuccess( HttpServletRequest, HttpServletResponse, Authentication )`**  
 > > 。`사용자`가 `로그인`이 성공한 순간 자동으로 실행되는 `콜백 메서드`
 > >
 > > 。 `DefaultOAuth2UserService.loadUser()`가 호출되어 `인증`된 이후에 동작하며, 이를 통해 `Security Context`에 등록된 **`Authentication 구현체`가 `매개변수`로 전달**  
 > > ▶ 해당 `Authentication 구현체`의 `Principal`에 `인증된 사용자`의 `UserDetails 구현체`가 포함되어있음.
-
-```java
-@Override
-    public void onAuthenticationSuccess(
-            HttpServletRequest request,
-            HttpServletResponse response,
-            Authentication authentication
-    ) throws IOException, ServletException {
-        CurrentUser principal = (CurrentUser) authentication.getPrincipal();
-    }
-```
-
+> >
+> > ```java
+> > @Override
+> >     public void onAuthenticationSuccess(
+> >             HttpServletRequest request,
+> >             HttpServletResponse response,
+> >             Authentication authentication
+> >     ) throws IOException, ServletException {
+> >         CurrentUser principal = (CurrentUser) authentication.getPrincipal();
+> >     }
+> > ```
+> >
 > > ▶ 해당 [`Authentication 구현체`]
 > >
 > > 。 주로 해당 `메서드`에서 `로그인 성공` 시 `JWT 토큰`을 발급하여 `브라우저`로 `응답`하는 `로직`을 작성
@@ -76,23 +76,23 @@ public class Oauth2SuccessHandler extends SimpleUrlAuthenticationSuccessHandler 
 >
 > > **`Repository Layer` 작성**  
 > > 。[Member 정보 참고](https://velog.io/@wjdtn747/Spring-Security-JWT-%ED%86%A0%ED%81%B0-%EB%B0%9C%EA%B8%89)
-
-```java
-public interface UserRepository extends JpaRepository<Users, Long> {
-    default Users findByIdOrThrow(Long id){
-        return findById(id).orElseThrow(
-                ()-> new BusinessException(ErrorCode.PLAYER_NOT_FOUND)
-        );
-    }
-    Optional<Users> findByEmail(String email);
-    default Users findByEmailOrThrow(String email){
-        return findByEmail(email)
-                .orElseThrow(
-                        ()->new BusinessException(ErrorCode.PLAYER_NOT_FOUND)
-                );
-    }
-}
-```
+> >
+> > ```java
+> > public interface UserRepository extends JpaRepository<Users, Long> {
+> >     default Users findByIdOrThrow(Long id){
+> >         return findById(id).orElseThrow(
+> >                 ()-> new BusinessException(ErrorCode.PLAYER_NOT_FOUND)
+> >         );
+> >     }
+> >     Optional<Users> findByEmail(String email);
+> >     default Users findByEmailOrThrow(String email){
+> >         return findByEmail(email)
+> >                 .orElseThrow(
+> >                         ()->new BusinessException(ErrorCode.PLAYER_NOT_FOUND)
+> >                 );
+> >     }
+> > }
+> > ```
 
 > > **`UserDetails` 역할의 [OAuth2User 구현체](/posts/oauth-oauth2user-oauth2userservice-0630c3cc68f4/) 정의**  
 > > 。`OAuth2User`를 상속한 `DTO 클래스` 정의
@@ -102,45 +102,45 @@ public interface UserRepository extends JpaRepository<Users, Long> {
 > > 。[정적 팩토리 메서드 패턴](/posts/java-a8be160675b4/)을 사용하여 `Entity` 수신 시 `UserDetails 구현체`로 `매핑`  
 > > ▶ `객체` 생성을 `도메인`이 주도함으로써 `사용자`가 `Entity 간 매핑`을 고려하지 않도록 설정이 가능  
 > > ▶ `객체 변환`이므로, `메서드명` : `from()`을 지정
-
-```java
-@Accessors(chain = true)
-@Getter
-public class CurrentUser implements OAuth2User {
-    @Setter
-    private Long id;
-    private String email;
-    private String name;
-    @Setter
-    private UserRole role;
-    private Map<String,Object> attributes;
-    @Override
-    public Collection<? extends GrantedAuthority> getAuthorities() {
-        return List.of(
-                new SimpleGrantedAuthority(role.getValue())
-        );
-    }
-    @Builder
-    private CurrentUser(
-            String email,
-            String name,
-            Map<String, Object> attributes
-    ){
-        this.email = email;
-        this.name = name;
-        this.attributes = attributes;
-    }
-    public static CurrentUser from(Users player){
-        if (player == null) throw new BusinessException(ErrorCode.PLAYER_NOT_FOUND, "해당 계정을 찾을 수 없습니다.");
-        return CurrentUser.builder()
-                .name(player.getDisplayName())
-                .email(player.getEmail())
-                .build()
-                .setId(player.getId())
-                .setRole(player.getRole());
-    }
-}
-```
+> >
+> > ```java
+> > @Accessors(chain = true)
+> > @Getter
+> > public class CurrentUser implements OAuth2User {
+> >     @Setter
+> >     private Long id;
+> >     private String email;
+> >     private String name;
+> >     @Setter
+> >     private UserRole role;
+> >     private Map<String,Object> attributes;
+> >     @Override
+> >     public Collection<? extends GrantedAuthority> getAuthorities() {
+> >         return List.of(
+> >                 new SimpleGrantedAuthority(role.getValue())
+> >         );
+> >     }
+> >     @Builder
+> >     private CurrentUser(
+> >             String email,
+> >             String name,
+> >             Map<String, Object> attributes
+> >     ){
+> >         this.email = email;
+> >         this.name = name;
+> >         this.attributes = attributes;
+> >     }
+> >     public static CurrentUser from(Users player){
+> >         if (player == null) throw new BusinessException(ErrorCode.PLAYER_NOT_FOUND, "해당 계정을 찾을 수 없습니다.");
+> >         return CurrentUser.builder()
+> >                 .name(player.getDisplayName())
+> >                 .email(player.getEmail())
+> >                 .build()
+> >                 .setId(player.getId())
+> >                 .setRole(player.getRole());
+> >     }
+> > }
+> > ```
 
 > > **`Service Layer` 정의 및 `OAuth2.0` 을 통한 `로그인 로직` 작성**  
 > > 。`Service Layer`에서 `DefaultOAuth2UserService` 상속 및 [OAuth 로그인 성공 시 로직](/posts/oauth-oauth-7113b1a4277b/)에서 `loadUser() 메서드` 참고하여 구현
@@ -149,63 +149,63 @@ public class CurrentUser implements OAuth2User {
 > >
 > > 。추가로 `ID`를 기반으로 `계정`을 찾아 `CurrentUser`를 생성하여 반환하는 `메서드`를 작성  
 > > ▶ [JWT 검증 필터](/posts/spring-security-oauth-----jwt-filter----jwt-----oauth-2-7106c592efff/)에서 `검증` 이후 `Authentcation 구현체`를 생성하여 `Security Context Holder`에 등록 시 활용됨
-
-```java
-@Service
-@RequiredArgsConstructor
-@Transactional(readOnly = true)
-public class AuthService extends DefaultOAuth2UserService {
-    private final UserRepository userRepository;
-    private final TokenProvider tokenProvider;
-    @Override
-    public OAuth2User loadUser(
-            OAuth2UserRequest userRequest
-    ) throws OAuth2AuthenticationException {
-        OAuth2User oAuth2User = super.loadUser(userRequest);
-        //
-        String providerId = userRequest.getClientRegistration().getRegistrationId();
-        // OAuth Provider 이메일 추출
-        String extractedEmail = getEmailFromOauth2User(
-                providerId,
-                oAuth2User
-        );
-        //
-        Users foundedUser;
-        try {
-            foundedUser = userRepository.findByEmailOrThrow(extractedEmail);
-        } catch ( BusinessException e ){
-            // 회원가입 되지 않은 계정의 경우
-            throw new OAuth2AuthenticationException(ErrorCode.NOT_REGISTERED.getMessage());
-        }
-        //
-        if(providerId.equalsIgnoreCase("GOOGLE")) providerId = "gmail";
-        // 계정에 등록된 Provider과 다른 Provider에서 로그인한 경우
-        if(!foundedUser.getProvider().equals(providerId))
-            throw new OAuth2AuthenticationException(ErrorCode.NOT_SAME_ORIGIN_PROVIDER.getMessage());
-        //
-        return CurrentUser.from(foundedUser);
-    }
-    public String getEmailFromOauth2User(
-            String provider,
-            OAuth2User oAuth2User
-    ){
-        return switch (provider.toUpperCase()){
-            case "GOOGLE" -> oAuth2User.getAttribute("email").toString();
-            case "NAVER" -> {
-                Map<String, Object> response = (Map<String, Object>) oAuth2User.getAttribute("response");
-                yield response.get("email").toString();
-            }
-            default -> throw new BusinessException(ErrorCode.NOT_SUPPORTED_OAUTH_PROVIDER);
-        };
-    }
-	public CurrentUser loadCurrentUserByEmail(String email){
-        return CurrentUser.from(
-                userRepository.findByEmailOrThrow(email)
-        );
-    }
-}
-```
-
+> >
+> > ```java
+> > @Service
+> > @RequiredArgsConstructor
+> > @Transactional(readOnly = true)
+> > public class AuthService extends DefaultOAuth2UserService {
+> >     private final UserRepository userRepository;
+> >     private final TokenProvider tokenProvider;
+> >     @Override
+> >     public OAuth2User loadUser(
+> >             OAuth2UserRequest userRequest
+> >     ) throws OAuth2AuthenticationException {
+> >         OAuth2User oAuth2User = super.loadUser(userRequest);
+> >         //
+> >         String providerId = userRequest.getClientRegistration().getRegistrationId();
+> >         // OAuth Provider 이메일 추출
+> >         String extractedEmail = getEmailFromOauth2User(
+> >                 providerId,
+> >                 oAuth2User
+> >         );
+> >         //
+> >         Users foundedUser;
+> >         try {
+> >             foundedUser = userRepository.findByEmailOrThrow(extractedEmail);
+> >         } catch ( BusinessException e ){
+> >             // 회원가입 되지 않은 계정의 경우
+> >             throw new OAuth2AuthenticationException(ErrorCode.NOT_REGISTERED.getMessage());
+> >         }
+> >         //
+> >         if(providerId.equalsIgnoreCase("GOOGLE")) providerId = "gmail";
+> >         // 계정에 등록된 Provider과 다른 Provider에서 로그인한 경우
+> >         if(!foundedUser.getProvider().equals(providerId))
+> >             throw new OAuth2AuthenticationException(ErrorCode.NOT_SAME_ORIGIN_PROVIDER.getMessage());
+> >         //
+> >         return CurrentUser.from(foundedUser);
+> >     }
+> >     public String getEmailFromOauth2User(
+> >             String provider,
+> >             OAuth2User oAuth2User
+> >     ){
+> >         return switch (provider.toUpperCase()){
+> >             case "GOOGLE" -> oAuth2User.getAttribute("email").toString();
+> >             case "NAVER" -> {
+> >                 Map<String, Object> response = (Map<String, Object>) oAuth2User.getAttribute("response");
+> >                 yield response.get("email").toString();
+> >             }
+> >             default -> throw new BusinessException(ErrorCode.NOT_SUPPORTED_OAUTH_PROVIDER);
+> >         };
+> >     }
+> > 	public CurrentUser loadCurrentUserByEmail(String email){
+> >         return CurrentUser.from(
+> >                 userRepository.findByEmailOrThrow(email)
+> >         );
+> >     }
+> > }
+> > ```
+> >
 > > 。 반환된 `OAuth2User 구현체` ( = `UserDetails` )는 이후 `Authentication 구현체`의 `Principal`에 포함되어 `SecurityContextHolder`의 현재 `스레드`의 `SecurityContext`에 저장됨  
 > > ▶ 이후 `SimpleUrlAuthenticationSuccessHandler`에 의해 조회되어 `토큰 발급` 시 활용됨
 >
@@ -215,37 +215,37 @@ public class AuthService extends DefaultOAuth2UserService {
 > > 。`JWT 기반 인증`은 `Session`을 사용하지 않으므로, `필터체인`에서 [sessionManagement](/posts/spring-security-securityfilterchain-597b65ec641f/)를 통해 `세션 관리 전략`을 `STATELESS`로 설정하여 `세션`이 생성되지 않도록 설정
 > >
 > > 。`CORS 관련 설정`을 위해 [auth.requestMatchers(CorsUtils::isPreFlightRequest).permitAll()](/posts/spring-security-securityfilterchain-597b65ec641f/)를 통해 모든 `Preflight Request`에 대해 허용하도록 설정
-
-```java
-@Configuration
-public class SecurityConfig {
-    @Bean
-    public PasswordEncoder passwordEncoder(){
-        return new BCryptPasswordEncoder(10);
-    }
-    @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity){
-        return httpSecurity
-                .csrf(csrf -> csrf.disable())
-                .cors(Customizer.withDefaults())
-                .httpBasic(httpBasic->httpBasic.disable())
-                .formLogin(form -> form.disable())
-                .sessionManagement(
-                        config -> config.sessionCreationPolicy(
-                                SessionCreationPolicy.STATELESS
-                        )
-                )
-                .authorizeHttpRequests(
-                        auth -> auth
-                                .requestMatchers(CorsUtils::isPreFlightRequest).permitAll()
-                                .requestMatchers("/admin/**").hasAuthority("ADMIN")
-                                .requestMatchers("/member/**").hasAuthority("MEMBER")
-                                .anyRequest().authenticated()
-                )
-                .build();
-    }
-}
-```
+> >
+> > ```java
+> > @Configuration
+> > public class SecurityConfig {
+> >     @Bean
+> >     public PasswordEncoder passwordEncoder(){
+> >         return new BCryptPasswordEncoder(10);
+> >     }
+> >     @Bean
+> >     public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity){
+> >         return httpSecurity
+> >                 .csrf(csrf -> csrf.disable())
+> >                 .cors(Customizer.withDefaults())
+> >                 .httpBasic(httpBasic->httpBasic.disable())
+> >                 .formLogin(form -> form.disable())
+> >                 .sessionManagement(
+> >                         config -> config.sessionCreationPolicy(
+> >                                 SessionCreationPolicy.STATELESS
+> >                         )
+> >                 )
+> >                 .authorizeHttpRequests(
+> >                         auth -> auth
+> >                                 .requestMatchers(CorsUtils::isPreFlightRequest).permitAll()
+> >                                 .requestMatchers("/admin/**").hasAuthority("ADMIN")
+> >                                 .requestMatchers("/member/**").hasAuthority("MEMBER")
+> >                                 .anyRequest().authenticated()
+> >                 )
+> >                 .build();
+> >     }
+> > }
+> > ```
 
 > **`SimpleUrlAuthenticationSuccessHandler`를 정의하여 `로그인` 성공 시 `JWT 토큰`을 반환하는 `이벤트 핸들러 클래스` 정의하기**  
 > 。해당 `클래스`는 `SimpleUrlAuthenticationSuccessHandler`를 상속 및 `onAuthenticationSuccess() 구현 콜백 메서드`를 구현
@@ -255,61 +255,61 @@ public class SecurityConfig {
 > > **`이벤트 핸들러 클래스` 정의**
 
 > 。**`Http Response`의 `Response Body`에 `Token`을 담아서 반환하는 경우** `ObjectMapper`를 활용해서 `HttpServletResponse 객체`에 `JSON 직렬화` 후 포함해서 응답
-
-```java
-@Component
-@RequiredArgsConstructor
-public class Oauth2SuccessHandler extends SimpleUrlAuthenticationSuccessHandler {
-    private final TokenProvider tokenProvider;
-    private final ObjectMapper objectMapper = new ObjectMapper();
-    private final JwtProperties jwtProperties;
-    private static final String REFRESH_TOKEN_NAME = "RT";
-    @Override
-    public void onAuthenticationSuccess(
-            HttpServletRequest request,
-            HttpServletResponse response,
-            Authentication authentication
-    ) throws IOException, ServletException {
-        CurrentUser principal;
-        if(authentication.getPrincipal() instanceof CurrentUser c){
-            principal = c;
-        } else {
-            throw new BusinessException(
-                    ErrorCode.AUTHENTICATION_ERROR,
-                    "Authentcation객체에서 형변환 중 오류가 발생했습니다."
-            );
-        }
-        //
-        KeyPair keyPair = tokenProvider.issueKeyPair(
-                principal.getId(),
-                principal.getEmail(),
-                principal.getRole()
-        );
-        //
-        Cookie cookie = new Cookie(REFRESH_TOKEN_NAME, keyPair.refreshToken());
-        cookie.setMaxAge(jwtProperties.getValidations().getRefresh().intValue());
-        cookie.setHttpOnly(true);
-        cookie.setSecure(true);
-        cookie.setPath("/");
-        response.addCookie(cookie);
-        //
-        response.setStatus(HttpServletResponse.SC_OK);
-        response.setContentType(MediaType.APPLICATION_JSON_VALUE);
-        response.setCharacterEncoding(StandardCharsets.UTF_8.name());
-        //
-        objectMapper.writeValue(
-                response.getWriter(),
-                Map.of(
-                        "success", "true",
-                        "data", Map.of(
-                                "accessToken", keyPair.accessToken(),
-                                "tokenType", "Bearer"
-                        )
-                )
-        );
-    }
-}
-```
+>
+> ```java
+> @Component
+> @RequiredArgsConstructor
+> public class Oauth2SuccessHandler extends SimpleUrlAuthenticationSuccessHandler {
+>     private final TokenProvider tokenProvider;
+>     private final ObjectMapper objectMapper = new ObjectMapper();
+>     private final JwtProperties jwtProperties;
+>     private static final String REFRESH_TOKEN_NAME = "RT";
+>     @Override
+>     public void onAuthenticationSuccess(
+>             HttpServletRequest request,
+>             HttpServletResponse response,
+>             Authentication authentication
+>     ) throws IOException, ServletException {
+>         CurrentUser principal;
+>         if(authentication.getPrincipal() instanceof CurrentUser c){
+>             principal = c;
+>         } else {
+>             throw new BusinessException(
+>                     ErrorCode.AUTHENTICATION_ERROR,
+>                     "Authentcation객체에서 형변환 중 오류가 발생했습니다."
+>             );
+>         }
+>         //
+>         KeyPair keyPair = tokenProvider.issueKeyPair(
+>                 principal.getId(),
+>                 principal.getEmail(),
+>                 principal.getRole()
+>         );
+>         //
+>         Cookie cookie = new Cookie(REFRESH_TOKEN_NAME, keyPair.refreshToken());
+>         cookie.setMaxAge(jwtProperties.getValidations().getRefresh().intValue());
+>         cookie.setHttpOnly(true);
+>         cookie.setSecure(true);
+>         cookie.setPath("/");
+>         response.addCookie(cookie);
+>         //
+>         response.setStatus(HttpServletResponse.SC_OK);
+>         response.setContentType(MediaType.APPLICATION_JSON_VALUE);
+>         response.setCharacterEncoding(StandardCharsets.UTF_8.name());
+>         //
+>         objectMapper.writeValue(
+>                 response.getWriter(),
+>                 Map.of(
+>                         "success", "true",
+>                         "data", Map.of(
+>                                 "accessToken", keyPair.accessToken(),
+>                                 "tokenType", "Bearer"
+>                         )
+>                 )
+>         );
+>     }
+> }
+> ```
 
 2. **`로그인` 성공 시 `Access Token`은 `Authorization Header` / `Refresh Token`은 `HttpOnly`과 `Secure flagf`가 적용된 `Cookie`에 저장 후 `클라이언트`에게 `리디렉션`하는 경우**
 [JWT 토큰 발급 및 쿠키로 반환하는 경우](/posts/spring-security-jwt-8adffb927856/)
@@ -360,18 +360,18 @@ public class Oauth2SuccessHandler extends SimpleUrlAuthenticationSuccessHandler 
 
 > > **`Spring Filter Chain`에 `이벤트핸들러 클래스` 등록**  
 > > [oauth2.successHandler(핸들러클래스)](/posts/spring-security-securityfilterchain-597b65ec641f/)를 통해 `필터체인`에 `핸들러 클래스`를 등록한다.
-
-```java
-@Configuration
-@RequiredArgsConstructor
-public class SecurityConfig {
-    private final Oauth2SuccessHandler oauth2SuccessHandler;
-    @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity){
-        return httpSecurity
-                .oauth2Login(
-                        oauth2 -> oauth2.successHandler(oauth2SuccessHandler)
-                )
-			///
-}
-```
+> >
+> > ```java
+> > @Configuration
+> > @RequiredArgsConstructor
+> > public class SecurityConfig {
+> >     private final Oauth2SuccessHandler oauth2SuccessHandler;
+> >     @Bean
+> >     public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity){
+> >         return httpSecurity
+> >                 .oauth2Login(
+> >                         oauth2 -> oauth2.successHandler(oauth2SuccessHandler)
+> >                 )
+> > 			///
+> > }
+> > ```

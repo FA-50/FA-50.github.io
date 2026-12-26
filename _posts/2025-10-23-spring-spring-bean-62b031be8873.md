@@ -150,12 +150,12 @@ public class ApplicationRunner {
 > >
 > > 。`@Bean` 또는 `@Autowired`가 선언된 `메서드`의 `매개변수`에 정의된 `자바 객체`를 자동으로 `Spring Context` 내 등록된 `Spring Bean`으로 `의존성 주입`  
 > > ▶ `Spring Bean`은 `Singleton 패턴`으로 관리되므로, 항상 `싱글톤 객체`로서 주입
-
-```java
-      // Spring Context로 부터 매개변수에
-      // 해당 Type을 가진 Spring Bean을 주입
-@Bean
-    public FrontDesk frontDesk(Chief chief){
-        return new FrontDesk(chief);
-    }
-```
+> >
+> > ```java
+> >       // Spring Context로 부터 매개변수에
+> >       // 해당 Type을 가진 Spring Bean을 주입
+> > @Bean
+> >     public FrontDesk frontDesk(Chief chief){
+> >         return new FrontDesk(chief);
+> >     }
+> > ```

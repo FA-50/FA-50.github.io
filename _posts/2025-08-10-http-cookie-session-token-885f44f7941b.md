@@ -19,13 +19,13 @@ last_modified_at: 2026-12-19 02:26:56 +0900
 > 。`Stateless Protocol`을 보완하고자 `HTTP Server`에서 특정 `HTTP Client`의 `HTTP Transaction`의 `History`를 조회할 수 있는 수단으로 활용하는 저장용 파일  
 > ▶   `만료기간`이 존재하는 `4kb` 용량제한이 존재하는 `key-value` 저장소.  
 > ▶ `브라우저`는 `Session ID` 또는 `JWT Token`을 포함한 `쿠키`를 저장 및 관리
-
-```java
-Cookie cookie = new Cookie("custom-cookie", "custom-val");// 쿠키명, 쿠키값
-cookie.setMaxAge(60*60); // 쿠키는 토큰, 세션 정보를 포함하므로 수명을 지정. : 초단위
-cookie.setPath("/"); // 쿠키가 유효한 경로를 지정
-```
-
+>
+> ```java
+> Cookie cookie = new Cookie("custom-cookie", "custom-val");// 쿠키명, 쿠키값
+> cookie.setMaxAge(60*60); // 쿠키는 토큰, 세션 정보를 포함하므로 수명을 지정. : 초단위
+> cookie.setPath("/"); // 쿠키가 유효한 경로를 지정
+> ```
+>
 > 。`HTTP`는 `Stateless`하여 `HTTP Request`는 요청한 사용자 정보에 대한 `State`를 포함하지 않으므로, `브라우저`의 `식별 데이터`를 포함한 **`Cookie`**를 `HTTP Request`의 `헤더`에 포함하여 `HTTP Server`로 전송함으로써 **`HTTP Server` 측에서 사용자의 신원을 파악**  
 > ▶ `HTTP Server`는 각각의 `브라우저`에 할당한 `식별용 데이터`를 **`서버 백엔드 DB`를 통해 `인덱싱`함으로써 특정 `브라우저`의 `History`을 조회**
 >

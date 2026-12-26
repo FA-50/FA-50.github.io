@@ -39,53 +39,54 @@ last_modified_at: 2026-12-10 18:28:34 +0900
   。`docker-compose.yml` , `docker-compose.yaml` , `compose.yml` , `compose.yaml` 로 `파일명` 설정 시 `도커 컴포즈`에 의해 자동으로 감지되어 `빌드`
       <span>
    。`양식`의 경우 `복잡한 인프라`를 가진 경우 `도커허브`에서 제공됨
->```yaml
-name: for-production
-services:
-  webserver:
-    image: nginx:latest
-    container_name: asset-box-web
-    ports:
-      - "80:80"
-      - "443:443"
-    networks:
-      - assetbox
-    volumes:
-      - './configs/nginx-app1.conf:/etc/nginx/conf.d/nginx-app1.conf'
-  backend:
-    image: topofthehead/asset-box:latest
-    container_name: asset-box-backend
-    depends_on:
-      - db
-      - redis
-    env_file:
-      - .env.development
-    ports:
-      - "8080:8080"
-    networks:
-      - assetbox
-  db:
-    image: mysql:latest
-    container_name: asset-box-mysql
-    volumes:
-      - mysql_data:/var/lib/mysql
-    env_file:
-      - .env.development
-    networks:
-      - assetbox
-	deploy:
-      resources:
-        limits:
-          cpus: '1'
-          memory: 1g
-  redis:
-    image: redis:latest
-    container_name: asset-box-redis
-    ports:
-      - "6379:6379"
-    networks:
-      - assetbox
->```
+> ```yaml
+> name: for-production
+> services:
+>   webserver:
+>     image: nginx:latest
+>     container_name: asset-box-web
+>     ports:
+>       - "80:80"
+>       - "443:443"
+>     networks:
+>       - assetbox
+>     volumes:
+>       - './configs/nginx-app1.conf:/etc/nginx/conf.d/nginx-app1.conf'
+>   backend:
+>     image: topofthehead/asset-box:latest
+>     container_name: asset-box-backend
+>     depends_on:
+>       - db
+>       - redis
+>     env_file:
+>       - .env.development
+>     ports:
+>       - "8080:8080"
+>     networks:
+>       - assetbox
+>   db:
+>     image: mysql:latest
+>     container_name: asset-box-mysql
+>     volumes:
+>       - mysql_data:/var/lib/mysql
+>     env_file:
+>       - .env.development
+>     networks:
+>       - assetbox
+> 	deploy:
+>       resources:
+>         limits:
+>           cpus: '1'
+>           memory: 1g
+>   redis:
+>     image: redis:latest
+>     container_name: asset-box-redis
+>     ports:
+>       - "6379:6379"
+>     networks:
+>       - assetbox
+> ```
+>
 >- **`services : `**
       。내부에 생성할 `도커컨테이너`를 기입
      ▶  `도커컨테이너명:`
@@ -170,69 +171,71 @@ services:
           `bridge` , ...
         
 > **기존 `도커 컨테이너` 생성문과 차이**
->```
-docker network create wp -d bridge
-docker volume create mysql_data
-docker run -d --name mysql_db \
-            -e MYSQL_DATABASE=wordpress \
-            -e MYSQL_ROOT_PASSWORD=test1234 \
-            -v mysql_data:/var/lib/mysql \
-            --network wp \
-            --cpus="1.0" \
-            --memory="1g" \
-              mysql:latest
-docker run -d -p 80:80 \
-             --name wp \
-             -e WORDPRESS_DB_NAME=wordpress \
-             -e WORDPRESS_DB_HOST=mysql_db \
-             -e WORDPRESS_DB_USER=root \
-             -e WORDPRESS_DB_PASSWORD=test1234 \
-             -v $(pwd)/wordpress:/var/www/html \
-             --network wp \
-             --cpus="1.0" \
-             --memory="1g" \
-             wordpress:latest
->```
->```yaml
-services:
-  wordpress:
-    image: wordpress:latest
-    ports:
-      - 80:80 # VM 포트번호에 맞게 수정
-    environment:
-      WORDPRESS_DB_HOST: mysql_db
-      WORDPRESS_DB_USER: root
-      WORDPRESS_DB_PASSWORD: test1234
-      WORDPRESS_DB_NAME: wordpress
-    volumes:
-      - ./wordpress:/var/www/html
-    networks:
-      - wp
-    deploy:
-      resources:
-        limits:
-          cpus: '1'
-          memory: 1g
-  mysql_db:
-    image: mysql:latest
-    environment:
-      MYSQL_DATABASE: wordpress
-      MYSQL_ROOT_PASSWORD: test1234
-    volumes:
-      - mysql_data:/var/lib/mysql
-    networks:
-      - wp
-    deploy:
-      resources:
-        limits:
-          cpus: '1'
-          memory: 1g
-volumes:
-  mysql_data: 
-networks:
-  wp:
-    driver: bridge
->```
+>
+> ```
+> docker network create wp -d bridge
+> docker volume create mysql_data
+> docker run -d --name mysql_db \
+>             -e MYSQL_DATABASE=wordpress \
+>             -e MYSQL_ROOT_PASSWORD=test1234 \
+>             -v mysql_data:/var/lib/mysql \
+>             --network wp \
+>             --cpus="1.0" \
+>             --memory="1g" \
+>               mysql:latest
+> docker run -d -p 80:80 \
+>              --name wp \
+>              -e WORDPRESS_DB_NAME=wordpress \
+>              -e WORDPRESS_DB_HOST=mysql_db \
+>              -e WORDPRESS_DB_USER=root \
+>              -e WORDPRESS_DB_PASSWORD=test1234 \
+>              -v $(pwd)/wordpress:/var/www/html \
+>              --network wp \
+>              --cpus="1.0" \
+>              --memory="1g" \
+>              wordpress:latest
+> ```
+>
+> ```yaml
+> services:
+>   wordpress:
+>     image: wordpress:latest
+>     ports:
+>       - 80:80 # VM 포트번호에 맞게 수정
+>     environment:
+>       WORDPRESS_DB_HOST: mysql_db
+>       WORDPRESS_DB_USER: root
+>       WORDPRESS_DB_PASSWORD: test1234
+>       WORDPRESS_DB_NAME: wordpress
+>     volumes:
+>       - ./wordpress:/var/www/html
+>     networks:
+>       - wp
+>     deploy:
+>       resources:
+>         limits:
+>           cpus: '1'
+>           memory: 1g
+>   mysql_db:
+>     image: mysql:latest
+>     environment:
+>       MYSQL_DATABASE: wordpress
+>       MYSQL_ROOT_PASSWORD: test1234
+>     volumes:
+>       - mysql_data:/var/lib/mysql
+>     networks:
+>       - wp
+>     deploy:
+>       resources:
+>         limits:
+>           cpus: '1'
+>           memory: 1g
+> volumes:
+>   mysql_data: 
+> networks:
+>   wp:
+>     driver: bridge
+> ```
 。`도커 볼륨` , `도커 네트워크` , `도커 컨테이너`를 `명령어`를 일일이 입력하여 생성해야한다.
   ▶ `도커 컴포즈`의 경우 `yaml 파일` 내 이들 요소를 일괄적으로 정의 , 생성 , 관리가 가능.
         
@@ -311,27 +314,28 @@ cp docker-compose /usr/bin/docker-compose
  >- **`프로젝트 디렉터리` 구성**
     。`도커 컴포즈`를 통해 `컨테이너` , `네트워크` , `볼륨`의 `배포`를 수행하는 경우 `디렉토리명`이 명칭에 포함되므로 `프로젝트 디렉토리`를 잘 구성하는게 좋다.
    ex ) `YAML 파일`을 `nginx-example` 디렉토리 내 저장 후 `배포`를 수행하는 경우 `nginx-example-서비스명`으로 배정됨
->```yaml
-mkdir ~/nginx-example
-cd ~/nginx-example
-vim docker-compose.yml 
->```
->```yaml
-services:
-  web:
-    image: nginx:1.26.0
-    ports:
-      - "8080:80"
-  database:
-    image: mysql:latest
-    environment:
-      MYSQL_ROOT_PASSWORD: example
-      MYSQL_DATABASE: mydatabase
-    volumes:
-      - db_data:/var/lib/mysql
-volumes:
-  db_data:
->```
+> ```yaml
+> mkdir ~/nginx-example
+> cd ~/nginx-example
+> vim docker-compose.yml 
+> ```
+>
+> ```yaml
+> services:
+>   web:
+>     image: nginx:1.26.0
+>     ports:
+>       - "8080:80"
+>   database:
+>     image: mysql:latest
+>     environment:
+>       MYSQL_ROOT_PASSWORD: example
+>       MYSQL_DATABASE: mydatabase
+>     volumes:
+>       - db_data:/var/lib/mysql
+> volumes:
+>   db_data:
+> ```
 。다음 `yaml 파일` 내에는 2개의 `서비스` ( `nginx` , `mysql` )와 1개의 `볼륨`으로 구성
 ▶ `vim`을 통해 `docker-compose.yml`에 다음 내용을 저장
     <br>

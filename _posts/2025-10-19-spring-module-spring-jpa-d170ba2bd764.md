@@ -52,11 +52,11 @@ image:
 > > **`Entity 객체` `수정 / 삭제` 시 `조회`를 먼저 수행해야하므로 총 2번의 `Query`가 발생**  
 > > 。`수정 / 삭제`를 수행하는 경우 우선 `영속화`된 `Entity객체`를 `영속성 컨텍스트`에서 찾아와야하므로 각각 `조회 쿼리`가 추가적으로 발생  
 > > ▶ `ORM`의 단점
-
-```java
-Order foundedOrder = em.find(Order.class, order.getId());
-em.remove(foundedOrder);
-```
+> >
+> > ```java
+> > Order foundedOrder = em.find(Order.class, order.getId());
+> > em.remove(foundedOrder);
+> > ```
 
 > **`JPA` 사용 시 주의사항**
 >
@@ -89,28 +89,28 @@ em.remove(foundedOrder);
 >
 > > **`EntityManagerFactory` 생성하는 방법**  
 > > 。[META-INF/persistence.xml](/posts/jpa-9aae3dc7c633/)의 `<persistence-unit> 태그`를 기반으로 생성
-
-```java
-EntityManagerFactory emf = Persistence.createEntityManagerFactory("<persistence-unit>식별자명");
-```
-
+> >
+> > ```java
+> > EntityManagerFactory emf = Persistence.createEntityManagerFactory("<persistence-unit>식별자명");
+> > ```
+> >
 > > 。`Hibernate`의 기능을 이용해 `메서드 체이닝`을 통해 간단히 `DB 접속정보`를 포함하여 생성  
 > > ▶ `xml 설정파일` 없이 `어플리케이션 코드`에서 간단히 생성가능.
-
-```java
-HibernatePersistenceConfiguration hfg = new HibernatePersistenceConfiguration(
-			"hibernate-exp-4");
-		hfg
-			.jdbcDriver("org.h2.Driver")
-			.jdbcUrl("jdbc:h2:mem:test-db")
-			.jdbcUsername("sa")
-			.jdbcPassword("")
-            .managedClass(Comment.class)
-            .managedClass(Post.class)
-            .property("hibernate.hbm2ddl.auto", "create-drop");
-		EntityManagerFactory emf4 = hfg.createEntityManagerFactory()
-```
-
+> >
+> > ```java
+> > HibernatePersistenceConfiguration hfg = new HibernatePersistenceConfiguration(
+> > 			"hibernate-exp-4");
+> > 		hfg
+> > 			.jdbcDriver("org.h2.Driver")
+> > 			.jdbcUrl("jdbc:h2:mem:test-db")
+> > 			.jdbcUsername("sa")
+> > 			.jdbcPassword("")
+> >             .managedClass(Comment.class)
+> >             .managedClass(Post.class)
+> >             .property("hibernate.hbm2ddl.auto", "create-drop");
+> > 		EntityManagerFactory emf4 = hfg.createEntityManagerFactory()
+> > ```
+> >
 > > ▶ `Entity 클래스`를 직접 등록해야한다.
 
 > **`EntityManager`**  
@@ -154,21 +154,21 @@ HibernatePersistenceConfiguration hfg = new HibernatePersistenceConfiguration(
 >
 > > **`EntityManager객체.find(Entity클래스타입, PK값)`**  
 > > 。`매핑`된 `DB Table`에서 해당 `PK값`의 `데이터`를 `Entity 객체`로서 조회하는 경우 사용하는 `메서드`
-
-```java
-Order foundedOrder = em.find(Order.class, order.getId());
-```
-
+> >
+> > ```java
+> > Order foundedOrder = em.find(Order.class, order.getId());
+> > ```
+> >
 > > ▶ 조회할 `클래스 객체 Type`을 `클래스 리터럴`로 지정해야한다.
 >
 > > **`EntityManger객체.remove(Entity객체)`**  
 > > 。`영속화`된 `Entity객체`를 삭제하는 `메서드`
-
-```java
-Order foundedOrder = em.find(Order.class, order.getId());
-em.remove(foundedOrder);
-```
-
+> >
+> > ```java
+> > Order foundedOrder = em.find(Order.class, order.getId());
+> > em.remove(foundedOrder);
+> > ```
+> >
 > > ▶ `EntityManager.find()`와 함께 사용
 >
 > > **`EntityManager객체.merge(Entity 객체)`**  
@@ -179,31 +179,31 @@ em.remove(foundedOrder);
 > > 。`JPQL`의 `SELECT문`을 통해 조회를 수행할 `Query 객체`를 생성 시 활용하는 `메서드`
 > >
 > > 。`클래스 리터럴`을 통해 `Entity클래스.class`를 선언하여 반환될 `클래스`의 `메타데이터`를 지정
-
-```java
-EntityManager em = emf.createEntityManager();
-String jpql = """
-                SELECT m 
-                    FROM Member m
-                """;
-TypedQuery<Member> query = em.createQuery(jpql, Member.class);Member.class).getResultList();
-```
+> >
+> > ```java
+> > EntityManager em = emf.createEntityManager();
+> > String jpql = """
+> >                 SELECT m 
+> >                     FROM Member m
+> >                 """;
+> > TypedQuery<Member> query = em.createQuery(jpql, Member.class);Member.class).getResultList();
+> > ```
 
 > > **`Query 객체`를 통해 조회된 `데이터 반환`**
 > >
 > > > **`Query객체.setParameter("변수명","값")`** :  
 > > > 。`JPQL`에 `매개변수 바인딩` 수행하는 `메서드`  
 > > > ▶ `JPQL문` 내 `매개변수`에 `변수`를 `바인딩` 시 `:변수명`으로 지정
-
-```java
-String jpql = """
-                SELECT m
-                FROM Member m
-                WHERE m.email = :email
-                """;
-TypedQuery<Member> query = em.createQuery(jpql, Member.class);
-query.setParameter("email","wjdtn50@naver.com");
-```
+> > >
+> > > ```java
+> > > String jpql = """
+> > >                 SELECT m
+> > >                 FROM Member m
+> > >                 WHERE m.email = :email
+> > >                 """;
+> > > TypedQuery<Member> query = em.createQuery(jpql, Member.class);
+> > > query.setParameter("email","wjdtn50@naver.com");
+> > > ```
 
 > > > **`Query객체.setFirstResult(Offset).setMaxResults(Limit)`**  
 > > > 。`JPQL문`에 `offset`과 `limit`을 지정하는 `메서드`  
@@ -215,43 +215,43 @@ query.setParameter("email","wjdtn50@naver.com");
 > >
 > > > **`Query객체.getResultList()`**  
 > > > 。`JPQL문`을 통해 `다건조회`된 `Entity클래스 객체`를 `List<클래스> 객체`로 반환
-
-```java
-List<Member> resultList = em.createQuery(jpql, Member.class).getResultList();
-````
+> > >
+> > > ```java
+> > > List<Member> resultList = em.createQuery(jpql, Member.class).getResultList();
+> > > ````
 
 > > > **`Query객체.getSingleResult()`**  
 > > > 。`JPQL문`을 통해 `단건조회`된 `Entity클래스 객체`를 반환
-
-```java
-Member resultList = em.createQuery(jpql, Member.class).getSingleResult();
-````
+> > >
+> > > ```java
+> > > Member resultList = em.createQuery(jpql, Member.class).getSingleResult();
+> > > ````
 
 > **`EntityManager` 사용 시 주의사항**
 >
 > > **`EntityManager`를 통한 작업 수행 시 해당 `EntityManager`의 `Transaction 객체`를 생성하여 `TCL`을 적용**  
 > > 。한 `작업 단위`에 `try ~ catch ~ finally`를 적용하여 `BEGIN / COMMIT / ROLLBACK`을 작성  
 > > ▶ 작업이 모두 끝난 경우 `EntityManager 객체`를 종료
-
-```java
-        // EntityManager의 Transaction 객체 생성saction 객체 생성
-        EntityTransaction tx1 = entityManager.getTransaction();
-		try{
-			// Transaction BEGIN 실행
-			tx1.begin();
-			Post post = new Post(1, "title", "contents");
-			entityManager.persist(post);
-			// Transaction Commit
-			tx1.commit();
-		}catch (Exception e){
-			// 트랜잭션 실패 시 rollback.
-			tx1.rollback();
-		} finally{
-			entityManager.close();
-			// EntityManager는 기능 하나당 EntityManager 객체를 사용하므로,
-			// 기능 수행이 모두 끝난 경우 객체를 종료
-		}
-```
+> >
+> > ```java
+> >         // EntityManager의 Transaction 객체 생성saction 객체 생성
+> >         EntityTransaction tx1 = entityManager.getTransaction();
+> > 		try{
+> > 			// Transaction BEGIN 실행
+> > 			tx1.begin();
+> > 			Post post = new Post(1, "title", "contents");
+> > 			entityManager.persist(post);
+> > 			// Transaction Commit
+> > 			tx1.commit();
+> > 		}catch (Exception e){
+> > 			// 트랜잭션 실패 시 rollback.
+> > 			tx1.rollback();
+> > 		} finally{
+> > 			entityManager.close();
+> > 			// EntityManager는 기능 하나당 EntityManager 객체를 사용하므로,
+> > 			// 기능 수행이 모두 끝난 경우 객체를 종료
+> > 		}
+> > ```
 
 > > **`JPA`에서는 하나의 `작업` 당 하나의 `EntityManager 객체`를 생성 및 할당하여 활용**  
 > > 。해당 `작업`이 모두 종료된 경우 `EntityManager객체`를 종료 및 다음 `작업`에 대한 새로운 `EntityManager객체`를 생성하여 할당
@@ -324,16 +324,16 @@ Member resultList = em.createQuery(jpql, Member.class).getSingleResult();
 > 。**`비영속` / `영속` / `준영속` / `삭제`**
 >
 > ![](/assets/images/velog/13ca7f314db52e669f6d20901c6f424ce9d57fa7f73f7d8a6977b9f66897e3d9.png)
-
-```java
-			// Transient
-			Post post = new Post(1, "title", "contents");
-			// Managed
-			entityManager.persist(post);
-			// Removed
-			entityManager.remove(post);
-```
-
+>
+> ```java
+> 			// Transient
+> 			Post post = new Post(1, "title", "contents");
+> 			// Managed
+> 			entityManager.persist(post);
+> 			// Removed
+> 			entityManager.remove(post);
+> ```
+>
 > > **`비영속` ( Transient )**  
 > > 。`@Entity`가 선언되었으나 `영속성 컨텍스트`에 한번도 등록되지않아 관리되고 있지않은 순수 `POJO`  
 > > ▶ `EntityManager.save()`에 등록되기전까지는 `new`를 통해 생성된 직후의 `Entity 객체 상태`가 `비영속`으로 `DB`에 반영되지않음

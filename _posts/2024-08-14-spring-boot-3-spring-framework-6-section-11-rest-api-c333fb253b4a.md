@@ -264,35 +264,35 @@ image:
 > > > > > 。Client가 Server로 Data를 전송 시 사용하는 영역  
 > > > > > 。`POST` , `PUT` , `PATCH` Request Method에서 주로 사용되며 `JSON`, `XML` 등의 Data를 포함할 수 있다.  
 > > > > > 。header( `Content-type` )을 통한 Data type을 지정 가능.
-
-```http
-POST /api/user HTTP/1.1
-Host: example.com
-Content-Type: application/json // Data type 지정
-Content-Length: 45
-{ 						 	//	 Http Request Body 부분
-  "name": "홍길동",			
-  "email": "hong@example.com"
-}
-```
-
+> > > > >
+> > > > > ```http
+> > > > > POST /api/user HTTP/1.1
+> > > > > Host: example.com
+> > > > > Content-Type: application/json // Data type 지정
+> > > > > Content-Length: 45
+> > > > > { 						 	//	 Http Request Body 부분
+> > > > >   "name": "홍길동",			
+> > > > >   "email": "hong@example.com"
+> > > > > }
+> > > > > ```
+> > > > >
 > > > > > ▶`JSON` Data를 포함한 `POST` Request.
 > > > >
 > > > > > **`Http Response Body`**  
 > > > > > 。Server가 Client의 Request에 대한 Response Data를 보내는 영역.  
 > > > > > 。`GET` , `POST` , `PUT` , `DELETE` Request Method의 Response로 주로 사용되며 HTML문서, 이미지, 영상, JSON 등 byte로 표현가능한 모든 데이터가 전송이 가능.
-
-```http
-HTTP/1.1 200 OK
-Content-Type: application/json
-Content-Length: 55
-{					// Http Response Body 부분
-  "id": 1,
-  "name": "홍길동",
-  "email": "hong@example.com"
-}
-```
-
+> > > > >
+> > > > > ```http
+> > > > > HTTP/1.1 200 OK
+> > > > > Content-Type: application/json
+> > > > > Content-Length: 55
+> > > > > {					// Http Response Body 부분
+> > > > >   "id": 1,
+> > > > >   "name": "홍길동",
+> > > > >   "email": "hong@example.com"
+> > > > > }
+> > > > > ```
+> > > > >
 > > > > > ▶ `JSON` 데이터를 포함한 `200 OK` Response
 > > > >
 > > > > > **비동기 ( 병렬 )** :  
@@ -526,27 +526,27 @@ public class Course {
 > > **상세정보를 포함하는 `User` Class 구현**  
 > > 。`Spring Bean`의 특징을 설정.  
 > > ▶ 해당 Class 로 `Spring Bean` instance 생성.
-
-```java
-          // User.java
-import java.time.LocalDate;
-public class User {
-    int id;
-    String name;
-    LocalDate birthDate;
-    public User(int id, String name, LocalDate birthDate) {
-        this.id = id;
-        this.name = name;
-        this.birthDate = birthDate;
-    }
-    public int getId() { return id; }
-    public String getName() { return name; }
-    public LocalDate getBirthDate() { return birthDate; }
-    public void setId(int id) { this.id = id; }
-    public void setName(String name) { this.name = name; }
-    public void setBirthDate(LocalDate birthDate) { this.birthDate = birthDate; }
-}
-```
+> >
+> > ```java
+> >           // User.java
+> > import java.time.LocalDate;
+> > public class User {
+> >     int id;
+> >     String name;
+> >     LocalDate birthDate;
+> >     public User(int id, String name, LocalDate birthDate) {
+> >         this.id = id;
+> >         this.name = name;
+> >         this.birthDate = birthDate;
+> >     }
+> >     public int getId() { return id; }
+> >     public String getName() { return name; }
+> >     public LocalDate getBirthDate() { return birthDate; }
+> >     public void setId(int id) { this.id = id; }
+> >     public void setName(String name) { this.name = name; }
+> >     public void setBirthDate(LocalDate birthDate) { this.birthDate = birthDate; }
+> > }
+> > ```
 
   - **DB 관련 `DAO`( Database Access Object ) 객체를 위한 Class 생성.**
   [@Component 관련](/posts/spring-boot-3-spring-framework-6-section-3-82bd87a3f1a4/)
@@ -655,14 +655,14 @@ public class UserResource {
 > > > > 이 도출되게 하기.**  
 > > > > 。``ResponseEntity<T>``를 활용.  
 > > > > ▶ `Controller`의 Response를 반환 시 사용.
-
-```java
-// Internal server error에 해당하는 ResponseEntity<Bean> instance를 생성하여 반환.
-		return new ResponseEntity<Bean>(Bean 객체, HttpStatus.INTERNAL_SERVER_ERROR);
-// created status에 해당하는 ResponseEntity 객체를 생성하여 반환.
-        return ResponseEntity.created(URL_location).build();
-```
-
+> > > >
+> > > > ```java
+> > > > // Internal server error에 해당하는 ResponseEntity<Bean> instance를 생성하여 반환.
+> > > > 		return new ResponseEntity<Bean>(Bean 객체, HttpStatus.INTERNAL_SERVER_ERROR);
+> > > > // created status에 해당하는 ResponseEntity 객체를 생성하여 반환.
+> > > >         return ResponseEntity.created(URL_location).build();
+> > > > ```
+> > > >
 > > > > 。알맞은( `201 : created` ) `Http Status`에 해당하는 `ResponseEntity<Bean>` 객체를 ```ResponseEntity객체.created(URL Location).build()```로 생성후 반환.
 > > > >
 > > > > 。**`URL Location`** : Response Header를 넣는곳으로, `Location Header`를 정의하여 input.
@@ -673,20 +673,20 @@ public class UserResource {
 > > >
 > > > > **`Location Header`를 이용해 Application에서 Spring Bean( `User` ) Instance 생성되었는지 알려주는 기능 추가하기.**  
 > > > > 。```location header``` : 생성된 Resource를 Response 시 사용하는 HttpHeader
-
-```java
-// POST /users : 새로운 사용자 생성
-    @PostMapping(path="/users")
-    public ResponseEntity<User> createUser(@RequestBody User user){
-        // @RequestBody : HttpRequest의 Body(=JSON Format)를 Bean으로 변환하여 저장.
-        User savedUser = userDaoService.save(user);
-        URI locationHeader = ServletUriComponentsBuilder.fromCurrentRequest()
-                .path("/{id}").buildAndExpand(savedUser.getId()).toUri();
-        // 201 : created status에 해당하는 ResponseEntity<User> 객체를 생성하여 반환.
-        return ResponseEntity.created(locationHeader).build();
-    }
-```
-
+> > > >
+> > > > ```java
+> > > > // POST /users : 새로운 사용자 생성
+> > > >     @PostMapping(path="/users")
+> > > >     public ResponseEntity<User> createUser(@RequestBody User user){
+> > > >         // @RequestBody : HttpRequest의 Body(=JSON Format)를 Bean으로 변환하여 저장.
+> > > >         User savedUser = userDaoService.save(user);
+> > > >         URI locationHeader = ServletUriComponentsBuilder.fromCurrentRequest()
+> > > >                 .path("/{id}").buildAndExpand(savedUser.getId()).toUri();
+> > > >         // 201 : created status에 해당하는 ResponseEntity<User> 객체를 생성하여 반환.
+> > > >         return ResponseEntity.created(locationHeader).build();
+> > > >     }
+> > > > ```
+> > > >
 > > > > 。**```ServletUriComponentsBuilder.fromCurrentRequest()```** :  
 > > > > 현재 Request에 해당하는 경로를 반환. => ```http://localhost:8080/users```
 > > > >
@@ -762,14 +762,14 @@ public class UserResource {
 > > > > **URL에서 존재하지 않는 id를 검색 시, 존재하지 않는 ID라고 응답하는 Response Page 도출하기.**
 > > > >
 > > > > > **`UserDaoService.class`의 ```findById()``` 에서 ```findFirst().get()```이 아닌, ```findFirst().orElse(User 객체)```로 수정.**
-
-```java
-public User findById(int id){
-        Predicate<? super User> userPredicate = user -> user.getId() == id;
-        return users.stream().filter(userPredicate).findFirst().orElse(null);
-    }
-```
-
+> > > > >
+> > > > > ```java
+> > > > > public User findById(int id){
+> > > > >         Predicate<? super User> userPredicate = user -> user.getId() == id;
+> > > > >         return users.stream().filter(userPredicate).findFirst().orElse(null);
+> > > > >     }
+> > > > > ```
+> > > > >
 > > > > > ▶ 브라우저에서 URL로 ```localhost:8080/users/101```같이 `Static List`에서 존재하지 않는 `id`를 `GET` Request하는 경우 Error page가 아닌, `null` User 객체로서 빈 page를 도출.
 > > > > >
 > > > > > ![](/assets/images/velog/d0b4795bf0d2b48298de37a8633c11654e39923c8c1c29fd235d2c045aa05885.png)
@@ -777,34 +777,34 @@ public User findById(int id){
 > > > > > **```RuntimeException``` 상속하는 **`UserNotFoundException.class`** 생성**  
 > > > > > 。생성자는 전달받은 String을 부모 Class( = ```RuntimeException``` )에게 전달.  
 > > > > > 。`id= 101` 의 Resource를 찾지못해 발생하는 Error이므로, 해당 Error에 적합한 Http Status Code인 `404`로 설정하기 위해 **```@ResponseStatus(code= HttpStatus.NOT_FOUND)```** 사용.
-
-```java
-import org.springframework.http.HttpStatus;
-import org.springframework.web.bind.annotation.ResponseStatus;
-@ResponseStatus(code = HttpStatus.NOT_FOUND)
-public class UserNotFoundException extends RuntimeException {
-    public UserNotFoundException(String message) {
-        super(message);
-    }
-}
-```
-
+> > > > >
+> > > > > ```java
+> > > > > import org.springframework.http.HttpStatus;
+> > > > > import org.springframework.web.bind.annotation.ResponseStatus;
+> > > > > @ResponseStatus(code = HttpStatus.NOT_FOUND)
+> > > > > public class UserNotFoundException extends RuntimeException {
+> > > > >     public UserNotFoundException(String message) {
+> > > > >         super(message);
+> > > > >     }
+> > > > > }
+> > > > > ```
+> > > > >
 > > > > > .
 > > > >
 > > > > > **Spring Bean에서 `null`값이 return 될 경우 예외문을 발생하는 `Controller Method` 구현하기.**  
 > > > > > 。`findById()`에서 `Static List`의 `URL`에 입력한 `Path Variable`에 해당하는 id의 값의 `User` instance가 존재하지 않는 경우 `Spring Bean` instance가 아닌, `null`을 반환했을 때 해당 Exception( `UserNotFoundException` )이 작동.
-
-```java
-    @GetMapping(path="/users/{id}")
-    public User GetUserById(@PathVariable int id){
-        User user = userDaoService.findById(id);
-        if (user == null){
-            throw new UserNotFoundException("id :" + id);
-        }
-        return user;
-    }
-```
-
+> > > > >
+> > > > > ```java
+> > > > >     @GetMapping(path="/users/{id}")
+> > > > >     public User GetUserById(@PathVariable int id){
+> > > > >         User user = userDaoService.findById(id);
+> > > > >         if (user == null){
+> > > > >             throw new UserNotFoundException("id :" + id);
+> > > > >         }
+> > > > >         return user;
+> > > > >     }
+> > > > > ```
+> > > > >
 > > > > > 。"id :" + id 가 ```RuntimeException```에 전달됨.
 > > > > >
 > > > > > ![](/assets/images/velog/f5baf8ac9d9139086cc0ab535ac72d74197c247635580182b3721552f15513ac.png)
@@ -872,37 +872,37 @@ public class UserNotFoundException extends RuntimeException {
 > > > > > **예외처리에 사용할 Custom Exception ( 사용자 정의 예외 ) class 정의하기.**  
 > > > > > 。**field** : Error message / Error Detail / Error timestamp  
 > > > > > => 기존 6개에서 해당 3개의 field만 반환받도록 설정하기!
-
-```java
-public class ErrorDetails {
-    private LocalDate timestamp;
-    private String message;
-    private String details;
-    public ErrorDetails(LocalDate timestamp, String messgae, String details) {
-        this.timestamp = timestamp;
-        this.message = messgae;
-        this.details = details;
-    }
-    public LocalDate getTimestamp(){
-        return timestamp;
-    }
-    public String getMessage() {
-        return message;
-    }
-    public String getDetails() {
-        return details;
-    }
-    public void setTimestamp(LocalDate timestamp){
-        this.timestamp = timestamp;
-    }
-    public void setMessage(String message) {
-        this.message = message;
-    }
-    public void setDetails(String details) {
-        this.details = details;
-    }
-}
-```
+> > > > >
+> > > > > ```java
+> > > > > public class ErrorDetails {
+> > > > >     private LocalDate timestamp;
+> > > > >     private String message;
+> > > > >     private String details;
+> > > > >     public ErrorDetails(LocalDate timestamp, String messgae, String details) {
+> > > > >         this.timestamp = timestamp;
+> > > > >         this.message = messgae;
+> > > > >         this.details = details;
+> > > > >     }
+> > > > >     public LocalDate getTimestamp(){
+> > > > >         return timestamp;
+> > > > >     }
+> > > > >     public String getMessage() {
+> > > > >         return message;
+> > > > >     }
+> > > > >     public String getDetails() {
+> > > > >         return details;
+> > > > >     }
+> > > > >     public void setTimestamp(LocalDate timestamp){
+> > > > >         this.timestamp = timestamp;
+> > > > >     }
+> > > > >     public void setMessage(String message) {
+> > > > >         this.message = message;
+> > > > >     }
+> > > > >     public void setDetails(String details) {
+> > > > >         this.details = details;
+> > > > >     }
+> > > > > }
+> > > > > ```
 
 > > > > > **ResponseEntityExceptionHandler를 상속받는 Custom Exception class 구현하기.**  
 > > > > > 。```@ExceptionHandler(Exception.class)```를 통해 발생하는 모든 Exception에 대해 적용.  
@@ -911,56 +911,56 @@ public class ErrorDetails {
 > > > > > 。```ResponseEntity```를 생성하여 return.  
 > > > > > 。발생한 error 정보는 ```Exception ex``` 인자를 통해 조회가 가능.  
 > > > > > ex ) ```ex.getFieldError()``` : error가 발생한 field의 정보를 return.
-
-```java
-	public final ResponseEntity<Object> handleException(Exception ex, WebRequest request) throws Exception {
-		if (ex instanceof HttpRequestMethodNotSupportedException subEx) {
-			return handleHttpRequestMethodNotSupported(subEx, subEx.getHeaders(), subEx.getStatusCode(), request);
-		}
-```
-
+> > > > >
+> > > > > ```java
+> > > > > 	public final ResponseEntity<Object> handleException(Exception ex, WebRequest request) throws Exception {
+> > > > > 		if (ex instanceof HttpRequestMethodNotSupportedException subEx) {
+> > > > > 			return handleHttpRequestMethodNotSupported(subEx, subEx.getHeaders(), subEx.getStatusCode(), request);
+> > > > > 		}
+> > > > > ```
+> > > > >
 > > > > > 。```HttpStatus.INTERNAL_SERVER_ERROR``` 설정 시 , Http status code( 500 : Server Error )가 반환.
-
-```java
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.ControllerAdvice;
-import org.springframework.web.bind.annotation.ExceptionHandler;
-import org.springframework.web.context.request.WebRequest;
-import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
-import java.time.LocalDate;
-// Custom Exception 생성.
-@ControllerAdvice
-public class CustomizedResponseEntityExceptionHandler extends ResponseEntityExceptionHandler {
-    // 어떤 Exception을 처리할지 정의.
-    // Exception.class는 모든 Exception에 대해 적용하겠다는 의미.
-    @ExceptionHandler(Exception.class)
-    public final ResponseEntity<ErrorDetails> handleAllException(Exception ex, WebRequest request) {
-        ErrorDetails errorDetails = new ErrorDetails(
-                LocalDate.now(), ex.getMessage(), request.getDescription(false)
-        );
-        // ResponseEntity를 생성하여 return.
-        return new ResponseEntity<ErrorDetails>(errorDetails, HttpStatus.INTERNAL_SERVER_ERROR);
-    }
-}
-```
-
+> > > > >
+> > > > > ```java
+> > > > > import org.springframework.http.HttpStatus;
+> > > > > import org.springframework.http.ResponseEntity;
+> > > > > import org.springframework.web.bind.annotation.ControllerAdvice;
+> > > > > import org.springframework.web.bind.annotation.ExceptionHandler;
+> > > > > import org.springframework.web.context.request.WebRequest;
+> > > > > import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
+> > > > > import java.time.LocalDate;
+> > > > > // Custom Exception 생성.
+> > > > > @ControllerAdvice
+> > > > > public class CustomizedResponseEntityExceptionHandler extends ResponseEntityExceptionHandler {
+> > > > >     // 어떤 Exception을 처리할지 정의.
+> > > > >     // Exception.class는 모든 Exception에 대해 적용하겠다는 의미.
+> > > > >     @ExceptionHandler(Exception.class)
+> > > > >     public final ResponseEntity<ErrorDetails> handleAllException(Exception ex, WebRequest request) {
+> > > > >         ErrorDetails errorDetails = new ErrorDetails(
+> > > > >                 LocalDate.now(), ex.getMessage(), request.getDescription(false)
+> > > > >         );
+> > > > >         // ResponseEntity를 생성하여 return.
+> > > > >         return new ResponseEntity<ErrorDetails>(errorDetails, HttpStatus.INTERNAL_SERVER_ERROR);
+> > > > >     }
+> > > > > }
+> > > > > ```
+> > > > >
 > > > > > ![](/assets/images/velog/4b52a75440aec8e7ceec75f776e2e8d0e3f0263eb41dfeba788988f509a5d414.png)
 > > > > >
 > > > > > 。이후 존재하지않는 Bean의 Id를 검색 시 HttpStatusCode:500과 HttpResponseBody에서 ```ErrorDetails.class```를 통해 정의한 3개의 field의 JSON을 반환!  
 > > > > > 。```@ExceptionHandler(Exception.class)```는 해당하는 예외처리 Method가 ```@ControllerAdvice```를 통해 전역에서 발생하는 모든 Exception에 적용한다면,  ```@ExceptionHandler(UserNotFoundException.class)```을 통해 해당 User가 존재하지 않는 특정 Exception이 발생한 상황에서만 예외처리를 수행하는 Method 생성하여 추가.
-
-```java
-// User이 존재하지 않는 경우에만 적용
-    @ExceptionHandler(UserNotFoundException.class)
-    public final ResponseEntity<ErrorDetails> handleUserNotFoundException(Exception ex, WebRequest request) {
-        ErrorDetails errorDetails = new ErrorDetails(
-                LocalDate.now(), ex.getMessage(), request.getDescription(false)
-        );
-        return new ResponseEntity<ErrorDetails>(errorDetails, HttpStatus.NOT_FOUND);
-    }
-```
-
+> > > > >
+> > > > > ```java
+> > > > > // User이 존재하지 않는 경우에만 적용
+> > > > >     @ExceptionHandler(UserNotFoundException.class)
+> > > > >     public final ResponseEntity<ErrorDetails> handleUserNotFoundException(Exception ex, WebRequest request) {
+> > > > >         ErrorDetails errorDetails = new ErrorDetails(
+> > > > >                 LocalDate.now(), ex.getMessage(), request.getDescription(false)
+> > > > >         );
+> > > > >         return new ResponseEntity<ErrorDetails>(errorDetails, HttpStatus.NOT_FOUND);
+> > > > >     }
+> > > > > ```
+> > > > >
 > > > > > ![](/assets/images/velog/00d92a07c5e4c18be74ec606279547d2d2e4f84cc50912b68eeaf24af696def3.png)
 > > > > >
 > > > > > 。다음처럼 ```UserNotFoundException```를 통해 HttpStatus.NOT_FOUND에 해당하는 404가 return.
@@ -981,22 +981,22 @@ public class CustomizedResponseEntityExceptionHandler extends ResponseEntityExce
 > >
 > > > **DELETE Method를 통해 Resource를 삭제.**  
 > > > 。```@DeleteMapping``` 사용하기.
-
-```java
-    public void deleteById(int id){
-        Predicate<? super User> userPredicate = user -> user.getId() == id;
-        users.removeIf(userPredicate);
-    }
-```
-
-```java
-// DELETE Method 구현
-    @DeleteMapping(path="/users/{id}")
-    public void DeleteUserById(@PathVariable int id){
-        userDaoService.deleteById(id);
-    }
-```
-
+> > >
+> > > ```java
+> > >     public void deleteById(int id){
+> > >         Predicate<? super User> userPredicate = user -> user.getId() == id;
+> > >         users.removeIf(userPredicate);
+> > >     }
+> > > ```
+> > >
+> > > ```java
+> > > // DELETE Method 구현
+> > >     @DeleteMapping(path="/users/{id}")
+> > >     public void DeleteUserById(@PathVariable int id){
+> > >         userDaoService.deleteById(id);
+> > >     }
+> > > ```
+> > >
 > > > ![](/assets/images/velog/0f6569856350e17e6227da2fd4da70b67fcd2067f1133a5e3452505df5e4f6c5.png)
 > > >
 > > > 。이후, `API Tester`를 통해 `DELETE` method로 삭제할 id를 `Path Variable`로 포함한 `REST API` URL을 전달 시 Http Status Code `200`을 반환하면서 `DELETE`를 성공적으로 수행.
@@ -1019,26 +1019,26 @@ public class CustomizedResponseEntityExceptionHandler extends ResponseEntityExce
 > > > > **```@Valid```** :  
 > > > > 。```JSP Form``` 또는 ```HttpRequestBody```와 Spring Bean간의 Binding이 되기 전 Spring Bean에 대하여 자동으로 유효성 검증을 먼저 수행.  
 > > > > 。주로 **```HttpRequestBody```**를 검증 시 사용됨.
-
-```java
-@PostMapping(path="/users")
-    public ResponseEntity<User> createUser(@Valid @RequestBody User user){
-        User savedUser = userDaoService.save(user);
-        URI locationHeader = ServletUriComponentsBuilder.fromCurrentRequest()
-                .path("/{id}").buildAndExpand(savedUser.getId()).toUri();
-        return ResponseEntity.created(locationHeader).build();
-    }
-```
+> > > >
+> > > > ```java
+> > > > @PostMapping(path="/users")
+> > > >     public ResponseEntity<User> createUser(@Valid @RequestBody User user){
+> > > >         User savedUser = userDaoService.save(user);
+> > > >         URI locationHeader = ServletUriComponentsBuilder.fromCurrentRequest()
+> > > >                 .path("/{id}").buildAndExpand(savedUser.getId()).toUri();
+> > > >         return ResponseEntity.created(locationHeader).build();
+> > > >     }
+> > > > ```
 
 > > > > **Spring Bean에 대하여 Validation 설정 추가하기.**
-
-```java
-    @Size(min=2, max=8)
-    private String name;
-    @Past
-    private LocalDate  birthDate;
-```
-
+> > > >
+> > > > ```java
+> > > >     @Size(min=2, max=8)
+> > > >     private String name;
+> > > >     @Past
+> > > >     private LocalDate  birthDate;
+> > > > ```
+> > > >
 > > > > 。`Spring Bean`의 검증을 수행할 field 앞에 Annotation 선언.
 > > > >
 > > > > ![](/assets/images/velog/49cffca22f6fa5a5e6286b42d9a01a909b98fe6f60f89760e16b073672fcc532.png)
@@ -1062,40 +1062,40 @@ public class CustomizedResponseEntityExceptionHandler extends ResponseEntityExce
 > > >
 > > > > **Custom Exception class에 구현하기.**  
 > > > > 。기존의 Custom Exception class에 상속한 ```ResponseEntityExceptionHandler``` abstract class의 ```handleMethodArgumentNotValid``` Method를 구현 후 활용.
-
-```java
-	protected ResponseEntity<Object> handleMethodArgumentNotValid(
-			MethodArgumentNotValidException ex, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
-		return handleExceptionInternal(ex, null, headers, status, request);
-	}
-```
-
+> > > >
+> > > > ```java
+> > > > 	protected ResponseEntity<Object> handleMethodArgumentNotValid(
+> > > > 			MethodArgumentNotValidException ex, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
+> > > > 		return handleExceptionInternal(ex, null, headers, status, request);
+> > > > 	}
+> > > > ```
+> > > >
 > > > > 。```handleMethodArgumentNotValid()``` method 구현 시, ```@Override```를 통해 ```ResponseEntityExceptionHandler``` abstract class의 method를 Override.
-
-```java
-  @Override
-    // ResponseEntityExceptionHandler abstract class의 method를 Override해서 사용.
-    protected ResponseEntity<Object> handleMethodArgumentNotValid(
-            MethodArgumentNotValidException ex, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
-        ErrorDetails errorDetails = new ErrorDetails(
-                LocalDate.now().minusYears(19), ex.getMessage(), request.getDescription(false));
-        return new ResponseEntity<Object>(errorDetails, HttpStatus.BAD_REQUEST);
-    }
-```
-
+> > > >
+> > > > ```java
+> > > >   @Override
+> > > >     // ResponseEntityExceptionHandler abstract class의 method를 Override해서 사용.
+> > > >     protected ResponseEntity<Object> handleMethodArgumentNotValid(
+> > > >             MethodArgumentNotValidException ex, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
+> > > >         ErrorDetails errorDetails = new ErrorDetails(
+> > > >                 LocalDate.now().minusYears(19), ex.getMessage(), request.getDescription(false));
+> > > >         return new ResponseEntity<Object>(errorDetails, HttpStatus.BAD_REQUEST);
+> > > >     }
+> > > > ```
+> > > >
 > > > > 。이후 API Tester에서 POST로 HttpRequestBody에 Validation 제한 범위 외의 값을 설정 후 보낼 경우, Validation Error 가 발생된 내용을 Message field에서 입력되어 response.
 > > > >
 > > > > ![](/assets/images/velog/5ee1c544be3d9907101b171c025150f5f0731daf82c204511291ea6c48d694bf.png)
 > > > >
 > > > > > **HttpResponseBody의 message field의 **default message**는 Bean의 Field에 선언된 Validation Annotation에 (message = "입력할 내용")으로 임의로 설정이 가능.**
-
-```java
-  @Size(min=2, message = "Name should have at least 2 characters.")
-    private String name;
-    @Past(message = "Birth Date should be in the past.")
-    private LocalDate  birthDate;
-```
-
+> > > > >
+> > > > > ```java
+> > > > >   @Size(min=2, message = "Name should have at least 2 characters.")
+> > > > >     private String name;
+> > > > >     @Past(message = "Birth Date should be in the past.")
+> > > > >     private LocalDate  birthDate;
+> > > > > ```
+> > > > >
 > > > > > 。 에러 내용 :  
 > > > > > "Validation failed for argument [0] in public org.springframework.http.ResponseEntity<com.wjdtn747.rest.webservices.restfulwebservices.user.User> com.wjdtn747.rest.webservices.restfulwebservices.user.UserResource.createUser(com.wjdtn747.rest.webservices.restfulwebservices.user.User) with 2 errors:  
 > > > > > [Field error in object 'user' on field 'name': rejected value []; codes [Size.user.name,Size.name,Size.java.lang.String,Size]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [user.name,name]; arguments []; default message [name],2147483647,2]; default message [**Name should have at least 2 characters.**]]  
@@ -1106,21 +1106,21 @@ public class CustomizedResponseEntityExceptionHandler extends ResponseEntityExce
 > > > > > ```ex.getFieldError().getDefaultMessage();``` : 필드와 관련된 첫번째 Field Error를 조회 후 **default message**를 반환.  
 > > > > > ```ex.getFieldErrors()``` : FieldError로 이루어진 List를 반환 받음.  
 > > > > > ```ex.getErrorCount()``` : 발생한 Error의 갯수를 조회.
-
-```java
-@Override
-    // ResponseEntityExceptionHandler abstract class의 method를 Override해서 사용.
-    protected ResponseEntity<Object> handleMethodArgumentNotValid(
-            MethodArgumentNotValidException ex, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
-        String ex1 = "Total Error : "+ ex.getErrorCount() + " First Error : "+ ex.getFieldError().getDefaultMessage();
-        // Error의 갯수와 Field와 관련된 첫 번째 Error에 관한 default message를 String으로 반환
-        // 이후 errorDetails의 "message" field의 인자로 설정.
-        ErrorDetails errorDetails = new ErrorDetails(
-                LocalDate.now().minusYears(19), ex1, request.getDescription(false));
-        return new ResponseEntity<Object>(errorDetails, HttpStatus.BAD_REQUEST);
-    }
-```
-
+> > > > >
+> > > > > ```java
+> > > > > @Override
+> > > > >     // ResponseEntityExceptionHandler abstract class의 method를 Override해서 사용.
+> > > > >     protected ResponseEntity<Object> handleMethodArgumentNotValid(
+> > > > >             MethodArgumentNotValidException ex, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
+> > > > >         String ex1 = "Total Error : "+ ex.getErrorCount() + " First Error : "+ ex.getFieldError().getDefaultMessage();
+> > > > >         // Error의 갯수와 Field와 관련된 첫 번째 Error에 관한 default message를 String으로 반환
+> > > > >         // 이후 errorDetails의 "message" field의 인자로 설정.
+> > > > >         ErrorDetails errorDetails = new ErrorDetails(
+> > > > >                 LocalDate.now().minusYears(19), ex1, request.getDescription(false));
+> > > > >         return new ResponseEntity<Object>(errorDetails, HttpStatus.BAD_REQUEST);
+> > > > >     }
+> > > > > ```
+> > > > >
 > > > > > ![](/assets/images/velog/56e3deb573e74874088f898e25a39e2104cde412e40e490a72b6fdf7d38c5d4e.png)
 > > > > >
 > > > > > 。이후 Error 가 발생한 field의 default message와 error count 수가 도출.
@@ -1208,20 +1208,20 @@ public class CustomizedResponseEntityExceptionHandler extends ResponseEntityExce
 > > > 。`1:N` 양방향 관계 설정 시 부모 Entity에서 선언.
 > >
 > > > **`@JoinColumn` 예시**
-
-```java
-@Entity
-public class Order {
-    @Id
-    @GeneratedValue
-    private Long id;
-    @ManyToOne
-    @JoinColumn(name = "user_id")  // 외래 키 이름 지정
-    private User user;
-    // Getter, Setter 생략
-}
-```
-
+> > >
+> > > ```java
+> > > @Entity
+> > > public class Order {
+> > >     @Id
+> > >     @GeneratedValue
+> > >     private Long id;
+> > >     @ManyToOne
+> > >     @JoinColumn(name = "user_id")  // 외래 키 이름 지정
+> > >     private User user;
+> > >     // Getter, Setter 생략
+> > > }
+> > > ```
+> > >
 > > > 。다음의 경우 `Order` Entity의 `user` field와 `User` Entity의 `user_id` field가 `N:1` 연관관계를 가진다.  
 > > > ▶ `User` Entity의 `user_id`가 `FK`로 활용됨.
 > >

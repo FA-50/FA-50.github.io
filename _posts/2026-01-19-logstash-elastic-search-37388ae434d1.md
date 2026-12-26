@@ -35,26 +35,26 @@ last_modified_at: 2026-10-28 16:10:19 +0900
 >
 > > **`Vagrant` 설정**  
 > > 。다음 `포트`에 대해서 허용
-
-```
-config.vm.network "forwarded_port", guest: 9200, host: 9200, host_ip: "127.0.0.1"
-config.vm.network "forwarded_port", guest: 5044, host: 5044, host_ip: "127.0.0.1"
-config.vm.network "forwarded_port", guest: 9600, host: 9600, host_ip: "127.0.0.1"
-```
+> >
+> > ```
+> > config.vm.network "forwarded_port", guest: 9200, host: 9200, host_ip: "127.0.0.1"
+> > config.vm.network "forwarded_port", guest: 5044, host: 5044, host_ip: "127.0.0.1"
+> > config.vm.network "forwarded_port", guest: 9600, host: 9600, host_ip: "127.0.0.1"
+> > ```
 
 > > **`도커`를 통해 설치 및 실행**
-
-```
-docker run -d --name elasticsearch -p 9200:9200 -e "discovery.type=single-node" -e "xpack.security.enabled=false" -e "xpack.security.http.ssl.enabled=false" docker.elastic.co/elasticsearch/elasticsearch:8.10.0
-```
+> >
+> > ```
+> > docker run -d --name elasticsearch -p 9200:9200 -e "discovery.type=single-node" -e "xpack.security.enabled=false" -e "xpack.security.http.ssl.enabled=false" docker.elastic.co/elasticsearch/elasticsearch:8.10.0
+> > ```
 
 > **`Logstash` 관련 설정**
 >
 > > **`Logstash` 의존성 추가** [Maven - Logstash](https://mvnrepository.com/artifact/net.logstash.logback/logstash-logback-encoder/9.0)
-
-```
-implementation 'net.logstash.logback:logstash-logback-encoder:7.4'
-```
+> >
+> > ```
+> > implementation 'net.logstash.logback:logstash-logback-encoder:7.4'
+> > ```
 
 > > **[`Logstash Appender`](/posts/logback-e77cc059b22e/) 추가**  
 > > 。기존 [logstash.xml](/posts/logback-e77cc059b22e/)에 다음 코드를 추가
@@ -73,50 +73,50 @@ implementation 'net.logstash.logback:logstash-logback-encoder:7.4'
 > >
 > > **`<root level="INFO">`**  
 > > 。기본적으로 `IFNO 레벨`에서 발생하는 `로그`를 참조하도록 설정
-
-```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<configuration>
-    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
-        <encoder>
-            <pattern>%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
-        </encoder>
-    </appender>
-    <appender name="LOGSTASH" class="net.logstash.logback.appender.LogstashTcpSocketAppender">
-        <destination>localhost:5044</destination>
-        <encoder class="net.logstash.logback.encoder.LogstashEncoder">
-            <customFields>{"service":"service-a"}</customFields>
-        </encoder>
-    </appender>
-    <root level="INFO">
-        <appender-ref ref="CONSOLE"/>
-        <appender-ref ref="LOGSTASH"/>
-    </root>
-</configuration>
-```
-
+> >
+> > ```xml
+> > <?xml version="1.0" encoding="UTF-8"?>
+> > <configuration>
+> >     <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+> >         <encoder>
+> >             <pattern>%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
+> >         </encoder>
+> >     </appender>
+> >     <appender name="LOGSTASH" class="net.logstash.logback.appender.LogstashTcpSocketAppender">
+> >         <destination>localhost:5044</destination>
+> >         <encoder class="net.logstash.logback.encoder.LogstashEncoder">
+> >             <customFields>{"service":"service-a"}</customFields>
+> >         </encoder>
+> >     </appender>
+> >     <root level="INFO">
+> >         <appender-ref ref="CONSOLE"/>
+> >         <appender-ref ref="LOGSTASH"/>
+> >     </root>
+> > </configuration>
+> > ```
+> >
 > > 。 `<pattern>` : 설정된 `format`으로 출력하도록 지정  
 > > ▶ `%msg` : `로그`의 실제 `메시지`
 >
 > > **`Logstash 설정파일` 정의**  
 > > 。`VM`인 경우 `ubuntu`의 `/root` 내에서 `vim logstash.conf`를 통해 생성 및 다음 내용을 설정  
 > > ▶ 이후 `Logstash`를 `도커` 로 설치 시 `도커 볼륨`으로 전달
-
-```json
-input {
-    tcp {
-        port => 5044
-        codec => json
-    }
-}
-output {
-    elasticsearch {
-        hosts => ["http://elasticsearch:9200"]
-        index => "application-logs-%{+YYYY.MM.dd}"
-    }
-}
-```
-
+> >
+> > ```json
+> > input {
+> >     tcp {
+> >         port => 5044
+> >         codec => json
+> >     }
+> > }
+> > output {
+> >     elasticsearch {
+> >         hosts => ["http://elasticsearch:9200"]
+> >         index => "application-logs-%{+YYYY.MM.dd}"
+> >     }
+> > }
+> > ```
+> >
 > > 。**`input`** : `Logback`의 `Logstash Appender`로 부터 `5044 포트`로 `JSON Format` 형태의 `로그`가 `Logstash`로 전달되므로 다음처럼 설정
 > >
 > > 。**`output`** : `input`된 내용을 현재 `9200포트`에서 구동중인 `elastic search`의 `인덱스`로 전달  
@@ -126,23 +126,23 @@ output {
 > > ![](/assets/images/velog/e7b0328fee0488e47c5cbc5c86dc8390b39415a3e6bb2e6d5dc8ec1a62203ae6.png)
 >
 > > **`도커`를 통해 `logstash` 설치 및 실행**
-
-```
-docker run -d --name logstash -p 5044:5044 -p 9600:9600 -v ./logstash.conf:/usr/share/logstash/pipeline/logstash.conf docker.elastic.co/logstash/logstash:8.10.0
-```
-
+> >
+> > ```
+> > docker run -d --name logstash -p 5044:5044 -p 9600:9600 -v ./logstash.conf:/usr/share/logstash/pipeline/logstash.conf docker.elastic.co/logstash/logstash:8.10.0
+> > ```
+> >
 > > 。`설정파일 : logstash.conf`를 `logstash`의 `도커볼륨` 내로 전송
 >
 > > **`컨테이너` 간 통신을 위한 `도커 네트워크` 생성**  
 > > 。`Logstash`와 `Elasticsearch`를 동일한 [도커네트워크](/posts/docker-1ca45bf636fb/)로 구성  
 > > ▶ 해당 `컨테이너 주소` 대신 설정된 `명칭`으로 접근 가능
-
-```
-docker network create elastic-network
-docker network connect elastic-network elasticsearch
-docker network connect elastic-network logstash
-```
-
+> >
+> > ```
+> > docker network create elastic-network
+> > docker network connect elastic-network elasticsearch
+> > docker network connect elastic-network logstash
+> > ```
+> >
 > > ▶ `logstash 볼륨` 내부로 전달된 `logstash.conf`에서 `"http://elasticsearch:9200"`로서 참조
 > >
 > > ![](/assets/images/velog/f25878161d639982dae3efbc50b482665def0c249df604d33586189795d5dd20.png)

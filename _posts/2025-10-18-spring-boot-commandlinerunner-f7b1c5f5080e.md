@@ -20,20 +20,20 @@ last_modified_at: 2026-12-02 20:08:49 +0900
 > > ▶ 해당 `메소드` 내부에 `Application` 구동 시 실행해야하는 `코드`를 정의
 > >
 > > 。`String` type의 가변 매개변수를 받는다.
-
-```java
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.CommandLineRunner;
-import org.springframework.stereotype.Component;
-@Component
-public class CourseJdbcCommandRunner implements CommandLineRunner {
-    @Autowired
-    private CourseJdbcRepository cjcr;
-    @Override
-    public void run(String... args) throws Exception {
-        cjcr.insert();
-    }
-}
-```
-
+> >
+> > ```java
+> > import org.springframework.beans.factory.annotation.Autowired;
+> > import org.springframework.boot.CommandLineRunner;
+> > import org.springframework.stereotype.Component;
+> > @Component
+> > public class CourseJdbcCommandRunner implements CommandLineRunner {
+> >     @Autowired
+> >     private CourseJdbcRepository cjcr;
+> >     @Override
+> >     public void run(String... args) throws Exception {
+> >         cjcr.insert();
+> >     }
+> > }
+> > ```
+> >
 > > ▶ `Spirng Application`의 구동 즉시 해당 `CourseJdbcCommandRunner`이 `Spring Bean`으로 등록되면서 `run()`을 통해 `cjcr.insert()`가 수행

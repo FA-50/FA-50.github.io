@@ -42,10 +42,10 @@ last_modified_at: 2026-12-15 21:49:15 +0900
 >
 > > **`<configuration>`**  
 > > 。`Java Bean 생성`
-
-```java
-Configuration configuration = new Configuration(Environment객체);
-```
+> >
+> > ```java
+> > Configuration configuration = new Configuration(Environment객체);
+> > ```
 
 > > **`Configuration객체.getEnvironment()`**  
 > > 。`MyBatis 전역설정파일`의 `<Environment> 태그`를 `자바 객체`로서 가져오는 `메서드`
@@ -61,14 +61,14 @@ Configuration configuration = new Configuration(Environment객체);
 >
 > > **`<environment>`**  
 > > 。`Java Bean 생성`
-
-```java
-Environment environment = new Environment(
-			"환경ID",
-			TransactionFactory객체,
-			DataSource객체
-		);
-```
+> >
+> > ```java
+> > Environment environment = new Environment(
+> > 			"환경ID",
+> > 			TransactionFactory객체,
+> > 			DataSource객체
+> > 		);
+> > ```
 
 > > **`Environment객체.getDataSource()`**  
 > > 。`MyBatis 전역설정파일`의 `<DataSource> 태그`를 `자바 객체`로서 가져오는 `메서드`
@@ -85,28 +85,28 @@ Environment environment = new Environment(
 > > ▶ `HikariCP`를 지원하지 않으므로, [다른 방법으로 `HikariCP`를 사용하도록 직접 설정해야함](/posts/mybatis-hikaricp-ba4455d91a62/)
 > >
 > > 。`Java Bean 생성`
-
-```java
-private static final String DRIVER = "com.mysql.cj.jdbc.Driver";
-    private static final String URL = "jdbc:mysql://localhost:3304/mybatis_shop";
-	private static final String USER = "root";
-	private static final String PASSWORD = "wjd747";
-PooledDataSource pooledDataSource = new PooledDataSource();
-		pooledDataSource.setDriver(DRIVER);
-		pooledDataSource.setUrl(URL);
-		pooledDataSource.setUsername(USER);
-		pooledDataSource.setPassword(PASSWORD);
-```
+> >
+> > ```java
+> > private static final String DRIVER = "com.mysql.cj.jdbc.Driver";
+> >     private static final String URL = "jdbc:mysql://localhost:3304/mybatis_shop";
+> > 	private static final String USER = "root";
+> > 	private static final String PASSWORD = "wjd747";
+> > PooledDataSource pooledDataSource = new PooledDataSource();
+> > 		pooledDataSource.setDriver(DRIVER);
+> > 		pooledDataSource.setUrl(URL);
+> > 		pooledDataSource.setUsername(USER);
+> > 		pooledDataSource.setPassword(PASSWORD);
+> > ```
 
 > > **`<transactionManager>`** :  
 > > 。 `DB`에서 발생하는 `트랜잭션`을 `IoC 역할`로서 관리하는 역할을 수행.  
 > > ▶ `type="JDBC"` : `JDBC`를 통해 발생하는 `트랜잭션`을 관리
 > >
 > > 。`Java Bean` 생성
-
-```java
-JdbcTransactionFactory jdbcTransactionFactory = new JdbcTransactionFactory();
-```
+> >
+> > ```java
+> > JdbcTransactionFactory jdbcTransactionFactory = new JdbcTransactionFactory();
+> > ```
 
 > > **`<mappers>`**  
 > > 。`MyBatis 전역설정파일`에서 활용할 `Mapper`를 등록하는 `Mapper Registry` 역할의 `태그`  
@@ -116,26 +116,26 @@ JdbcTransactionFactory jdbcTransactionFactory = new JdbcTransactionFactory();
 > >
 > > > **`<mapper resource="Mapper.xml파일경로"> 태그`를 통해 `Mapper`를 직접 등록**  
 > > > 。`src/main/resources` 기준 `절대경로`로서 사용할 `Mapper 파일`의 `경로`를 직접 설정
-
-```xml
-      <mappers>
-        <mapper resource="mapper/TestMapper.xml"/>
-    </mappers>
-```
+> > >
+> > > ```xml
+> > >       <mappers>
+> > >         <mapper resource="mapper/TestMapper.xml"/>
+> > >     </mappers>
+> > > ```
 
 > > > **`<package name="디렉토리 경로"> 태그`를 통해 `인터페이스`를 등록**  
 > > > 。`<package name="인터페이스 디렉토리 경로">` 설정 시 해당 `패키지` 내 모든 `Mapper 인터페이스`를 자동으로 검색 및 등록
 > > >
 > > > 。`src/main/java` 기준 `절대경로`로서 `인터페이스`가 위치한 `패키지 경로`를 설정  
 > > > ex ) `com.uos.mybatis.s1 = src/main/java/com/uos/mybatis/s1`
-
-```xml
- <mappers>
-<!--        package 태그는 반드시 name 속성을 포함      -->
-<!--        src/main/java를 기준으로 인터페이스가 위치한 패키지명을 입력-->
-        <package name = "com.uos.mybatis.s1"/>
-    </mappers>
-```
+> > >
+> > > ```xml
+> > >  <mappers>
+> > > <!--        package 태그는 반드시 name 속성을 포함      -->
+> > > <!--        src/main/java를 기준으로 인터페이스가 위치한 패키지명을 입력-->
+> > >         <package name = "com.uos.mybatis.s1"/>
+> > >     </mappers>
+> > > ```
 
 > **`<mapper namespace="그룹명">` or `<mapper namespace="패키지명.인터페이스명">`**  
 > 。`Mapper.xml 파일` 내에서 `SQL매핑태그`들을 묶는 역할을 수행하는 `태그`  
@@ -179,14 +179,14 @@ JdbcTransactionFactory jdbcTransactionFactory = new JdbcTransactionFactory();
 > **`SqlSessionFactory`**  
 > 。`MyBatis`의 `DB 접속정보`를 포함한 전체 `설정 정보`와 `실행 환경`을 내부에 포함하고 있는 `컨테이너 객체`  
 > ▶ `디자인패턴 : 팩토리 패턴`으로 구현되어 주로 `SqlSession 객체`를 생성하는 용도로 사용
-
-```java
- // 전역설정파일.xml 을 통해 생성 시
- new SqlSessionFactoryBuilder.build(InputStream객체); 
- // 전역설정을 Java Bean에서 수행하여 Configuration 객체를 정의해서 생성 시
- new SqlSessionFactoryBuilder.build(Configuration객체); 
-```
-
+>
+> ```java
+>  // 전역설정파일.xml 을 통해 생성 시
+>  new SqlSessionFactoryBuilder.build(InputStream객체); 
+>  // 전역설정을 Java Bean에서 수행하여 Configuration 객체를 정의해서 생성 시
+>  new SqlSessionFactoryBuilder.build(Configuration객체); 
+> ```
+>
 > ▶ `SqlSessionFactoryBuilder`는 `디자인패턴 : 빌더 패턴`을 통해 구현
 >
 > > **`SqlSessionFactory객체.openSession()`**  
@@ -214,15 +214,15 @@ JdbcTransactionFactory jdbcTransactionFactory = new JdbcTransactionFactory();
 > > ▶ `구현체`에 포함된 `메타데이터`를 이용하여 `인터페이스`의 `추상 메서드`를 사용하도록 설정
 > >
 > > 。`Mapper 인터페이스 구현체`의 `인스턴스 메서드` 호출 시 `Mapper.xml파일`에서 `바인딩`된 `SQL태그`의 `SQL문`을 자동 실행하도록 설정됨
-
-```java
-SqlSession sqlSession = build.openSession();
-// Mapper Interface 구현체 생성
-TestMapper mapper = sqlSession.getMapper(TestMapper.class); 
-// 추상메서드 호출 시 바인딩된 SQL매핑태그를 자동실행 
-Integer test = mapper.test(); 
-sqlSession.close();
-```
+> >
+> > ```java
+> > SqlSession sqlSession = build.openSession();
+> > // Mapper Interface 구현체 생성
+> > TestMapper mapper = sqlSession.getMapper(TestMapper.class); 
+> > // 추상메서드 호출 시 바인딩된 SQL매핑태그를 자동실행 
+> > Integer test = mapper.test(); 
+> > sqlSession.close();
+> > ```
 
 > > **`SqlSession객체.commit() / SqlSession객체.rollback()`**  
 > > 。[Commit / Rollback](/posts/sql-dml-tcl-cae301963ae5/)을 수행  
@@ -233,11 +233,11 @@ sqlSession.close();
 > **`Mybatis 의존성` 정의**  
 > 。`build.gradle 설정파일`에 정의  
 > ▶ [Mybatis](https://mvnrepository.com/artifact/org.mybatis/mybatis)
-
-```gradle
-  // Source: https://mvnrepository.com/artifact/org.mybatis/mybatis
-implementation 'org.mybatis:mybatis:3.5.19'
-```
+>
+> ```gradle
+>   // Source: https://mvnrepository.com/artifact/org.mybatis/mybatis
+> implementation 'org.mybatis:mybatis:3.5.19'
+> ```
 
 > **`MyBatis 전역 설정 파일` 정의**  
 > 。`DB`와 `Mapping`되는 `명세`를 정의하는 `파일`  
@@ -246,89 +246,89 @@ implementation 'org.mybatis:mybatis:3.5.19'
 > 。[Mybatis 공식문서](https://mybatis.org/mybatis-3/ko/configuration.html?utm_source=chatgpt.com) 참고
 >
 > 。`src - main - resources` 아래 `mybatis-config.xml`를 생성하여 설정
-
-```xml
-  <?xml version="1.0" encoding="UTF-8" ?>
-<!DOCTYPE configuration
-        PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
-        "http://mybatis.org/dtd/mybatis-3-config.dtd">
-<configuration>
-    <environments default="exp1">
-        <environment id="exp1">
-            <!--   Transaction Manager   :  IoC 역할 수행  -->
-            <transactionManager type="JDBC"/>
-            <!--  dataSource  -->
-            <dataSource type="POOLED">
-                <!--    접속정보 정의   -->
-                <property name = "driver" value="com.mysql.cj.jdbc.Driver"/> <!-- 자기 닫힘 태그 -->
-                <property name = "url" value="jdbc:mysql://localhost:3304/practice_db"/> <!-- 자기 닫힘 태그 -->
-                <property name = "username" value="kf16"/> <!-- 자기 닫힘 태그 -->
-                <property name = "password" value="wjd747"/> <!-- 자기 닫힘 태그 -->
-            </dataSource>
-        </environment>
-    </environments>
-    <!-- Mapper Repository -->
-  	<mappers>
-<!--        각 도메인별 TestMapper 데이터를 수동 정의 -->
-        <mapper resource="mapper/TestMapper.xml"/>
-    </mappers>
-</configuration>
-```
-
+>
+> ```xml
+>   <?xml version="1.0" encoding="UTF-8" ?>
+> <!DOCTYPE configuration
+>         PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+>         "http://mybatis.org/dtd/mybatis-3-config.dtd">
+> <configuration>
+>     <environments default="exp1">
+>         <environment id="exp1">
+>             <!--   Transaction Manager   :  IoC 역할 수행  -->
+>             <transactionManager type="JDBC"/>
+>             <!--  dataSource  -->
+>             <dataSource type="POOLED">
+>                 <!--    접속정보 정의   -->
+>                 <property name = "driver" value="com.mysql.cj.jdbc.Driver"/> <!-- 자기 닫힘 태그 -->
+>                 <property name = "url" value="jdbc:mysql://localhost:3304/practice_db"/> <!-- 자기 닫힘 태그 -->
+>                 <property name = "username" value="kf16"/> <!-- 자기 닫힘 태그 -->
+>                 <property name = "password" value="wjd747"/> <!-- 자기 닫힘 태그 -->
+>             </dataSource>
+>         </environment>
+>     </environments>
+>     <!-- Mapper Repository -->
+>   	<mappers>
+> <!--        각 도메인별 TestMapper 데이터를 수동 정의 -->
+>         <mapper resource="mapper/TestMapper.xml"/>
+>     </mappers>
+> </configuration>
+> ```
+>
 > ▶
 
 > **`MyBatis Mapper 파일` 정의**  
 > 。실제 실행할 `SQL 규칙`을 작성
 >
 > > **`metadata` 및 `<mapper>` 정의**
-
-```xml
-<?xml version="1.0" encoding="UTF-8" ?>
-<!DOCTYPE mapper
-        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
-        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="test">
-    <select id="test" resultType="int">
-        -- SQL 구문 입력
-        SELECT 1
-    </select>
-</mapper>
-```
-
+> >
+> > ```xml
+> > <?xml version="1.0" encoding="UTF-8" ?>
+> > <!DOCTYPE mapper
+> >         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+> >         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+> > <mapper namespace="test">
+> >     <select id="test" resultType="int">
+> >         -- SQL 구문 입력
+> >         SELECT 1
+> >     </select>
+> > </mapper>
+> > ```
+> >
 > > 。`<select>` 식별 시 `test.test`로 식별.  
 > > ▶ `sqlSession.selectOne("test.test");`
 
 > **`Java 코드` 작성**  
 > 。`MyBatis 전역설정파일` ( = `mybatis-config.xml` )의 `패키지.파일명`를 전달하여 `InputStream` 생성 -> `SqlSessionFactory 객체` 생성 -> `SqlSession 객체` 생성
-
-```java
-public class SessionFactory {
-	public static void main(String[] args) throws IOException {
-        // MyBatis 전역설정 XML파일에 대한 src/main/resources 기준 절대경로의 파일명을 지정
-		String xmlFilerDir = "mybatis-config.xml";
-        // 전역설정파일을 기반으로 InputStream으로 변환
-		InputStream inputStream = Resources.getResourceAsStream(xmlFilerDir);
-        // SqlSessionFactory 객체 생성
-		SqlSessionFactory sqlSessionFactory = new SqlSessionFactoryBuilder().build(inputStream);
-        // SqlSession 객체 생성 : 내부에 Connection을 포함하므로 반드시 close
-		try(
-			SqlSession sqlSession = sqlSessionFactory.openSession();
-			){
-            // 전역설정파일 내 <dataSource> 태그 정보를 자바객체로 가져옴
-			DataSource dataSource  = sqlSession.getConfiguration()
-				.getEnvironment()
-				.getDataSource();
-			System.out.println("DataSource Class :" + dataSource.getClass().getName());
-            // 전역설정파일의 <mappers>로 등록된 Mapper 파일(mapper/TestMapper.xml)에 정의된 SQL태그를 호출
-            // Mapper파일 내 "namespace명.id명"으로 SQL태그를 식별 및 실행
-			Integer i = sqlSession.selectOne("test.test");
-			System.out.println("result : " + i);
-		} catch ( Exception e ) {
-			e.printStackTrace();
-		}
-	}
-}
-```
-
+>
+> ```java
+> public class SessionFactory {
+> 	public static void main(String[] args) throws IOException {
+>         // MyBatis 전역설정 XML파일에 대한 src/main/resources 기준 절대경로의 파일명을 지정
+> 		String xmlFilerDir = "mybatis-config.xml";
+>         // 전역설정파일을 기반으로 InputStream으로 변환
+> 		InputStream inputStream = Resources.getResourceAsStream(xmlFilerDir);
+>         // SqlSessionFactory 객체 생성
+> 		SqlSessionFactory sqlSessionFactory = new SqlSessionFactoryBuilder().build(inputStream);
+>         // SqlSession 객체 생성 : 내부에 Connection을 포함하므로 반드시 close
+> 		try(
+> 			SqlSession sqlSession = sqlSessionFactory.openSession();
+> 			){
+>             // 전역설정파일 내 <dataSource> 태그 정보를 자바객체로 가져옴
+> 			DataSource dataSource  = sqlSession.getConfiguration()
+> 				.getEnvironment()
+> 				.getDataSource();
+> 			System.out.println("DataSource Class :" + dataSource.getClass().getName());
+>             // 전역설정파일의 <mappers>로 등록된 Mapper 파일(mapper/TestMapper.xml)에 정의된 SQL태그를 호출
+>             // Mapper파일 내 "namespace명.id명"으로 SQL태그를 식별 및 실행
+> 			Integer i = sqlSession.selectOne("test.test");
+> 			System.out.println("result : " + i);
+> 		} catch ( Exception e ) {
+> 			e.printStackTrace();
+> 		}
+> 	}
+> }
+> ```
+>
 > 。`DataSource Class : org.apache.ibatis.datasource.pooled.PooledDataSource` 출력  
 > ▶ `전역설정파일`의 `<dataSource type="POOLED">`로 설정되어있으므로, `MyBatis`의 `Connection Pool`(= `PooledDataSource`)를 사용하여 `SqlSession 객체`를 생성하도록 설정

@@ -34,19 +34,19 @@ image:
 > >
 > > 。`yield`는 `함수`를 정지하며 `Generator 객체`를 반환  
 > > ▶ `일시정지`된 `함수`는 `for 루프` 또는 `next()`를 통해 `__next__()`가 호출 시 재실행
-
-```python
-def countdown(n):
-    print(f'시작 = {n}')
-    while n > 0:
-        print(f'yield 전 n = {n}')
-        yield n
-        print(f'yield 후 n = {n}')
-        n -= 1
-    print(f'종료')
-# yield 를 통해 generator 객체를 반환
-for n in countdown(3):
-    print(f'-> {n}')
-```
-
+> >
+> > ```python
+> > def countdown(n):
+> >     print(f'시작 = {n}')
+> >     while n > 0:
+> >         print(f'yield 전 n = {n}')
+> >         yield n
+> >         print(f'yield 후 n = {n}')
+> >         n -= 1
+> >     print(f'종료')
+> > # yield 를 통해 generator 객체를 반환
+> > for n in countdown(3):
+> >     print(f'-> {n}')
+> > ```
+> >
 > > ![](/assets/images/velog/53be2fceed569a40cc28a34c9f17ab084b4d9e1ee20c2fd609316976f377b7ed.png)

@@ -54,26 +54,26 @@ last_modified_at: 2026-12-13 16:43:15 +0900
 > ▶ `o.member_id`는 `FK`로서 `FK 인덱스`일 가능성이 높음
 >
 > 。`m 테이블` : `회원 테이블`로서 `주문 테이블`에 비해 `레코드`가 상대적으로 적음
-
-```sql
-SELECT
-    m.email as memberEmail,
-    COUNT(*) as totalOrders,
-    SUM(o.total_amount) as totalAmount,
-    AVG(o.total_amount) as averageAmount
-FROM
-    ch3_orders o
-JOIN
-    ch2_members m
-        ON o.member_id = m.id
-GROUP BY
-    m.email
-HAVING
-    SUM(o.total_amount) >= 100000
-limit
-    100
-```
-
+>
+> ```sql
+> SELECT
+>     m.email as memberEmail,
+>     COUNT(*) as totalOrders,
+>     SUM(o.total_amount) as totalAmount,
+>     AVG(o.total_amount) as averageAmount
+> FROM
+>     ch3_orders o
+> JOIN
+>     ch2_members m
+>         ON o.member_id = m.id
+> GROUP BY
+>     m.email
+> HAVING
+>     SUM(o.total_amount) >= 100000
+> limit
+>     100
+> ```
+>
 > 。`옵티마이저`에 의해 `m : Driving Table` `o : Driven Table`로 설정될 가능성이 매우 높음.  
 > ▶ `외부 루프 수` 감소 및  `내부 루프`에서 `o.member_id`의 `FK 인덱스`를 통해 `조인 조건`에 맞는 `레코드` 검색이 효율적으로 수행
 
@@ -85,13 +85,13 @@ limit
 >
 > > **`조인 과정`**  
 > > 。`드라이빙 테이블`의 `외부루프`에서 각 `행`에 대해 `드리븐 테이블`의 `내부루프`를 수행하여 `조건 : ON 드리븐테이블.id = 드라이빙테이블.id`를 만족하는 `행`을 반환
-
-```
-FOR EACH row in 드라이빙 테이블 : 외부루프
-    FOR EACH matching row in 드리븐 테이블 : 내부루프
-        IF join-condition matches THEN 
-            RETURN combined row
-```
+> >
+> > ```
+> > FOR EACH row in 드라이빙 테이블 : 외부루프
+> >     FOR EACH matching row in 드리븐 테이블 : 내부루프
+> >         IF join-condition matches THEN 
+> >             RETURN combined row
+> > ```
 
 > > **`Nested Loop Join`에서는 `외부루프 수`가 성능을 좌우**  
 > > 。 **`Nested Loop Join`에서는 `드라이빙 테이블`의 절대적인 `레코드 수`가 적어 `외부루프 수`가 적어야 `전체 탐색`이 감소하여 성능이 좋아짐**.

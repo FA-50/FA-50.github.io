@@ -37,18 +37,18 @@ last_modified_at: 2026-11-09 01:05:59 +0900
 > > 。`Public Key`를 `JWK`로 제공 시 여러 `서버` 간 `Public Key`를 쉽게 `공유` 및 `갱신`이 가능.
 
 > **`JWK` 구조**
-
-```java
-{
-  "kty": "RSA",
-  "kid": "1234abcd",
-  "use": "sig",
-  "alg": "RS256",
-  "n": "modulus_in_base64url",
-  "e": "exponent_in_base64url"
-}
-```
-
+>
+> ```java
+> {
+>   "kty": "RSA",
+>   "kid": "1234abcd",
+>   "use": "sig",
+>   "alg": "RS256",
+>   "n": "modulus_in_base64url",
+>   "e": "exponent_in_base64url"
+> }
+> ```
+>
 > > **`kty` ( Key Type )** :  
 > > 。`Public Key`의 `Type`을 지시 ( ex. `RSA`, `EC` )  
 > > ▶ `Public Key`의 알고리즘 식별 시 필요

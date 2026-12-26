@@ -19,24 +19,24 @@ last_modified_at: 2026-11-09 01:05:30 +0900
 > ▶ 각 `사용자`가 다양한 `사용자인증정보`을 통한 `로그인`을 수행하더라도 해당 `인증`에 대한 `검증`을 제공하는  **`AuthenticationProvider`를 `자동으로 식별` 후 `인증`에 대한 `검증`을 수행**
 >
 > 。보통 `WebSecurityConfiguration`를 담당하는 `@Configuration Class` 내에서 `@Bean method`를 통해 `Spring Bean`으로 등록
-
-```java
-  // @Configuration Class
-	@Bean
-	public AuthenticationManager authenticationManagerBean(AuthenticationConfiguration authenticationConfiguration)
-		throws Exception {
-		return authenticationConfiguration.getAuthenticationManager();
-	}
-```
-
+>
+> ```java
+>   // @Configuration Class
+> 	@Bean
+> 	public AuthenticationManager authenticationManagerBean(AuthenticationConfiguration authenticationConfiguration)
+> 		throws Exception {
+> 		return authenticationConfiguration.getAuthenticationManager();
+> 	}
+> ```
+>
 > > **`AuthenticationManager객체.authenticate(Authentication객체)`**
-
-```java
-public interface AuthenticationManager {
-    Authentication authenticate(Authentication authentication) throws AuthenticationException;
-}
-```
-
+> >
+> > ```java
+> > public interface AuthenticationManager {
+> >     Authentication authenticate(Authentication authentication) throws AuthenticationException;
+> > }
+> > ```
+> >
 > > 。**`HTTP Request`를 통해 ``credentials``만 포함된 미완성된 `Authentication 구현체`를 전달 시 `사용자`의 `Authentication`를 `검증`**  
 > > ▶ `검증 성공` 시  `principal`, `authorities`가 추가된 완전한 `Authentication 구현체`를 반환  
 > > ▶ `검증 실패` 시 `AuthenticationException` 발생.

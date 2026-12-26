@@ -60,13 +60,13 @@ last_modified_at: 2026-12-11 16:26:27 +0900
 > >
 > > 。실무에서 가장 많이 사용  
 > > ▶ `초기화` 이후 `재할당`이 불가능한 `불변객체`에 `Spring Bean`의 `의존성주입`이 적합한 방식이므로.
-
-```java
-private final Dependency1 dependency1; // 불변변수
-public YourBusinessClass(Dependency1 dependency1) {
-        this.dependency1 = dependency1;
-    }
-```
+> >
+> > ```java
+> > private final Dependency1 dependency1; // 불변변수
+> > public YourBusinessClass(Dependency1 dependency1) {
+> >         this.dependency1 = dependency1;
+> >     }
+> > ```
 
 > > **`필드 주입` ( Field-based DI )** :  
 > > 。`의존객체`인 `Field`에 `@Autowired` 선언하여 `의존성`을 정의하여 `Spring Bean`을 주입
@@ -74,23 +74,23 @@ public YourBusinessClass(Dependency1 dependency1) {
 > > 。 `Java Reflection`을 통해 주입하므로 `final`을 선언한 `불변객체`에는 `의존성 주입`을 수행할 수 없다.  
 > > ▶ 주로 `테스트코드` 적용 시 활용  
 > > [Java Reflection](/posts/java---annotation-3338b8fcfc3a/)
-
-```java
-@Autowired
-Dependency1 dependency1;
-```
+> >
+> > ```java
+> > @Autowired
+> > Dependency1 dependency1;
+> > ```
 
 > > **`Setter 주입` ( Setter-based DI )**  
 > > 。`의존객체`의 `setter method`에 `@Autowired`를 선언하여 `의존성`을 정의하여 `Spring Bean` 주입  
 > > ▶ `Setter` 자체가 비추천되는방식이므로 사용되진 않는다.
-
-```java
-private Dependency1 dependency1;
-@Autowired
-public void setDependency1(Dependency1 dependency1) {
-        this.dependency1 = dependency1;
-    }
-```
+> >
+> > ```java
+> > private Dependency1 dependency1;
+> > @Autowired
+> > public void setDependency1(Dependency1 dependency1) {
+> >         this.dependency1 = dependency1;
+> >     }
+> > ```
 
 > **`인터페이스 구현체`나 `클래스`를 `의존성 주입` 시 `Spring Context` 내 이를 상속하거나 구현하는 복수의 `Spring Bean`이 존재 시 사용하는 방법**  
 > 。`의존객체`에 `의존성주입`을 수행하기위해 `클래스` 또는 `인터페이스 구현체`에 해당하는 `Spring Bean`을 찾을때 **`Spring Context` 내 해당 `클래스` 또는 `인터페이스`를 상속하거나 구현한 복수의 `클래스`의 `Spring Bean`이 등록되있는 경우 어떤 `Spring Bean`으로 가져와야 할지 설정이 필요**
@@ -114,39 +114,39 @@ public void setDependency1(Dependency1 dependency1) {
 > > **`이름주입`**  
 > > 。단순히 `생성자 매개변수` 이름을 `SpringBean명`으로 명시적으로 설정 시 해당 명칭의 `Spring Bean`을 `Context`의 `Bean Registry`에서 찾아서 자동으로 주입  
 > > ▶ `SpringBean명` : `String Bean 클래스명`의 `카멜케이스`
-
-```java
-interface GamingConsole{
-    String up();
-}
-@Component
-@Primary
-class MarioGame implements GamingConsole{
-    public String up(){
-        return "Mario goes upside";
-    }
-}
-@Component
-@Qualifier("wjdtn")
-class SuperContraGame implements GamingConsole{
-    public String up(){
-        return "Character goes upside";
-    }
-}
-@Component
-class Runner {
-    private final GamingConsole gc1;
-    private final GamingConsole gc2;
-    private final GamingConsole gc3;
-    public Runner(GamingConsole gc1 , @Qualifier("wjdtn") GamingConsole gc2 , GamingConsole marioGame){
-        this.gc1 = gc1; // @Primary
-        this.gc2 = gc2; // @Qualifier
-        this.gc3 = marioGame; // 이름주입
-    }
-    public void run(){
-        System.out.println(gc1.up()); // Mario goes upside
-        System.out.println(gc2.up()); // Character goes upside
-        System.out.println(gc3.up()); // Mario goes upside
-    }
-}
-```
+> >
+> > ```java
+> > interface GamingConsole{
+> >     String up();
+> > }
+> > @Component
+> > @Primary
+> > class MarioGame implements GamingConsole{
+> >     public String up(){
+> >         return "Mario goes upside";
+> >     }
+> > }
+> > @Component
+> > @Qualifier("wjdtn")
+> > class SuperContraGame implements GamingConsole{
+> >     public String up(){
+> >         return "Character goes upside";
+> >     }
+> > }
+> > @Component
+> > class Runner {
+> >     private final GamingConsole gc1;
+> >     private final GamingConsole gc2;
+> >     private final GamingConsole gc3;
+> >     public Runner(GamingConsole gc1 , @Qualifier("wjdtn") GamingConsole gc2 , GamingConsole marioGame){
+> >         this.gc1 = gc1; // @Primary
+> >         this.gc2 = gc2; // @Qualifier
+> >         this.gc3 = marioGame; // 이름주입
+> >     }
+> >     public void run(){
+> >         System.out.println(gc1.up()); // Mario goes upside
+> >         System.out.println(gc2.up()); // Character goes upside
+> >         System.out.println(gc3.up()); // Mario goes upside
+> >     }
+> > }
+> > ```

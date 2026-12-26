@@ -36,20 +36,20 @@ Spring JPA를 활용하여 H2 In-Memory DB 사용하기.
 > > > **dependency 정의**
 >
 > > 。 `pom.xml`에 다음 구문을 추가 후 Maven을 재실행.
-
-```xml
-<dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-data-jpa</artifactId>
-</dependency>   
-<dependency>
-            <groupId>com.h2database</groupId>
-            <artifactId>h2</artifactId>
-            <!--jar파일의 일부에 h2 db가 포함되지 않도록 scope를 설정.-->
-            <scope>runtime</scope> 
-</dependency>
-```
-
+> >
+> > ```xml
+> > <dependency>
+> >             <groupId>org.springframework.boot</groupId>
+> >             <artifactId>spring-boot-starter-data-jpa</artifactId>
+> > </dependency>   
+> > <dependency>
+> >             <groupId>com.h2database</groupId>
+> >             <artifactId>h2</artifactId>
+> >             <!--jar파일의 일부에 h2 db가 포함되지 않도록 scope를 설정.-->
+> >             <scope>runtime</scope> 
+> > </dependency>
+> > ```
+> >
 > > > **h2 db 사용 설정**  
 > > > [H2-DB 초기설정](/posts/spring-boot-3-spring-framework-6-section-6-218cc9e03b87/)
 >
@@ -69,25 +69,25 @@ Spring JPA를 활용하여 H2 In-Memory DB 사용하기.
 > > ▶ **기본기능( Default )과 추가기능( Additional )을 모두 구현**해야한다.
 > >
 > > 。`@Configuration`이 선언된 `WebSecurityConfiguration`을 수행하는 Class에 다음 `SecurityFilterChain`를 반환하는 `FilterChain @Bean Method`를 선언.
-
-```java
-@Bean
-    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
-        // 인증된 Http Request에 대해 승인처리 설정.
-        http.authorizeHttpRequests(
-                auth->auth.anyRequest().authenticated()
-        );
-        // 인증되지않은 Http Request에 대해 로그인 양식 도출.
-        http.formLogin(Customizer.withDefaults());
-        // CSRF 비활성화
-        http.csrf(csrf->csrf.disable());
-        // FrameOption 비활성화
-        http.headers(header->header.frameOptions(frameOption->frameOption.disable()));
-        // SecurityFilterChain instance를 Spring bean으로 반환
-        return http.build();
-    }
-```
-
+> >
+> > ```java
+> > @Bean
+> >     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+> >         // 인증된 Http Request에 대해 승인처리 설정.
+> >         http.authorizeHttpRequests(
+> >                 auth->auth.anyRequest().authenticated()
+> >         );
+> >         // 인증되지않은 Http Request에 대해 로그인 양식 도출.
+> >         http.formLogin(Customizer.withDefaults());
+> >         // CSRF 비활성화
+> >         http.csrf(csrf->csrf.disable());
+> >         // FrameOption 비활성화
+> >         http.headers(header->header.frameOptions(frameOption->frameOption.disable()));
+> >         // SecurityFilterChain instance를 Spring bean으로 반환
+> >         return http.build();
+> >     }
+> > ```
+> >
 > > 。 `HttpSecurity` instance를 매개변수로하여 ```SecurityFilterChain``` type의 `Spring Bean` instance를 생성 및 return하는 `@Bean` method를 구현.  
 > > ▶ `@Bean method`에서는 `HttpSecurity` instance를 이용하여 `SecurityFilterChain`의 기본기능( Default )과 추가기능( Additional )을 모두 구현 후 `HttpSecurity` instance를 반환.
 > >
@@ -114,13 +114,13 @@ Spring JPA를 활용하여 H2 In-Memory DB 사용하기.
 
 > > > **기본기능 : 인증이 된 모든 `Http Request`에 대해 승인**  
 > > > 。`Spring Application`에 전달되는 모든 `HTTP Request`에 대해서 인증된 `HTTP Request`에 대해서만 승인.
-
-```java
-http.authorizeHttpRequests(
-                auth->auth.anyRequest().authenticated()
-        );
-```
-
+> > >
+> > > ```java
+> > > http.authorizeHttpRequests(
+> > >                 auth->auth.anyRequest().authenticated()
+> > >         );
+> > > ```
+> > >
 > > > 。특정 `HttpSecurity객체`에 대하여 input된 인증이 된 모든 `HttpRequest`에 대하여 승인처리 설정.  
 > > > ▶ **구현하지 않는 경우, 모든 `HTTP Request`에 대해서 거절하면서 Authentication을 비활성화**
 > >
@@ -172,30 +172,30 @@ http.authorizeHttpRequests(
 > > > **`Todo` Class를 Spring Bean으로서 `DB Table`과 Mapping하기**  
 > > > 。**`@GeneratedValue`** : Primary Key를 자동할당.  
 > > > 。`Spring Boot Auto Configuration`에 의해 `@Entity`가 식별 될 경우, 자동으로 `H2-DB`에 `DB Table`을 생성!
-
-```java
-@Entity(name = "TodoABC") // TodoABC 이름의 Table 생성.
-public class Todo {
-    public Todo(){};
-    public Todo(int id, String username, String description, LocalDate targetDate, boolean completed) {
-        super();
-        this.id = id;
-        this.username = username;
-        this.description = description;
-        this.targetDate = targetDate;
-        this.completed = completed;
-    }
-    @Id
-    @GeneratedValue // Pk값을 자동 할당.
-    private int id;
-    @Column(name="userID") // 생성될 DB Table의 column명 변경.
-    private String username;
-    @Size(min = 10, message="Enter at least 10 characters")
-    private String description;
-    private LocalDate targetDate;
-    private boolean completed;
-```
-
+> > >
+> > > ```java
+> > > @Entity(name = "TodoABC") // TodoABC 이름의 Table 생성.
+> > > public class Todo {
+> > >     public Todo(){};
+> > >     public Todo(int id, String username, String description, LocalDate targetDate, boolean completed) {
+> > >         super();
+> > >         this.id = id;
+> > >         this.username = username;
+> > >         this.description = description;
+> > >         this.targetDate = targetDate;
+> > >         this.completed = completed;
+> > >     }
+> > >     @Id
+> > >     @GeneratedValue // Pk값을 자동 할당.
+> > >     private int id;
+> > >     @Column(name="userID") // 생성될 DB Table의 column명 변경.
+> > >     private String username;
+> > >     @Size(min = 10, message="Enter at least 10 characters")
+> > >     private String description;
+> > >     private LocalDate targetDate;
+> > >     private boolean completed;
+> > > ```
+> > >
 > > > ![](/assets/images/velog/50e779b4bb3e536c55924e8445ebd27c5e88ea4e66b13ffacb89c864881df70a.png)
 > > >
 > > > 。Application 구동 시 초기 DB Table을 정의하는 `schema.sql`을 작성하지 않아도 `Spring Auto Configuration`에 의해 `h2-DB`에 `DB Table`이 자동생성.  
@@ -217,14 +217,14 @@ Application 초기화 시 정의된 DB Table에 삽입할 초기 데이터를 �
 。실행 순서 : `schema.sql` -> `data.sql`
 
 > > > **`src/main/resources`에 초기화 데이터가 작성된 `data.sql`을 작성**
-
-```sql
-insert into todoabc(id,userid,description,target_date,completed)
-values(10001,'wjdtn747','Get AWS Certified',CURRENT_DATE(),false),
-      (10002,'wjdtn2','Get Azure Certified',CURRENT_DATE(),false),
-      (10003,'wjdtn3','Get GCP Certified',CURRENT_DATE(),false),
-      (10004,'wjdtn4','Get DevOps Certified',CURRENT_DATE(),false);
-```
+> > >
+> > > ```sql
+> > > insert into todoabc(id,userid,description,target_date,completed)
+> > > values(10001,'wjdtn747','Get AWS Certified',CURRENT_DATE(),false),
+> > >       (10002,'wjdtn2','Get Azure Certified',CURRENT_DATE(),false),
+> > >       (10003,'wjdtn3','Get GCP Certified',CURRENT_DATE(),false),
+> > >       (10004,'wjdtn4','Get DevOps Certified',CURRENT_DATE(),false);
+> > > ```
 
 > > > **`application.properties`에 다음 구문을 추가하기**  
 > > > ```spring.jpa.defer-datasource-initialization=true```  
@@ -245,24 +245,24 @@ values(10001,'wjdtn747','Get AWS Certified',CURRENT_DATE(),false),
 
 > > > **`JpaRepository<DBEntity class, id data Type>`를 상속하는 Interface 생성.**  
 > > > 。Field명으로 검색하는 `Custom Method` 구현하기
-
-```java
-    // TodoJpaRepository.interface
-import org.springframework.data.jpa.repository.JpaRepository;
-public interface TodoJpaRepository extends JpaRepository<Todo,Long> { }
-```
-
+> > >
+> > > ```java
+> > >     // TodoJpaRepository.interface
+> > > import org.springframework.data.jpa.repository.JpaRepository;
+> > > public interface TodoJpaRepository extends JpaRepository<Todo,Long> { }
+> > > ```
+> > >
 > > > 。`JpaRepository`는 DB의 `Id`로 검색하는 `findById()`는 기본적으로 제공하지만, Field명으로 검색하는 기능은 구현이 되지 않았으므로, Custom Method를 구현.
-
-```java
-import org.springframework.data.jpa.repository.JpaRepository;
-import java.util.List;
-public interface TodoJpaRepository extends JpaRepository<Todo,Long> {
-    // Todo Class의 field명으로 DB Table의 Data를 조회하는 Custom Method
-    List<Todo> findByusername(String username);
-}
-```
-
+> > >
+> > > ```java
+> > > import org.springframework.data.jpa.repository.JpaRepository;
+> > > import java.util.List;
+> > > public interface TodoJpaRepository extends JpaRepository<Todo,Long> {
+> > >     // Todo Class의 field명으로 DB Table의 Data를 조회하는 Custom Method
+> > >     List<Todo> findByusername(String username);
+> > > }
+> > > ```
+> > >
 > > > 。`JpaRepository`를 상속한 Interface에 생성할 Custom Method를 서식.  
 > > > 。`Custom Method` 작성 시 `SpringDataJpa` Interface 내에 명명 규칙을 지켜서 작성.  
 > > > ▶ 명명규칙 : `findByName1()`의 매개변수의 이름은 반드시 `DB Entity` Class의 Field명(`name1`)과 동일.  
@@ -272,117 +272,117 @@ public interface TodoJpaRepository extends JpaRepository<Todo,Long> {
 > >
 > > > **기존의 `Static List`가 아닌 DB Table과 상호작용하는 `Controller class` 구축하기.**  
 > > > 。기존의 `TodoController.java`를 재활용.
-
-```java
-import jakarta.validation.Valid;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.stereotype.Controller;
-import org.springframework.ui.ModelMap;
-import org.springframework.validation.BindingResult;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.SessionAttributes;
-import java.time.LocalDate;
-import java.util.List;
-@Controller
-@SessionAttributes("name")
-public class TodoControllerJpa {
-    // JpaRepository를 상속받은 SpringDataJpa interface의 객체 생성
-    // @Autowired는 생성자의 인수를 통해 설정됨.
-    private TodoRepository todoRepository;
-    @Autowired
-    public TodoControllerJpa(TodoRepository todoRepository){
-        this.todoRepository = todoRepository;
-    }
-    @RequestMapping("list-todo")
-    public String ListAllTodos(ModelMap map){
-        String userName = getLoggedInUserName(map);
-        // DB Table에서 data를 Todo(= Bean )의 username 필드의 이름으로 검색하여 가져옴.
-        List<Todo> todos = todoRepository.findByUsername(userName);
-        map.addAttribute("todos",todos);
-        return "listTodos";
-    }
-    private static String getLoggedInUserName(ModelMap map) {
-        Authentication authentication =
-                SecurityContextHolder.getContext().getAuthentication();
-        return authentication.getName();
-    }
-    @RequestMapping(value = "add-todo", method= RequestMethod.GET)
-    public String ShowNewTodoPage(ModelMap model){
-        String userName = getLoggedInUserName(model);
-        Todo todo = new Todo(0,userName,"",LocalDate.now().plusYears(1),false);
-        model.put("todo",todo);
-        return "Todo";
-    }
-    @RequestMapping(value = "add-todo", method= RequestMethod.POST)
-    public String addTodoPage(ModelMap model ,@Valid Todo todo, BindingResult result){
-        if(result.hasErrors()){
-            return "Todo";
-        }
-        String username = getLoggedInUserName(model);
-        todo.setUsername(username);
-        todoRepository.save(todo);
-        return "redirect:list-todo";
-    }
-    @RequestMapping("delete-todo")
-    public String DeleteTodo(@RequestParam int id){
-        todoRepository.deleteById(id);
-        return "redirect:list-todo";
-    }
-    @RequestMapping(value = "update-todo", method=RequestMethod.GET)
-    public String showUpdateTodoPage(@RequestParam int id, ModelMap model){
-        Todo todo = todoRepository.findById(id).get();
-        model.put("todo",todo);
-        return "Todo";
-    }
-    @RequestMapping(value = "update-todo", method=RequestMethod.POST)
-    public String UpdateTodo(@RequestParam int id, ModelMap model , @Valid Todo todo, BindingResult result){
-        todoRepository.deleteById(id);
-        if(result.hasErrors()){
-            return "Todo";
-        }
-        String username = getLoggedInUserName(model);
-        todo.setUsername(username);
-        todoRepository.save(todo);
-        return "redirect:list-todo";
-    }
-}
-```
-
+> > >
+> > > ```java
+> > > import jakarta.validation.Valid;
+> > > import org.springframework.beans.factory.annotation.Autowired;
+> > > import org.springframework.security.core.Authentication;
+> > > import org.springframework.security.core.context.SecurityContextHolder;
+> > > import org.springframework.stereotype.Controller;
+> > > import org.springframework.ui.ModelMap;
+> > > import org.springframework.validation.BindingResult;
+> > > import org.springframework.web.bind.annotation.RequestMapping;
+> > > import org.springframework.web.bind.annotation.RequestMethod;
+> > > import org.springframework.web.bind.annotation.RequestParam;
+> > > import org.springframework.web.bind.annotation.SessionAttributes;
+> > > import java.time.LocalDate;
+> > > import java.util.List;
+> > > @Controller
+> > > @SessionAttributes("name")
+> > > public class TodoControllerJpa {
+> > >     // JpaRepository를 상속받은 SpringDataJpa interface의 객체 생성
+> > >     // @Autowired는 생성자의 인수를 통해 설정됨.
+> > >     private TodoRepository todoRepository;
+> > >     @Autowired
+> > >     public TodoControllerJpa(TodoRepository todoRepository){
+> > >         this.todoRepository = todoRepository;
+> > >     }
+> > >     @RequestMapping("list-todo")
+> > >     public String ListAllTodos(ModelMap map){
+> > >         String userName = getLoggedInUserName(map);
+> > >         // DB Table에서 data를 Todo(= Bean )의 username 필드의 이름으로 검색하여 가져옴.
+> > >         List<Todo> todos = todoRepository.findByUsername(userName);
+> > >         map.addAttribute("todos",todos);
+> > >         return "listTodos";
+> > >     }
+> > >     private static String getLoggedInUserName(ModelMap map) {
+> > >         Authentication authentication =
+> > >                 SecurityContextHolder.getContext().getAuthentication();
+> > >         return authentication.getName();
+> > >     }
+> > >     @RequestMapping(value = "add-todo", method= RequestMethod.GET)
+> > >     public String ShowNewTodoPage(ModelMap model){
+> > >         String userName = getLoggedInUserName(model);
+> > >         Todo todo = new Todo(0,userName,"",LocalDate.now().plusYears(1),false);
+> > >         model.put("todo",todo);
+> > >         return "Todo";
+> > >     }
+> > >     @RequestMapping(value = "add-todo", method= RequestMethod.POST)
+> > >     public String addTodoPage(ModelMap model ,@Valid Todo todo, BindingResult result){
+> > >         if(result.hasErrors()){
+> > >             return "Todo";
+> > >         }
+> > >         String username = getLoggedInUserName(model);
+> > >         todo.setUsername(username);
+> > >         todoRepository.save(todo);
+> > >         return "redirect:list-todo";
+> > >     }
+> > >     @RequestMapping("delete-todo")
+> > >     public String DeleteTodo(@RequestParam int id){
+> > >         todoRepository.deleteById(id);
+> > >         return "redirect:list-todo";
+> > >     }
+> > >     @RequestMapping(value = "update-todo", method=RequestMethod.GET)
+> > >     public String showUpdateTodoPage(@RequestParam int id, ModelMap model){
+> > >         Todo todo = todoRepository.findById(id).get();
+> > >         model.put("todo",todo);
+> > >         return "Todo";
+> > >     }
+> > >     @RequestMapping(value = "update-todo", method=RequestMethod.POST)
+> > >     public String UpdateTodo(@RequestParam int id, ModelMap model , @Valid Todo todo, BindingResult result){
+> > >         todoRepository.deleteById(id);
+> > >         if(result.hasErrors()){
+> > >             return "Todo";
+> > >         }
+> > >         String username = getLoggedInUserName(model);
+> > >         todo.setUsername(username);
+> > >         todoRepository.save(todo);
+> > >         return "redirect:list-todo";
+> > >     }
+> > > }
+> > > ```
+> > >
 > > > > **`JpaRepository`를 상속한 Interface의 instance를 생성 후 `생성자 Dependency-Injection`를 통해 `@Autowired`하여 의존성을 주입**
-
-```java
-// JpaRepository를 통한 DB Table과 상호작용
-    private TodoJpaRepository todoJpaRepository;
-    // Static List와 상호작용
-    private TodoService todoService;
-    // 생성자기반 Dependency Injection.
-    // @Autowired
-    public TodoController(TodoService todoService, TodoJpaRepository todoJpaRepository) {
-        this.todoService = todoService;
-        this.todoJpaRepository = todoJpaRepository;
-    }
-```
+> > > >
+> > > > ```java
+> > > > // JpaRepository를 통한 DB Table과 상호작용
+> > > >     private TodoJpaRepository todoJpaRepository;
+> > > >     // Static List와 상호작용
+> > > >     private TodoService todoService;
+> > > >     // 생성자기반 Dependency Injection.
+> > > >     // @Autowired
+> > > >     public TodoController(TodoService todoService, TodoJpaRepository todoJpaRepository) {
+> > > >         this.todoService = todoService;
+> > > >         this.todoJpaRepository = todoJpaRepository;
+> > > >     }
+> > > > ```
 
 > > > > **기존 Controller Method에 `TodoJpaRepositoy` interface에서 정의한 Custom method 활용하기.**
-
-```java
-@RequestMapping("list-todo")
-    public String ListAllTodos(ModelMap model){
-        String username = getLoggedinUsername(model);
-        List<Todo> todos = todoJpaRepository.findByusername(username);
-        model.put("todos",todos);
-        return "listTodos";
-    }
-    private String getLoggedinUsername(ModelMap model){
-        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-        return auth.getName();
-    }
-```
-
+> > > >
+> > > > ```java
+> > > > @RequestMapping("list-todo")
+> > > >     public String ListAllTodos(ModelMap model){
+> > > >         String username = getLoggedinUsername(model);
+> > > >         List<Todo> todos = todoJpaRepository.findByusername(username);
+> > > >         model.put("todos",todos);
+> > > >         return "listTodos";
+> > > >     }
+> > > >     private String getLoggedinUsername(ModelMap model){
+> > > >         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+> > > >         return auth.getName();
+> > > >     }
+> > > > ```
+> > > >
 > > > > 。해당 Custom Method( `todoRepository.findByUsername(userName)` )는 `DBTable`에서 Data를 Spring Bean ( `Todo` ) instance의 Field명(``username``)으로 `Entity`를 검색하여 `Todo` instance로 가져온다.
 > > > >
 > > > > 。`getLoggedinUsername()` : 실행중인 `thread`의 `SecurityContext`의 `Authentication` instance에서 `username`를 가져오는 Method 생성. [Authention](/posts/spring-boot-3-spring-framework-6-section-9-c311cbdcb52b/)
@@ -394,22 +394,22 @@ public class TodoControllerJpa {
 > > > > **DB Table에 **Spring Bean** instance를 추가하는 Method 구현하기.**  
 > > > > 。기존 `Static List`에 `Spring Bean`을 추가할 때, 모든 field를 각각 인수로 받아 생성하여 추가.  
 > > > > 。`JpaRepository`는 `Spring Bean` Class의 Field를 받는 method가 존재하지 않으므로, **Spring Bean의 모든 Field의 값을 사전에 설정한 후 ```save()```를 통해 DB Table에 추가**.
-
-```java
-@RequestMapping(value = "add-todo", method = RequestMethod.POST)
-    public String addTodo(ModelMap model, @Valid Todo todo, BindingResult result){
-        if (result.hasErrors()) {
-            System.out.println(todo.getId());
-            return "addTodo";
-        }else {
-            String username = getLoggedinUsername(model);
-            todo.setUsername(username);
-            todoJpaRepository.save(todo);
-            return "redirect:list-todo";
-        }
-    }
-```
-
+> > > >
+> > > > ```java
+> > > > @RequestMapping(value = "add-todo", method = RequestMethod.POST)
+> > > >     public String addTodo(ModelMap model, @Valid Todo todo, BindingResult result){
+> > > >         if (result.hasErrors()) {
+> > > >             System.out.println(todo.getId());
+> > > >             return "addTodo";
+> > > >         }else {
+> > > >             String username = getLoggedinUsername(model);
+> > > >             todo.setUsername(username);
+> > > >             todoJpaRepository.save(todo);
+> > > >             return "redirect:list-todo";
+> > > >         }
+> > > >     }
+> > > > ```
+> > > >
 > > > > 。`addTodo.jsp`에서 `POST`로 `<form>` Data 전송 시 `<form:form method="post" modelAttribute="todo">`를 통해 `Controller Method addTodo()`의 매개변수 `Todo todo`로 `Data Binding`되어 Model 객체로서 선언 후 `username`를 지정하여 `H2-DB`의 `todoabc` DB에 추가.  
 > > > > ▶ `Spring MVC`에 의해 `<form:form>`과 `Controller Method`의 매개변수 `todo` Spring Bean instance를 Model 객체로서 Data Binding 되었으므로, `addTodo.jsp`에서 작성한 `<form:input type="text" path="description" required="required"/>`의 내용이 `todo`의 `description` field에 그대로 저장되어있음.
 > > > >
@@ -419,39 +419,39 @@ public class TodoControllerJpa {
 > > >
 > > > > **DB Table의 `Todo` instance를 삭제하는 Method 구현**  
 > > > > 。`JpaRepository객체.deleteById(id)` method 활용.
-
-```java
-@RequestMapping("delete-todo")
-    public String deleteTodo(@RequestParam int id){
-        todoJpaRepository.deleteById(id);
-        return "redirect:list-todo";
-    }
-```
+> > > >
+> > > > ```java
+> > > > @RequestMapping("delete-todo")
+> > > >     public String deleteTodo(@RequestParam int id){
+> > > >         todoJpaRepository.deleteById(id);
+> > > >         return "redirect:list-todo";
+> > > >     }
+> > > > ```
 
 > > > > **DB Table의 `Todo` Instance를 Update하는 Method 구현**  
 > > > > 。** `JpaRepository객체.save(DBEntity)`는 `INSERT`와 `UPDATE`를 수행**.  
 > > > > ▶  **기존 `DB Entity`는 `UPDATE` , 새로운 `DB Entity`는 `INSERT`**  
 > > > > ▶ `DELETE` 후 `INSERT`를 수행하는 경우 동시성 문제가 발생하므로 주의.
-
-```java
-   @RequestMapping(value="update-todo",method=RequestMethod.GET)
-    public String UpdateTodo(@RequestParam int id, ModelMap model){
-        Todo todo = todoJpaRepository.findById(id).get();
-        model.put("todo",todo);
-        return "addTodo";
-    }
-    @RequestMapping(value="update-todo",method=RequestMethod.POST)
-    public String UpdateTodo(@RequestParam int id,ModelMap model, @Valid Todo todo, BindingResult result){
-        todoJpaRepository.save(todo);
-        if (result.hasErrors()) {
-            return "addTodo";
-        }
-        String username = getLoggedinUsername(model);
-        todo.setUsername(username);
-        return "redirect:list-todo";
-    }
-```
-
+> > > >
+> > > > ```java
+> > > >    @RequestMapping(value="update-todo",method=RequestMethod.GET)
+> > > >     public String UpdateTodo(@RequestParam int id, ModelMap model){
+> > > >         Todo todo = todoJpaRepository.findById(id).get();
+> > > >         model.put("todo",todo);
+> > > >         return "addTodo";
+> > > >     }
+> > > >     @RequestMapping(value="update-todo",method=RequestMethod.POST)
+> > > >     public String UpdateTodo(@RequestParam int id,ModelMap model, @Valid Todo todo, BindingResult result){
+> > > >         todoJpaRepository.save(todo);
+> > > >         if (result.hasErrors()) {
+> > > >             return "addTodo";
+> > > >         }
+> > > >         String username = getLoggedinUsername(model);
+> > > >         todo.setUsername(username);
+> > > >         return "redirect:list-todo";
+> > > >     }
+> > > > ```
+> > > >
 > > > > 。`GET` : `addTodo.jsp`는 `<form:form method="post" modelAttribute="todo">`로 인한 Data Binding 될 `Model` 객체로서의 Spring Bean을 요구하므로, **`JpaRepository객체.findById(id).get()`**으로 `DBTable`에서 Update할 Spring Bean을 가져와서 `Model` 객체로 적용.
 > > > >
 > > > > 。`POST` :  
@@ -493,11 +493,11 @@ MySQL을 Docker Container로서 실행한 후  Application에 MySQL DB를 연결
 > > > 다음 구문을 Powershell에 입력 후 실행하기.  
 > > > 。MySQL에 속한 Container를 생성하는 구문  
 > > > 。```env```로 수많은 환경변수가 설정되어있음.
-
-```
-  docker run --detach --env MYSQL_ROOT_PASSWORD=dummypassword --env MYSQL_USER=todos-user --env MYSQL_PASSWORD=dummytodos --env MYSQL_DATABASE=todos --name mysql --publish 3306:3306 mysql:8-oracle
-```
-
+> > >
+> > > ```
+> > >   docker run --detach --env MYSQL_ROOT_PASSWORD=dummypassword --env MYSQL_USER=todos-user --env MYSQL_PASSWORD=dummytodos --env MYSQL_DATABASE=todos --name mysql --publish 3306:3306 mysql:8-oracle
+> > > ```
+> > >
 > > > ![](/assets/images/velog/015011b584a2447cd26992bb62905947650125a2642ea6c5b4cddbc1f79c87c4.png)
 
   - ```docker container ls``` :
@@ -511,18 +511,18 @@ MySQL을 Docker Container로서 실행한 후  Application에 MySQL DB를 연결
 > > > > ```taskkill /pid 6864 /f```
 > > >
 > > > > Docker 코드 설명
-
-```
-  docker run --detach :
-  --env MYSQL_ROOT_PASSWORD=dummypassword 
-  --env MYSQL_USER=todos-user 
-  --env MYSQL_PASSWORD=dummytodos 
-  --env MYSQL_DATABASE=todos 
-  --name mysql 
-  --publish 3306:3306 
-  mysql:8-oracle
-```
-
+> > > >
+> > > > ```
+> > > >   docker run --detach :
+> > > >   --env MYSQL_ROOT_PASSWORD=dummypassword 
+> > > >   --env MYSQL_USER=todos-user 
+> > > >   --env MYSQL_PASSWORD=dummytodos 
+> > > >   --env MYSQL_DATABASE=todos 
+> > > >   --name mysql 
+> > > >   --publish 3306:3306 
+> > > >   mysql:8-oracle
+> > > > ```
+> > > >
 > > > > 。```docker run``` : 해당 명령어로 mysql 실행  
 > > > > 。```MYSQL_ROOT_PASSWORD``` : DB의 ROOT PW 설정  
 > > > > 。```MYSQL_USER``` : 사용자 계정 ID  
@@ -537,14 +537,14 @@ MySQL을 Docker Container로서 실행한 후  Application에 MySQL DB를 연결
 > > > application.properties에 다음을 입력
 > > >
 > > > > h2 DB 관련 설정은 모두 비활성화.
-
-```
-spring.jpa.hibernate.ddl-auto=update
-spring.datasource.url=jdbc:mysql://localhost:3306/todos
-spring.datasource.username=todos-user
-spring.datasource.password=dummytodos
-spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.MySQL8Dialect
-```
+> > > >
+> > > > ```
+> > > > spring.jpa.hibernate.ddl-auto=update
+> > > > spring.datasource.url=jdbc:mysql://localhost:3306/todos
+> > > > spring.datasource.username=todos-user
+> > > > spring.datasource.password=dummytodos
+> > > > spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.MySQL8Dialect
+> > > > ```
 
 > > > > ```spring.jpa.hibernate.ddl-auto``` :  
 > > > > 。h2가 아닌 다른 DB에서 Bean에 대응하는 Table을 자동으로 생성할 수 있게 설정.  
@@ -566,13 +566,13 @@ spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.MySQL8Dialect
 > >
 > > > pom.xml에 MySQL dependency를 추가.(Spring Boot 3.1 이상 사용시)  
 > > > 。기존 h2 database의 dependency는 삭제한다.
-
-```xml
- <dependency>
-            <groupId>com.mysql</groupId>
-            <artifactId>mysql-connector-j</artifactId>
- </dependency>
-```
+> > >
+> > > ```xml
+> > >  <dependency>
+> > >             <groupId>com.mysql</groupId>
+> > >             <artifactId>mysql-connector-j</artifactId>
+> > >  </dependency>
+> > > ```
 
 > > **Application과 MySQL이 연동되었는지 확인하기**  
 > > 。localhost:8080/ 으로 진입 후 list-todo에서 todo를 생성하고 MySQL에서 생성되었는지 확인.
