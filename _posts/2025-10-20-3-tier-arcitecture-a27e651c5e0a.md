@@ -45,9 +45,9 @@ last_modified_at: 2026-11-14 06:27:29 +0900
 >
 > 。`Web Layer`에서 전달된 Client의 `HttpRequest`를 검증 및 데이터 처리, `Transaction` 관리 등의 기능을 수행.  
 > 。`Security` , `logging` , `Exception` 등의 기능도 수행.
-
-    ex) `Spring Boot`의 `@Component`의 `@Service` , `@Controller` , `@Repository` 패턴
-      ▶ `Web Layer`에서의 `API`요청을 받아 `Business Logic`을 수행하여 데이터검증, 보안검증 후 `Data Layer`에 Data를 요청 및 `DB`에서 가져온 데이터를 가공 후 `Web Layer`로 `HTTP Response`로서 전달.
+>
+> ex) `Spring Boot`의 `@Component`의 `@Service` , `@Controller` , `@Repository` 패턴  
+> ▶ `Web Layer`에서의 `API`요청을 받아 `Business Logic`을 수행하여 데이터검증, 보안검증 후 `Data Layer`에 Data를 요청 및 `DB`에서 가져온 데이터를 가공 후 `Web Layer`로 `HTTP Response`로서 전달.
 
 > > **`Business Layer`는 `CPU 자원`과 `메모리`를 모두 많이 사용**  
 > > 。`캐싱`이 많은 경우 `메모리 의존도`가 높아지고, `CPU 집약`적인 작업(ex. `AI 모델` 추론)이 있으면 `CPU 부담`이 증가
@@ -65,9 +65,9 @@ last_modified_at: 2026-11-14 06:27:29 +0900
 > 。`DB`와 상호작용하여 데이터의 `CRUD`를 수행.
 >
 > 。`Business Layer`에서 요청한 데이터를 효율적으로 제공.
-
-      ex ) `ORM` ( `JPA` , `Hibernate` 등 )
-    ▶ `Business Layer`에서 요청한 데이터를 `DB`에서 조회하여 다시 `Business Layer`로 반환. 
+>
+> ex ) `ORM` ( `JPA` , `Hibernate` 등 )  
+> ▶ `Business Layer`에서 요청한 데이터를 `DB`에서 조회하여 다시 `Business Layer`로 반환. 
 
 > > **`Data Layer`는 `메모리 자원`을 많이 소모**  
 > > 。`프론트엔드`는 작업 중 `CPU`와 `메모리` 중에서 `메모리`의 점유 비중이 많다.  

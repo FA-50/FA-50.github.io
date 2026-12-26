@@ -58,11 +58,11 @@ image:
 > >
 > > ▶ **`EC2_INSTANCE_ID`** : `배포`할 `EC2 인스턴스 ID`  
 > > `Terraform`에 의해 생성한 `EC2 인스턴스 ID`를 입력
-
-        ex) `i-0730ddfa54b4b3204` 
-
- ▶ **`RDS_ENDPOINT`** : `RDS`의 `Endpoint`
- ▶ **`RDS_PASSWORD`** : `RDS`의 `PASSWORD`
+> >
+> > ex) `i-0730ddfa54b4b3204` 
+> >
+> > ▶ **`RDS_ENDPOINT`** : `RDS`의 `Endpoint`  
+> > ▶ **`RDS_PASSWORD`** : `RDS`의 `PASSWORD`
           `Terraform`에 의해 생성한 `RDS Endpoint`와 `Password`를 입력 
           ex) `portfolio-db.cfemwayyegck.ap-northeast-2.rds.amazonaws.com:3306`, `your-actual-password` 
 

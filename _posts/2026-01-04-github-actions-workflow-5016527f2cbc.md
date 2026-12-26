@@ -146,17 +146,17 @@ image:
 > > >
 > > > 。 `runs-on`에서 `ubuntu`를 정의한 경우 `리눅스 명령어`를 지정  
 > > > ▶ `github action`에 내장된 `명령어` ( `$GITHUB_SHA`, ... )도 실행가능
-
-         ex ) `run: | echo "Hello World" echo $GITHUB_SHA`
-
-        。여러 `명령어`를 정의하는 경우 `| 명령어1 명령어2 ...`를 활용
-
-。`GitHub Repository`에 등록된 [비밀변수](/posts/github-actions-5f0fc046da3d/)를 사용 시 `${{secrets.비밀변수명}}`을 통해 호출하여 사용
+> > >
+> > > ex ) `run: | echo "Hello World" echo $GITHUB_SHA`
+> > >
+> > > 。여러 `명령어`를 정의하는 경우 `| 명령어1 명령어2 ...`를 활용
+> > >
+> > > 。`GitHub Repository`에 등록된 [비밀변수](/posts/github-actions-5f0fc046da3d/)를 사용 시 `${{secrets.비밀변수명}}`을 통해 호출하여 사용
 
 > > > **`uses:`**  
 > > > 。해당 `스텝`에서 사용할 `Github Actions Hook`를 기재
-
-    ex ) `uses: appleboy/ssh-actions@v1.0.3`
+> > >
+> > > ex ) `uses: appleboy/ssh-actions@v1.0.3`
 
 > > > **`with:`**  
 > > > 。`변수`를 지정하는 `명령어`  

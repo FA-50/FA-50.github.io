@@ -301,18 +301,18 @@ image:
 > > > ![](/assets/images/velog/56e573f34b9f132065f09f680edaaaa463b5fed73f1a1ec95203d27d381adb1d.png)
 > > >
 > > > 。**`Major Version Update`** : `Version Upgrade` 시 작업량이 많을 경우.
-
-            ex ) `10.0.0` -> `11.0.0` 
-
-            。**`Minor Version Update`** : `Version Upgrade` 시 작업량이 미미하게 적을 경우.
-              ex ) `10.1.0` -> `10.2.0` 
-
-             。**`Patch Version Update`** : `Version Upgrade` 시 작업량이 거의 없을 경우
-              ex ) `10.5.4` -> `10.5.5` 
-
-             。**`Modifier`** : 
-                  。`Release Version`( `1.0.0.RELEASE` or `1.0.0`) 
-                  。`Release Candidate Version`( ``1.0.0-RC1`` )
-                  。`Milestone Version`(``1.0.0-M1``)
-                  。`Snapshot Version`(``1.0.0-SNAPSHOT``) 등의 여부를 지시.
-                  ▶ `Release Version`의 `JAR`은 `Maven Central Repository`에 존재하며, `Milestone Version`, ``Release Candidate Version``의 `JAR`은 `Spring Milestone Repository`에 존재.
+> > >
+> > > ex ) `10.0.0` -> `11.0.0` 
+> > >
+> > > 。**`Minor Version Update`** : `Version Upgrade` 시 작업량이 미미하게 적을 경우.  
+> > > ex ) `10.1.0` -> `10.2.0` 
+> > >
+> > > 。**`Patch Version Update`** : `Version Upgrade` 시 작업량이 거의 없을 경우  
+> > > ex ) `10.5.4` -> `10.5.5` 
+> > >
+> > > 。**`Modifier`** :   
+> > > 。`Release Version`( `1.0.0.RELEASE` or `1.0.0`)   
+> > > 。`Release Candidate Version`( ``1.0.0-RC1`` )  
+> > > 。`Milestone Version`(``1.0.0-M1``)  
+> > > 。`Snapshot Version`(``1.0.0-SNAPSHOT``) 등의 여부를 지시.  
+> > > ▶ `Release Version`의 `JAR`은 `Maven Central Repository`에 존재하며, `Milestone Version`, ``Release Candidate Version``의 `JAR`은 `Spring Milestone Repository`에 존재.

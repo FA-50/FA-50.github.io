@@ -94,8 +94,8 @@ image:
 > > >
 > > > > **`short_name`** :  
 > > > > 。화면에 설치될 `icon`의 이름
-
-      ex) `facebook incorporation`의 fullname에서 `facebook`
+> > > >
+> > > > ex) `facebook incorporation`의 fullname에서 `facebook`
 
 > > > > **`name`** :  
 > > > > 。application의 이름

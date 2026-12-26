@@ -27,8 +27,8 @@ last_modified_at: 2026-11-14 05:11:27 +0900
 >
 > > **`Web API`** :  
 > > 。인터넷을 통해 데이터를 주고받는 `API`
-
-        ex ) `REST API`
+> >
+> > ex ) `REST API`
 
 > > **`OS API`** :  
 > > 。OS에서 제공하는 API로서 프로그램이 OS 기능을 활용할 수 있게함.  
@@ -36,8 +36,8 @@ last_modified_at: 2026-11-14 05:11:27 +0900
 >
 > > **`Library API`** :  
 > > 。프로그래밍언어에서 제공하는 API로서 개발자가 프로그래밍언어에서 특정 기능을 쉽게 활용할 수 있도록 보조.
-
-    ex ) `Python`의 `math` Library
+> >
+> > ex ) `Python`의 `math` Library
 
 > > **`History API`** : `React의 <BrowserRouter>`  
 > > 。브라우저가 제공하는 API로서 사용자가 페이지 새로고침을 하지 않아도 브라우저의 URL을 변경 가능.  

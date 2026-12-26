@@ -27,9 +27,9 @@ last_modified_at: 2026-11-23 16:22:28 +0900
 >
 > 。`서버 - 서버 간 통신`에는 적용되지 않으나, `브라우저 간 통신` 시 `CORS 정책`이 적용  
 > ▶ `브라우저`와 `Spring`이 통신 시 `CORS 정책`을 허용하는 `코드`를 정의
-
-        ex ) `http://localhost:3000/` ( React )에서 `http://localhost:8080/` ( Spring )으로 통신 시 `CORS`로 인한 `Spring Security`에 의해 차단.
- ▶ `리액트` : `포트 : 3000`이므로, `스프링 : 포트 : 8080`이므로, `포트`가 다르기에 서로 다른 `출처`임에 따라서 `CORS`에 규약됨.
+>
+> ex ) `http://localhost:3000/` ( React )에서 `http://localhost:8080/` ( Spring )으로 통신 시 `CORS`로 인한 `Spring Security`에 의해 차단.  
+> ▶ `리액트` : `포트 : 3000`이므로, `스프링 : 포트 : 8080`이므로, `포트`가 다르기에 서로 다른 `출처`임에 따라서 `CORS`에 규약됨.
 
 > > **`Spring Security`에서는 기본적으로 다른 `Origin`으로부터의 `Cross-Origin Request`를 차단**  
 > > 。 `필터 레벨`에서 `CORS 관련 설정`을 수행하지 않는 경우, `Spring Security Filter`에 의해 다른 `출처`의 `브라우저` 로부터의 `요청`을 차단이 수행됨  

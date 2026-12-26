@@ -165,8 +165,8 @@ last_modified_at: 2026-12-11 16:30:40 +0900
 >
 > > **`@Column(columnDefinition = "자료형 DEFAULT 숫자")`**  
 > > 。해당 `필드`에 해당하는 `컬럼`에 `NULL값`이 입력된 경우 `기본값`을 지정하도록 `제약조건` 설정
-
-      ex ) `INT DEFAULT 0` , `TEXT`
+> >
+> > ex ) `INT DEFAULT 0` , `TEXT`
 
 > > **`@Column(unique = true)`**  
 > > 。해당 `필드`에 `unique 제약조건`을 설정

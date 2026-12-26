@@ -42,8 +42,8 @@ image:
   
   
   > **`@RequestMapping(path="url", method = RequestMethod.HTTP메서드명)`**  
-  > 。`HTTP method`를 설정하는 경우 `매핑`된 `URL Pattern`을 `요청` 시 `HTTP Method`에 해당하는 `요청`에 대해서만 해당 `Controller Method`를 사용
-▶ 일일이 `RequestMethod`를 통해 `HTTP 메서드`를 지정해야하며 직관적이지 않으므로 잘 활용되지않음
+  > 。`HTTP method`를 설정하는 경우 `매핑`된 `URL Pattern`을 `요청` 시 `HTTP Method`에 해당하는 `요청`에 대해서만 해당 `Controller Method`를 사용  
+  > ▶ 일일이 `RequestMethod`를 통해 `HTTP 메서드`를 지정해야하며 직관적이지 않으므로 잘 활용되지않음
 <SPAN>
  。`HTTP Method 종류` : 
   **`GET`, `POST`, `DELETE`, `PUT`  , `PATCH`**
@@ -68,8 +68,8 @@ image:
 > 	}
 > ```
 
-> **`@GetMapping(path="url")`**
-。```@RequestMapping(path="url", method = RequestMethod.GET)```와 동일 기능을 수행하는 `어노테이션`
+> **`@GetMapping(path="url")`**  
+> 。```@RequestMapping(path="url", method = RequestMethod.GET)```와 동일 기능을 수행하는 `어노테이션`
   <span>
 。`REST API`에 의한 `Path Variable`를 정의할 경우 `path="URL"`에 `{Path Variable이름}`을 추가해야한다.
     ▶ `@GetMapping(path="/users/{id}")`
@@ -114,9 +114,9 @@ HTTP Message를 통해 전달되는 JSON과 DTO 객체 간 변환을 수행하�
       
       
       
- > **`@RequestBody`**
-。`클라이언트`에서 `JSON Format`의 데이터를 `HTTP Request Body`에 포함하여 `Controller`의 `URL`로 요청 시 `Controller`의 `매개변수`에서 해당 `JSON 데이터`와 사전에 `Mapping`된 `DTO 객체`에 선언하여 수신받도록하는 `어노테이션`
-▶ `Jackson`의 `역직렬화`를 통해 **선언된 `Controller Method`의 매개변수에 존재하는 `DTO 객체`와 `HTTP Request Body`의 `JSON`과 Mapping**
+ > **`@RequestBody`**  
+ > 。`클라이언트`에서 `JSON Format`의 데이터를 `HTTP Request Body`에 포함하여 `Controller`의 `URL`로 요청 시 `Controller`의 `매개변수`에서 해당 `JSON 데이터`와 사전에 `Mapping`된 `DTO 객체`에 선언하여 수신받도록하는 `어노테이션`  
+ > ▶ `Jackson`의 `역직렬화`를 통해 **선언된 `Controller Method`의 매개변수에 존재하는 `DTO 객체`와 `HTTP Request Body`의 `JSON`과 Mapping**
       <SPAN>
 。`JSON`의 `key`와 매핑할 `DTO`의 `field`명을 동일하게 설정
     <span>
@@ -153,8 +153,8 @@ public class UserCreateRequest {
 ![](/assets/images/velog/d466769b2ab8704841cfc29df99e7a5a6d8c3a8d8334e4edf8313cf3c945c92f.png)
 
   
-> **```@ResponseBody```**
-。`REST API`를 구현하기위해 **`Controller`에서 `자원`을 포함하여 반환되는 `DTO 객체`를 `JSON`, `XML` format으로 `직렬화`**하여 `Dispatcher Servlet`을 통해 `HTTP Response Body`로 포함하여 `클라이언트`에게 반환하도록 하는 `어노테이션`
+> **```@ResponseBody```**  
+> 。`REST API`를 구현하기위해 **`Controller`에서 `자원`을 포함하여 반환되는 `DTO 객체`를 `JSON`, `XML` format으로 `직렬화`**하여 `Dispatcher Servlet`을 통해 `HTTP Response Body`로 포함하여 `클라이언트`에게 반환하도록 하는 `어노테이션`
   <span>
   。**`@ResponseBody`를 선언하는 경우 `View Resolver`의 작동을 차단**
     ▶ `반환값`을 기준으로 `View`의 기반이 될 `템플릿 파일`을 검색을 수행하지않고 그대로 반환.
@@ -202,8 +202,8 @@ URL 패턴에 포함된 매개변수를 수신하는 어노테이션
 > 。`Path Variable` : `@PathVariable`
 
         
-> **`@RequestParam`** : 
-。`URL 패턴` 상 `Query Parameter`를 `Controller Method`의 매개변수로 `Binding`
+> **`@RequestParam`** :   
+> 。`URL 패턴` 상 `Query Parameter`를 `Controller Method`의 매개변수로 `Binding`
       <span>
 。`@RequestParam`는 `GET`의 `Query Parameter` 뿐만 아니라, `POST` method를 통해 전달되는 `Form Data`도 전달 받을 수 있다.
 > ```java
@@ -248,9 +248,9 @@ URL 패턴에 포함된 매개변수를 수신하는 어노테이션
    ▶ `매개변수명칭`과 `URL 패턴`의 `{PathVariable명}`을 통일
           <br>
   >- **`@PathVariable()`**
- >> **`Path Variable`** : `/user/{name}`
-。`REST API`의 `URI`에 포함되어 전달되는 `Path` 
- ▶ `@PathVariable`으로 수신
+ >> **`Path Variable`** : `/user/{name}`  
+ >> 。`REST API`의 `URI`에 포함되어 전달되는 `Path`   
+ >> ▶ `@PathVariable`으로 수신
         
    
         
@@ -261,9 +261,9 @@ URL 패턴에 포함된 매개변수를 수신하는 어노테이션
 <h2>HTTP Response와 함께 알맞은 HTTP Status Code를 설정하여 반환하는 어노테이션</h2>
 
         
-> **```@ResponseStatus(code=HttpStatus.상태코드)```**
-。`Spring MVC`에서 `Controller`에 `특정 Exception`이 발생한 경우 정의된 `HTTP Status Code`와 함께 `Response`를 `반환`하도록 설정.
-▶ `HTTP Response`의 `Status Code`를 설정
+> **```@ResponseStatus(code=HttpStatus.상태코드)```**  
+> 。`Spring MVC`에서 `Controller`에 `특정 Exception`이 발생한 경우 정의된 `HTTP Status Code`와 함께 `Response`를 `반환`하도록 설정.  
+> ▶ `HTTP Response`의 `Status Code`를 설정
 <span>
 。`인자`로 `HttpStatus객체`( `org.springframework.http.HttpStatus` )의 `Status Code 프로퍼티`를 설정 시 `404`가 반환된다.
 ▶ **```@ResponseStatus(code= HttpStatus.NOT_FOUND)```**
@@ -276,9 +276,9 @@ URL 패턴에 포함된 매개변수를 수신하는 어노테이션
 > ```
   
   
-> **`@ModelAttribute`**
-。`Spring MVC`에서 `HTTP Request`에서 전달된 `Query String`을 `DTO` 역할의 `POJO`로 즉시 `바인딩`하는 `어노테이션`
-▶ `QueryString`을 `DTO`에 일일이 전달하는 코드를 작성할 필요 없음
+> **`@ModelAttribute`**  
+> 。`Spring MVC`에서 `HTTP Request`에서 전달된 `Query String`을 `DTO` 역할의 `POJO`로 즉시 `바인딩`하는 `어노테이션`  
+> ▶ `QueryString`을 `DTO`에 일일이 전달하는 코드를 작성할 필요 없음
   <br>
 >- **`POJO`**  
 > 。`POJO`는 반드시 `Query String` 입력을 위한 `기본 생성자`와 `Getter / Setter`를 정의해야한다.

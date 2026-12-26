@@ -133,8 +133,8 @@ image:
 >
 > > **`telnet 호스트이름 25`를 통해 `SMTP Server`와 `TCP 연결` 이후 다음 `Command`와 `Response`를 입력하면서 `SMTP Interaction` 수행**  
 > > 。`telnet 호스트이름 25`를 선언한 경우 `호스트이름`의 `원격 Mail Server`와 `Local Host` 간 `TCP Connection`이 수행됨.
-
-    ex ) `telnet hamburger.edu 25`
+> >
+> > ex ) `telnet hamburger.edu 25`
 
     ![](/assets/images/velog/b852279f0b1cecb0c1e9edc39536451304b93907b7dfc8692d237ab65c82c7e8.png)
  ▶ `C : SMTP Client` , `S : SMTP Server`

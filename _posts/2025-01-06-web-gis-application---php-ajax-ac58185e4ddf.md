@@ -132,8 +132,8 @@ image:
 > > > >
 > > > > 。http method : (`'GET'` , `'POST'`)  
 > > > > 。async : 비동기 여부 결정 : (`true` , `false`)
-
-        ex : `xhr.open('GET','./sample.txt',true)`
+> > > >
+> > > > ex : `xhr.open('GET','./sample.txt',true)`
 
 > > > > **`XHR객체.send()`** :  
 > > > > 。`XHR객체.open()`을 통해 생성된 `AJAX Request`를 Server에 전달.  

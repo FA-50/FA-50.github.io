@@ -96,9 +96,9 @@ last_modified_at: 2026-12-19 05:21:32 +0900
 > > >
 > > > > **`JWK Set URI`를 통한 `JWK Set` 제공**  
 > > > > 。`Authentication Server`가 `URI` 접속 시 `JWK Set`를 제공하여 `Client`가 `JWK Signature`를 검증할 수 있도록 함.
-
-          ex ) `https://example.com/oauth2/jwks` : 
-          ▶ `OAuth 2.0 Authentication Server`가 제공하는 `Public Key` 목록.
+> > > >
+> > > > ex ) `https://example.com/oauth2/jwks` :   
+> > > > ▶ `OAuth 2.0 Authentication Server`가 제공하는 `Public Key` 목록.
 
 > > > > **`JWT Signature` 검증**  
 > > > > 。`JWT`를 사용하는경우, 서명검증을 수행하기 위해 `Public Key`가 필요하므로, `JWK`를 사용하여 안전하게 `Public Key`를 참조.
@@ -512,24 +512,24 @@ last_modified_at: 2026-12-19 05:21:32 +0900
 > >
 > > > **`Resource Owner`** :  
 > > > 。`API`를 통해 보호된 `Resource`를 소유한 주체.
-
-    ex) `Google Drive`의 파일을 소유하고 있는 Client
+> > >
+> > > ex) `Google Drive`의 파일을 소유하고 있는 Client
 
 > > > **`Client Application`** :  
 > > > 。`Resource Owner` 대신 `API`를 호출하는 Application
-
-     ex) `Google Drive` 파일에 접근하고자 하는 `Spring Application`
-     ex) `Google` 로그인 서비스를 이용하는 웹사이트
+> > >
+> > > ex) `Google Drive` 파일에 접근하고자 하는 `Spring Application`  
+> > > ex) `Google` 로그인 서비스를 이용하는 웹사이트
 
 > > > **`Resource Server`** :  
 > > > 。`API`를 제공하고, 인증된 `Access Token`을 포함한 `HTTP Request`만 허용하는 Server
-
-     ex) 접근하려는 `Google Drive` 파일을 보관하는 Server( = `Google Drive` )
+> > >
+> > > ex) 접근하려는 `Google Drive` 파일을 보관하는 Server( = `Google Drive` )
 
 > > > **`Authorization Server`** :  
 > > > 。Client의 인증을 담당 및 인증된 Client에 대해 `Access Token`을 발급하는 `Server`
-
-     ex) `Google OAuth Server` 
+> > >
+> > > ex) `Google OAuth Server` 
 
 > > **`OAuth` 관련 의존성 추가**
 > >

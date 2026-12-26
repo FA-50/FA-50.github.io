@@ -146,9 +146,9 @@ last_modified_at: 2026-12-16 03:42:39 +0900
 >
 > > **`CorsRegistry객체.addMapping("/URLpattern")`**  
 > > 。`Origin`을 기반으로 `Cross-Origin Request`의 `CORS`를 허용할 `URL 패턴`을 지정.
-
-       ex )   `CorsRegistry객체.addMapping("/api/**")` : 
-        。`Origin/api/` 로 시작하는 모든 `Cross-Origin Request`에 대하여 `CORS` 허용
+> >
+> > ex )   `CorsRegistry객체.addMapping("/api/**")` :   
+> > 。`Origin/api/` 로 시작하는 모든 `Cross-Origin Request`에 대하여 `CORS` 허용
 
 > > **`CorsRegistry객체.allowedMethods("GET", "POST" , ...)`**  
 > > 。`Cross-Origin Request`에서 `CORS`를 허용할 `HTTP Method` 지정.  

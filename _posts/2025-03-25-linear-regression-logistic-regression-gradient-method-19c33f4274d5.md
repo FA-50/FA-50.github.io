@@ -64,10 +64,10 @@ image:
 > > $=argmin_\theta(Y^TY-2\theta^TX^TY+\theta^TX^TX\theta)$
 > >
 > > 이때, $Y^TY$는 $\theta$와 관련없는 고정된 상수이므로, 임의로 제거
-
-따라서, $\theta^*=argmin_\theta(\theta^TX^TX\theta-2\theta^TX^TY)$
-
- 。$argmin_\theta(\theta^TX^TX\theta-2\theta^TX^TY)$을 구하기 위해 미분하여 $\theta$의 극소값을 도출. ( 정규방정식 $N=A^TA$ 도출 )
+> >
+> > 따라서, $\theta^*=argmin_\theta(\theta^TX^TX\theta-2\theta^TX^TY)$
+> >
+> > 。$argmin_\theta(\theta^TX^TX\theta-2\theta^TX^TY)$을 구하기 위해 미분하여 $\theta$의 극소값을 도출. ( 정규방정식 $N=A^TA$ 도출 )
 
      $\theta^*=\displaystyle \frac{d}{d\theta}(\theta^TX^TX\theta-2\theta^TX^TY)=0$
 

@@ -29,8 +29,8 @@ image:
 >
 > > **`IAM 권한 검증 과정`**  
 > > 。`AWS 서비스` / `AWS Resource`를 사용 시 `IAM User`에 대해 다음 `검증 절차`를 수행
-
-     ex ) 특정 `IAM User 계정`이 `AWS EC2`를 사용하는 경우
+> >
+> > ex ) 특정 `IAM User 계정`이 `AWS EC2`를 사용하는 경우
 <PSAN>
      1. 해당 **`IAM User 계정`에 `EC2`를 사용할 수 있는 `정책`이 부여**되어있는지 검증
 
@@ -95,18 +95,18 @@ image:
 >
 > > **`Action`** :  
 > > 。 `AWS 자원`에 대해 수행할 `기능`을 정의
-
-            ex ) `"Acition" : [s3:"ListBucket"]` : `s3 서비스`에서 `Bucket`들을 나열할 수 있는 행동
+> >
+> > ex ) `"Acition" : [s3:"ListBucket"]` : `s3 서비스`에서 `Bucket`들을 나열할 수 있는 행동
 
 > > **`Principal`** :  
 > > 。해당 `Statement`의 `Policy`를 적용할 `IAM User / Group / IAM Role`을 정의
-
-              ex ) `"Principal" : { "arn:aws:iam::123456789012:root" }` : 해당 `IAM User`에 대해 `Policy`를 지정
+> >
+> > ex ) `"Principal" : { "arn:aws:iam::123456789012:root" }` : 해당 `IAM User`에 대해 `Policy`를 지정
 
 > > **`Effect`** :  
 > > ▶ `AWS 자원`에 대한 `Action`의 `허용`( `"Allow"` ) / `거부`( `"Deny"` )를 설정
-
-           ex ) `"Effect" : "Allow"` : 허용
+> >
+> > ex ) `"Effect" : "Allow"` : 허용
 
 > > **`Resource`** :
 

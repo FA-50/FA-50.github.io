@@ -355,8 +355,8 @@ LoginComponent
 >
 > > **`{ boolean && JSX코드 }`**  
 > > 。`Component`의 `return ()`에서 해당 `boolean`이 `true` 인 경우, JSX코드를 반환하는 구문.
-
-      ex) `return ( { true && <div>true</div>} )` → Page에 true를 반환.
+> >
+> > ex) `return ( { true && <div>true</div>} )` → Page에 true를 반환.
 
 > > **`React Router DOM`를 활용해 `Container Component`에서 URL 접속 시 특정 Component를 표현하는 `Routing` 구현 및 `Component`등 간에 `Routing` 구현하기**
 > >
@@ -514,8 +514,8 @@ LoginComponent
 > > > >
 > > > > > **`index`** :  
 > > > > > 。기본적으로 표시될 `<Route>`를 지정
-
-            ex ) ``<Route index element={<Component />} />``
+> > > > >
+> > > > > ex ) ``<Route index element={<Component />} />``
 
 > > > > **`useNavigate()`** :  
 > > > > 。`React Component`에서 Page를 이동하거나 현재 URL에서 특정 URL로 변경 시 사용하는 `Hook`  

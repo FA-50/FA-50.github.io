@@ -197,8 +197,8 @@ last_modified_at: 2026-11-24 02:45:20 +0900
 > > **`git push 원격저장소이름 --delete 원격브랜치이름`**
 > >
 > > 。`로컬`에서 `CLI`를 통해 `Remote Repository`의 `원격브랜치`를 삭제
-
-      ex ) `git push origin --delete from-remote`
+> >
+> > ex ) `git push origin --delete from-remote`
 
 > > **`git fetch`**  
 > > 。`Remote Repository`의 모든 최신 `업데이트` 정보( `브랜치` 등 )를 `로컬`로 가져와 저장 ( `FETCH` )  

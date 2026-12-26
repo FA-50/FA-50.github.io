@@ -27,9 +27,9 @@ image:
   > ▶ 적절한 `Access` 권한을 지니고있는지 판단.
 
                       
- >- **`Encoding`** :
-。데이터를 특정 `Data type`으로 변환하는 과정.
-    ▶ 주로 미디어 데이터를 압축 및 `Streaming`하거나, `Text` 데이터를 안전하게 전송하거나 저장할 수 있도록 `Data type`을 `Binary`로 변경할 때 사용.
+ >- **`Encoding`** :  
+ > 。데이터를 특정 `Data type`으로 변환하는 과정.  
+ > ▶ 주로 미디어 데이터를 압축 및 `Streaming`하거나, `Text` 데이터를 안전하게 전송하거나 저장할 수 있도록 `Data type`을 `Binary`로 변경할 때 사용.
    <span>
  。`Encoding`은 `Decoding`을 통해 원래의 데이터로 복원이 가능.   
   。데이터의 호환성을 보장하며, 주로
@@ -152,8 +152,8 @@ image:
 ex) 여러 사용자가 동일한 세션을 공유하지 않고, 각 사용자에게 개별 세션을 할당하는 방식.
 <br>
   >- **심리적 수용성( Psycological acceptability / Easy to use )**  
-  > 。**사용자가 보안시스템을 사용하는 경우 편리하게 사용**할 수 있어야한다는 원칙.
-▶ 너무 복잡한 보안정책의 경우 사용자가 기피하거나 비밀번호를 다른곳에 저장하는 등 보안취약점을 생성할 수 있으므로.
+  > 。**사용자가 보안시스템을 사용하는 경우 편리하게 사용**할 수 있어야한다는 원칙.  
+  > ▶ 너무 복잡한 보안정책의 경우 사용자가 기피하거나 비밀번호를 다른곳에 저장하는 등 보안취약점을 생성할 수 있으므로.
    <span>
 ex ) 너무 복잡한 비밀번호 정책 대신, 다중 인증(MFA)을 도입하여 보안성을 유지하면서도 사용자의 편의를 높이는 방식.
 
@@ -219,10 +219,10 @@ SecurityContextHolder
                └── Authorities (권한 정보)
               >>>>```
 >>>> **Spring `Authentication` instance 구성**  
->>>> ![](/assets/images/velog/c7810abf9f78b76969035d3d640bdb56cc9bbd7b71a9f031f97edbe3b58691f9.png)
-▶  Client에서 전송된 `HTTP Request`의 `HTTP Basic Authentication` 인증정보가 포함된 `Authentication instance`
->>>>- **`principal`** : 
-。인증된 사용자의 세부정보를 의미.
+>>>> ![](/assets/images/velog/c7810abf9f78b76969035d3d640bdb56cc9bbd7b71a9f031f97edbe3b58691f9.png)  
+>>>> ▶  Client에서 전송된 `HTTP Request`의 `HTTP Basic Authentication` 인증정보가 포함된 `Authentication instance`
+>>>>- **`principal`** :   
+>>>> 。인증된 사용자의 세부정보를 의미.
              ▶ 보통 `UserDetails` instance를 포함.
              <br>
 >>>>- **`credentials`**  
@@ -301,9 +301,9 @@ SecurityContextHolder
   >>> **`SpringBootWebSecurityConfiguration`**  
   >>> 。`Servlet Application`을 보호하는 역할의 웹보안 `Configuration Class`.   
   >>> ▶ 웹보안을 위한 Default로 설정된 `Configuration Class`.  
-  >>> ![](/assets/images/velog/52dbbd25b489c6872a94fa972b5247b142ef782218b8b92cd26f04a4fd07c17c.png)
-。 `Spring`은 기본적으로 `FilterChain`을 통해 명시적으로 인증된 `HTTP Request`에 대해서만 허용 및 `formLogin()`과 `httpBasic()`이 기본적으로 활성화 설정되도록 설정됨.
-  ▶ `CsrfFilter`도 기본적으로 활성화 설정이 되어있음.
+  >>> ![](/assets/images/velog/52dbbd25b489c6872a94fa972b5247b142ef782218b8b92cd26f04a4fd07c17c.png)  
+  >>> 。 `Spring`은 기본적으로 `FilterChain`을 통해 명시적으로 인증된 `HTTP Request`에 대해서만 허용 및 `formLogin()`과 `httpBasic()`이 기본적으로 활성화 설정되도록 설정됨.  
+  >>> ▶ `CsrfFilter`도 기본적으로 활성화 설정이 되어있음.
     >>- <BR>
     <br>
    >>- **`SecurityFilterChain`** :
@@ -549,9 +549,9 @@ implementation 'org.springframework.boot:spring-boot-starter-jdbc'
 implementation group: 'org.postgresql' , name: 'postgresql' , version: '42.2.23'  // PostgreSQL Driver
 runtimeOnly 'org.postgresql:postgresql' 
  >>```
->>- **`JDBC`를 활용한 `application.properties`에 `PostgreSQL DB` `DataSource` 설정 정의**
-。Spring Boot가 기본적으로 자동으로 연결할 `PostgreSQL DB`의 `DataSource`를 설정하기위해 `application.properties`에 postgresql에 관한 `JDBC`를 정의.
-▶ `@Bean`을 선언하여 직접 `DataSource instance`를 생성하는 방법은 아래에서 소개.
+>>- **`JDBC`를 활용한 `application.properties`에 `PostgreSQL DB` `DataSource` 설정 정의**  
+>> 。Spring Boot가 기본적으로 자동으로 연결할 `PostgreSQL DB`의 `DataSource`를 설정하기위해 `application.properties`에 postgresql에 관한 `JDBC`를 정의.  
+>> ▶ `@Bean`을 선언하여 직접 `DataSource instance`를 생성하는 방법은 아래에서 소개.
                 <span>
 。Spring Boot가 자동으로 연결할 `DataSource`를 설정 시 `application.properties`에 기존에 정의된 `h2-db` 설정을 삭제해야한다
 > > ```

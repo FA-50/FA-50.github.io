@@ -115,9 +115,9 @@ last_modified_at: 2026-12-20 03:51:45 +0900
 > ▶ 선행적으로 Class에 `@EnableMethodSecurity(securedEnabled = true)` 이 선언되야 한다.
 >
 > 。**`@PreAuthorize`와 달리 기능이 제한적이며 `SpEL`을 사용 불가능.**
-
-       ex) `@Secured("ROLE_ADMIN")` : 
-            ▶ 해당 Method는 `"ROLE_ADMIN"`의 권한을 가진 사용자만 접근허용하는 `Annotation`.
+>
+> ex) `@Secured("ROLE_ADMIN")` :   
+> ▶ 해당 Method는 `"ROLE_ADMIN"`의 권한을 가진 사용자만 접근허용하는 `Annotation`.
 
           `@Secured({"ROLE_USER", "ROLE_ADMIN"})`
            `"ROLE_USER"` 또는 `"ROLE_ADMIN"`의 권한을 가진 사용자만 접근허용하는 `Annotation`.

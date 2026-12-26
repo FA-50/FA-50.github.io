@@ -318,8 +318,8 @@ image:
 > > > **`type=sha`**  
 > > > 。현재 `Commit`의 `SHA`를 이용해서 `태그`를 생성  
 > > > ▶ 배포된 `도커이미지`가 어떤 `Commit`인지 `태그명`으로 추적가능.
-
-ex ) `Commit Hash` : `cc5e9b95d123456789`인 경우,
+> > >
+> > > ex ) `Commit Hash` : `cc5e9b95d123456789`인 경우,
   `sha-cc5e9b9`가 생성
 ▶  `image 속성`과 조합되어 `ghcr.io/fa-50/shooong-backend:sha-cc5e9b9`가 생성.
 
@@ -328,8 +328,8 @@ ex ) `Commit Hash` : `cc5e9b95d123456789`인 경우,
 > > >
 > > > 。`value`에 [`자동태깅`을 정의한 `Job`](/posts/github-actions-2f7cde7451f3/)의 `Output`을 정의하여 활용  
 > > > ex ) `type=raw,value=${{needs.tagging.outputs.tag_name}}`
-
-ex ) ``type=raw,value=latest``인 경우, `image 속성`과 조합되어 `ghcr.io/fa-50/ci-cd-test-2:latest`가 생성
+> > >
+> > > ex ) ``type=raw,value=latest``인 경우, `image 속성`과 조합되어 `ghcr.io/fa-50/ci-cd-test-2:latest`가 생성
 
 > > > **`${{ github.repository }}`**  
 > > > 。현재 `워크플로우`를 실행 중인 `계정명/Repository명`으로 제공  

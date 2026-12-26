@@ -15,27 +15,27 @@ last_modified_at: 2025-10-26 22:53:18 +0900
 **`CORS처리 -> Token 검증 및 요청 헤더 재가공 -> 라우팅처리`**
 。다음 흐름을 일련의 `Filter Chain`을 통해 처리
 <br>
->- **`CORS` 처리 ( `CorsWebFilter` )**
-。`application.yml`에서 정의
-▶ ``spring.cloud.gateway.globalcors``
+>- **`CORS` 처리 ( `CorsWebFilter` )**  
+> 。`application.yml`에서 정의  
+> ▶ ``spring.cloud.gateway.globalcors``
 <br>
->- **`Token 검증` 및 `요청 헤더` 재가공 ( `GlobalFilter` )**
-。`JWT 토큰검증`과 `요청 헤더`의 재가공은 `자바 클래스`에서 수행
-▶ `요청 헤더`는 각 `마이크로서비스`가 필요로하는 `사용자정보`를 포함
+>- **`Token 검증` 및 `요청 헤더` 재가공 ( `GlobalFilter` )**  
+> 。`JWT 토큰검증`과 `요청 헤더`의 재가공은 `자바 클래스`에서 수행  
+> ▶ `요청 헤더`는 각 `마이크로서비스`가 필요로하는 `사용자정보`를 포함
 <br>
->- **`라우팅` 처리 ( `GatewayFilter` )**
-。재가공된 `요청`을 `마이크로서비스`로 전달
+>- **`라우팅` 처리 ( `GatewayFilter` )**  
+> 。재가공된 `요청`을 `마이크로서비스`로 전달
 
 
-> **`의존성 정의`**
-。`build.gradle`에 다음 `의존성`을 추가한다.
-。`API Gateway`에서 `요청`에 관한 `인증` 처리 ( `JWT 토큰` ) 관련 의존성도 추가정의
+> **`의존성 정의`**  
+> 。`build.gradle`에 다음 `의존성`을 추가한다.  
+> 。`API Gateway`에서 `요청`에 관한 `인증` 처리 ( `JWT 토큰` ) 관련 의존성도 추가정의
 <br>
->- `spring-cloud-starter-gateway`
-。`API Gateway` 관련 `의존성`
+>- `spring-cloud-starter-gateway`  
+> 。`API Gateway` 관련 `의존성`
 <br>
->- `spring-cloud-starter-netflix-eureka-client`
-。`Eureka`에서 `마이크로 서비스`의 `위치정보`를 조회해야하므로 `eureka-client`에 대한 `의존성`을 정의
+>- `spring-cloud-starter-netflix-eureka-client`  
+> 。`Eureka`에서 `마이크로 서비스`의 `위치정보`를 조회해야하므로 `eureka-client`에 대한 `의존성`을 정의
 <br>
 >- **`jwt 토큰` 관련 의존성**
 > >
@@ -58,10 +58,10 @@ last_modified_at: 2025-10-26 22:53:18 +0900
 
 
 
-> **`application.yml` 파일 정의**
-。`URL Pattern` 별 `라우팅`할 대상과 `경로`를 지정
-。`라우팅` 시 참고할 `eureka 서버`의 `엔드포인트` 정보 ( `IP:포트번호` ) 지정
-。`CORS` 설정 지정 
+> **`application.yml` 파일 정의**  
+> 。`URL Pattern` 별 `라우팅`할 대상과 `경로`를 지정  
+> 。`라우팅` 시 참고할 `eureka 서버`의 `엔드포인트` 정보 ( `IP:포트번호` ) 지정  
+> 。`CORS` 설정 지정 
 > ```yml
 > eureka:
 >   client:
@@ -107,22 +107,22 @@ last_modified_at: 2025-10-26 22:53:18 +0900
 >   secretKey: YmV5b25kYWNjZXNzdG9rZW5zZWNyZXRrZXliZXlvbmRhY2Nlc3N0b2tlbnNlY3JldGtleWJleW9uZGFjY2Vzc3Rva2Vuc2VjcmV0a2V5
 > ```
 >
->- `eureka.client.serviceUrl.defaultZone: http://localhost:8761/eureka/`
-。 `eureka 서버`의 위치정보 지정
-▶ `마이크로서비스`의 `위치정보`가 필요한 `서버`는 다음 코드가 공통적으로 필요
+>- `eureka.client.serviceUrl.defaultZone: http://localhost:8761/eureka/`  
+> 。 `eureka 서버`의 위치정보 지정  
+> ▶ `마이크로서비스`의 `위치정보`가 필요한 `서버`는 다음 코드가 공통적으로 필요
 <br>
->- `spring.application.name: api-gateway`
-。`Eureka 서버`에서 등록할 `서비스명` 지정
+>- `spring.application.name: api-gateway`  
+> 。`Eureka 서버`에서 등록할 `서비스명` 지정
 <br>
->- **`spring.cloud.gateway.globalcors`**
-。`API Gateway`에서 ``CorsWebFilter``으로서 `CORS 처리`를 수행하는 코드
-▶ `웹브라우저`와 직접통신하는 `API Gateway`에만 정의
+>- **`spring.cloud.gateway.globalcors`**  
+> 。`API Gateway`에서 ``CorsWebFilter``으로서 `CORS 처리`를 수행하는 코드  
+> ▶ `웹브라우저`와 직접통신하는 `API Gateway`에만 정의
 <span>
   `cors-configurations.'[/**]':` 
   ▶ 모든 `경로`에 대해 다음 설정을 적용
->>- **`allowedOrigins`**
-。`Cross-Origin Request`를 허용할 `Origin`을 지정
-EX ) `React`로부터의 `CORS` 허용 시 `'http://localhost:3000'`
+>>- **`allowedOrigins`**  
+>> 。`Cross-Origin Request`를 허용할 `Origin`을 지정  
+>> EX ) `React`로부터의 `CORS` 허용 시 `'http://localhost:3000'`
 <BR>
   >>- **`allowedMethods`**  
   >> 。허용할 `Http Method`를 지정  
@@ -137,8 +137,8 @@ EX ) `React`로부터의 `CORS` 허용 시 `'http://localhost:3000'`
   >> ▶ `allowedCredentials: true`인 경우 사용을 허용
 >- <br>
 <BR>
->- **`spring.cloud.gateway.routes`**
-。`Api Gateway`에서 특정 `URL패턴`의 `요청`을 특정 `마이크로서비스`로 `라우팅`할 지를 등록
+>- **`spring.cloud.gateway.routes`**  
+> 。`Api Gateway`에서 특정 `URL패턴`의 `요청`을 특정 `마이크로서비스`로 `라우팅`할 지를 등록
   >>- **`id: `**  
   >> 。`Route`의 `고유식별자`
   <br>
@@ -165,8 +165,8 @@ EX ) `React`로부터의 `CORS` 허용 시 `'http://localhost:3000'`
     ▶ 해당 `마이크로서비스명`(= `member-service`)은 `마이크로서비스`의 `application.yml`에서 `spring.application.name: member-service`로 설정되어 `Eureka 서버`로 등록됨
     
         
-> **`GlobalFilter`를 구현할 `자바 클래스` 정의**
-。`application.yml`에서 `CorsWebFilter` 처리가 끝난 후 `요청`에 포함된 `토큰`을 꺼내 `토큰 검증` , `요청 헤더` 재가공 수행 후  `라우팅` 용도의 `GatewayFilter` 로 복귀
+> **`GlobalFilter`를 구현할 `자바 클래스` 정의**  
+> 。`application.yml`에서 `CorsWebFilter` 처리가 끝난 후 `요청`에 포함된 `토큰`을 꺼내 `토큰 검증` , `요청 헤더` 재가공 수행 후  `라우팅` 용도의 `GatewayFilter` 로 복귀
         <SPAN>
   。`GlobalFilter`를 사용하여 `인증처리`( `org.springframework.cloud.gateway.filter.GlobalFilter;` )
     ▶ `APIGateway`는 `Netty`를 사용하므로 `비동기`에 최적화된 `Global Filter` 사용

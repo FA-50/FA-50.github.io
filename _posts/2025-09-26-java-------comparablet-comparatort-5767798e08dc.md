@@ -176,8 +176,8 @@ last_modified_at: 2026-12-02 22:57:00 +0900
 > 결과값 : `go kim lee 24 26 28 `  
 > 。특정 `Comparator Class`의 `compare method`에 에 구현된 특정 `field`을 기준으로 정렬을 수행.  
 > ▶ `Person Class`의 `age`와 `name` field에 따른 각각의 `Comparator`를 생성 후 각각의 `field`에 대한 정렬을 수행가능.
-
-ex ) `Arrays.sort(pg, new NameComparator());` : 배열을 `name` field 기준으로 정렬 수행.
+>
+> ex ) `Arrays.sort(pg, new NameComparator());` : 배열을 `name` field 기준으로 정렬 수행.
 
 > > **`compare(T o1, T o2)` Method의 정렬방식**  
 > > 。동일 `Class Type`의 배열을 구성하는 `instance`의 객체(`o1`, `o2`)간 비교를 수행하면서 배열정렬을 수행

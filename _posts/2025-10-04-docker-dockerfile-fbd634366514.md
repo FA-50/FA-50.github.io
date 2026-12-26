@@ -193,8 +193,8 @@ image:
 > >
 > > **`docker build -t 생성할도커이미지명 생성할경로 -f dockerfile명`**  
 > > 。 `dockerfile`의 `명령어`를 기반으로 `도커이미지 빌드`를 수행
-
-     ex ) `docker build -t springproject:latest . -f Dockerfile`
+> >
+> > ex ) `docker build -t springproject:latest . -f Dockerfile`
 ![](/assets/images/velog/d3616fc9c6b5e031ca747ecb3ba9e9247a68b88850bae95937c42fd1e205bb49.png)
   ▶ `Dockerfile` 내 정의된 `명령어` 중 `file system`에 영향을 주는 `명령어`만 실행하며 `manifest파일`에 영향을 주는 `명령어` ( `LABEL` , `CMD` 등 )는 무시
 ![](/assets/images/velog/4f98bb770d20376a71c03722e6e8c2216cf470b1514b48d9bfeb66ebc5a4b47b.png)

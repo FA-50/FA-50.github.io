@@ -54,8 +54,8 @@ last_modified_at: 2026-12-11 16:26:44 +0900
 > > **`Describe`** : `테스트 대상`  
 > > 。무엇을 `테스트`하는지 설명하는 `영역`  
 > > ▶ `클래스` 또는 `메서드` 등의 `기능 단위`를 표현
-
-    ex ) `Describe: OrderRepository의 save 메서드는`
+> >
+> > ex ) `Describe: OrderRepository의 save 메서드는`
 
 > > **`Context`** : `특정 상황` / `조건`  
 > > 。어떤 `상황`인지 설명하는 `영역`  

@@ -30,8 +30,8 @@ image:
 > >
 > > 。`Machine Learning's Achilles gun` : 학습 데이터에 대해 데이터 분포가 stable하고 static하여 훈련데이터와 검증데이터간 결과가 크게 달라지면 안된다.  
 > > ▶ `Stable/Static Distribution`의 가정이 깨지는 순간 모형의 성능이 매우 낮아짐.
-
-ex) 훈련데이터의 경우 실제사진으로 했지만, 검증데이터의 경우 만화로 사용 시 데이터의 도메인이 실물에서 2차원 Domain으로 변화한것으로 최종적으로 모형이 제대로 성능을 도출할 수 없다.
+> >
+> > ex) 훈련데이터의 경우 실제사진으로 했지만, 검증데이터의 경우 만화로 사용 시 데이터의 도메인이 실물에서 2차원 Domain으로 변화한것으로 최종적으로 모형이 제대로 성능을 도출할 수 없다.
 
 > > **`Neural Network`의 검증 ( Testing )**  
 > > 。학습한 `Neural Network` 모형의 `hyper parameter` 성능을 검증.  

@@ -119,8 +119,8 @@ image:
 > > 。**`System Call : exit()`**을 통해 실행 중 강제로 `OS`에게 `프로세스`를 `Terminate`하도록 명령이 가능
 > >
 > > 。`OS`의 입장으로는 모든 `Task`에 할당된 자원을 해지하는 행위
-
-    ex. `메모리 할당` , `Open File` , `I/O Buffer`에 할당된 자원들을 해지
+> >
+> > ex. `메모리 할당` , `Open File` , `I/O Buffer`에 할당된 자원들을 해지
 
 > > > **좀비 프로세스 ( Zombie Process )**  
 > > > 。`프로세스`가 `Terminated` 되었지만 `메모리`상에 죽지않고 잔류된 `프로세스`  

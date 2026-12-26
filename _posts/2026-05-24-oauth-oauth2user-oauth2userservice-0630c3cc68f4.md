@@ -64,8 +64,8 @@ image:
 > > **`attributes`** :  
 > > 。`OAuth Provicer`가 `Resource Server`에서 반환한 `사용자정보 데이터`를 저장하는 `Map 자료구조 field`  
 > > ▶ `Map <Key,Value> 객체`로 반환
-
-ex ) `OAuth Provider : Goole`인 경우 `클라이언트`에서 `사용자정보`를 `이름, 이메일`에 대해 `권한`을 부여받은 경우 `사용자 정보`는 다음처럼 반환.
+> >
+> > ex ) `OAuth Provider : Goole`인 경우 `클라이언트`에서 `사용자정보`를 `이름, 이메일`에 대해 `권한`을 부여받은 경우 `사용자 정보`는 다음처럼 반환.
 
 ```json
 {

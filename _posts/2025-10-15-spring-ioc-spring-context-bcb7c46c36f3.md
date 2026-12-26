@@ -41,11 +41,11 @@ image:
 > ▶ 어디서든 해당 `Spring Bean`을 `의존성 주입` 시 무조건 동일한 `싱글톤 객체`로 의존성 주입
 >
 > 。`Spring Context` 내 `Spring Bean` 생성 시 `카멜케이스`로 생성됨
-
-      ex ) `helloWorld`
-
- 。 `Spring Context`로 등록된 `A 클래스`의 `Spring Bean`을 생성 시 `new` 없이 `A a = A()`를 선언
-  ▶ `Spring Context`의 `Bean Registry`에서 가져와서 `Auto-Wiring`을 거쳐 `DI`를 통해 `Spring Bean`을 주입
+>
+> ex ) `helloWorld`
+>
+> 。 `Spring Context`로 등록된 `A 클래스`의 `Spring Bean`을 생성 시 `new` 없이 `A a = A()`를 선언  
+> ▶ `Spring Context`의 `Bean Registry`에서 가져와서 `Auto-Wiring`을 거쳐 `DI`를 통해 `Spring Bean`을 주입
 
 ```java
 A a = A() // Spring Context의 Bean Registry에서 주입

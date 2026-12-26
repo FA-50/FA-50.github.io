@@ -160,5 +160,5 @@ image:
 > 。**`Socket` = `IP Address` + `Port`**  
 > ▶ **`IP Address` 번호**와 각 `Host`의 `프로세스`를 연결하는 `파이프` 용도의 **`Port`의 번호**를 조합하여 `네트워크`로 연결된 `Host`를 식별 후 `IPC`를 수행  
 > ▶ `Pipe` = `Message Box` = `Port`
-
-    ex) `www.google.com:8080`의 경우 `도메인 주소`를 `IP Addrss`로 변환 후 식별한 `서버컴퓨터`에서 `Port`를 통해 데이터를 요청 
+>
+> ex) `www.google.com:8080`의 경우 `도메인 주소`를 `IP Addrss`로 변환 후 식별한 `서버컴퓨터`에서 `Port`를 통해 데이터를 요청 

@@ -43,8 +43,8 @@ image:
 >
 > > **`Domain name`**  
 > > 。**`Host name` $\in$ `domain name`**
-
-    ex ) `Host name` ( = `www.google.com` )은 `Domain name` ( = `google.com` )에 속한다.
+> >
+> > ex ) `Host name` ( = `www.google.com` )은 `Domain name` ( = `google.com` )에 속한다.
 
 > > **`서브 도메인`** :  
 > > 。`Domain` 앞에 추가적으로 붙은 추가문자열 `Domain`
@@ -56,8 +56,8 @@ image:
 
 > > **`APEX 도메인`**  
 > > 。`Domain name` 중 `서브 도메인`이 없는 순수한 `최상위 도메인`
-
-    ex ) `example.com`
+> >
+> > ex ) `example.com`
 
 
 
@@ -80,11 +80,11 @@ image:
 >
 > > **Host Aliasing**  
 > > 。복잡한 `host name`를 가진 `Host`에게 `별칭`( alias name )을 부여
-
-      ex ) `relay1.west--coast.enterprise.com`의 `host name`을 가진 `Host`에게 `www.enterprise.com`이라는 별칭을 부여
-      ▶ `별칭`으로 접속 시 원본 `Host name`로 `transfer`
-
-       。`별칭` 부여 시 원본 `host name`는 `canonical hostname`라고 한다.
+> >
+> > ex ) `relay1.west--coast.enterprise.com`의 `host name`을 가진 `Host`에게 `www.enterprise.com`이라는 별칭을 부여  
+> > ▶ `별칭`으로 접속 시 원본 `Host name`로 `transfer`
+> >
+> > 。`별칭` 부여 시 원본 `host name`는 `canonical hostname`라고 한다.
 
 > > **MailServer Aliasing**  
 > > 。복잡한 `Host name`를 가진 `Mail Server`에 `별칭`을 부여
@@ -165,8 +165,8 @@ image:
 > > ![](/assets/images/velog/43768d4db71e48ef0700313b128c0b35767917db633cd9d2058b494facb2b282.png)
 > >
 > > ▶ 최종적으로 `DNS Query`에 해당하는 `Host name`에 해당하는 `DNS Record`를 `Client`에게 전달하여 `IP Address`를 제공
-
-      ex ) 서울시립대의 `책임 DNS Server`는 `www.uos.ac.kr` 을 담당    
+> >
+> > ex ) 서울시립대의 `책임 DNS Server`는 `www.uos.ac.kr` 을 담당    
 
 > > > **`Local DNS name server = default name server = proxy`**  
 > > > 。`DNS 3가지 계층구조`에 속하지 않는 `DNS name Server`
@@ -292,8 +292,8 @@ image:
 > > **Question Section**  
 > > 。수행할 1개 이상의 `DNS Query`를 정의하는 구간  
 > > ▶ `DNS Record`의 `Name`과 `Type` Field를 기입
-
-              ex ) `Name = 도메인이름` , `Type = MX`
+> >
+> > ex ) `Name = 도메인이름` , `Type = MX`
 
 > > **Answer Section**  
 > > 。`Question Section`의 `DNS Query`에 대한 `DNS 레코드`를 정의하는 구간  
@@ -328,8 +328,8 @@ image:
 >
 > > **`Authoritative DNS Server`의  `Domain name`를 `DNS Registrar`에 등록**  
 > > 。`Authoritative DNS Server`의 `Domain name`과 `IP Address`를 `DNS Registrar`에 제공하여 등록.
-
-    ex ) `networkuptopia.com`의 경우 `DNS Registrar`인 `Network Solutions`에 등록한다.
+> >
+> > ex ) `networkuptopia.com`의 경우 `DNS Registrar`인 `Network Solutions`에 등록한다.
 
 > > **`DNS Registrar`는 관리하고 있는 `TLD DNS Server`에 해당 `Authoritative DNS Server`의 `DNS 레코드`를 삽입**  
 > > 。`Authoritative DNS Server`에 대한 **`Type = A` , `Type = NS`의 `DNS 레코드`를 `TLD DNS Server`로 삽입**  

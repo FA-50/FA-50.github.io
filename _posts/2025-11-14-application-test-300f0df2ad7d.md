@@ -138,11 +138,11 @@ last_modified_at: 2026-12-11 16:26:48 +0900
 
 > **`슬라이스 테스트` ( Slice Test )**  
 > 。`계층` 간 독립적으로 `테스트`를 수행하는 것
-
-           ex ) `MVC` 중 `Service Layer`만 독립적으로 `테스트`
-
-   。`계층`에 관련된 `Spring Bean`만 사용
-      ex ) `@DataJpaTest`
+>
+> ex ) `MVC` 중 `Service Layer`만 독립적으로 `테스트`
+>
+> 。`계층`에 관련된 `Spring Bean`만 사용  
+> ex ) `@DataJpaTest`
 
 
 

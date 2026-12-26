@@ -65,8 +65,8 @@ image:
 > >
 > > **`sudo fallocate -l 용량GB ./스왑파일`**  
 > > 。`fallocate` : `지정 용량`의 `파일`을 빠르게 생성하는 `리눅스 명령어`
-
-ex ) `sudo fallocate -l 3GB ./swapfile`
+> >
+> > ex ) `sudo fallocate -l 3GB ./swapfile`
 ![](/assets/images/velog/4bc75dc13971bf39a135308a65b1e89e2723f67475fe25ebef1ff5b6c40042bf.png)
 
 > > **해당 `Swap File`을 다른 `사용자`가 `읽지` 못하도록 `권한 설정`**

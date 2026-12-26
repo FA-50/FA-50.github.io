@@ -17,8 +17,8 @@ last_modified_at: 2026-11-11 06:10:53 +0900
 > ▶ 현재 처리중인 `Sequence of instruction`를 `선점`하여 다른 `프로세스`로의 `Context Switching` 없이 반드시 처리완료하도록 보장
 >
 > 。`멀티프로세서` 환경에서는 효율때문에 적용이 힘든 방식이므로 `싱글코어 환경`에서 적용
-
-         ex ) `count++`을 수행하는 동안 `interrupt disable`
+>
+> ex ) `count++`을 수행하는 동안 `interrupt disable`
 
 
 

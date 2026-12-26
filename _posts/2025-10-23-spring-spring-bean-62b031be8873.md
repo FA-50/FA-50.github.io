@@ -51,8 +51,8 @@ last_modified_at: 2026-11-17 16:49:37 +0900
 > > **`Spring Boot`의 `Spring Bean`을 식별 및 등록하는 원리**  
 > > 。`진입점 클래스`의 `@SpringBootApplication` 안에 `@ComponentScan`이 포함  
 > > ▶ `@SpringBootApplication`을 포함하는 `패키지 경로` 기준 동등하거나, 하위 `패키지 경로범위` 내 모든 `@Component`가 선언된  `Spring Bean`이 `전역 Spring Context`에 포함됨
-
-      ex ) `@SpringBootApplication`를 포함하는 `진입점 클래스`가 `package com.ktcloud.excercise;`에 위치한 경우 `package com.ktcloud.excercise;` 의 하위 `패키지`의 `Spring Bean`들을 `전역  SpringContext`로 등록
+> >
+> > ex ) `@SpringBootApplication`를 포함하는 `진입점 클래스`가 `package com.ktcloud.excercise;`에 위치한 경우 `package com.ktcloud.excercise;` 의 하위 `패키지`의 `Spring Bean`들을 `전역  SpringContext`로 등록
 
 ```java
 @ComponentScan(basePackages = "com.ktcloud.excercise.step0")

@@ -121,14 +121,14 @@ image:
 > ▶ `Getter` , `Setter` Method만 포함하고있는 순수한 Class.
 >
 > 。`1계층` 간 전달용도로 사용되야하며 `2계층` 이상으로 동일한 `DTO`가 전달되는것은 지양해야하나, `팀원`간의 협의에 따라 전달되는 경우도 존재.
-
-    ex ) `@Controller`에서 `@RequestBody`를 통해 `매핑`되어 수신한 `DTO`를 `@Service Class`의 `메서드`까지 전달하여 사용 
-
-  。**`Record`로 `DTO`를 선언하여 `불변객체`를 통해 데이터전송을 수행하여 `불변성`을 보장가능**
-      ▶ 해당 `DTO`의 값 `재할당`을 금지하고 읽기만 가능
-
-。주로 `API 요청/응답`에서 `Message Body`를 바인딩하여 `데이터`를 전달하는 용도로 사용
-      ▶ `DTO 객체`는 `@ResponseBody`의 `JacksonMessageConverter`를 통해 `JSON`으로 변환되어 `Http Body`에 적재하기 적합
+>
+> ex ) `@Controller`에서 `@RequestBody`를 통해 `매핑`되어 수신한 `DTO`를 `@Service Class`의 `메서드`까지 전달하여 사용 
+>
+> 。**`Record`로 `DTO`를 선언하여 `불변객체`를 통해 데이터전송을 수행하여 `불변성`을 보장가능**  
+> ▶ 해당 `DTO`의 값 `재할당`을 금지하고 읽기만 가능
+>
+> 。주로 `API 요청/응답`에서 `Message Body`를 바인딩하여 `데이터`를 전달하는 용도로 사용  
+> ▶ `DTO 객체`는 `@ResponseBody`의 `JacksonMessageConverter`를 통해 `JSON`으로 변환되어 `Http Body`에 적재하기 적합
 
 > > **`DTO` 수가 많아지면 `Mapper Class`를 정의하여 `유지보수성` 증진**  
 > > 。`Entity` 수정 시 동시에 `DTO`를 수정해야하므로, `DTO`가 많은 경우 `유지보수성`이 떨어지는 단점이 존재

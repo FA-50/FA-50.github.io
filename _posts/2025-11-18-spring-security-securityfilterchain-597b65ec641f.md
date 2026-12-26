@@ -95,9 +95,9 @@ last_modified_at: 2026-12-18 21:51:37 +0900
 > > 。`URL Pattern`을 정의한 `String[] 인자`도 받을 수 있다.
 > >
 > > 。기존 `antMatchers()`처럼 `URL 전체`를 모두 `일치`해야 허용하는 방식에서 `URL Pattern`만 `일치`해야 허용하는 방식으로 개선
-
-           ex) `auth.requestMatchers(HttpMethod.OPTIONS, "/login/**").permitAll()` : 
-             ▶ `/login` 이후의 `URL Pattern`의 `OPTIONS HTTP Method`방식의 `HTTP Request`는 모두 허용.
+> >
+> > ex) `auth.requestMatchers(HttpMethod.OPTIONS, "/login/**").permitAll()` :   
+> > ▶ `/login` 이후의 `URL Pattern`의 `OPTIONS HTTP Method`방식의 `HTTP Request`는 모두 허용.
 
 > **`auth.requestMatchers(CorsUtils::isPreFlightRequest).permitAll()`**  
 > 。`CORS 관련 설정`으로서, [`Preflight Request`](/posts/spring-security-cors-preflight-request-options-222812359572/)이 전달되어 `인가 검증`을 수행하는 경우 모두 허용하도록 설정

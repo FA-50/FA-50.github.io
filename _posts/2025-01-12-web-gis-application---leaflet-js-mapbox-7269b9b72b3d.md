@@ -98,8 +98,8 @@ image:
 > > > >
 > > > > > **`style`** :  
 > > > > > 。GeoJSON 데이터 추가 시 `GeoJSON` format의 line, Polygon 객체를 styling하는 목적으로 callback 함수가 사용됨.
-
-      ex : 
+> > > > >
+> > > > > ex : 
 
 ```javascript
 style: function (feature) {
@@ -257,8 +257,8 @@ style: function (feature) {
 > > > **leaflet.popup** [leaflet/popup](https://leafletjs.com/reference.html#popup)  
 > > > 。Map에서 특정 위치에 pop-up을 open하는 역할을 수행.  
 > > > 。`pop-up`에서 정의되는 content는 html 코드가 적용 가능.
-
-        ex : `dragMarker.addTo(map).bindPopup('<h1>title</h1><br><p>content</p>').openPopup()`
+> > >
+> > > ex : `dragMarker.addTo(map).bindPopup('<h1>title</h1><br><p>content</p>').openPopup()`
 ![](/assets/images/velog/aaa5370f77aaed88e3c1f2e8e2f8e8da2ac300242339c3f77d63db29930fa86c.png)
 
    **`popup객체.openOn(map객체)`**

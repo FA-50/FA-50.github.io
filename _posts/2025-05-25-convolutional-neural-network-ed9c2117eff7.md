@@ -309,8 +309,8 @@ image:
 > > > **`nn.Linear(input_size, Output_size, 편향사용여부)`** :  
 > > > 。**`Fully-Connected Layer`**를 정의하는 함수  
 > > > ▶ `Fully-Connected Layer`를 활용하기 전에, `input tensor`를 1차원 Vector로 `flattening`
-
-          ex) `CNN`에서 $x$의 size가 ( $N$,$C$,$H$,$W$ )의 `tensor`일때, `x=x.view(-1,H*W*C)`로 1차원 벡터로 Flattening.
+> > >
+> > > ex) `CNN`에서 $x$의 size가 ( $N$,$C$,$H$,$W$ )의 `tensor`일때, `x=x.view(-1,H*W*C)`로 1차원 벡터로 Flattening.
 
 > **CNN 종류**
 >

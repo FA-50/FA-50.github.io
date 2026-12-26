@@ -46,8 +46,8 @@ last_modified_at: 2026-12-11 16:26:58 +0900
 >
 > > **`@Retention(RetentionPolicy.SOURCE)`** :  
 > > 。`컴파일` 시 해당 `어노테이션`이 제거.
-
-        ex) `@Override`
+> >
+> > ex) `@Override`
 
 > > **`@Retention(RetentionPolicy.CLASS)`** :  
 > > 。`컴파일`후에도 `Class` 파일에는 남아있지만, `런타임` 시점에서는 사용불가.

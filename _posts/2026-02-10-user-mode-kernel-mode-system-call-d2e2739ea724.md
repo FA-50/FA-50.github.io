@@ -87,5 +87,5 @@ image:
 > > > 。`API`를 구성하는 함수들은 개발자를 대신하여 실제 `System Call`을 호출  
 > > > ▶ `API 함수`호출과 `System call`을 호출하는 것은 강한 상관관계가 존재  
 > > > ▶ `System Call`을 호출하는 것 보다 `API`로 작업하는 것이 더 간단.
-
-ex ) `Windows API` , `Java API` 등
+> > >
+> > > ex ) `Windows API` , `Java API` 등

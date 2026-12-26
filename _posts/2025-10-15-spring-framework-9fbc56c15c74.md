@@ -71,8 +71,8 @@ last_modified_at: 2026-11-09 05:47:34 +0900
 >
 > 。`요구사항`에 따라 필요한 `모듈`을 유연하게 선택하여 사용  
 > ▶  `Application` 구축 시 **`Spring Framework`의 모든 `Module` 중 구현에 필요한 `Module`만 선택적으로 사용하도록 `Module`이 `분할`**
-
-ex) `DB`와 통신하는 `Spring Application`을 구축 시 `Spring Module` 중 `Spring MVC` , `Core` , `JDBC` , `JPA`에 해당하는 `모듈`만 선택하여 사용하고 나머지 `모듈`은 사용 x
+>
+> ex) `DB`와 통신하는 `Spring Application`을 구축 시 `Spring Module` 중 `Spring MVC` , `Core` , `JDBC` , `JPA`에 해당하는 `모듈`만 선택하여 사용하고 나머지 `모듈`은 사용 x
 
 
 

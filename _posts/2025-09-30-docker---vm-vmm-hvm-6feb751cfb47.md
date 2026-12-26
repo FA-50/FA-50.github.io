@@ -71,8 +71,8 @@ last_modified_at: 2026-12-14 22:11:03 +0900
 > >
 > > 。`HW`에 `OS` 대신 `HyperVisor`를 설치하고, 해당 `HyperVisor` 상에서 `VM`을 설치하는 방식  
 > > ▶ `베어메탈 하이퍼바이저` ( bare-metal )라고 한다.
-
-ex )  `Xen` , `KVM` , `ESXi` 등
+> >
+> > ex )  `Xen` , `KVM` , `ESXi` 등
 
 > > **`2형 하이퍼바이저` ( `Hosted -type2` )** :
 > >

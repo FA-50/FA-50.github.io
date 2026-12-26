@@ -90,8 +90,8 @@ last_modified_at: 2026-12-19 10:23:06 +0900
 > >
 > > > **`Random method`**  
 > > > 。`nextBoolean()` / `nextByte()` / `nextShort()` / `nextInt()` / `nextLong()` / `nextFloat()` / `nextDouble()` / `next()` / `nextLine()` 을 통해 생성됨.
-
-ex) `rand객체.nextInt(n-1)` : `0 ~ n-1`까지의 정수를 난수로 생성.
+> > >
+> > > ex) `rand객체.nextInt(n-1)` : `0 ~ n-1`까지의 정수를 난수로 생성.
 
 
 > **`Arrays`** : `java.util.Arrays`  
@@ -206,10 +206,10 @@ ex) `rand객체.nextInt(n-1)` : `0 ~ n-1`까지의 정수를 난수로 생성.
 > > > > ▶ 숫자문자열을 숫자로 인식하여 정렬을 수행
 > > > >
 > > > > 。 컴퓨터정렬( `lexicographical sort` )의 경우 숫자의 문자열을 `ASCII`의 코드값을 기반으로 정렬을 수행.
-
-ex ) `"1" , "2" , "10"`의 문자열을 정렬 시
-。자연정렬 : `"1", "2", "10"`
-。컴퓨터정렬 : "1", "10", "2" ▶ `ASCII` 기준
+> > > >
+> > > > ex ) `"1" , "2" , "10"`의 문자열을 정렬 시  
+> > > > 。자연정렬 : `"1", "2", "10"`  
+> > > > 。컴퓨터정렬 : "1", "10", "2" ▶ `ASCII` 기준
 
 > > > **`Arrays.sort(배열)`** or **`Arrays.sort( 배열, int fromidx, int toidx)`**  
 > > > 。**`Quick Sort` 또는 `Merge Sort`** 알고리즘을 기반으로 1차원 배열을 오름차순정렬  

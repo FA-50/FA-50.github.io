@@ -11,8 +11,8 @@ velog_id: a7b9b2a7-359d-4345-b0c9-af0413bfe0c7
 last_modified_at: 2026-12-10 18:28:34 +0900
 ---
 
-> **`도커 컴포즈` ( Docker Compose )**
-。초기에는 `fig`라는 이름으로 개발되었으나 `Docker Compose`라는 이름으로 공식화
+> **`도커 컴포즈` ( Docker Compose )**  
+> 。초기에는 `fig`라는 이름으로 개발되었으나 `Docker Compose`라는 이름으로 공식화
 ![](/assets/images/velog/c33d433b19b70cb74fcd4f2cb574f94d2b2601a1ffdea8be04567b6604539989.png)
  。여러개의 `서비스`( = `컨테이너` )로 구성된 `어플리케이션`을 하나의 `인프라`로서 관리할 수 있는 작업환경을 제공
 ▶ 복잡한 `컨테이너` 구성의 `어플리케이션`의 `배포`를 단순화
@@ -24,8 +24,8 @@ last_modified_at: 2026-12-10 18:28:34 +0900
     <SPAN>
 。`도커 컴포즈`의 경우 `V1`( `파이썬` 기반 )과 `V2`( `Go` 기반 )로 나뉘며 `V1`의 경우 `compose.yml` 작성 시 `version`( `1.x , 2.x , 3.x` )이라는 항목을 반드시 명시해야하나 현재 사용하는 `V2`는 이러한 `version`을 무시.
 <br>
->- **`도커 컴포즈` 특징**
-。여러 개의 `도커 컨테이너`로 구성된 `어플리케이션`을 쉽게 정의, 설정, 실행이 가능
+>- **`도커 컴포즈` 특징**  
+> 。여러 개의 `도커 컨테이너`로 구성된 `어플리케이션`을 쉽게 정의, 설정, 실행이 가능
 <span>
 。`개발` , `테스트` , `배포` 등 여러 환경에서 일관된 `어플리케이션 실행 환경`을 유지
   <SPAN>
@@ -96,8 +96,8 @@ last_modified_at: 2026-12-10 18:28:34 +0900
 >>- **`image: 도커이미지:태그명`**  
 >> 。`컨테이너 빌드` 시 사용할 `도커이미지` 설정
 <BR>
->>- **`container_name: 컨테이너식별명`**
-。해당 `컨테이너`를 식별할 `명칭`을 지정
+>>- **`container_name: 컨테이너식별명`**  
+>> 。해당 `컨테이너`를 식별할 `명칭`을 지정
         <br>
 >>- **`ports:`**  
 >> 。`포트포워딩` 설정  
@@ -110,9 +110,9 @@ last_modified_at: 2026-12-10 18:28:34 +0900
 >> 。`환경변수` 설정  
 >> ▶ `환경변수명: 변수값`
 <br>
->>- **`env_file:`**
-。`환경변수`를 정의한 [.env 파일](/posts/spring-boot-application-yml-567b91d94387/)을 등록
-▶ `env_file: - .env파일명`
+>>- **`env_file:`**  
+>> 。`환경변수`를 정의한 [.env 파일](/posts/spring-boot-application-yml-567b91d94387/)을 등록  
+>> ▶ `env_file: - .env파일명`
 <span>
 。다량의 `환경변수`를 포함하는 경우 활용
 <SPAN>
@@ -252,14 +252,14 @@ last_modified_at: 2026-12-10 18:28:34 +0900
  。 `파일명`이 위처럼 설정되지않은 경우, 다음처럼 명시하여 사용
 **`docker-compose -f YAML파일명 up`**
     <br>
->- **`docker-compose`**
-。`docker compose`의 `명령어` , `옵션`을 확인
+>- **`docker-compose`**  
+> 。`docker compose`의 `명령어` , `옵션`을 확인
 <br>
->- **`docker-compose version`** : 
-。설치된 `도커 컴포즈` 버전 확인
+>- **`docker-compose version`** :   
+> 。설치된 `도커 컴포즈` 버전 확인
 <br>
->- **`docker-compose up -d --build`**
-。`docker-compose 파일`에 정의된 모든 `서비스`, `볼륨`, `네트워크`를 생성 및 배포하여 실행
+>- **`docker-compose up -d --build`**  
+> 。`docker-compose 파일`에 정의된 모든 `서비스`, `볼륨`, `네트워크`를 생성 및 배포하여 실행
       <span>
 。동일 디렉터리에 **`docker-compose.yaml` 파일 외 `Dockerfile`도 존재하는 상태에서 `docker-compose up` 수행 시 `이미지빌드`가 수행된 후 해당 `이미지`를 통한 `서비스 배포`를 동시 수행**
  ▶ 단 `docker-compose.yaml`에서 `이미지`를 `빌드`할 `서비스` 내부에 `build : .`가 명시되어야 한다. 
@@ -268,24 +268,24 @@ last_modified_at: 2026-12-10 18:28:34 +0900
   <span>
  。`--build` 표기 시 `컨테이너 이미지`를 반드시 새롭게 `빌드`하라는 `명령어`
 >>  **`--scale web=숫자`**  
->> 。`배포`될 `컨테이너`의 갯수를 확장 및 축소
-    ex ) `web=3`인 경우 `docker-compose.yml`에 정의된 `web`에 해당하는 `서비스`를 3개로 설정하여 생성
+>> 。`배포`될 `컨테이너`의 갯수를 확장 및 축소  
+>> ex ) `web=3`인 경우 `docker-compose.yml`에 정의된 `web`에 해당하는 `서비스`를 3개로 설정하여 생성
  ![](/assets/images/velog/e7fa917feb7352aee99f6e10672f20e34cc349fc53062dd12fc7a2a59a848e91.png)
 >- <br>
   <br>
->- **`docker-compose down`**
-。`docker-compose 파일`에 정의된 모든 `서비스`, `네트워크`를 중지 및 제거
+>- **`docker-compose down`**  
+> 。`docker-compose 파일`에 정의된 모든 `서비스`, `네트워크`를 중지 및 제거
   <span>
  。`-v` 옵션을 추가 시 정의된 `볼륨`도 함께 제거
     <br>
-  >- **`docker-compose start`**
-。`docker-compose 파일`에 정의된 모든 `서비스`, `볼륨`, `네트워크`를 시작
+  >- **`docker-compose start`**  
+  > 。`docker-compose 파일`에 정의된 모든 `서비스`, `볼륨`, `네트워크`를 시작
     <br>
- >- **`docker-compose stop`**
-。`docker-compose.yaml`에 정의된 모든 `서비스`를 중지
+ >- **`docker-compose stop`**  
+ > 。`docker-compose.yaml`에 정의된 모든 `서비스`를 중지
     <br>
->- **`docker-compose config`**
-。`docker-compose 파일`에 정의된 `서비스`, `볼륨`, `네트워크`의 `유효성`을 검사 및 내용을 출력
+>- **`docker-compose config`**  
+> 。`docker-compose 파일`에 정의된 `서비스`, `볼륨`, `네트워크`의 `유효성`을 검사 및 내용을 출력
     ![](/assets/images/velog/89ba7f58d491fbc76d99dc3d1c21713b4727046fcab6c35165ec62c80a5e8237.png)
   
     
@@ -312,8 +312,8 @@ cp docker-compose /usr/bin/docker-compose
     
  > **`도커 컴포즈` 실습**
  >- **`프로젝트 디렉터리` 구성**  
- > 。`도커 컴포즈`를 통해 `컨테이너` , `네트워크` , `볼륨`의 `배포`를 수행하는 경우 `디렉토리명`이 명칭에 포함되므로 `프로젝트 디렉토리`를 잘 구성하는게 좋다.
-   ex ) `YAML 파일`을 `nginx-example` 디렉토리 내 저장 후 `배포`를 수행하는 경우 `nginx-example-서비스명`으로 배정됨
+ > 。`도커 컴포즈`를 통해 `컨테이너` , `네트워크` , `볼륨`의 `배포`를 수행하는 경우 `디렉토리명`이 명칭에 포함되므로 `프로젝트 디렉토리`를 잘 구성하는게 좋다.  
+ > ex ) `YAML 파일`을 `nginx-example` 디렉토리 내 저장 후 `배포`를 수행하는 경우 `nginx-example-서비스명`으로 배정됨
 > ```yaml
 > mkdir ~/nginx-example
 > cd ~/nginx-example

@@ -115,9 +115,9 @@ last_modified_at: 2026-12-17 17:30:31 +0900
 > **`Spring Boot Starter`**  
 > 。한 `책임`을 위한 여러 `라이브러리`들의 `의존성`들을 하나의 단위로 통합하여 묶어놓은 `Artifact`  
 > ▶ `프로젝트 빌드` 시 `Starter` 관련 `라이브러리`들을 일괄적으로 내려받아 `프로젝트`에 자동으로 포함
-
-ex ) `spring-boot-starter-web`에 대한 `의존성`을 추가 시
- ▶ `Spring`, `Spring MVC`, `Jackson`, `Tomcat` 등의 **`Transitive Dependency`**들이 일괄적으로 포함
+>
+> ex ) `spring-boot-starter-web`에 대한 `의존성`을 추가 시  
+> ▶ `Spring`, `Spring MVC`, `Jackson`, `Tomcat` 등의 **`Transitive Dependency`**들이 일괄적으로 포함
 
 
 

@@ -27,13 +27,13 @@ last_modified_at: 2026-12-05 09:50:43 +0900
 > > ▶ **복수의 `스레드`에 의해 동시에 접근하면 `Race Condition`이 발생할 수 있는 구간**
 > >
 > > 。`동기화 메커니즘`을 적용하여 `Race Condition` 방지 및 `데이터 일관성`을 보장
-
-    ex )  한번에 한 `프로세스 / 스레드`만 실행하도록 설정
-
-  。`동기화`가 필요없는 코드까지 `임계영역`으로 정의 시 비효율적
-   ▶ 해당 코드는 `Remainder Section`으로 정의
-
-  ex ) `생산자-소비자 문제`에서 `count++`
+> >
+> > ex )  한번에 한 `프로세스 / 스레드`만 실행하도록 설정
+> >
+> > 。`동기화`가 필요없는 코드까지 `임계영역`으로 정의 시 비효율적  
+> > ▶ 해당 코드는 `Remainder Section`으로 정의
+> >
+> > ex ) `생산자-소비자 문제`에서 `count++`
 
 ```c
 register1 = count // LOAD
@@ -62,8 +62,8 @@ count = register1 // STORE
 > > **`임계영역문제` 해결의 충족조건 ( = `프로세스 동기화`가 충족해야하는 조건 )**  
 > > 。`Mutual Exclusion` , `Progress`, `Bounded Waiting`의 3가지 조건을 모두 충족해야 `Race Condition`으로 인한 `임계영역문제`를 해결  
 > > ▶ 단. 3가지 모두 해결하는건 어려우므로 `상호배제`만 우선적으로 충족 후 `Dead Lock`이나 `Bounded Waiting` 발생 시 해결하는 방식으로 수행
-
-        ex ) `임계영역문제`의 `SW 해결방안`인 **`Mutext Lock`, `Semaphore`, `Monitor`은 `Mutual Exclusion`만 충족**하며 
+> >
+> > ex ) `임계영역문제`의 `SW 해결방안`인 **`Mutext Lock`, `Semaphore`, `Monitor`은 `Mutual Exclusion`만 충족**하며 
 `Progress` , `Bounded Waiting`는 충족하지 못해 `Deadlock`과 `Starvation`에 취약
 
 

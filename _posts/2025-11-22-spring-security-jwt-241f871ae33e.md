@@ -512,9 +512,9 @@ public class JwtService {
 > > **`JwtClaimsSet객체.claim("설정할 Claim명", "설정될 Claim")`** :  
 > > `JwtClaimsSet객체`에 `Claim` 추가  
 > > ▶ `Authentication 객체`의  `authorities` -> `authority` key의 value를 할당하여 `Jwt`의 권한을 정의.
-
-                ex) `JwtClaimsSet객체.claim("roles",List.of("USER", "ADMIN"))` :
-                。사용자역할 역할의 커스텀 `Claim` 정의.
+> >
+> > ex) `JwtClaimsSet객체.claim("roles",List.of("USER", "ADMIN"))` :  
+> > 。사용자역할 역할의 커스텀 `Claim` 정의.
 
 > > **`JwtClaimsSet객체.build()`** :  
 > > `Configuration`이 정의된 `JwtClaimsSet객체` 생성.

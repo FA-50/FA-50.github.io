@@ -19,9 +19,9 @@ image:
 > **`Seq2Seq model`** :  
 > 。`Time delay`가 존재하는 구조의 `RNN`  
 > ▶ 주로 `Sequence`를 input하여 output으로 `Sequence`를 출력
-
-            ex) `machine translation`(기계번역)
-            ▶ 입력된 단어들로 구성된 문장의 맥락을 분석 후 다른나라 언어의 단어들로 구성된 문장으로 번역
+>
+> ex) `machine translation`(기계번역)  
+> ▶ 입력된 단어들로 구성된 문장의 맥락을 분석 후 다른나라 언어의 단어들로 구성된 문장으로 번역
 ![](/assets/images/velog/b1df489cadcd424a5c56327c53bad086d1e6b4a7b88627050008810ccbb8a437.png)
             ▶ `Seq2Seq` : 복수의 단어로 구성된 문장을 입력하여 마지막 단어의 입력이 끝난 후 번역된 단어를 생성하면서 복수의 번역된 단어로 구성된 문장을 출력
 
@@ -352,9 +352,9 @@ image:
 > > ▶ 다른 문장의 개입없이 온전히 입력된 문장에 대해서만 구성하는 단어 간 상관성을 도출하므로  `Self-Attention`이라고 지칭.**
 > >
 > > 。 특정 `Sequence`를 구성하는 각각의 `element`( $h_1,...,h_N$ )들은 `Sequence` 내 다른 모든 `element`에 대한 `attention weight`( $<h_i,h_1>,..,<h_i,h_N>$ )이 각각 존재.
-
-ex) $h_i^*=<h_i,h_1>*h_1+...+<h_i,h_N>*h_N$
-    ▶ 각각의 `element`는 `Sequence` 내 모든 element에 대한 연관관계를 포함.
+> >
+> > ex) $h_i^*=<h_i,h_1>*h_1+...+<h_i,h_N>*h_N$  
+> > ▶ 각각의 `element`는 `Sequence` 내 모든 element에 대한 연관관계를 포함.
 
 > > > **`Tranformer`에서의 `Self Attention`**  
 > > > 。`Transformer`에 `Input Sequence`( `"I am a student"` )를 전달 시 각각의 단어 element를  `Embedding Vector`로 `Encoding`하여 ( $"I"$=$[1\ 1\ 1\ 1]$ )를 입력할 경우 `Self-Attention Mechanism`에 의해 `Sequence`의 `Embedding Vector`의 자신을 포함한 모든 `element`에 대한 `Attention Score`를 연산.  
@@ -505,8 +505,8 @@ ex) $h_i^*=<h_i,h_1>*h_1+...+<h_i,h_N>*h_N$
 > > > ▶ `Self-Attention`의 단일 `Attention Head`는 한가지 종류의 관계만 포착하므로 문장의 다양한 의미적 관계를 포착할 수 없음
 > > >
 > > > 。병렬로 분산처리를 수행하므로 $Q,K,V$의 차원이 감소하여 연산량이 획기적으로 감소
-
-        ex) 각 $N$개 단어들이 4차원 `Embedding Vector`로 구성이 된 경우
+> > >
+> > > ex) 각 $N$개 단어들이 4차원 `Embedding Vector`로 구성이 된 경우
 
 > > > > **일반 `Self-Attention`**  
 > > > > 。1개의 `Head`

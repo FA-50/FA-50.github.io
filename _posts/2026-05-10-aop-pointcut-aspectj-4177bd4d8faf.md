@@ -46,8 +46,8 @@ last_modified_at: 2026-12-15 21:54:25 +0900
 > > **`"execution(접근제한자 반환타입 패키지경로.클래스.메서드(매개변수))"`**  
 > > 。설정된 `Package 경로`의 `Spring Bean`의 `Method` 또는 `Class`를 호출할 경우 `Intercept`하도록 설정하는 `Pointcut 문법`  
 > > ▶ `메서드 오버로딩`된 `메서드`까지 `구체적`으로 지정 가능
-
-ex )  `execution(* 패키지명.*.*(..))"` : 특정 `Package`의 1단계 하위 모든 `Class`에서 호출되는 모든 `Method`를 `Intercept`하여 선언된 `Advice Method`가 `Weaving`
+> >
+> > ex )  `execution(* 패키지명.*.*(..))"` : 특정 `Package`의 1단계 하위 모든 `Class`에서 호출되는 모든 `Method`를 `Intercept`하여 선언된 `Advice Method`가 `Weaving`
 
 ```java
 @Pointcut("execution(* com.wjdtn747.rest.webservices.aop_practice.AOPPractice1.*.*(..))")

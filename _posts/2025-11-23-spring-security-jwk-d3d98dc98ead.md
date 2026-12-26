@@ -26,9 +26,9 @@ last_modified_at: 2026-11-09 01:05:59 +0900
 >
 > > **`JWK Set URI`를 통한 `JWK Set` 제공**  
 > > 。`Authentication Server`가 `URI` 접속 시 `JWK Set`를 제공하여 `Client`가 `JWK Signature`를 검증할 수 있도록 함.
-
-          ex ) `https://example.com/oauth2/jwks` : 
-          ▶ `OAuth 2.0 Authentication Server`가 제공하는 `Public Key` 목록.
+> >
+> > ex ) `https://example.com/oauth2/jwks` :   
+> > ▶ `OAuth 2.0 Authentication Server`가 제공하는 `Public Key` 목록.
 
 > > **`JWT Signature` 검증**  
 > > 。`JWT`를 사용하는경우, `서명검증`을 수행하기 위해 `Public Key`가 필요하므로, `JWK`를 사용하여 안전하게 `Public Key`를 참조.
@@ -64,9 +64,9 @@ last_modified_at: 2026-11-09 01:05:59 +0900
 >
 > > **`use` ( Key Use )** :  
 > > 。`Public Key`의 용도를 지시.
-
-        ex ) `"use" : "sig"` : 서명용 , `"use" : "enc"` : 암호화용 등.
-            ▶`JWT`는 주로 `Signature`의 검증으로 사용하므로 `sig`가 활용됨.
+> >
+> > ex ) `"use" : "sig"` : 서명용 , `"use" : "enc"` : 암호화용 등.  
+> > ▶`JWT`는 주로 `Signature`의 검증으로 사용하므로 `sig`가 활용됨.
 
 > > **`alg` ( Algorithm )** :  
 > > 。`Public Key`를 사용할 알고리즘을 지정 ( ex. `RS256`, `RS512`, `ES256` )  

@@ -75,7 +75,7 @@ last_modified_at: 2026-12-13 06:16:50 +0900
 > >
 > > > **`HEAD`**  
 > > > 。특정 `branch`의 마지막(= 현재) `Commit`을 지시하는 `포인터`
-
-        ex ) `HEAD -> 브랜치명`
+> > >
+> > > ex ) `HEAD -> 브랜치명`
         ▶ `git checkout CommitID`를 통해 `HEAD`를 변경할 수 있다.
         ![](/assets/images/velog/aba72f4dab6800594b9c9be3856ec0e2686b6b62590bbeac97c79a5d7aae34a7.png)

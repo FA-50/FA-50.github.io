@@ -86,9 +86,9 @@ image:
 > >
 > > > **Manifold** :  
 > > > 。전체적으로는 곡률을 가진 복잡한 구조를 가진 공간을 부분공간으로서 국소적으로 저차원의 단순한 유클리드공간으로 표현
-
-      ex) 고차원 공간 $\R^n$을 임의의 $p$차원 `Manifold`로 표현.
-      ▶ 전체 공간이 너무 크므로, 계산효율성을 위해 저차원 영역에서 탐색하고자 임의로 정의
+> > >
+> > > ex) 고차원 공간 $\R^n$을 임의의 $p$차원 `Manifold`로 표현.  
+> > > ▶ 전체 공간이 너무 크므로, 계산효율성을 위해 저차원 영역에서 탐색하고자 임의로 정의
 
 > > **`Sharpness`가 `Model Generalization`에 어느정도 영향이 있는가?**  
 > > `Fantastic Generalization Measures and Where to Find Them` ( ICLR 2020 )  

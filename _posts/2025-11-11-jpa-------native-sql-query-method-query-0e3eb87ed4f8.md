@@ -68,18 +68,18 @@ last_modified_at: 2026-12-11 16:30:21 +0900
 > **`Query method` :**  
 > 。`JpaRepository`를 `확장`한 `Repository Interface` 내부에 `메서드명`을 `Query`처럼 작성하여 `커스텀 Method`를 설정  
 > ▶ 가장 많이 사용되는 방식
-
-      ex ) `selectById(Integer id)`
-
-。`Query method`를 호출하는 경우 `메서드명`에 따라 `JPQL`로 변환되어 동작
-
-。`Query method`는 즉 사람이 작성한 `SQL`을 `Entity` 기반으로 작성한 것이므로 `Human error`를 방지하기위해 `test`가 필요
-▶  `JpaRepository`에서 기본적으로 제공하는 `save()`, `delete()`,  `findById()` 등의 `메서드`에 대해서는 검증할 필요가 없음.
-
-      。`findById()` 같은 많이 사용하는 `메서드`는 사전에 구현됨
-
-     。`복잡한 Query`의 경우 `메서드명`도 비정상적으로 길어지므로 `JPQL`을 사용
-     ex ) ``findAllByNameContaining()``
+>
+> ex ) `selectById(Integer id)`
+>
+> 。`Query method`를 호출하는 경우 `메서드명`에 따라 `JPQL`로 변환되어 동작
+>
+> 。`Query method`는 즉 사람이 작성한 `SQL`을 `Entity` 기반으로 작성한 것이므로 `Human error`를 방지하기위해 `test`가 필요  
+> ▶  `JpaRepository`에서 기본적으로 제공하는 `save()`, `delete()`,  `findById()` 등의 `메서드`에 대해서는 검증할 필요가 없음.
+>
+> 。`findById()` 같은 많이 사용하는 `메서드`는 사전에 구현됨
+>
+> 。`복잡한 Query`의 경우 `메서드명`도 비정상적으로 길어지므로 `JPQL`을 사용  
+> ex ) ``findAllByNameContaining()``
 
 > **`Query method`의 원리**  
 > 。`Query method` 호출 시 `Java Reflection`을 활용하여 `런타인 환경`에서 `실행`된 `메서드명`을 `동적`으로 가져와서 `JPQL문`을 설정 후 동작
@@ -99,10 +99,10 @@ last_modified_at: 2026-12-11 16:30:21 +0900
 
 > **`Query method` 명명규칙**  
 > 。`findBy필드명(필드타입 필드명)`에서  `필드명`의 경우 반드시 `@Entity Class`의 `Field명`과 `Data type`이 동일해야한다.
-
-    ex ) `Field명`이 `username`이고, `Data type : String`인 경우, `findByusername(String username)`
-
-   。`Containing` 등의 옵션도 존재
+>
+> ex ) `Field명`이 `username`이고, `Data type : String`인 경우, `findByusername(String username)`
+>
+> 。`Containing` 등의 옵션도 존재
 
 > > **`findBy필드명(필드타입 필드명)` : `식별`**  
 > > 。`DB Table` 내 해당 `field`의 데이터에 해당하는 `DB Entity`가 존재 시 `DB Entity`를 return

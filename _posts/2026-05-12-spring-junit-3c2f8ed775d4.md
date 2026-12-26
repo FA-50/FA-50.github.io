@@ -70,8 +70,8 @@ last_modified_at: 2026-12-11 16:26:52 +0900
 >
 > > **`@ExtendWith(특정Extension.class)`**  
 > > 。`JUnit 5`에서 `Unit Test` 실행 시 특정 `Extension`을 추가할때 `Test Class` `클래스 레벨`에서 선언하는 `어노테이션`
-
-     ex ) `@ExtendWith(MockitoExtension.class)`
+> >
+> > ex ) `@ExtendWith(MockitoExtension.class)`
 
 > > **`@Test`** :  
 > > 。`Test Class` 내 `메서드 레벨`에서 `Unit Test` 용도의 `Method`에 선언하는 `어노테이션`  

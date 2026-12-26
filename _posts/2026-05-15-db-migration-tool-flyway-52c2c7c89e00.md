@@ -193,8 +193,8 @@ image:
 >
 > 。`flyway_schema_history 테이블`에 등록된 `Mgration 파일 실행 기록`을 기준으로 `Flyway`는 다음에 실행할 `Migration 파일`을 식별 후 실행  
 > ▶ `flyway_schema_history 테이블` 삭제 후 실행 시 `이전 실행 기록`이 없으므로, 처음부터 `db/migration` 내 `V1 -> ....` 순서로 `Migration 파일`을 자동 실행
-
-       ex) `V1__create_boards.sql` 
+>
+> ex) `V1__create_boards.sql` 
 
 ```sql
 create table `boards`(
@@ -207,8 +207,8 @@ create table `boards`(
 > 。해당 `파일명 컨벤션`을 준수하지 않으면, `Flyway`에 의해 식별되지 않는다.
 >
 > **`{Prefix}{Version}__{Description}.sql`**
-
-    ex ) `V1__create_user_table.sql`
+>
+> ex ) `V1__create_user_table.sql`
 
 > **`Prefix`** :
 >

@@ -328,8 +328,8 @@ export default function WelcomeComponent(){
 > > > >
 > > > > 。 `Spring Boot`의 `Spring Security`에서는 기본적으로 모든 다른 `Origin`로부터의 `HTTP Request`로 인한 `API` 호출( `Cross-Origin Request` )은 차단하도록 설정되어있음.  
 > > > > ▶ 백엔드 API 서버 ( = `Spring Application` )에서 `CORS Configuration`을 통해 `Access-Control-Allow-Origin Header`를 정의하여 모든 도메인 또는 특정 도메인에만 `HTTP Request`를 허용하도록 설정.
-
-        ex ) `http://localhost:3000/` ( React )에서 `http://localhost:8080/` ( Spring )으로 다른 `Origin`으로부터 `HTTP Request`를 통해 `REST API`를 호출하는것이므로, `CORS`로 인한 `Spring Security`에 의해 차단.
+> > > >
+> > > > ex ) `http://localhost:3000/` ( React )에서 `http://localhost:8080/` ( Spring )으로 다른 `Origin`으로부터 `HTTP Request`를 통해 `REST API`를 호출하는것이므로, `CORS`로 인한 `Spring Security`에 의해 차단.
 
 > > > > **`WebMvcConfigurer`**  
 > > > > 。`Spring MVC`의 세부적인 JAVA 기반 Configuration을 사용자 정의하는 구현 Method를 제공하는 Interface.  

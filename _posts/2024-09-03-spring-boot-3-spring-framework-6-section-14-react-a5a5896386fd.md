@@ -22,33 +22,33 @@ image:
 >- **Front-End** : `React`를 `JavaScript`의 Framework으로 활용하여 Front-End Application 구축.
 >- **Back-End** : Spring Boot를 활용하여 `REST API` 구축
 >- **DataBase** : `H2 DB` 사용 후 `Postgres DB`로 전환.
->- **Security** : **`JWT Token`을 사용한 `Spring Security` 활용**
-▶ Spring Boot로 구축된 `REST API`에 연결되는 `React Application`을 구축하여 브라우저에서 실행하기.
+>- **Security** : **`JWT Token`을 사용한 `Spring Security` 활용**  
+> ▶ Spring Boot로 구축된 `REST API`에 연결되는 `React Application`을 구축하여 브라우저에서 실행하기.
 
->- **`ES` : ( ECMAScript  )** :
-。ECMA International의 ECMA-262 표준을 따르는 Scirpt 언어
-▶ JavaScript는 해당 표준을 구현한 Script 언어!  ( `JavaScript` = `ECMAScript` )
-▶ interface와 구현한 Class의 관계.
+>- **`ES` : ( ECMAScript  )** :  
+> 。ECMA International의 ECMA-262 표준을 따르는 Scirpt 언어  
+> ▶ JavaScript는 해당 표준을 구현한 Script 언어!  ( `JavaScript` = `ECMAScript` )  
+> ▶ interface와 구현한 Class의 관계.
 <BR>
->- **`Node.js`**
-。`V8 JavaScript` Engine으로 빌드 된 JavaScript Runtime.
-。`JavaScript`를 **웹 브라우저로부터 독립하여 서버환경 구현**
-▶ JS 코드를 브라우저 없이 기기에서 바로 실행 가능. 
-。```Runtime``` : 특정 언어가 구동되는 환경
+>- **`Node.js`**  
+> 。`V8 JavaScript` Engine으로 빌드 된 JavaScript Runtime.  
+> 。`JavaScript`를 **웹 브라우저로부터 독립하여 서버환경 구현**  
+> ▶ JS 코드를 브라우저 없이 기기에서 바로 실행 가능.   
+> 。```Runtime``` : 특정 언어가 구동되는 환경
   <BR>
->- **`npm` ( Node Package Manager )** :
-。`Node.js`에서 `JS`로 개발된 각종 사용가능한 모듈의 package를 설치, 업데이트 , 제거과정을 자동화하면서 관리 할 수 있는 도구.
+>- **`npm` ( Node Package Manager )** :  
+> 。`Node.js`에서 `JS`로 개발된 각종 사용가능한 모듈의 package를 설치, 업데이트 , 제거과정을 자동화하면서 관리 할 수 있는 도구.
     <BR>
->- **`npx` ( Node Package Executer )**
-。`JavaScript` package를 설치할 필요 없이 직접 실행하게하는 패키지 실행기.
+>- **`npx` ( Node Package Executer )**  
+> 。`JavaScript` package를 설치할 필요 없이 직접 실행하게하는 패키지 실행기.
 
->**```package.json```** : 
-。`JavaScript`의 Dependency를 정의하는 파일
-。**Package dependency 정보를 정의할 경우, `npm`에서 자동으로 다운로드.**
-▶ Spring의 `Maven` or `Gradle`과 유사.
-ex ) Maven의 ```pom.xml```에 dependency를 정의할 경우 Maven이 자동으로 다운로드.
->> **npm을 활용하여 라이브러리 설치하기.**
-。npm을 이용하면 dependency를 직접 다운로드 및 버전관리 할 필요 없이 라이브러리를 ```package.json```파일에 dependency로서 정의하여 자동으로 설치 및 관리.
+>**```package.json```** :   
+> 。`JavaScript`의 Dependency를 정의하는 파일  
+> 。**Package dependency 정보를 정의할 경우, `npm`에서 자동으로 다운로드.**  
+> ▶ Spring의 `Maven` or `Gradle`과 유사.  
+> ex ) Maven의 ```pom.xml```에 dependency를 정의할 경우 Maven이 자동으로 다운로드.
+>> **npm을 활용하여 라이브러리 설치하기.**  
+>> 。npm을 이용하면 dependency를 직접 다운로드 및 버전관리 할 필요 없이 라이브러리를 ```package.json```파일에 dependency로서 정의하여 자동으로 설치 및 관리.
 ![](/assets/images/velog/ffd76c158b0eca7b1beb54129aac6f04ea507623b4516f5c5dc4c365fe89512e.png)
 。```PowerShell```을 실행한 후 ```cd "생성할폴더경로"```를 통해 폴더 경로를 정의 후 ```npm init```을 입력하여 프로젝트 생성.
 。```package.json```파일이 생성되며, package 이름 및 각종 설정을 설정한 후 ( 입력하지 않으면 default값이 적용 ) `yes`를 입력하여 마무리.
@@ -57,9 +57,9 @@ ex ) Maven의 ```pom.xml```에 dependency를 정의할 경우 Maven이 자동으
 ![](/assets/images/velog/abf890d242ce7b59767506ed9c478cbdf35139a2e31ac33c0e6af5c43c29b671.png)
 。```package.json```를 ```Visual Studio Code```로 드래그할 경우 내용이 처음 설정한대로 정의되있음을 확인 가능.
       <br>
->>- **```package.json```에 JavaScript Library를 dependency로 추가하는 방법**
-。```jQuery Library```를 추가할 경우, ```PowerShell```에 ```npm install jquery```를 입력하여 설치될 경우 자동으로 ```package.json```에서 해당 dependency로서 정의됨.
-。또한, 작업디렉토리에 생성된 폴더 ```node_modules```에서 jquery 폴더가 생성되있음을 확인 가능.
+>>- **```package.json```에 JavaScript Library를 dependency로 추가하는 방법**  
+>> 。```jQuery Library```를 추가할 경우, ```PowerShell```에 ```npm install jquery```를 입력하여 설치될 경우 자동으로 ```package.json```에서 해당 dependency로서 정의됨.  
+>> 。또한, 작업디렉토리에 생성된 폴더 ```node_modules```에서 jquery 폴더가 생성되있음을 확인 가능.
 ![](/assets/images/velog/b4a555d6086dbc76ec208935d630e51359c1008008b0507356d52a4029acc71f.png)
 ![](/assets/images/velog/5f916cd08141c3f03a674ae14e15e9a8ac3436810c1ca33abe8761519220bc30.png)
 ![](/assets/images/velog/1420fe3768583aa07b7759fde768c4a4b819af775e7d710709c09b5772eba238.png)
@@ -68,23 +68,23 @@ ex ) Maven의 ```pom.xml```에 dependency를 정의할 경우 Maven이 자동으
 
 
 
->**React.js** :
-。Meta(현 Facebook)에서 오픈소스로 공개한 UI( User Interface )를 구축하기 위한 Front-End JavaScript Library
-▶ 주로 **Web SPA Application 구축**에 사용됨.
+>**React.js** :  
+> 。Meta(현 Facebook)에서 오픈소스로 공개한 UI( User Interface )를 구축하기 위한 Front-End JavaScript Library  
+> ▶ 주로 **Web SPA Application 구축**에 사용됨.
       <SPAN>
 。동일 성격의 다른 Library로는 ```Angular, Vue.js```가 존재. 
 。**`React Component`**의 조합으로 Application을 제작.
  ▶ `React Component`의 재사용으로 개발과정을 단순화 및 유지보수가 용이함.
->>- **`SPA` ( Single Page Applications )** : 
-。하나의 HTML로 구성된 Web Application으로서, 서버에서 필요한 데이터만 비동기로 받아와서 동적으로 현재 화면에 다시 Rendering하는 방식.
-ex) To-do Web Application에서 To-do를 하나 추가할 경우, 전체 페이지가 새로고침되어 변경되는것이 아닌, 페이지에서 변경되는 해당 부분만 새로고침되어 변경됨.
+>>- **`SPA` ( Single Page Applications )** :   
+>> 。하나의 HTML로 구성된 Web Application으로서, 서버에서 필요한 데이터만 비동기로 받아와서 동적으로 현재 화면에 다시 Rendering하는 방식.  
+>> ex) To-do Web Application에서 To-do를 하나 추가할 경우, 전체 페이지가 새로고침되어 변경되는것이 아닌, 페이지에서 변경되는 해당 부분만 새로고침되어 변경됨.
         <span>
 。Application과 상호작용 할때마다 서버에 요청하며 전체 HTML 화면을 받아오는게 아닌, 화면 렌더링을 Local PC에서 생성하므로 빠르게  화면전환이 가능!
         <br>
->>- **`React Native`**
-。Facebook에서 제작한 오픈소스 모바일 application framework.
-。다른 언어를 사용할 필요없이 `JavaScript`로 IOS와 Android 모바일 Application을 동시에 구축이 가능한 크로스 플랫폼.
-▶ 기본 Android Application은 `Kotlin`, `Java`를 사용하고, IOS는 `Obect-C`와 `Swift`의 언어로 개발하는게 일반적이었음.
+>>- **`React Native`**  
+>> 。Facebook에서 제작한 오픈소스 모바일 application framework.  
+>> 。다른 언어를 사용할 필요없이 `JavaScript`로 IOS와 Android 모바일 Application을 동시에 구축이 가능한 크로스 플랫폼.  
+>> ▶ 기본 Android Application은 `Kotlin`, `Java`를 사용하고, IOS는 `Obect-C`와 `Swift`의 언어로 개발하는게 일반적이었음.
 >- <br>
           <br>
 >- **React의 Background Logic**
@@ -99,15 +99,15 @@ ex) To-do Web Application에서 To-do를 하나 추가할 경우, 전체 페이�
            <BR>
 >>>- **3. React가 기존의 `Virtual DOM`과 수정되어 생성된 `Virtual DOM`간의 변경사항을 파악하여 `HTML DOM`과 동기화하여 HTML Page에 반영.**  
 >>> 。`React Component`의 `Status`가 조금이라도 변경되면 `React`는 `Virtual DOM`으로부터 변경사항을 감지하여 실제 HTML의 `DOM`와 동기화를 수행.
- >>>>**`DOM` ( Document Object Model )** : 문서객체모델 [Javascript-DOM](/posts/web-gis-application---javascript-adbbfb7p-bca81735869b/)
-。Browser가 `HTML`문서를 해석 시 생성하는 Tree구조의 객체 모델.
-▶ HTML요소를 동적으로 제어하여 `JavaScript` 객체처럼 조작할 수 있는 Model
+ >>>>**`DOM` ( Document Object Model )** : 문서객체모델 [Javascript-DOM](/posts/web-gis-application---javascript-adbbfb7p-bca81735869b/)  
+ >>>> 。Browser가 `HTML`문서를 해석 시 생성하는 Tree구조의 객체 모델.  
+ >>>> ▶ HTML요소를 동적으로 제어하여 `JavaScript` 객체처럼 조작할 수 있는 Model
 **`DOM tree`** : `HTML Element`를 `Javascript`객체처럼 사용 시 객체를 트리구조로 표현.
 
-> **`React Component`**
-。`React`로 구축된 Application의 `UI`를 구성하는 독립으로 재사용가능한 최소 단위. 
-       ▶ `HTML` , `CSS` , `JavaScript`를 하나의 최소단위로 묶어서 효율적으로 관리 가능.
-        ▶ 보통 React Application은 Component를 수백 개 포함.
+> **`React Component`**  
+> 。`React`로 구축된 Application의 `UI`를 구성하는 독립으로 재사용가능한 최소 단위.   
+> ▶ `HTML` , `CSS` , `JavaScript`를 하나의 최소단위로 묶어서 효율적으로 관리 가능.  
+> ▶ 보통 React Application은 Component를 수백 개 포함.
 ![](/assets/images/velog/e3b43ed7922d8f3e8113cb12c9faf98ea51bc736395b0b6d8113bd056d70d1af.png)
 각 Page( = `View` )는 `Menu, Header, Footer, Log-in` 등 여러 Page가 존재.
 ▶ **React Application을 `JS`파일로 모듈화하여 각 Page를 `React Component`로 분리하여 재사용성을 높임.**
@@ -278,8 +278,8 @@ return (
 > > > >
 >>>>- `Object객체`로서 스타일링 코드를 작성하여 `style={Object객체}`으로 적용.   
 >>>> 。`value`는 문자열 형식으로 작성.  
->>>> 。`key`에서 설정할 스타일명은 기존 `CSS`의 스타일명에서 `-`부분 뒤에 있는 문자열을 대문자로 표현.
-   ex) `font-size` ▶ `fontSize`
+>>>> 。`key`에서 설정할 스타일명은 기존 `CSS`의 스타일명에서 `-`부분 뒤에 있는 문자열을 대문자로 표현.  
+>>>> ex) `font-size` ▶ `fontSize`
 > > > > ```jsx
 > > > > const btnStyle={
 > > > >   fontSize:"16px",
@@ -432,10 +432,10 @@ export function useCounter() {
 >>-  <br>
          <br>
 >>- **`Props` : Property** :   
->> 。**`React Component` 간 데이터를 동적으로 전달하는 `Read-only` 속성**
-▶ **`One-Way Data Flow`** : 부모 Component에서 자식 Component로 단일방향 데이터 전달
-▶ **읽기전용** :  부모 Component에서 전달되는 `props`를 자식 Component에서는 수정이 불가능.
-▶ **동적전달** : 부모 Component에서 전달된 `props`가 변경된 경우 자식 Component로 전달된 `props`도 자동으로 update.
+>> 。**`React Component` 간 데이터를 동적으로 전달하는 `Read-only` 속성**  
+>> ▶ **`One-Way Data Flow`** : 부모 Component에서 자식 Component로 단일방향 데이터 전달  
+>> ▶ **읽기전용** :  부모 Component에서 전달되는 `props`를 자식 Component에서는 수정이 불가능.  
+>> ▶ **동적전달** : 부모 Component에서 전달된 `props`가 변경된 경우 자식 Component로 전달된 `props`도 자동으로 update.
              <span>
     。단일 `React Component`는 여러개의 `Props`를 가질 수 있다.
         ▶ 다수의 `Props`를 다른 `React Component`로 전달 가능.
@@ -520,10 +520,10 @@ MyComponent.defaultProps = {
    ▶ 이후 부모 Component쪽에서 `<MyComponent/>` 만 전달해도 `Props`의 초기값이 자동으로 반영.
 >- <br>
         <br>
->- **Controlled Component** : [활용](/posts/spring-boot-3-spring-framework-6-section-15---application---1-27f890e3ef76/)
-。`React Component`의 `State`를 이용하여 **`State`와 `HTML Form` element( `<input>` 등 )의 `DOM` value를 동기화하여 제어하는 Component**.
-  。입력 field에 입력한 value가 **`React State`**로서 관리되며 value가 변화할때마다 `onChange` 이벤트를 통해 `State`도 같이 동기화되어 Update.
-  ▶ `Controlled Component`를 설정하면서 사용자가 `Form element`로 입력한 변수 값을 `Component State`로서 유지 가능.
+>- **Controlled Component** : [활용](/posts/spring-boot-3-spring-framework-6-section-15---application---1-27f890e3ef76/)  
+> 。`React Component`의 `State`를 이용하여 **`State`와 `HTML Form` element( `<input>` 등 )의 `DOM` value를 동기화하여 제어하는 Component**.  
+> 。입력 field에 입력한 value가 **`React State`**로서 관리되며 value가 변화할때마다 `onChange` 이벤트를 통해 `State`도 같이 동기화되어 Update.  
+> ▶ `Controlled Component`를 설정하면서 사용자가 `Form element`로 입력한 변수 값을 `Component State`로서 유지 가능.
     `DOM value` : `HTML`태그로서 `<input value="값">` 등 `Form` 자체의 `value`
   <span>
     。사용자가 입력 field에 입력할때마다 `onChange` 이벤트로 `State`를 상시 Update할 수 있다. 
@@ -588,14 +588,14 @@ return (
               <span>
                 。`Context`를 전달 시 `props`를 활용한 전달방식을 사용하지 않아도된다. 
       
->- **React에서 `Routing`**
-。Client가 브라우저에서 URL을 전달 시 해당 URL에 Mapping된 Component를 Rendering하는 기능을 의미.
-▶ `SPA`상에서는 페이지를 새로고침하지 않고도 페이지 전환처럼 보이게 할 수 있다.
->>- **`React Router DOM`** : 
-。React Application에서 URL에 따라 Component를 Rendering하는 `Library`
-。`Client-side Routing`으로 페이지 새로고침 없이 빠르게 페이지 전환.
-。URL 경로에 따라 Component를 Rendering.
-。`History API`를 활용해 브라우저의 뒤로가기 / 앞으로가기 지원
+>- **React에서 `Routing`**  
+> 。Client가 브라우저에서 URL을 전달 시 해당 URL에 Mapping된 Component를 Rendering하는 기능을 의미.  
+> ▶ `SPA`상에서는 페이지를 새로고침하지 않고도 페이지 전환처럼 보이게 할 수 있다.
+>>- **`React Router DOM`** :   
+>> 。React Application에서 URL에 따라 Component를 Rendering하는 `Library`  
+>> 。`Client-side Routing`으로 페이지 새로고침 없이 빠르게 페이지 전환.  
+>> 。URL 경로에 따라 Component를 Rendering.  
+>> 。`History API`를 활용해 브라우저의 뒤로가기 / 앞으로가기 지원
 ![](/assets/images/velog/1bff99f2c9a45a902078c38c9c263a53258e209c9494920e74f340c4bfc0452a.png)
 。`PowerShell` 실행 후 `React SPA Application`이 존재하는 경로로 설정 후 `npm install react-router-dom`을 입력하여 dependency를 설치하여 활용.
 ![](/assets/images/velog/031d1dc5e8aab0b980532325ad4769cee2609bcfebcca7e6164757bb8420847e.png)
@@ -621,9 +621,9 @@ return (
 > ▶ 값을 저장하는 역할을 수행하지만, 값을 변경해도 Component는 Re-Rendering하지 않는다.
   
   
-> **`npm` 명령어**
-。```PowerShell```에서 React Application의 Directory 경로에서 실행
- 。주로 `React`, `Vue` , `Next.js`등의 Framework에서 활용됨.
+> **`npm` 명령어**  
+> 。```PowerShell```에서 React Application의 Directory 경로에서 실행  
+> 。주로 `React`, `Vue` , `Next.js`등의 Framework에서 활용됨.
 - **```npm start```** :
 。`Node.js`에서 개발모드로 Application을 실행.
 。개발 모드로 실행시, 변경사항을 바로 적용하여 Feedback을 확인 가능.
@@ -715,9 +715,9 @@ ex ) ```<title>Todo App</title>```로 수정 시 해당 Local URL tab의 이름�
      ▶ 해당 태그의 양식은 `<Component이름/>`으로 작성
      ▶ `src/App.js` 모듈의 `App() Component`와 자식 Component는 해당 구문을 통해 브라우저에 표현됨.
                   <br>
->>>- **```src/App.js```**: 
-。`App() Component`의 코드를 포함하는 Module.
-▶ Page에 load되는 실제 내용이 포함.
+>>>- **```src/App.js```**:   
+>>> 。`App() Component`의 코드를 포함하는 Module.  
+>>> ▶ Page에 load되는 실제 내용이 포함.
                   <SPAN>
 。다른 Component 생성 시 `App Component`의 자식으로 생성하는 방식.
 ▶ `function App()` Component의 자식 Component 생성 및 `App()` Component의 계층구조에 포함!
@@ -1067,8 +1067,8 @@ export default App;
 > > > kv.func
 > > > ```
   
->- **리액트 실습 : `CSS`와 `State`를 활용하여 카운터 Application 구축** 
-。`css` 코드를 import하여 `className="CSS클래스명"`으로 CSS 스타일링 적용.
+>- **리액트 실습 : `CSS`와 `State`를 활용하여 카운터 Application 구축**   
+> 。`css` 코드를 import하여 `className="CSS클래스명"`으로 CSS 스타일링 적용.
 > ```css
 > .countBtn{
 >   text-align:cetner;

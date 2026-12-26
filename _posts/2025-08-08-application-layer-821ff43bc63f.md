@@ -34,8 +34,8 @@ last_modified_at: 2026-04-27 11:07:02 +0900
 > ![](/assets/images/velog/361977bbf718ff72bf43fabe4577dd342b70f6f7fc6f31c6d4f06a727cd4974e.png)
 >
 > 。`종단시스템`의 `어플리케이션 계층`에서 `어플리케이션` 간 통신이 발생
-
-ex ) `email` , `web` , `network game` , `streaming stored vider`( ex. `Youtube` ) , ...
+>
+> ex ) `email` , `web` , `network game` , `streaming stored vider`( ex. `Youtube` ) , ...
 
 > > **어플리케이션 구조 ( Application Structure )**  
 > > 。`어플리케이션 개발자`가 설계하여 `어플리케이션`이 다양한 `End System`에서 어떻게 조직되는지를 정의
@@ -109,8 +109,8 @@ ex ) `email` , `web` , `network game` , `streaming stored vider`( ex. `Youtube` 
 > >
 > > 。**`Socket` =  [IP주소 + 포트](/posts/ip-cidr-subnet-mask-arp-port-5d8bca0b40f9/)**  
 > > ▶ **`32bit`의 `IP Address` 번호**와 각 `Host`의 `프로세스`를 연결하는 `파이프` 용도의 **`Port`의 번호**를 조합하여 `네트워크`로 연결된 `Host`를 식별 후 `IPC`를 수행
-
-    ex) `www.google.com:8080`의 경우 `도메인 주소`로 변환한 `IP Addrss`의 `서버컴퓨터`에서 `Port`를 통해 데이터를 요청 
+> >
+> > ex) `www.google.com:8080`의 경우 `도메인 주소`로 변환한 `IP Addrss`의 `서버컴퓨터`에서 `Port`를 통해 데이터를 요청 
 
 
 > **`트랜스포트 계층 프로토콜`이 `어플리케이션`에게 제공하는 서비스**  
@@ -146,8 +146,8 @@ ex ) `email` , `web` , `network game` , `streaming stored vider`( ex. `Youtube` 
 > > **공개여부에 따른 `프로토콜` 구분**  
 > > `open protocol` :  
 > > 。`RFC`에 정의되어있으며 누구나 확인가능한 공개된 `프로토콜`
-
-    ex ) `HTTP` , `SMTP` ,...
+> >
+> > ex ) `HTTP` , `SMTP` ,...
 
 `proprietary protocol` :
 。공개되지 않은 `프로토콜`
@@ -157,8 +157,8 @@ ex ) `email` , `web` , `network game` , `streaming stored vider`( ex. `Youtube` 
 > >
 > > > **Types of Message**  
 > > > 。교환하는 `Message`의 종류를 정의
-
-    ex ) `Request Message` , `Response Message`
+> > >
+> > > ex ) `Request Message` , `Response Message`
 
 > > > **Message Syntax**  
 > > > 。`Message`의 `Field` 및 `Field`에 따른 구분을 정의
