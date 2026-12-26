@@ -60,34 +60,34 @@ image:
 >
 > 。`손실함수`의 현재 `가중치`에서 `기울기`를 도출해서 `오차`를 줄이는 `기울기 방향`으로 `업데이트`하는 방식
 >
-> $\displaystyle x_{t+1}=x_t+\eta\ f'(x_t)$
+> $\displaystyle x&#95;{t+1}=x&#95;t+\eta\ f'(x&#95;t)$
 >
-> 。$f'(x_t)$ : 기울기  
-> 。$x_t$ : 현재 $x$ 위치  
-> 。$x_{t+1}$ : update 된 $x$ 위치  
+> 。$f'(x&#95;t)$ : 기울기  
+> 。$x&#95;t$ : 현재 $x$ 위치  
+> 。$x&#95;{t+1}$ : update 된 $x$ 위치  
 > 。 $\eta$ : 학습율 ( learning rate )
 >
-> 。**`현 위치`($x_t$)**에서 **`기울기`($f'(x_t)$)**를 구한 후 `기울어진 방향`으로 **`학습율` ($\eta$ : learning rate)**로 조정된 **`일정거리` ( $\displaystyle \eta f'(x_t)$ )만큼 이동을 `반복`**하면서 `점진적`으로 이동하여 최종적으로 `함수`( $f(x)$ )의 **`최댓값 or 최솟값`이 위치한 근사한 $x^*$을 유추**하는 방법.  
-> ▶ 함수 $f(x_i)$에서 **최댓값 or 최솟값일때의 $x_i^*$를 근사를 통해 추정**.
+> 。**`현 위치`($x&#95;t$)**에서 **`기울기`($f'(x&#95;t)$)**를 구한 후 `기울어진 방향`으로 **`학습율` ($\eta$ : learning rate)**로 조정된 **`일정거리` ( $\displaystyle \eta f'(x&#95;t)$ )만큼 이동을 `반복`**하면서 `점진적`으로 이동하여 최종적으로 `함수`( $f(x)$ )의 **`최댓값 or 최솟값`이 위치한 근사한 $x^&#42;$을 유추**하는 방법.  
+> ▶ 함수 $f(x&#95;i)$에서 **최댓값 or 최솟값일때의 $x&#95;i^&#42;$를 근사를 통해 추정**.
 >
-> 。**초기값 $x_0$는 임의의 값으로 설정**하여 update하면서 최종적으로 $x^*$ 도출.
+> 。**초기값 $x&#95;0$는 임의의 값으로 설정**하여 update하면서 최종적으로 $x^&#42;$ 도출.
 >
 > 。보통 기계학습을 최적화 시 사용.
 >
-> 。**경사법에서 찾는 $x^*$는 무조건 최솟값은 아니다.**  
+> 。**경사법에서 찾는 $x^&#42;$는 무조건 최솟값은 아니다.**  
 > ▶ 경사법은 기울기=0인 곳을 찾게되는데, 이는 안장점 or 극소점 or 극대점 일 수 있기 때문.
 >
 > > **학습률( $\eta$ learning rate )** :  
 > > 。경사법에서 매 iteration마다 기울기방향으로 갱신되는 크기를 결정.
-
-       ex) $\eta=0.01$
-
-        。`hyper parameter`로서 사용자가 직접 따로 설정하는 매개변수.
-        ▶ $x_0$에서 iteration을 통해 $x^*$ 접근 시 학습률을 미미하게 설정하여 iteration마다 과하게 접근하지 않도록 설정.
+> >
+> > ex) $\eta=0.01$
+> >
+> > 。`hyper parameter`로서 사용자가 직접 따로 설정하는 매개변수.  
+> > ▶ $x&#95;0$에서 iteration을 통해 $x^&#42;$ 접근 시 학습률을 미미하게 설정하여 iteration마다 과하게 접근하지 않도록 설정.
 
 > > > **테일러 전개(Taylor Expansion)**
 > > >
-> > > $\displaystyle f(x)=\sum^\infty_{n=0}{\frac{f^{(n)}(a)}{n!}(x-a)^n}$
+> > > $\displaystyle f(x)=\sum^\infty&#95;{n=0}{\frac{f^{(n)}(a)}{n!}(x-a)^n}$
 > > >
 > > > $a$ : 고정된 특정 상수
 > > >
@@ -108,20 +108,20 @@ image:
 > > **경사법**  
 > > **경사상승법 ( Gradient Ascent Method )** :
 > >
-> > $\displaystyle x_{t+1}=x_t+\eta\ f'(x_t)$
+> > $\displaystyle x&#95;{t+1}=x&#95;t+\eta\ f'(x&#95;t)$
 > >
-> > 。$x^*_{Ascent}=argmax_xf(x)$  
-> > ▶ $f(x)$의 최댓값일때의 $x^*$ 도출 시 사용.
+> > 。$x^&#42;&#95;{Ascent}=argmax&#95;xf(x)$  
+> > ▶ $f(x)$의 최댓값일때의 $x^&#42;$ 도출 시 사용.
 > >
 > > **경사하강법 ( Gradient Descent Method )** :  
 > > 。경사하강법의 경우 **음의 기울기를 가진다.**
 > >
-> > $\displaystyle x_{t+1}=x_t-\eta\ f'(x_t)$
+> > $\displaystyle x&#95;{t+1}=x&#95;t-\eta\ f'(x&#95;t)$
 > >
-> > 。$x^*_{Descent}=argmin_xf(x)$  
-> > ▶ $f(x)$의 최솟값일때의 $x^*$가 목표.
+> > 。$x^&#42;&#95;{Descent}=argmin&#95;xf(x)$  
+> > ▶ $f(x)$의 최솟값일때의 $x^&#42;$가 목표.
 > >
-> > 。손실함수를 최소화하는 $x^*$ 도출 시 사용.
+> > 。손실함수를 최소화하는 $x^&#42;$ 도출 시 사용.
 >
 > > **Optimizer 종류**  
 > > 。`Batch size` , `Gradient` , `Learning rate` 최적화에서 차이 존재.
@@ -143,17 +143,17 @@ image:
 > > > 。$m=1$의 `batch size`로 `gradient`를 도출하는 경사하강법  
 > > > ▶ 각 `Gradient` 계산 시 **Noise가 많이 발생하는 단점**이 존재.
 > >
-> > > **Mini-batch Gradient Descent** ( $MGD$ ) $\rightarrow$ $1<m<N$  
-> > > 。$1<m<N$의 `batch size`로 `gradient`를 도출하는 경사하강법  
+> > > **Mini-batch Gradient Descent** ( $MGD$ ) $\rightarrow$ $1&#60;m&#60;N$  
+> > > 。$1&#60;m&#60;N$의 `batch size`로 `gradient`를 도출하는 경사하강법  
 > > > ▶ $m$은 GPU의 성능에 따라 결정
 > >
 > > > **Batch학습 알고리즘**
 > > >
 > > > > **필요한 데이터**  
-> > > > 훈련데이터셋 : $D=\{(x^{(1)},y^{(1)}),...,(x^{(N)},y^{(N)})\}$  
+> > > > 훈련데이터셋 : $D=&#92;{(x^{(1)},y^{(1)}),...,(x^{(N)},y^{(N)})&#92;}$  
 > > > > Batch Size : $m$ , 학습률 : $\eta$ , 전체데이터 수 : $N$
 > > >
-> > > > **hyper parameter $w_0$을 설정하여 가중치 초기값 설정.**
+> > > > **hyper parameter $w&#95;0$을 설정하여 가중치 초기값 설정.**
 > > >
 > > > > **다음 과정을 T `epoch` 만큼 반복.**  
 > > > > **`epoch`** : 신경망학습에서 모든 훈련데이터를 소진했을때의 `index`  
@@ -167,10 +167,10 @@ image:
 > > > > >
 > > > > > **`iteration`** : 각각의 `Batch`학습으로서 경사하강법을 수행 시의 `index`
 > > > > >
-> > > > > 。**미니배치**를 통해 $m$ ( `batch size` ) 만큼 $D=\{(x^{(1)},y^{(1)}),...,(x^{(m)},y^{(m)})\}$의 훈련데이터를 셔플링하여 Sampling.  
+> > > > > 。**미니배치**를 통해 $m$ ( `batch size` ) 만큼 $D=&#92;{(x^{(1)},y^{(1)}),...,(x^{(m)},y^{(m)})&#92;}$의 훈련데이터를 셔플링하여 Sampling.  
 > > > > > 。주어진 훈련데이터로 **`gradient` 예측값**을 계산.
 > > > > >
-> > > > > $\displaystyle \hat{g}=\frac{1}{m}*\frac{d}{dw}(\sum^{m}_{i=1}L(f(x^{(i)};w),y^{(i)}))$
+> > > > > $\displaystyle \hat{g}=\frac{1}{m}&#42;\frac{d}{dw}(\sum^{m}&#95;{i=1}L(f(x^{(i)};w),y^{(i)}))$
 > > > > >
 > > > > > 。**가중치 Update**
 > > > > >
@@ -180,51 +180,49 @@ image:
 > > >
 > > > > **`Momentum Optimizer`**
 > > > >
-> > > > $w_{t+1}=w_t-\eta\hat{\Delta}^{(t)}_{w}$
-
-where $\hat{\Delta}^{(t)}_{w}=\Delta_wL(f(x;w_t),y)+\beta\hat{\Delta}^{(t-1)}_{w}$  
-
-  $\beta\hat{\Delta}^{(t-1)}_{w}$ : 관성 term $\rightarrow$ 초기 관성 term( $\hat{\Delta}^{(0)}_{w}$ )은 0으로 설정.  
-  $\beta$ : decay factor $\beta\in[0,1]$ $\rightarrow$ 보통은 0.9로 설정.
-
- 。 현 시점(`t`)의 `gradient` 계산 시 이전시점(`t-1`)의 `gradient`를 반영하여 가중치 Update를 수행하는 `Optimizer`.
-  ▶ 현 시점의 `gradient=0`이더라도, **축적된 이전 시점의 `gradient`를 활용하여 안장점을 벗어날 수 있다.**
-    ( `Local Optima` or `Saddle point` 문제 해결 )
-
-![](/assets/images/velog/2868ea1fb93fcc3c3f3f40f06bd231f7b04c08d7d9adbd7c98061ab0d26031a1.png)
-。이전 `gradient`가 너무 클 경우 축적된 속도로 인해 매개변수값이 너무 크게 Update되는 **Overshooting** 문제가 발생하면서 최솟값으로 접근하지 못하는 단점 존재.
+> > > > $w&#95;{t+1}=w&#95;t-\eta\hat{\Delta}^{(t)}&#95;{w}$
+> > > >
+> > > > where $\hat{\Delta}^{(t)}&#95;{w}=\Delta&#95;wL(f(x;w&#95;t),y)+\beta\hat{\Delta}^{(t-1)}&#95;{w}$  
+> > > >
+> > > > $\beta\hat{\Delta}^{(t-1)}&#95;{w}$ : 관성 term $\rightarrow$ 초기 관성 term( $\hat{\Delta}^{(0)}&#95;{w}$ )은 0으로 설정.  
+> > > > $\beta$ : decay factor $\beta\in[0,1]$ $\rightarrow$ 보통은 0.9로 설정.
+> > > >
+> > > > 。 현 시점(`t`)의 `gradient` 계산 시 이전시점(`t-1`)의 `gradient`를 반영하여 가중치 Update를 수행하는 `Optimizer`.  
+> > > > ▶ 현 시점의 `gradient=0`이더라도, **축적된 이전 시점의 `gradient`를 활용하여 안장점을 벗어날 수 있다.**  
+> > > > ( `Local Optima` or `Saddle point` 문제 해결 )
+> > > >
+> > > > ![](/assets/images/velog/2868ea1fb93fcc3c3f3f40f06bd231f7b04c08d7d9adbd7c98061ab0d26031a1.png)  
+> > > > 。이전 `gradient`가 너무 클 경우 축적된 속도로 인해 매개변수값이 너무 크게 Update되는 **Overshooting** 문제가 발생하면서 최솟값으로 접근하지 못하는 단점 존재.
 
 > > > > **Nesterov Accelerated Gradient ( NAG )** :  
 > > > > 。`Momentum Optimizer`의 `Overshooting` 문제를 개선한 `Optimizer`.
 > > > >
-> > > > $w_{t+1}=w_t-\eta\hat{\Delta}^{(t)}_{w}$
-
-where $\hat{\Delta}^{(t)}_{w}=\Delta_wL(f(x;(w_t-\eta\beta\hat{\Delta}^{(t-1)}_{w}
-)),y)+\beta\hat{\Delta}^{(t-1)}_{w}$  
-
-。`Look-ahead` : **기존 모형의 예측값의 가중치( $w_t$ )에서 추가적으로 관성 방향으로 이동을 미리 반영한 모형의 예측치( $f(x;(w_t-\eta\beta\hat{\Delta}^{(t-1)}_{w}
-))$ )를 생성**하여 손실함수를 통해 정답지와 비교 후 손실함수값을 계산.
-  ▶ **관성모멘트를 통해 최적해를 지나친 `weight parameter`로 미리 가본 후 해당 자리에서의 손실함수의 `gradient`를 계산**한 후 이동함으로써 최적해를 건너뛰는 `Overshooting` 문제를 해결.
- ![](/assets/images/velog/fe81999eaad70f45c4602352a9b2e3cc331cfab4d4491f6b5f302b3c9e834bd4.png)
-▶ 미리 **momentum step**을 통해 이동하여 최적해를 지나친 위치에서 손실함수의 gradient를 계산하여 최적해로 이동.
+> > > > $w&#95;{t+1}=w&#95;t-\eta\hat{\Delta}^{(t)}&#95;{w}$
+> > > >
+> > > > where $\hat{\Delta}^{(t)}&#95;{w}=\Delta&#95;wL(f(x;(w&#95;t-\eta\beta\hat{\Delta}^{(t-1)}&#95;{w})),y)+\beta\hat{\Delta}^{(t-1)}&#95;{w}$  
+> > > >
+> > > > 。`Look-ahead` : **기존 모형의 예측값의 가중치( $w&#95;t$ )에서 추가적으로 관성 방향으로 이동을 미리 반영한 모형의 예측치( $f(x;(w&#95;t-\eta\beta\hat{\Delta}^{(t-1)}&#95;{w}))$ )를 생성**하여 손실함수를 통해 정답지와 비교 후 손실함수값을 계산.  
+> > > > ▶ **관성모멘트를 통해 최적해를 지나친 `weight parameter`로 미리 가본 후 해당 자리에서의 손실함수의 `gradient`를 계산**한 후 이동함으로써 최적해를 건너뛰는 `Overshooting` 문제를 해결.  
+> > > > ![](/assets/images/velog/fe81999eaad70f45c4602352a9b2e3cc331cfab4d4491f6b5f302b3c9e834bd4.png)  
+> > > > ▶ 미리 **momentum step**을 통해 이동하여 최적해를 지나친 위치에서 손실함수의 gradient를 계산하여 최적해로 이동.
 
 > > > **학습률을 최적화한 Optimizer**
 > > >
 > > > > **`AdaGrad` ( Adaptive Gradient ) Optimizer**
 > > > >
-> > > > $\displaystyle w_{t+1}=w_t-\frac{\eta}{\sqrt{G_t+\epsilon}}\Delta_wL(f(x;w_t),y)$
+> > > > $\displaystyle w&#95;{t+1}=w&#95;t-\frac{\eta}{\sqrt{G&#95;t+\epsilon}}\Delta&#95;wL(f(x;w&#95;t),y)$
 > > > >
-> > > > where $G_t=G_{t-1}+(\Delta_wL(f(x;w_t),y))^2$  
+> > > > where $G&#95;t=G&#95;{t-1}+(\Delta&#95;wL(f(x;w&#95;t),y))^2$  
 > > > > $\epsilon$ : 학습률 분모가 0이 되는것을 방지하는 parameter.  
-> > > > $(\Delta_wL(f(x;w_t),y))^2$ : `gradient`의 규모
+> > > > $(\Delta&#95;wL(f(x;w&#95;t),y))^2$ : `gradient`의 규모
 > > > >
-> > > > 。학습률에 손실함수 `gradient` 제곱의 누적합( $G_t$ )의 제곱근으로 scale을 조정.
+> > > > 。학습률에 손실함수 `gradient` 제곱의 누적합( $G&#95;t$ )의 제곱근으로 scale을 조정.
 > > > >
 > > > > 。현재 시점에서 계산한 `gradient`의 크기에 따라 학습률을 조정.  
 > > > > ▶ **`Exploitation`의 개념**으로 현재 `gradient`가 너무 클 경우, 학습률을 감소시키고, 현재 `gradient`가 너무 작을 경우, 학습률을 증가시킴으로써 학습률을 능동적으로 조정.  
 > > > > ▶ `Overshooting`은 현재 `gradient`가 과거의 `gradient`로 인해 비교적 적게 고려되는 경우 발생하므로 `Overshooting`을 해결.
 > > > >
-> > > > 。**`vanishing learning rate` : $G_t$의 누적합으로 인해 `gradient`가 너무 커질 경우, 학습률이 너무 작아져서 Update가 더 이상 수행되지않는 단점이 존재.**  
+> > > > 。**`vanishing learning rate` : $G&#95;t$의 누적합으로 인해 `gradient`가 너무 커질 경우, 학습률이 너무 작아져서 Update가 더 이상 수행되지않는 단점이 존재.**  
 > > > > ▶ `RMSProp` 사용.
 > > > >
 > > > > > **`Exploration` and `Exploitation`**  
@@ -236,46 +234,46 @@ where $\hat{\Delta}^{(t)}_{w}=\Delta_wL(f(x;(w_t-\eta\beta\hat{\Delta}^{(t-1)}_{
 > > >
 > > > > **`RMSProp` ( Root Mean Square Propagation ) Optimizer**
 > > > >
-> > > > $\displaystyle w_{t+1}=w_t-\frac{\eta}{\sqrt{G_t+\epsilon}}\Delta_wL(f(x;w_t),y)$
+> > > > $\displaystyle w&#95;{t+1}=w&#95;t-\frac{\eta}{\sqrt{G&#95;t+\epsilon}}\Delta&#95;wL(f(x;w&#95;t),y)$
 > > > >
-> > > > where $G_t=\gamma G_{t-1}+(1-\gamma)(\Delta_wL(f(x;w_t),y))^2$
+> > > > where $G&#95;t=\gamma G&#95;{t-1}+(1-\gamma)(\Delta&#95;wL(f(x;w&#95;t),y))^2$
 > > > >
 > > > > $\gamma$ : decay rate , 보통 0.9 , 0.99
 > > > >
-> > > > 。기존 `AdaGrad`식에서 $G_t$ 식에 $\gamma$를 이용해 이전까지의 `gradient`제곱의 누적합($G_{t-1}$)과 현재 `gradient`의 제곱의 비율을 100%로 유지.  
-> > > > ▶ $G_{t-1}$로 인해 `AdaGrad`의 학습률이 너무 작아지는 단점을 해결.
+> > > > 。기존 `AdaGrad`식에서 $G&#95;t$ 식에 $\gamma$를 이용해 이전까지의 `gradient`제곱의 누적합($G&#95;{t-1}$)과 현재 `gradient`의 제곱의 비율을 100%로 유지.  
+> > > > ▶ $G&#95;{t-1}$로 인해 `AdaGrad`의 학습률이 너무 작아지는 단점을 해결.
 > > > >
 > > > > 。`Exponential Moving Average` : 특정 parameter ( $\gamma$ )를 추가하여 매개변수의 총합이 100%가 되도록 scaling을 수행하는것.
 > > >
 > > > > **`AdaDelta` ( Adaptive Delta ) Optimizer**
 > > > >
-> > > > $\displaystyle w_{t+1}=w_t-\frac{\sqrt{H_{t-1}+\epsilon}}{\sqrt{G_t+\epsilon}}\Delta_wL(f(x;w_t),y)$
+> > > > $\displaystyle w&#95;{t+1}=w&#95;t-\frac{\sqrt{H&#95;{t-1}+\epsilon}}{\sqrt{G&#95;t+\epsilon}}\Delta&#95;wL(f(x;w&#95;t),y)$
 > > > >
-> > > > where $G_t=\gamma G_{t-1}+(1-\gamma)(\Delta_wL(f(x;w_t),y))^2$  
-> > > > and $H_t=\gamma H_{t-1}+(1-\gamma)(w_t-w_{t-1})^2$
+> > > > where $G&#95;t=\gamma G&#95;{t-1}+(1-\gamma)(\Delta&#95;wL(f(x;w&#95;t),y))^2$  
+> > > > and $H&#95;t=\gamma H&#95;{t-1}+(1-\gamma)(w&#95;t-w&#95;{t-1})^2$
 > > > >
-> > > > ▶ $G_t$ : Exponential Moving Average of gradient squares  
-> > > > ▶ $H_t$ : Exponential Moving Average of parameter difference squares
+> > > > ▶ $G&#95;t$ : Exponential Moving Average of gradient squares  
+> > > > ▶ $H&#95;t$ : Exponential Moving Average of parameter difference squares
 > > > >
-> > > > 。`RMSProp` 에서 학습률 ( $\eta$ )를 대체하는 term ( $H_{t-1}$ ) 추가하여 `AdaGrad`의 `vanishing learning rate` 문제를 해결.  
+> > > > 。`RMSProp` 에서 학습률 ( $\eta$ )를 대체하는 term ( $H&#95;{t-1}$ ) 추가하여 `AdaGrad`의 `vanishing learning rate` 문제를 해결.  
 > > > > ▶ 학습률에 이전 가중치와 현재 가중치에 따라 능동적으로 조정.
 > > > >
-> > > > 。이전 가중치 차이의 제곱의 누적합( $H_{t-1}$ )과 이전 가중치와 현재 가중치 차이의 제곱( $(w_t-w_{t-1})^2$ )을 `Exponential Moving Average`를 통해 100%를 유지.
+> > > > 。이전 가중치 차이의 제곱의 누적합( $H&#95;{t-1}$ )과 이전 가중치와 현재 가중치 차이의 제곱( $(w&#95;t-w&#95;{t-1})^2$ )을 `Exponential Moving Average`를 통해 100%를 유지.
 > > >
 > > > > **`Adam` ( Adaptive Momentum Estimation ) Optimizer**
 > > > >
-> > > > $\displaystyle w_{t+1}=w_t-\frac{\eta}{\sqrt{G_t+\epsilon}}\hat{\Delta}^{(t)}_{w}$
-
-where $\hat{\Delta}^{(t)}_{w}=\beta_1\hat{\Delta}^{(t-1)}_{w}+(1-\beta_1)\Delta_wL(f(x;w_t),y)$
-                    and $G_t=\beta_2 G_{t-1}+(1-\beta_2)(\Delta_wL(f(x;w_t),y))^2$
-
-        보통 $\beta_1=0.9$ , $\beta_2=0.999$이 적용됨.
-
-      ▶ $\hat{\Delta}^{(t)}_{w}$ : `Momentum` Optimizer
-      ▶ $G_t$ : `RMSProp` Optimizer
-
-       。`Exponential Moving Average`이 적용된 `RMSProp`과 `Momentum`을 반영하여 매번 손실함수에 경사법 적용 시 `gradient`와 `learning rate`를 전부 능동적으로 변경.
-
-       。$\beta_1$ , $\beta_2$를 적용하여 해당 공식 도출 시 발생하는 편향 (`biase`)를 제거하여  `Unbiased Estimator` ( 불편 추정량 )을 구축.
-![](/assets/images/velog/cdd1fff3d940f8a2e87c33f597d4b8cef2a1120d036a17ed409db7140d7946cc.png)
-。$\eta$ , `gradient`가 고정된 일반 $SGD$는 `saddle point`에서 벗어나지 못하지만, $\eta$ , `gradient`에 과거의 정보를 반영하는 다른 기법들을  `saddle point`에서 벗어나는것을 관측 가능.
+> > > > $\displaystyle w&#95;{t+1}=w&#95;t-\frac{\eta}{\sqrt{G&#95;t+\epsilon}}\hat{\Delta}^{(t)}&#95;{w}$
+> > > >
+> > > > where $\hat{\Delta}^{(t)}&#95;{w}=\beta&#95;1\hat{\Delta}^{(t-1)}&#95;{w}+(1-\beta&#95;1)\Delta&#95;wL(f(x;w&#95;t),y)$  
+> > > > and $G&#95;t=\beta&#95;2 G&#95;{t-1}+(1-\beta&#95;2)(\Delta&#95;wL(f(x;w&#95;t),y))^2$
+> > > >
+> > > > 보통 $\beta&#95;1=0.9$ , $\beta&#95;2=0.999$이 적용됨.
+> > > >
+> > > > ▶ $\hat{\Delta}^{(t)}&#95;{w}$ : `Momentum` Optimizer  
+> > > > ▶ $G&#95;t$ : `RMSProp` Optimizer
+> > > >
+> > > > 。`Exponential Moving Average`이 적용된 `RMSProp`과 `Momentum`을 반영하여 매번 손실함수에 경사법 적용 시 `gradient`와 `learning rate`를 전부 능동적으로 변경.
+> > > >
+> > > > 。$\beta&#95;1$ , $\beta&#95;2$를 적용하여 해당 공식 도출 시 발생하는 편향 (`biase`)를 제거하여  `Unbiased Estimator` ( 불편 추정량 )을 구축.  
+> > > > ![](/assets/images/velog/cdd1fff3d940f8a2e87c33f597d4b8cef2a1120d036a17ed409db7140d7946cc.png)  
+> > > > 。$\eta$ , `gradient`가 고정된 일반 $SGD$는 `saddle point`에서 벗어나지 못하지만, $\eta$ , `gradient`에 과거의 정보를 반영하는 다른 기법들을  `saddle point`에서 벗어나는것을 관측 가능.
