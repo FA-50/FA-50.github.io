@@ -215,8 +215,8 @@ public class PrePostAnnotationsContextLauncherApp {
 
 
 > **Spring LifeCycle Annotation **
-   。`Spring Bean`의 초기화 또는 `cleanup`을 위해 사용.
-   。method에 선언하여 사용.
+> 。`Spring Bean`의 초기화 또는 `cleanup`을 위해 사용.  
+> 。method에 선언하여 사용.
 >- **`@PostConstruct`** : 
 。`Spring Bean`의 instance를 생성 및 의존성 주입이 완료될 경우 자동으로 `@PostConstruct`로 Annotation한 `initialization method`를 호출하여 `Spring Bean`을 초기화.
 。`@PostConstruct`가 선언된 method는 해당 Class를 참조하기 전에 먼저 호출되어야한다.
