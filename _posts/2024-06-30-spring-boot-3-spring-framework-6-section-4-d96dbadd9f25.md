@@ -78,8 +78,8 @@ public class LazyInitializationLauncherApp {
 Spring Bean Scope
 -
 >- **Spring Bean Scope 종류**
- 。Spring Bean은 각자 다른 Scope를 가질 수 있다.
- 。`@Scope` Annotation을 통해 설정이 가능하다.
+> 。Spring Bean은 각자 다른 Scope를 가질 수 있다.  
+> 。`@Scope` Annotation을 통해 설정이 가능하다.
 >>- **Singleton** : 
 `@Scope(value= ConfigurableBeanFactory.SCOPE_SINGLETON)` ▶ default로 설정됨.
 。Class 객체의 instance를 한개만 생성하게 하는 패턴으로서, 메모리 절약을 위해 instance가 필요할 때 동일한 instance를 일일이 생성하지 않고 기존의 instance를 가져와 활용하는 기법.
@@ -99,12 +99,12 @@ Spring Bean Scope
 >>- <br>
       <br>
 >>- **Prototype** : 
-。`@Scope(value = ConfigurableBeanFactory.SCOPE_PROTOTYPE)`를 이용하여 선언.
-      ▶Class 객체에서 생성되는 `Spring Bean` instance의 `Scope`를 `Prototype`으로 설정.
-
-。`Spring Context` 당 복수의 `Context Instance`가 존재할 수 있음.
-。`Spring Bean` Class 객체 참조 시 매번 새로운 Spring Bean Instance가 생성되어 반환.
-   ▶ `Prototype` 선언 시 Spring은 `Spring Bean`의 생성 및 의존성 주입만 관여하고 더는 관리하지 않는다.
+>> 。`@Scope(value = ConfigurableBeanFactory.SCOPE_PROTOTYPE)`를 이용하여 선언.  
+>> ▶Class 객체에서 생성되는 `Spring Bean` instance의 `Scope`를 `Prototype`으로 설정.
+>>
+>> 。`Spring Context` 당 복수의 `Context Instance`가 존재할 수 있음.  
+>> 。`Spring Bean` Class 객체 참조 시 매번 새로운 Spring Bean Instance가 생성되어 반환.  
+>> ▶ `Prototype` 선언 시 Spring은 `Spring Bean`의 생성 및 의존성 주입만 관여하고 더는 관리하지 않는다.
        >>> **Session Bean**
        。Business Application 구현 시 가장 많이 활용되는 Bean
 >>>- **Stateless Session Bean**
@@ -117,7 +117,7 @@ Spring Bean Scope
 >- <br>
       <br>
 >- **Web application 관련 Scope 종류**
-        。일반 Spring Application이 아닌, SpringMVC Web Application에서만 사용. ( 웹환경에서만 동작하는 Scope )
+> 。일반 Spring Application이 아닌, SpringMVC Web Application에서만 사용. ( 웹환경에서만 동작하는 Scope )
 >>- **Request scope** :
 。`HTTP Request` 당 하나의 instance가 할당.
       <br>

@@ -190,11 +190,11 @@ public class UserCreateRequest {
   > 。`Controller`에서 전달된 `JSON`을  `Message Converter`를 통해 `DTO`로 `역직렬화` 하거나 반환하는 `DTO`를 `HTTP Message`에 맞는 데이터( `JSON` 등 )으로 `직렬화`
   >>  **```JacksonHttpMessageConverters```**  
   >> 。`Spring Boot`의 기본 **`Http Message Converter`**
-
-   。`잭슨 라이브러리`를 활용해서 `객체`로 `컨버전`을 수행
-
-  。**`@RequestBody`, ```@ResponseBody```**에 포함되어 있음.
-  ▶ 해당 `Message Converter`로 `POJO`를 전달 시 `JSON Conversion`하거나 `JSON` 전달 시 `POJO`로 `매핑`하는 역할을 수행.
+>>
+>> 。`잭슨 라이브러리`를 활용해서 `객체`로 `컨버전`을 수행
+>>
+>> 。**`@RequestBody`, ```@ResponseBody```**에 포함되어 있음.  
+>> ▶ 해당 `Message Converter`로 `POJO`를 전달 시 `JSON Conversion`하거나 `JSON` 전달 시 `POJO`로 `매핑`하는 역할을 수행.
 
 URL 패턴에 포함된 매개변수를 수신하는 어노테이션
 -

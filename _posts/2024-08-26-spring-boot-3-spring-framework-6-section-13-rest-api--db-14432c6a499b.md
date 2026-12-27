@@ -730,7 +730,7 @@ Postgres DB와 Spring Boot 연결하기 [참고](https://positive-impactor.tisto
 > > >
 > > > > **`Dialect`** :  
 > > > > 。`JPA` 또는 `Hibernate`에서 사용하는 특정 DB에 해당하는 SQL문법과 기능을 정의한 설정.  
-> > > > ▶ 각 DB( `MySQL` , `PostgreSQL` , `Oracle` )등은 공통적으로 SQL 표준을 따르지만, 각각 조금씩 차이가 발생하는 SQL 문법을 가지므로** `Hibernate`는 해당 문법/기능적 차이를 `Dialect`를 통해 자동으로 조정**.
+> > > > ▶ 각 DB( `MySQL` , `PostgreSQL` , `Oracle` )등은 공통적으로 SQL 표준을 따르지만, 각각 조금씩 차이가 발생하는 SQL 문법을 가지므로 **`Hibernate`는 해당 문법/기능적 차이를 `Dialect`를 통해 자동으로 조정**.
 > > >
 > > > > **주요 `Dialect`**
 > > > >

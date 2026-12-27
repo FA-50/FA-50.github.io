@@ -47,9 +47,9 @@ last_modified_at: 2026-06-27 20:32:50 +0900
     
     
 >**`RNN` ( Recurrent Neural Network )**
-    。현 시점의 `은닉층`을 구현 시 이전 시점의 `은닉층`을 추가반영.
-
-    。보통 `RNN` / `LSTM`의 활성화함수는 $tanh$ 함수를 사용
+> 。현 시점의 `은닉층`을 구현 시 이전 시점의 `은닉층`을 추가반영.
+>
+> 。보통 `RNN` / `LSTM`의 활성화함수는 $tanh$ 함수를 사용
 ![](/assets/images/velog/be4782c81a6da70e19632d2d0763552e2677aa1e0262f501ea7a54f6f1a3191f.png)
 ![](/assets/images/velog/7795339d42c465fb1781f18d31212772cd3aee1f21dc219e1b24551474d4cd9a.png)
 ![](/assets/images/velog/922c0af4040347e1f1ce2cb3bb5e8ecd7f1c8cf197c0360a0648c135029efdcf.png)

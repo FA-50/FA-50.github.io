@@ -176,7 +176,7 @@ last_modified_at: 2026-07-18 18:26:00 +0900
 > > `AWS 인증 라이브러리` : ``aws-actions/configure-aws-credentials@v4``  
 > > `ECR 로그인 라이브러리` : `aws-actions/amazon-ecr-login@v2`
 > >
-> > 。`Github Actions` 내 불러온 `프로젝트`의** `Dockerfile`을 기반으로 `도커 이미지 빌드` 후 `ECR Repository`에 `Docker push`하여 `ECR`에 전달**하는 `step` 작성
+> > 。`Github Actions` 내 불러온 `프로젝트`의 **`Dockerfile`을 기반으로 `도커 이미지 빌드` 후 `ECR Repository`에 `Docker push`하여 `ECR`에 전달**하는 `step` 작성
 > >
 > > [도커 이미지 빌드](https://velog.io/@wjdtn747/Docker-%EB%8F%84%EC%BB%A4-%EC%9D%B4%EB%AF%B8%EC%A7%80-%EB%B9%8C%EB%93%9C-%EB%B0%8F-%EC%97%85%EB%A1%9C%EB%93%9C)
 > >

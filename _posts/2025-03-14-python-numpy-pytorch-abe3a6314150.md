@@ -42,7 +42,7 @@ Python
  。`string.punctuation`을 통해 구두점을 확인 가능
   
  > **`정규표현식` ( `Regex` : Regular Expression )**
-      。`문자열`에서 특정 `패턴`을 검색, 처리하기 위한 문법체계
+> 。`문자열`에서 특정 `패턴`을 검색, 처리하기 위한 문법체계
 <br> 
       > **`정규표현식` 문법**
 
@@ -79,7 +79,7 @@ Python
       <br>
       >- **`\s`** : 공백문자( ` ` , `탭` )를 포함하는 문자열 선택
   >> **`Regex` 예시**
-      。`[A-Z]\w+` : 대문자 영문자로 시작하는 단어를 선택
+>> 。`[A-Z]\w+` : 대문자 영문자로 시작하는 단어를 선택
    
       
 
@@ -90,14 +90,14 @@ Python
       
       
 > **`PyTorch`** : 
-    。딥러닝 및 신경망 모형을 훈련 및 구현하는데 활용되는 `Python Machine Learning Library`.
-    ▶ `GPU`를 통한 고속연산이 가능.
-
-。기존 `Tensor`에서 많이 개선되었으며, `Gradient`를 자동으로 계산하여 `ANN`의 구현이 간편.
+> 。딥러닝 및 신경망 모형을 훈련 및 구현하는데 활용되는 `Python Machine Learning Library`.  
+> ▶ `GPU`를 통한 고속연산이 가능.
+>
+> 。기존 `Tensor`에서 많이 개선되었으며, `Gradient`를 자동으로 계산하여 `ANN`의 구현이 간편.
 
  > **`torch`** : `import torch as t`
   >- **`t.utils.data.DataLoader(데이터셋, batch_size=배치데이터수, shuffle=Boolean)`**
-      。미니배치학습을 수행하기위한 데이터로더
+> 。미니배치학습을 수행하기위한 데이터로더
       <br>
   >- **`t.optim.Adam(모형매개변수, lr=학습율)`** : 
       。`adam` 형식의 `optimizer`객체를 생성.
@@ -107,14 +107,14 @@ Python
         ▶ `배치 학습` 중 매 `iteration`마다 `gradient`를 초기화하여 누적하는 것을 방지
 
   >**`optimizer객체.step()`**
-       。모형의 매개변수를 update.
+> 。모형의 매개변수를 update.
         <br>
 >- **`t.argmax(tensor)`** :
         `tensor`에서 가장 큰 값의 index를 반환.
 
 
  > **`torchvision`** : `import torchvision`
-        。이미지 데이터의 처리, 변환을 수행하는 모듈
+> 。이미지 데이터의 처리, 변환을 수행하는 모듈
 <br>
         >- **`torchvision.datasets`** : `import torchvision.datasets as datasets`
 
@@ -122,13 +122,13 @@ Python
       。`MNIST` 데이터셋을 생성.
       <BR>
 >- **`torchvision.transforms`** : `import torchvision.transforms as transforms`
-      。`이미지`를 `Tensor`로 변환 및 `정규화`를 수행하는 역할을 수행.
+> 。`이미지`를 `Tensor`로 변환 및 `정규화`를 수행하는 역할을 수행.
         ex)
         ![](/assets/images/velog/e9c4014f47f4ff46f731adfe87d88a73d6e0be6e5f4f06a7e96f03dbc37fb8bd.png)
 ▶ `0.5, 0.5` 를 평균으로 갖는 값으로 `정규화` 후 변환.
 <br>
 >- **`torch.nn`** 
-        。`Neural Network` 모형을 구현하는 모듈
+> 。`Neural Network` 모형을 구현하는 모듈
         `import torch.nn as nn`
         >>>- **`nn.Module`** : 
         。`Pytorch`의 모든 신경망의 기본 Class.
@@ -181,7 +181,7 @@ Python
         ▶ 해당 기능은 `forward()`에서 활용. 
                   <br>
  >>>- **`torch.nn.RNN(input_size, hidden_size, num_layers, nonlinearity,batch_first,Bidirectional)`**
-   。`RNN` Layer를 구현하는 `pytorch` module
+>>> 。`RNN` Layer를 구현하는 `pytorch` module
  ![](/assets/images/velog/bf19c0607d01f2a2fc2840c9329eccb600bc6982201b87931bf3c9393e7072e1.png)  
   **`torch.nn.RNN`의 입력 / 출력 차원**    
  **`input`** : [ `input` 데이터 , $h_0$ ]

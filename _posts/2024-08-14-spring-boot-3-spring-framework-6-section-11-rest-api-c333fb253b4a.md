@@ -213,8 +213,8 @@ image:
 > > > ▶ `RESTful Web`의 `Controller`를 지정하기위한 역할로 `REST API` 개발 시 주로 사용.
 > > >
 > > > 。**기존의 `@Controller`와 `@ResponseBody` 가 결합된 Annotation**  
-> > > ▶ `@Controller`에 의한 `Controller Method`의** Mapping된 URL을 노출하는 역할 수행.**  
-> > > ▶ `@RestController` 선언시 `Controller Method`에 자동 적용된 `@ResponseBody`에 의해 모든 `Controller Method`의** return type을 `JSON`, `XML` format으로 변환**하여 response로 전송.
+> > > ▶ `@Controller`에 의한 `Controller Method`의 **Mapping된 URL을 노출하는 역할 수행.**  
+> > > ▶ `@RestController` 선언시 `Controller Method`에 자동 적용된 `@ResponseBody`에 의해 모든 `Controller Method`의 **return type을 `JSON`, `XML` format으로 변환**하여 response로 전송.
 > >
 > > > **```@RequestBody```**  
 > > > 。Client에서 `Spring Bean instance` 구축에 필요한 `Object type`의 Data를 `HTTP Request Body`에 담아 `Spring`의 `Controller Method`와 Mapping된 URL로 전송할 경우, `Controller Method`에서는 ```@RequestBody```가 선언된 `Spring Bean`의 매개변수로 선언 시 Client에서 전송하는 `HTTP Request Body`의 Data와 Mapping하여 전달됨.  
@@ -1135,8 +1135,8 @@ public class UserResource {
 > > > ▶ `RESTful Web`의 `Controller`를 지정하기위한 역할로 `REST API` 개발 시 주로 사용.
 > > >
 > > > 。**기존의 `@Controller`와 `@ResponseBody` 가 결합된 Annotation**  
-> > > ▶ `@Controller`에 의한 `Controller Method`의** Mapping된 URL을 노출하는 역할 수행.**  
-> > > ▶ `@RestController` 선언시 `Controller Method`에 자동 적용된 `@ResponseBody`에 의해 모든 `Controller Method`의** return type을 `JSON`, `XML` format으로 변환**하여 response로 전송.
+> > > ▶ `@Controller`에 의한 `Controller Method`의 **Mapping된 URL을 노출하는 역할 수행.**  
+> > > ▶ `@RestController` 선언시 `Controller Method`에 자동 적용된 `@ResponseBody`에 의해 모든 `Controller Method`의 **return type을 `JSON`, `XML` format으로 변환**하여 response로 전송.
 > >
 > > > **```@RequestBody```**  
 > > > 。Client가 필요한 데이터를 Request하기 위해 `JSON` format data를 `HTTP Request Body`에 담아 Server( = Application )로 전송.  

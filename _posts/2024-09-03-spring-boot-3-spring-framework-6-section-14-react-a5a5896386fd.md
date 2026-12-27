@@ -573,10 +573,10 @@ return (
 >> 。`Global State`를 제공
 
    >>>- **`value={{ State변수 }}`** :
-        。`Context`를 통해 데이터를 `Component Tree`로 전달하는 역할을 수행.
-          ▶ `value` 속성에 전달할 데이터를 정의하면 모든 자식 Component가 데이터에 전역적으로 접근할 수 있음.
-
-        。`value` 속성 설정 시 다른 Component에서 `useContext(전달된Context객체)`를 통해 새로운 `Context객체` 생성 시 `{ State변수 : State변수값 }` 으로 생성됨.
+>>> 。`Context`를 통해 데이터를 `Component Tree`로 전달하는 역할을 수행.  
+>>> ▶ `value` 속성에 전달할 데이터를 정의하면 모든 자식 Component가 데이터에 전역적으로 접근할 수 있음.
+>>>
+>>> 。`value` 속성 설정 시 다른 Component에서 `useContext(전달된Context객체)`를 통해 새로운 `Context객체` 생성 시 `{ State변수 : State변수값 }` 으로 생성됨.
         >>- <br>
             <br>
 >>- **`useContext(전달된Context객체)`** :   

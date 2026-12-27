@@ -34,14 +34,14 @@ image:
  > 。`Encoding`은 `Decoding`을 통해 원래의 데이터로 복원이 가능.   
  > 。데이터의 호환성을 보장하며, 주로
      >> **`Encoding` 대표 예시** : ( `Base64` , `Wav` , `MP3` )
-     >>- **`base64`** 
-       。이진 `Binary Data`를  64개로 구성된 `ASCII` 문자 데이터로 `Encoding`하여 변환.
-              ▶ **데이터( `JSON` , `XML` , `Binary Data` 등 )를 `TEXT`로 변환하여 안전하게 전송이 가능.**
-
-    。단순 `Encoding` 방식이므로, **보안성이 없어 암호화 목적으로는 사용하지 않음**.
-                ▶ `Basic Authentication`의 `header`를 획득 시 `decoding`하여 쉽게 사용자의 `ID`와 `PW`를 획득할 수 있으므로.
-
-       。**양방향변환**으로서 `Base64`로 `Encoding`한 `Text` 데이터는 다시 `Decoding`하면서 원본으로 복원 할 수 있다.
+>>- **`base64`** 
+>> 。이진 `Binary Data`를  64개로 구성된 `ASCII` 문자 데이터로 `Encoding`하여 변환.  
+>> ▶ **데이터( `JSON` , `XML` , `Binary Data` 등 )를 `TEXT`로 변환하여 안전하게 전송이 가능.**
+>>
+>> 。단순 `Encoding` 방식이므로, **보안성이 없어 암호화 목적으로는 사용하지 않음**.  
+>> ▶ `Basic Authentication`의 `header`를 획득 시 `decoding`하여 쉽게 사용자의 `ID`와 `PW`를 획득할 수 있으므로.
+>>
+>> 。**양방향변환**으로서 `Base64`로 `Encoding`한 `Text` 데이터는 다시 `Decoding`하면서 원본으로 복원 할 수 있다.
   >>> **`Base64` 활용**
  >>>-  `image`, `file` Data의 `binary data`를 `Text`로 `Encoding` 후 전송하여 다시 `binary data`로 `Decoding`하여 활용.
               <BR>
@@ -223,7 +223,7 @@ SecurityContextHolder
 >>>> ▶  Client에서 전송된 `HTTP Request`의 `HTTP Basic Authentication` 인증정보가 포함된 `Authentication instance`
 >>>>- **`principal`** :   
 >>>> 。인증된 사용자의 세부정보를 의미.
-             ▶ 보통 `UserDetails` instance를 포함.
+>>>> ▶ 보통 `UserDetails` instance를 포함.
              <br>
 >>>>- **`credentials`**  
 >>>> 。사용자가 인증 시 입력한 정보 ( ex. `username`, `password` )  
@@ -324,8 +324,8 @@ SecurityContextHolder
   >>> **`Security Filter Chain` 핵심적인 기능**
     >>>- Controller에 Mapping된 모든 `URL`이 보호.
   >>>- 승인되지 않은 요청에 대해서는 로그인 양식이 표현됨.
-
-  ▶ URL로 `Http Request`가 전송되었을때, ```SecurityFilterChain```의 필터를 통해 사용자가 인증(Authenticate)되지 않은 경우, `Login Form`을 표시하는 역할을 수행.
+>>>
+>>> ▶ URL로 `Http Request`가 전송되었을때, ```SecurityFilterChain```의 필터를 통해 사용자가 인증(Authenticate)되지 않은 경우, `Login Form`을 표시하는 역할을 수행.
 
  
 
