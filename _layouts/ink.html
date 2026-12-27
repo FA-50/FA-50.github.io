@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{% seo %}
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="{{ site.title | escape }}">
+<link rel="icon" type="image/svg+xml" href="/assets/ink/mark.svg">
+<script>try{if(localStorage.getItem('ink3.light')==='true')document.documentElement.className='light'}catch(e){}</script>
+<link rel="stylesheet" href="/assets/ink/read.css">
+<script defer src="/assets/ink/site.js"></script>
+{% if page.math %}
+<script defer src="/assets/js/data/mathjax.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+{% endif %}
+</head>
+<body>
+<header>
+<a href="/" class="logo"><span>i</span>wjdtn747.log</a><div class="fill"></div>
+<button id="theme" aria-label="테마 전환" title="테마 전환"></button>
+<a class="round" href="/?search=1" data-icon="Search" aria-label="검색"></a>
+<a id="new" href="/archives/">전체 글</a>
+<button id="menu" aria-label="메뉴" aria-expanded="false"><span class="avatar"></span><i data-icon="ChevronDown"></i></button>
+<div id="more" hidden><a href="/">블로그 홈</a><a href="/?tab=series">시리즈</a><a href="/?tab=liked">좋아한 글</a><a href="/categories/">카테고리</a><a href="/tags/">태그</a><a href="/about/">소개</a><a href="https://github.com/FA-50">GitHub ↗</a></div>
+</header>
+<main id="page">{{ content }}</main>
+<dialog id="zoom"><button id="exit" data-icon="X" aria-label="닫기"></button></dialog>
+<div id="notice" role="status" hidden></div>
+</body></html>

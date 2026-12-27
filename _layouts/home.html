@@ -1,0 +1,11 @@
+---
+layout: ink
+---
+<section class="profile"><span class="avatar"></span><div><h1>TopOfTheHead</h1><p>공부기록 블로그</p></div></section>
+<div class="info"><a href="/archives/">{{ site.posts.size }}개의 글</a><a href="/?tab=series">{{ site.data.ink_groups.size }}개의 시리즈</a></div>
+<nav><a href="/" class="active">글</a><a href="/?tab=series">시리즈</a><a href="/?tab=liked">좋아한 글</a></nav>
+{% assign entries = paginator.posts | default: site.posts %}
+{% for entry in entries limit: 10 %}
+<article class="entry"><a href="{{ entry.url | escape }}"><h2>{{ entry.title | escape }}</h2><p>{{ entry.excerpt | strip_html | truncate: 160 | escape }}</p></a><div class="row">{{ entry.date | date: "%Y년 %m월 %d일" }}</div></article>
+{% endfor %}
+<div class="line">{% if paginator.previous_page %}<a href="{{ paginator.previous_page_path }}">← 최신 글</a>{% endif %}<span class="fill"></span>{% if paginator.next_page %}<a href="{{ paginator.next_page_path }}">이전 글 →</a>{% endif %}</div>

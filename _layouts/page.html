@@ -1,0 +1,5 @@
+---
+layout: ink
+---
+<h1 class="headline">{{ page.title | escape }}</h1>
+<div class="prose">{% if page.url == '/about/' and content contains 'Add Markdown syntax' %}<h2>TopOfTheHead</h2><p>{{ site.description | escape }}</p><p><a href="https://github.com/FA-50">GitHub · FA-50</a></p>{% else %}{{ content }}{% endif %}</div>

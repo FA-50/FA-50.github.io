@@ -1,0 +1,6 @@
+---
+layout: ink
+---
+<h1 class="headline">카테고리</h1>
+{% assign groups = site.categories | sort %}
+<div class="tagrow">{% for item in groups %}<a class="pill" href="/?series={{ item[0] | url_encode }}">{{ item[0] | escape }} ({{ item[1].size }})</a>{% endfor %}</div>

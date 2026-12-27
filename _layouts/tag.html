@@ -1,0 +1,5 @@
+---
+layout: ink
+---
+<h1 class="headline">{{ page.title | escape }}</h1>
+{% for post in page.posts %}<a class="record" href="{{ post.url | escape }}"><time>{{ post.date | date: "%Y.%m.%d" }}</time>{{ post.title | escape }}</a>{% endfor %}

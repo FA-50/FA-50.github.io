@@ -1,0 +1,30 @@
+---
+layout: ink
+---
+{% assign group = page.categories | last %}{% assign chapters = site.data.ink_groups[group] %}
+<div class="rail"><div class="tools" id="railTools"></div></div>
+<aside class="toc"><section><div id="sizing"></div><div id="sideTOC"></div></section></aside>
+<article data-url="{{ page.url | escape }}">
+<div class="head">
+<h1 class="headline">{{ page.title | escape }}</h1>
+<div class="byline"><a href="/"><b>TopOfTheHead</b></a><span>·</span><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y년 %-m월 %-d일" }}</time><span class="fill"></span><a class="act" href="/archives/">목록</a></div>
+<div class="tagrow">{% for t in page.tags %}<a class="pill" href="/?tag={{ t | url_encode }}">{{ t | escape }}</a>{% endfor %}</div>
+<div class="compact" id="smallTools"></div>
+{% if group and page.ink_position %}
+<section class="volume"><h2><a href="/?series={{ group | url_encode }}">{{ group | escape }}</a></h2>
+<div class="flips"><button id="toggle" aria-expanded="false"><i data-icon="ChevronDown"></i>목록 보기</button><div class="fill"></div>
+<small>{{ page.ink_position }}/{{ chapters.size }}</small>
+{% assign prev = page.ink_position | minus: 2 %}{% assign nex = page.ink_position %}
+{% if prev >= 0 %}<a aria-label="이전 글" href="{{ chapters[prev].url | escape }}" title="{{ chapters[prev].title | escape }}" data-icon="ChevronLeft"></a>{% else %}<span data-icon="ChevronLeft" class="dim"></span>{% endif %}
+{% if nex < chapters.size %}<a aria-label="다음 글" href="{{ chapters[nex].url | escape }}" title="{{ chapters[nex].title | escape }}" data-icon="ChevronRight"></a>{% else %}<span data-icon="ChevronRight" class="dim"></span>{% endif %}
+</div>
+<ol id="chapters" hidden>{% for c in chapters %}<li{% if c.url == page.url %} class="active"{% endif %}><a href="{{ c.url | escape }}">{{ c.title | escape }}</a></li>{% endfor %}</ol>
+</section>{% endif %}
+</div>
+<details class="mobileToc" hidden><summary>목차</summary><div></div></details>
+<div id="content" class="content prose"><!--ink-body-start-->{{ content }}<!--ink-body-end--></div>
+</article>
+<div class="links">
+{% if page.previous %}<a class="next" href="{{ page.previous.url | escape }}"><i data-icon="ArrowLeft"></i><div><small>이전 포스트</small>{{ page.previous.title | escape }}</div></a>{% endif %}
+{% if page.next %}<a class="next" href="{{ page.next.url | escape }}"><div><small>다음 포스트</small>{{ page.next.title | escape }}</div><i data-icon="ArrowRight"></i></a>{% endif %}
+</div>
