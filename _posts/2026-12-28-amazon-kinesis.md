@@ -3,7 +3,7 @@ date: 2026-12-28 11:57:39 +0900
 render_with_liquid: false
 permalink: /posts/amazon-kinesis/
 title: "Amazon Kinesis"
-categories: []
+categories: ["클라우드 / AWS"]
 tags: []
 math: true
 ---
