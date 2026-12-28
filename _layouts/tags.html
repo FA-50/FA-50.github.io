@@ -1,6 +1,6 @@
 ---
 layout: ink
 ---
-<h1 class="headline">태그</h1>
-{% assign groups = site.tags | sort %}
-<div class="tagrow">{% for item in groups %}<a class="pill" href="/?tag={{ item[0] | url_encode }}">{{ item[0] | escape }} ({{ item[1].size }})</a>{% endfor %}</div>
+<h1 class="headline">시리즈</h1>
+<p><a href="/?tab=series">전체 시리즈 보기 →</a></p>
+<script>location.replace('/?tab=series')</script>

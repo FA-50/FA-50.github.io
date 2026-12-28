@@ -9,6 +9,21 @@ Jekyll::Hooks.register :site, :pre_render do |site|
     groups[group] << { 'title' => post.data['title'], 'url' => post.url }
     post.data['ink_position'] = groups[group].size
   end
+  orders = site.data['fa50_series'] || {}
+  docs = site.posts.docs.each_with_object({}) { |p, h| h[p.url] = p }
+  groups.each do |name, chapters|
+    next unless orders[name].is_a?(Array)
+    ranks = orders[name].each_with_index.to_h
+    chapters.sort_by! do |entry|
+      p = docs.fetch(entry['url'])
+      [ranks.fetch(File.basename(p.path), ranks.size), p.data['ink_position']]
+    end
+    chapters.each_with_index do |entry, i|
+      p = docs.fetch(entry['url'])
+      p.data['ink_position'] = i + 1
+      p.data['fa50_rank'] = i + 1
+    end
+  end
   site.data['ink_groups'] = groups.to_h
 end
 
@@ -27,8 +42,8 @@ Jekyll::Hooks.register :site, :post_write do |site|
     html = post.output.to_s.split('<!--ink-body-start-->',2)[1].to_s.split('<!--ink-body-end-->',2).first.to_s
     text = CGI.unescapeHTML(html.gsub(/<script\b.*?<\/script>|<style\b.*?<\/style>/mi,' ').gsub(/<[^>]*>/m,' ')).gsub(/\s+/,' ').strip
     intro = CGI.unescapeHTML(html.gsub(/<pre\b.*?<\/pre>|<script\b.*?<\/script>|<style\b.*?<\/style>/mi,' ').gsub(/<[^>]*>/m,'')).gsub(/\s+/,' ').strip
-    cards << { 'url'=>url, 'title'=>d['title'].to_s, 'date'=>post.date.strftime('%Y-%m-%d'),
-               'categories'=>Array(d['categories']).map(&:to_s), 'tags'=>Array(d['tags']).map(&:to_s),
+    cards << { 'rank'=>d['fa50_rank'], 'url'=>url, 'title'=>d['title'].to_s, 'date'=>post.date.strftime('%Y-%m-%d'),
+               'categories'=>Array(d['categories']).map(&:to_s),
                'cover'=>cover.to_s, 'body'=>(intro.empty? ? text : intro)[0,190] }
     search << [url,text.downcase]
   end

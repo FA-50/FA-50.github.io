@@ -8,7 +8,7 @@ layout: ink
 <div class="head">
 <h1 class="headline">{{ page.title | escape }}</h1>
 <div class="byline"><a href="/"><b>이정수</b></a><span>·</span><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y년 %-m월 %-d일" }}</time><span class="fill"></span><a class="act" href="/archives/">목록</a></div>
-<div class="tagrow">{% for t in page.tags %}<a class="pill" href="/?tag={{ t | url_encode }}">{{ t | escape }}</a>{% endfor %}</div>
+
 <div class="compact" id="smallTools"></div>
 {% if group and page.ink_position %}
 <section class="volume"><h2><a href="/?series={{ group | url_encode }}">{{ group | escape }}</a></h2>
@@ -24,7 +24,14 @@ layout: ink
 <details class="mobileToc" hidden><summary>목차</summary><div></div></details>
 <div id="content" class="content prose"><!--ink-body-start-->{{ content }}<!--ink-body-end--></div>
 </article>
+{% if page.fa50_rank %}
+<div class="links">
+{% if prev >= 0 %}<a class="next" href="{{ chapters[prev].url | escape }}"><i data-icon="ArrowLeft"></i><div><small>시리즈 이전 글</small>{{ chapters[prev].title | escape }}</div></a>{% endif %}
+{% if nex < chapters.size %}<a class="next" href="{{ chapters[nex].url | escape }}"><div><small>시리즈 다음 글</small>{{ chapters[nex].title | escape }}</div><i data-icon="ArrowRight"></i></a>{% endif %}
+</div>
+{% else %}
 <div class="links">
 {% if page.previous %}<a class="next" href="{{ page.previous.url | escape }}"><i data-icon="ArrowLeft"></i><div><small>이전 포스트</small>{{ page.previous.title | escape }}</div></a>{% endif %}
 {% if page.next %}<a class="next" href="{{ page.next.url | escape }}"><div><small>다음 포스트</small>{{ page.next.title | escape }}</div><i data-icon="ArrowRight"></i></a>{% endif %}
 </div>
+{% endif %}

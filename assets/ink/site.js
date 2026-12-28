@@ -27,27 +27,47 @@ function date(t){return t.slice(0,10).replace(/^(\d+)-0?(\d+)-0?(\d+)$/,'$1년 $
 function indexRow(p){
  p.name=p.url
  p.seriesName=p.categories.at(-1)||''
- p.search=[p.title,p.url,...p.categories,...p.tags,p.body].join(' ').toLowerCase()
+ p.search=[p.title,p.url,...p.categories,p.body].join(' ').toLowerCase()
  if(!p.cover.startsWith('/assets/')&&!p.cover.startsWith('https://'))p.cover=''
  return p
 }
 function cover(url){
  return url?'<img class="cover" loading="lazy" alt="" src="'+esc(url)+'">':''
 }
-function pills(p){return '<div class="tagrow">'+p.tags.map(t=>'<a class="pill" href="/?tag='+enc(t)+'">'+esc(t)+'</a>').join('')+'</div>'}
+function seriesBadge(p){
+ return p.seriesName?'<div class="tagrow"><a class="pill" href="/?series='+enc(p.seriesName)+'">'+esc(p.seriesName)+'</a></div>':''
+}
 function card(p){
- return '<article class="entry"><a href="'+esc(p.url)+'">'+cover(p.cover)+'<h2>'+esc(p.title)+'</h2><p>'+esc(p.body)+'</p></a>'+pills(p)+'<div class="row">'+date(p.date)+(p.seriesName?' <span>·</span><a href="/?series='+enc(p.seriesName)+'">'+esc(p.seriesName)+'</a>':'')+'<span>·</span><button class="heart '+(liked.has(p.name)?'liked':'')+'" data-like="'+esc(p.name)+'" aria-label="좋아요" aria-pressed="'+liked.has(p.name)+'">'+icon('Heart')+' '+Number(liked.has(p.name))+'</button></div></article>'
+ return '<article class="entry"><a href="'+esc(p.url)+'">'+cover(p.cover)+'<h2>'+esc(p.title)+'</h2><p>'+esc(p.body)+'</p></a>'+seriesBadge(p)+'<div class="row">'+date(p.date)+'<span>·</span><button class="heart '+(liked.has(p.name)?'liked':'')+'" data-like="'+esc(p.name)+'" aria-label="좋아요" aria-pressed="'+liked.has(p.name)+'">'+icon('Heart')+' '+Number(liked.has(p.name))+'</button></div></article>'
 }
 function feed(){
- const tab=params.get('tab')||'posts',tag=params.get('tag'),cat=params.get('series'),all=tab==='liked'?posts.filter(p=>liked.has(p.name)):posts
- let groups=new Map()
- all.forEach(p=>p.tags.forEach(t=>groups.set(t,(groups.get(t)||0)+1)))
- const filters=[['전체보기',all.length],...Array.from(groups.entries()).sort((a,b)=>b[1]-a[1])]
+ if(params.has('tag')){
+  const old=params.get('tag')
+  params.delete('tag')
+  if(!params.has('series')){
+   if(series.has(old)){params.set('series',old);params.delete('tab')}
+   else params.set('tab','series')
+  }
+  history.replaceState(null,'','/?'+params.toString())
+ }
+ const cat=params.get('series'),tab=(cat!==null&&params.get('tab')==='series')?'posts':params.get('tab')||'posts'
+ const all=tab==='liked'?posts.filter(p=>liked.has(p.name)):posts
+ const groups=new Map()
+ all.forEach(p=>groups.set(p.seriesName,(groups.get(p.seriesName)||0)+1))
+ const filters=[[null,all.length],...[...groups.entries()].sort(([a,n],[b,m])=>!a?1:!b?-1:m-n||a.localeCompare(b,'ko'))]
+ const filterName=t=>t===null?'전체보기':t||'시리즈 없음'
  const profile=page.querySelector('.hangar').outerHTML
  const tabs='<nav>'+[['posts','최근 글'],['series','시리즈'],['liked','좋아한 글']].map(([k,v])=>'<a class="'+(tab===k?'active':'')+'" href="/?tab='+k+'">'+v+'</a>').join('')+'</nav>'
- const buttons=filters.map(([t,n],i)=>'<button data-filter="'+i+'" class="'+((i?tag===t:!tag&&!cat)?'active':'')+'">'+esc(t)+'<small>('+n+')</small></button>').join('')
- page.innerHTML=profile+tabs+'<div class="archive">'+(tab!=='series'?'<aside class="filters"><h3>태그 목록</h3>'+buttons+'</aside>':'')+'<div class="bar">'+(tab!=='series'?'<select aria-label="태그" id="mobileFilter">'+filters.map(([t,n],i)=>'<option value="'+i+'" '+(tag===t?'selected':'')+'>'+esc(t)+' ('+n+')</option>').join('')+'</select>':'')+'<label class="search">'+icon('Search')+'<input id="q" aria-label="검색" placeholder="'+(tab==='series'?'시리즈 검색':'이 블로그의 전체 글 검색')+'"></label></div><div id="results"></div><button id="load" class="load" hidden>더 보기</button></div>'
- const filter=i=>{location.href='/?tab='+tab+(+i?'&tag='+enc(filters[i][0]):'')}
+ const buttons=filters.map(([t,n],i)=>'<button data-filter="'+i+'" class="'+((cat===t)?'active':'')+'">'+esc(filterName(t))+'<small>('+n+')</small></button>').join('')
+ page.innerHTML=profile+tabs+'<div class="archive">'+(tab!=='series'?'<aside class="filters"><h3>시리즈 목록</h3>'+buttons+'</aside>':'')+'<div class="bar">'+(tab!=='series'?'<select aria-label="시리즈" id="mobileFilter">'+filters.map(([t,n],i)=>'<option value="'+i+'" '+(cat===t?'selected':'')+'>'+esc(filterName(t))+' ('+n+')</option>').join('')+'</select>':'')+'<label class="search">'+icon('Search')+'<input id="q" aria-label="검색" placeholder="'+(tab==='series'?'시리즈 검색':'이 블로그의 전체 글 검색')+'"></label></div><div id="results"></div><button id="load" class="load" hidden>더 보기</button></div>'
+ const filter=i=>{
+  const url=new URL(location.href)
+  url.searchParams.delete('series')
+  if(+i)url.searchParams.set('series',filters[i][0])
+  url.searchParams.delete('q')
+  if(tab==='posts')url.searchParams.delete('tab')
+  location.assign(url.href)
+ }
  $$('[data-filter]').forEach(b=>b.onclick=()=>filter(b.dataset.filter))
  if($('mobileFilter'))$('mobileFilter').onchange=e=>filter(e.target.value)
  const q=$('q'),results=$('results')
@@ -67,10 +87,11 @@ function feed(){
   let rows,html
   if(tab==='series'){
    rows=[...series].reverse().filter(([name])=>words.every(w=>name.toLowerCase().includes(w)))
-   html='<div class="shelf">'+rows.slice(0,limit).map(([s,group])=>'<a href="/?series='+enc(s)+'"><div class="tile">'+icon('BookOpen')+cover(group.find(p=>p.cover)?.cover)+'</div><h2>'+esc(s)+'</h2><small>'+group.length+'개의 글 · '+date(group.at(-1).date)+'</small></a>').join('')+'</div>'
+   html='<div class="shelf">'+rows.slice(0,limit).map(([s,group])=>'<a href="/?series='+enc(s)+'"><div class="tile">'+icon('BookOpen')+cover(group.find(p=>p.cover)?.cover)+'</div><h2>'+esc(s)+'</h2><small>'+group.length+'개의 글 · '+date(group.map(p=>p.date).sort().at(-1))+'</small></a>').join('')+'</div>'
   }else{
-   rows=all.filter(p=>(!tag||p.tags.includes(tag))&&(!cat||p.categories.includes(cat))&&words.every(w=>p.search.includes(w)))
-   html=(cat||tag?'<h2><a href="/">←</a> '+esc(cat||tag)+' ('+rows.length+')</h2>':'')+rows.slice(0,limit).map(card).join('')
+   rows=all.filter(p=>(cat===null||p.seriesName===cat)&&words.every(w=>p.search.includes(w)))
+   if(cat && rows.some(p=>p.rank))rows.sort((a,b)=>(a.rank||Infinity)-(b.rank||Infinity))
+   html=(cat!==null?'<h2><a href="/">←</a> '+esc(filterName(cat))+' ('+rows.length+')</h2>':'')+rows.slice(0,limit).map(card).join('')
   }
   results.innerHTML=rows.length?html:'<div class="empty">'+(tab==='liked'&&!q.value?'하트를 누른 글이 여기에 표시돼요.':'검색 결과가 없어요.')+'</div>'
   $('load').hidden=limit>=rows.length
@@ -158,7 +179,7 @@ else if(location.pathname==='/'||location.pathname==='/index.html'){
    if(!series.has(p.seriesName))series.set(p.seriesName,[])
    series.get(p.seriesName).push(p)
   }
-  for(const group of series.values())group.reverse()
+  for(const group of series.values())group.reverse().sort((a,b)=>(a.rank||Infinity)-(b.rank||Infinity))
   feed()
  }).catch(()=>note('기본 글 목록을 표시합니다. 새로고침하면 검색을 다시 불러옵니다.'))
 }
@@ -196,7 +217,7 @@ async function lookup(){
    if(id!==generation)return
    const found=[]
    for(const p of items){
-    const title=p.title.toLowerCase(),meta=[title,...p.tags,...p.categories,p.body].join(' ').toLowerCase(),full=map?.get(p.url)||''
+    const title=p.title.toLowerCase(),meta=[title,...p.categories,p.body].join(' ').toLowerCase(),full=map?.get(p.url)||''
     if(words.every(w=>meta.includes(w)||full.includes(w)))found.push({p,score:title.includes(q)?2:words.every(w=>meta.includes(w))?1:0,full})
    }
    found.sort((a,b)=>b.score-a.score)
