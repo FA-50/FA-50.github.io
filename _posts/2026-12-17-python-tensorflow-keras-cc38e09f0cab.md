@@ -8,7 +8,7 @@ permalink: /posts/python-tensorflow-keras-cc38e09f0cab/
 math: true
 render_with_liquid: false
 velog_id: 9d5dae89-29be-4343-bfea-27af926e1e64
-last_modified_at: 2026-12-20 07:49:05 +0900
+last_modified_at: 2026-12-28 14:36:11 +0900
 image:
   path: /assets/images/velog/c66b4d3bfe347e650b8d1183fd9974854e30099fc63d4c8e1a83a4b657877c76.png
 ---
@@ -18,7 +18,7 @@ image:
 > ```
 
 > **`Tensorflow`**  
-> 。`딥러닝 모델`을 개바랗고 실행하기 위한 `프레임워크`
+> 。`딥러닝 모델`을 개발하고 실행하기 위한 `프레임워크`
 >
 > ```python
 > import tensorflow as tf
