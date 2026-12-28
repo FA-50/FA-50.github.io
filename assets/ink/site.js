@@ -1,13 +1,16 @@
 'use strict'
+// Read the version while this deferred script is executing.
+const buildVersion=new URL(document.currentScript.src).searchParams.get('v')
+const versionQuery=buildVersion?'?v='+encodeURIComponent(buildVersion):''
 const $=s=>document.getElementById(s), $$=s=>Array.from(document.querySelectorAll(s)),page=$('page')
-const icon=n=>'<svg aria-hidden="true"><use href="/assets/ink/icons.svg#'+n+'"/></svg>'
+const icon=n=>'<svg aria-hidden="true"><use href="/assets/ink/icons.svg'+versionQuery+'#'+n+'"/></svg>'
 const esc=t=>String(t??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')
 const params=new URLSearchParams(location.search),enc=encodeURIComponent
 
 const storage={get(k,def){try{return JSON.parse(localStorage.getItem('ink3.'+k))??def}catch{return def}},put(k,v){try{localStorage.setItem('ink3.'+k,JSON.stringify(v))}catch{}}}
 const files={}
 function dataFile(key){
- return files[key]??=fetch('/assets/ink/'+key+'.json').then(r=>{if(!r.ok)throw Error();return r.json()}).catch(err=>{delete files[key];throw err})
+ return files[key]??=fetch('/assets/ink/'+key+'.json'+versionQuery).then(r=>{if(!r.ok)throw Error();return r.json()}).catch(err=>{delete files[key];throw err})
 }
 const liked=new Set(storage.get('liked',[]))
 let posts=[],series=new Map(),font=storage.get('font',18),nt
