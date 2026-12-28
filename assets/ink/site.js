@@ -5,13 +5,17 @@ const esc=t=>String(t??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>
 const params=new URLSearchParams(location.search),enc=encodeURIComponent
 
 const storage={get(k,def){try{return JSON.parse(localStorage.getItem('ink3.'+k))??def}catch{return def}},put(k,v){try{localStorage.setItem('ink3.'+k,JSON.stringify(v))}catch{}}}
+const files={}
+function dataFile(key){
+ return files[key]??=fetch('/assets/ink/'+key+'.json').then(r=>{if(!r.ok)throw Error();return r.json()}).catch(err=>{delete files[key];throw err})
+}
 const liked=new Set(storage.get('liked',[]))
 let posts=[],series=new Map(),font=storage.get('font',18),nt
 function note(s){clearTimeout(nt);$('notice').textContent=s;$('notice').hidden=false;nt=setTimeout(()=>$('notice').hidden=true,2700)}
 function theme(light){
- document.documentElement.classList.toggle('light',light);$('theme').innerHTML=icon(light?'Moon':'Sun');storage.put('light',light)
+ document.documentElement.classList.toggle('light',light);$('theme').innerHTML=icon(light?'Moon':'Sun');try{localStorage.setItem('fa50.light',String(light))}catch{}
 }
-theme(storage.get('light',false));$('theme').onclick=()=>theme(!document.documentElement.classList.contains('light'))
+theme(document.documentElement.classList.contains('light'));$('theme').onclick=()=>theme(!document.documentElement.classList.contains('light'))
 $$('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon))
 $('menu').onclick=()=>{$('more').hidden=!$('more').hidden;$('menu').setAttribute('aria-expanded',String(!$('more').hidden))}
 document.addEventListener('click',e=>{if(!e.target.closest('#menu')){$('more').hidden=true;$('menu').setAttribute('aria-expanded','false')}})
@@ -36,8 +40,8 @@ function feed(){
  let groups=new Map()
  all.forEach(p=>p.tags.forEach(t=>groups.set(t,(groups.get(t)||0)+1)))
  const filters=[['전체보기',all.length],...Array.from(groups.entries()).sort((a,b)=>b[1]-a[1])]
- const profile='<section class="profile"><span class="avatar"></span><div><h1>TopOfTheHead</h1><p>공부기록 블로그</p></div></section><div class="info"><a href="/"><b>'+posts.length+'</b>개의 글</a><a href="/?tab=series"><b>'+series.size+'</b>개의 시리즈</a></div>'
- const tabs='<nav>'+[['posts','글'],['series','시리즈'],['liked','좋아한 글']].map(([k,v])=>'<a class="'+(tab===k?'active':'')+'" href="/?tab='+k+'">'+v+'</a>').join('')+'</nav>'
+ const profile=page.querySelector('.hangar').outerHTML
+ const tabs='<nav>'+[['posts','최근 글'],['series','시리즈'],['liked','좋아한 글']].map(([k,v])=>'<a class="'+(tab===k?'active':'')+'" href="/?tab='+k+'">'+v+'</a>').join('')+'</nav>'
  const buttons=filters.map(([t,n],i)=>'<button data-filter="'+i+'" class="'+((i?tag===t:!tag&&!cat)?'active':'')+'">'+esc(t)+'<small>('+n+')</small></button>').join('')
  page.innerHTML=profile+tabs+'<div class="archive">'+(tab!=='series'?'<aside class="filters"><h3>태그 목록</h3>'+buttons+'</aside>':'')+'<div class="bar">'+(tab!=='series'?'<select aria-label="태그" id="mobileFilter">'+filters.map(([t,n],i)=>'<option value="'+i+'" '+(tag===t?'selected':'')+'>'+esc(t)+' ('+n+')</option>').join('')+'</select>':'')+'<label class="search">'+icon('Search')+'<input id="q" aria-label="검색" placeholder="'+(tab==='series'?'시리즈 검색':'이 블로그의 전체 글 검색')+'"></label></div><div id="results"></div><button id="load" class="load" hidden>더 보기</button></div>'
  const filter=i=>{location.href='/?tab='+tab+(+i?'&tag='+enc(filters[i][0]):'')}
@@ -47,7 +51,7 @@ function feed(){
  q.value=params.get('q')||''
  let searching=null
  function expandSearch(){
-  if(!searching)searching=fetch('/assets/ink/search.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(rows=>{
+  if(!searching)searching=dataFile('search').then(rows=>{
    const texts=new Map(rows)
    for(const p of posts)p.search+=' '+(texts.get(p.url)||'')
    update()
@@ -74,7 +78,7 @@ function feed(){
  let timer
  q.oninput=()=>{clearTimeout(timer);timer=setTimeout(()=>{limit=15;update()},140)}
  $('load').onclick=()=>{limit+=15;update()};update()
- if(params.has('search'))q.focus()
+ if(params.has('search'))openSearch()
  document.addEventListener('liked',()=>{if(tab==='liked')update()})
 }
 function size(v){font=Math.min(25,Math.max(16,v));document.documentElement.style.setProperty('--size',font+'px');storage.put('font',font)}
@@ -144,7 +148,7 @@ document.addEventListener('error',e=>{const img=e.target;if(img.tagName==='IMG'&
 $('zoom').onclick=()=>$('zoom').close()
 if(document.querySelector('article[data-url]'))article()
 else if(location.pathname==='/'||location.pathname==='/index.html'){
- fetch('/assets/ink/catalog.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(items=>{
+ dataFile('catalog').then(items=>{
   posts=items.map(indexRow)
   for(const p of posts){
    if(!p.seriesName)continue
@@ -154,4 +158,65 @@ else if(location.pathname==='/'||location.pathname==='/index.html'){
   for(const group of series.values())group.reverse()
   feed()
  }).catch(()=>note('기본 글 목록을 표시합니다. 새로고침하면 검색을 다시 불러옵니다.'))
+}
+
+const finder=$('finder'),keywords=$('keywords'),matches=$('matches')
+let generation=0,delaySearch
+function openSearch(){
+ if(!finder.open)finder.showModal()
+ keywords.focus();keywords.select();lookup()
+}
+$('find').onclick=openSearch
+$('dismiss').onclick=()=>finder.close()
+finder.onclick=e=>{if(e.target===finder)finder.close()}
+document.addEventListener('keydown',e=>{
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&!$('zoom').open){e.preventDefault();openSearch()}
+})
+keywords.oninput=()=>{generation++;clearTimeout(delaySearch);delaySearch=setTimeout(lookup,135)}
+finder.onkeydown=e=>{
+ if(e.isComposing)return
+ const links=[...matches.querySelectorAll('a')],i=links.indexOf(document.activeElement)
+ if(e.key==='Enter'&&e.target===keywords){e.preventDefault();links[0]?.click()}
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+  e.preventDefault()
+  const j=i+(e.key==='ArrowDown'?1:-1)
+  ;(j<0?keywords:links[j]||links.at(-1)||keywords).focus()
+ }
+}
+async function lookup(){
+ const id=++generation,q=keywords.value.trim().toLowerCase(),words=q.split(/\s+/)
+ matches.replaceChildren();$('total').textContent='글을 찾는 중…'
+ try{
+  const items=await dataFile('catalog')
+  if(id!==generation)return
+  function display(map,loading){
+   if(id!==generation)return
+   const found=[]
+   for(const p of items){
+    const title=p.title.toLowerCase(),meta=[title,...p.tags,...p.categories,p.body].join(' ').toLowerCase(),full=map?.get(p.url)||''
+    if(words.every(w=>meta.includes(w)||full.includes(w)))found.push({p,score:title.includes(q)?2:words.every(w=>meta.includes(w))?1:0,full})
+   }
+   found.sort((a,b)=>b.score-a.score)
+   $('total').textContent=q?(loading?'본문까지 검색 중…':found.length?'검색 결과 '+found.length+'개':'검색 결과가 없습니다.'):'최근 글'
+   const active=document.activeElement?.getAttribute('href')
+   matches.innerHTML=''
+   let pos=0
+   function next(){
+    for(const {p,score,full} of found.slice(pos,pos+(q?25:6))){
+     let part=p.body
+     if(!score){const i=words.map(w=>full.indexOf(w)).find(n=>n>=0);part=(i>34?'…':'')+full.slice(Math.max(0,i-34),i+95)}
+     const link=document.createElement('a');link.href=p.url
+     link.innerHTML='<strong>'+esc(p.title)+'</strong><small>'+esc(p.date)+' &nbsp; '+esc(p.categories.at(-1))+'</small><span>'+esc(part)+'</span>'
+     matches.append(link)
+    }
+    pos+=q?25:6
+    if(q&&pos<found.length){const b=document.createElement('button');b.textContent='결과 더 보기';b.onclick=()=>{b.remove();next()};matches.append(b)}
+   }
+   next()
+   if(active)[...matches.querySelectorAll('a')].find(a=>a.getAttribute('href')===active)?.focus()
+   else matches.scrollTop=0
+  }
+  display(null,!!q)
+  if(q)display(new Map(await dataFile('search')),false)
+ }catch{if(id===generation)$('total').textContent='색인을 불러오지 못했어요. 검색어를 다시 입력하세요.'}
 }

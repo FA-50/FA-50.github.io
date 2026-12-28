@@ -7,7 +7,7 @@ layout: ink
 <article data-url="{{ page.url | escape }}">
 <div class="head">
 <h1 class="headline">{{ page.title | escape }}</h1>
-<div class="byline"><a href="/"><b>TopOfTheHead</b></a><span>·</span><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y년 %-m월 %-d일" }}</time><span class="fill"></span><a class="act" href="/archives/">목록</a></div>
+<div class="byline"><a href="/"><b>이정수</b></a><span>·</span><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y년 %-m월 %-d일" }}</time><span class="fill"></span><a class="act" href="/archives/">목록</a></div>
 <div class="tagrow">{% for t in page.tags %}<a class="pill" href="/?tag={{ t | url_encode }}">{{ t | escape }}</a>{% endfor %}</div>
 <div class="compact" id="smallTools"></div>
 {% if group and page.ink_position %}

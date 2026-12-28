@@ -6,7 +6,7 @@
 {% seo %}
 <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="{{ site.title | escape }}">
 <link rel="icon" type="image/svg+xml" href="/assets/ink/mark.svg">
-<script>try{if(localStorage.getItem('ink3.light')==='true')document.documentElement.className='light'}catch(e){}</script>
+<script>try{if(localStorage.getItem('fa50.light')!=='false')document.documentElement.className='light'}catch(e){}</script>
 <link rel="stylesheet" href="/assets/ink/read.css">
 <script defer src="/assets/ink/site.js"></script>
 {% if page.math %}
@@ -16,14 +16,16 @@
 </head>
 <body>
 <header>
-<a href="/" class="logo"><span>i</span>wjdtn747.log</a><div class="fill"></div>
+<a href="/" class="logo" aria-label="FA-50 홈"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 40"><path fill="#3676fa" d="M1 34 19 5h24l-5 8H24l-3 5h13l-5 8H16l-5 8Z"/><path fill="#ff784b" d="M20 34h10l5-8H25Z"/></svg>FA-50</a><div class="fill"></div>
+<a class="toplink" href="/archives/">전체 글</a><a class="toplink" href="/categories/">카테고리</a><a class="toplink" href="/about/">소개</a>
+<button id="find" class="round" data-icon="Search" aria-label="글 검색" title="검색 (Ctrl + K)"></button>
 <button id="theme" aria-label="테마 전환" title="테마 전환"></button>
-<a class="round" href="/?search=1" data-icon="Search" aria-label="검색"></a>
-<a id="new" href="/archives/">전체 글</a>
-<button id="menu" aria-label="메뉴" aria-expanded="false"><span class="avatar"></span><i data-icon="ChevronDown"></i></button>
+<button id="menu" aria-label="메뉴" aria-expanded="false" data-icon="Menu"></button>
 <div id="more" hidden><a href="/">블로그 홈</a><a href="/?tab=series">시리즈</a><a href="/?tab=liked">좋아한 글</a><a href="/categories/">카테고리</a><a href="/tags/">태그</a><a href="/about/">소개</a><a href="https://github.com/FA-50">GitHub ↗</a></div>
 </header>
 <main id="page">{{ content }}</main>
+<footer class="credit"><span>© FA-50 &nbsp; 이정수</span><details><summary>디자인 및 라이선스</summary>읽기 화면 참고 <a href="https://velog.io/">Velog</a> · <a href="https://github.com/cotes2020/jekyll-theme-chirpy">Chirpy</a> · <a href="/assets/ink/licenses/lucide.txt">Lucide</a> · <a href="/assets/ink/licenses/fira-mono.txt">Fira Mono</a> · <a href="https://www.mathjax.org/">MathJax</a></details></footer>
+<dialog id="finder" aria-label="블로그 검색"><div class="query"><i data-icon="Search"></i><input type="search" id="keywords" placeholder="제목, 태그, 본문 검색" aria-label="검색어" autocomplete="off"><button id="dismiss" aria-label="닫기" data-icon="X"></button></div><p id="total" role="status"></p><div id="matches"></div></dialog>
 <dialog id="zoom"><button id="exit" data-icon="X" aria-label="닫기"></button></dialog>
 <div id="notice" role="status" hidden></div>
 </body></html>
