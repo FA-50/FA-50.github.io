@@ -14,6 +14,13 @@
 <script defer src="/assets/js/data/mathjax.js?v={{ build_version }}"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
 {% endif %}
+<script>
+if(location.hostname==='fa-50.github.io' && 'serviceWorker' in navigator){
+  navigator.serviceWorker.register('/sw.min.js',{scope:'/',updateViaCache:'none'})
+    .catch(e=>console.warn('FA-50 HTML update',e))
+  window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
+}
+</script>
 </head>
 <body>
 <header>
