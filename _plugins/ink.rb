@@ -1,6 +1,48 @@
 # Build the reader's index from the posts actually selected by Jekyll.
 require 'json'
 require 'cgi'
+require 'tmpdir'
+
+# Render post bodies in one batch. Jekyll still owns dates, permalinks, layouts and archives.
+Jekyll::Hooks.register :site, :pre_render do |site|
+  docs = site.posts.docs.select { |p| p.relative_path.match?(/\.(md|markdown)\z/i) }
+  next if docs.empty?
+  Dir.mktmpdir('fa50-render-') do |dir|
+    if ENV['FA50_LOCAL_PREPARED'] == '1'
+      output = File.join(site.source, '_fa50', 'local.json')
+    else
+      output = File.join(dir, 'rendered.json')
+      program = File.join(site.source, '_fa50', 'render.cjs')
+      ok = system('node', program, output, chdir: site.source)
+      raise 'FA-50 Markdown rendering failed. Check Node.js and npm logs.' unless ok
+    end
+    bodies = JSON.parse(File.read(output, encoding: 'UTF-8'))
+    local_urls = docs.to_h { |p| [File.basename(p.relative_path), p.url] }
+    docs.each do |doc|
+      key = doc.relative_path.tr('\\', '/').sub(%r{\A/}, '')
+      html = bodies.fetch(key)
+      # Only rewrite links to named local posts. Leave example code and URLs in text alone.
+      html = html.gsub(%r{(<a\b[^>]*?\shref=")https?://(?:127\.0\.0\.1|localhost):\d+/\?post=([^"&#]+)(?:&amp;[^"#]*)?(#[^"]*)?"}i) do |whole|
+        prefix, name, fragment = Regexp.last_match.captures
+        url = local_urls[CGI.unescape(name)]
+        url ? prefix + CGI.escapeHTML(url) + fragment.to_s + '"' : whole
+      end
+      doc.instance_variable_set(:@fa50_html, html)
+    end
+  end
+end
+
+Jekyll::Hooks.register :posts, :pre_render do |doc, _payload|
+  # The Markdown has already been processed. Keep Liquid examples and code literal.
+  doc.content = '' if doc.instance_variable_defined?(:@fa50_html)
+end
+
+Jekyll::Hooks.register :posts, :post_convert do |doc|
+  if doc.instance_variable_defined?(:@fa50_html)
+    doc.content = doc.remove_instance_variable(:@fa50_html)
+  end
+end
+
 Jekyll::Hooks.register :site, :pre_render do |site|
   groups = Hash.new { |h,k| h[k] = [] }
   site.posts.docs.sort.each do |post|

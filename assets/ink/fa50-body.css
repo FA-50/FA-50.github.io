@@ -1,0 +1,46 @@
+.prose{font-size:var(--size);line-height:1.7;letter-spacing:-.004em;overflow-wrap:anywhere;min-width:0;isolation:isolate;contain:layout paint}
+.prose h1,.prose h2,.prose h3,.prose h4{line-height:1.5;font-weight:700;margin:1.5em 0 .6em;scroll-margin-top:24px}
+.prose h1{font-size:2.5rem}
+.prose h2{font-size:2rem}
+.prose h3{font-size:1.5rem}
+.prose>:first-child{margin-top:0}
+.prose p{margin:1em 0}
+.prose a{color:var(--mint);text-decoration:none}
+.prose a:hover{text-decoration:underline}
+.prose img{display:block;margin:30px auto;max-width:100%;height:auto;cursor:zoom-in}
+.prose blockquote{padding:16px 16px 16px 32px;margin:32px 0;background:var(--soft);border-left:4px solid var(--mint);border-radius:0 4px 4px 0}
+.prose blockquote>:first-child{margin-top:0}
+.prose blockquote>:last-child{margin-bottom:0}
+.prose blockquote blockquote{margin:18px 0}
+.prose code{font:700 .85em var(--mono);padding:.2em .4em;border-radius:3px;background:var(--inline)}
+.prose pre{overflow:auto;background:var(--soft);padding:16px;font:14px/21px var(--mono);margin:1.5em 0;border-radius:4px;letter-spacing:normal;tab-size:4}
+.prose pre code{padding:0;font:inherit;color:#e0e6f1;background:none}
+.prose .codewrap{position:relative;margin:24px 0}
+.prose table{display:block;overflow:auto;border-collapse:collapse;font-size:.92em}
+.prose th,.prose td{padding:8px 15px;border:1px solid var(--line)}
+.prose th{background:var(--soft)}
+.prose ul,.prose ol{padding-left:1.5em}
+.prose li{margin:.28em 0}
+.prose hr{border:0;border-top:1px solid var(--line);margin:3em 0}
+.prose .katex{font-size:1.08em}
+.prose .katex-display,.prose eqn{display:block;overflow:auto;padding:4px 0;max-width:100%}
+.prose .katex-error{white-space:pre-wrap}
+
+:root{--quote-bg:#1e1e1e;--quote-line:#50d6a9;--chip-bg:#363636;--chip-fg:#ececec}
+:root.light{--quote-bg:#f8f9fa;--quote-line:#20c997;--chip-bg:#e9ecef;--chip-fg:#212529}
+.prose blockquote{border-left-color:var(--quote-line);background:var(--quote-bg)}
+.prose code:not(pre *, .katex *, mjx-container *){color:var(--chip-fg);background:var(--chip-bg);box-shadow:none;border:0;border-radius:4px;padding:.2em .4em;font-weight:inherit;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+
+.prose .codewrap pre,.prose pre{background:#1e1e1e;color:#e0e6f1}
+@media(max-width:740px){.prose{font-size:calc(var(--size) - 2px)}.prose blockquote{padding:14px;margin:22px 0}.prose blockquote blockquote{padding:8px 0 8px 10px}.prose h2{font-size:1.55rem}}
+
+/* Code inside a link retains its gray chip and shares the link's color. */
+:root{--fa-link:#8abaff;--fa-link-hover:#bbd9ff}
+:root.light{--fa-link:#184ecc;--fa-link-hover:#103b9b}
+.prose a[href]{color:var(--fa-link);text-decoration-line:underline;text-underline-offset:.18em;text-decoration-thickness:1px}
+.prose a[href] code:not(pre *, .katex *, mjx-container *){
+  color:var(--fa-link);background:var(--chip-bg);text-decoration:underline;
+  text-underline-offset:.14em;text-decoration-thickness:1px
+}
+.prose a[href]:is(:hover,:focus-visible),.prose a[href]:is(:hover,:focus-visible) code:not(pre *, .katex *, mjx-container *){color:var(--fa-link-hover);text-decoration-thickness:2px}
+.prose a[href]:focus-visible{outline:2px solid var(--fa-link);outline-offset:3px;border-radius:3px}

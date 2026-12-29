@@ -10,9 +10,10 @@
 <script>try{if(localStorage.getItem('fa50.light')!=='false')document.documentElement.className='light'}catch(e){}</script>
 <link rel="stylesheet" href="/assets/ink/read.css?v={{ build_version }}">
 <script defer src="/assets/ink/site.js?v={{ build_version }}"></script>
-{% if page.math %}
-<script defer src="/assets/js/data/mathjax.js?v={{ build_version }}"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+{% if page.layout == 'post' or page.collection == 'posts' %}
+<link rel="stylesheet" href="/assets/ink/fa50-code.css?v={{ build_version }}">
+{% if page.math %}<link rel="stylesheet" href="/assets/ink/fa50-math.css?v={{ build_version }}">{% endif %}
+<link rel="stylesheet" href="/assets/ink/fa50-body.css?v={{ build_version }}">
 {% endif %}
 <script>
 if(location.hostname==='fa-50.github.io' && 'serviceWorker' in navigator){
@@ -39,7 +40,7 @@ if(location.hostname==='fa-50.github.io' && 'serviceWorker' in navigator){
 <div id="more" hidden><a href="/">블로그 홈</a><a href="/?tab=series">시리즈</a><a href="/?tab=liked">좋아한 글</a><a href="/categories/">카테고리</a><a href="/about/">소개</a><a href="https://github.com/FA-50">GitHub ↗</a></div>
 </header>
 <main id="page">{{ content }}</main>
-<footer class="credit"><span>© FA-50 &nbsp; 이정수</span><details><summary>디자인 및 라이선스</summary>읽기 화면 참고 <a href="https://velog.io/">Velog</a> · <a href="https://github.com/cotes2020/jekyll-theme-chirpy">Chirpy</a> · <a href="/assets/ink/licenses/lucide.txt">Lucide</a> · <a href="/assets/ink/licenses/fira-mono.txt">Fira Mono</a> · <a href="https://www.mathjax.org/">MathJax</a></details></footer>
+<footer class="credit"><span>© FA-50 &nbsp; 이정수</span><details><summary>디자인 및 라이선스</summary>읽기 화면 참고 <a href="https://velog.io/">Velog</a> · <a href="https://github.com/cotes2020/jekyll-theme-chirpy">Chirpy</a> · <a href="/assets/ink/licenses/lucide.txt">Lucide</a> · <a href="/assets/ink/licenses/fira-mono.txt">Fira Mono</a> · <a href="https://katex.org/">KaTeX</a></details></footer>
 <dialog id="finder" aria-label="블로그 검색"><div class="query"><i data-icon="Search"></i><input type="search" id="keywords" placeholder="제목, 시리즈, 본문 검색" aria-label="검색어" autocomplete="off"><button id="dismiss" aria-label="닫기" data-icon="X"></button></div><p id="total" role="status"></p><div id="matches"></div></dialog>
 <dialog id="zoom"><button id="exit" data-icon="X" aria-label="닫기"></button></dialog>
 <div id="notice" role="status" hidden></div>
