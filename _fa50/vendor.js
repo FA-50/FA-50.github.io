@@ -578,7 +578,23 @@ dompurify/dist/purify.es.mjs:
    span.append(...a.childNodes)
    a.replaceWith(span)
   }
-  for(const img of box.querySelectorAll('img')){img.setAttribute('loading','lazy');img.setAttribute('referrerpolicy','no-referrer')}
+  const altDescriptions=new Map([
+   ['https://velog.velcdn.com/images/wjdtn747/post/6b19e257-169b-463c-acb6-a263540636b6/image.png','세 사건의 합집합 확률을 구할 때 두 사건씩 겹치는 영역을 빼고 세 사건의 공통 영역을 다시 더하는 포함배제 원리'],
+   ['https://velog.velcdn.com/images/wjdtn747/post/caabbb6f-9d62-4d35-b74e-4c7fb94d5b73/image.png','앞선 사건과 겹친 부분을 차례로 제외해 합집합을 서로 겹치지 않는 세 영역 F1, F2, F3으로 나눈 벤 다이어그램']
+  ])
+  for(const img of box.querySelectorAll('img')){
+   if(!img.hasAttribute('alt')){
+    const alt=altDescriptions.get(img.getAttribute('src'))||img.getAttribute('aria-label')||img.getAttribute('title')||''
+    img.setAttribute('alt',alt)
+   }
+   img.setAttribute('loading','lazy')
+   img.setAttribute('referrerpolicy','no-referrer')
+  }
+  for(const a of box.querySelectorAll('a[href]')){
+   const href=a.getAttribute('href')
+   if(/^http:\/\/www\.kocw\.net\/home\/m\/search\/kemView\.do\?kemId=1046412(?:#.*)?$/i.test(href))
+    a.setAttribute('href','https:'+href.slice(5))
+  }
   const ids=new Set([...box.querySelectorAll('[id]')].map(el=>el.id))
   for(const h of box.querySelectorAll('h1,h2,h3,h4,h5,h6')){
    if(h.id)continue
