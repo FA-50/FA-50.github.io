@@ -11,21 +11,22 @@ velog_id: 49bc452a-2f47-4f54-8e31-3c7d59e2dc9f
 last_modified_at: 2026-12-16 15:39:46 +0900
 image:
   path: /assets/images/velog/4ffc5a7b0a8fa9a37b6cb3aab0e2c3dec88ecb507795a3144cbf534152b6e682.png
+fa50_velog: true
+fa50_links: {"Numpy-개요": "/posts/numpy-4010139370db/", "Pandas": "/posts/pandas-db02206f63d9/"}
 ---
-
 Python
 -
 
 > 데이터 관련 라이브러리
 <br>
->- **`pandas` [판다스](/posts/pandas-db02206f63d9/)**
+>- **`pandas` [판다스](https://velog.io/@wjdtn747/Pandas)**
 <br>
->- **`numpy` [Numpy](/posts/numpy-4010139370db/)**
+>- **`numpy` [Numpy](https://velog.io/@wjdtn747/Numpy-%EA%B0%9C%EC%9A%94)**
 <br>
 >- **`nltk` ( Natural Language Toolkit )**
     。`cmd`에서 `pip install nltk`로 라이브러리 설치
   。자연어처리 ( `NLP` )를 위한 `python library`
-
+  <span>
   。영어 기반 문장의 전집 ( `corpus` )에 대하여 `Text Preprocessing`를 위한 `Capitalization`, 토큰화( `Tokenization` ), 불용어 제거 ( `Stopword Removal` ) 같은 기능을 제공
 <br>
 - **`PyTorch`** :
@@ -38,14 +39,14 @@ Python
 >- **`string`** : `import string`
   。`python`의 표준 library에 포함된 문자열 관련 `module`
     ▶ 문자, 숫자, 기호, 문자열 상수 등의 함수를 제공
-
+    <span>
  。`string.punctuation`을 통해 구두점을 확인 가능
   
  > **`정규표현식` ( `Regex` : Regular Expression )**
-> 。`문자열`에서 특정 `패턴`을 검색, 처리하기 위한 문법체계
+      。`문자열`에서 특정 `패턴`을 검색, 처리하기 위한 문법체계
 <br> 
       > **`정규표현식` 문법**
-
+<span>
       >- **`문자열.문자열`** : 특정 문자열 사이 임의의 한 문자로서 검색
       ▶ `'a.b'` ▶ `acb` , `arb`를 포함하는 문자열 선택
       <br>
@@ -79,7 +80,7 @@ Python
       <br>
       >- **`\s`** : 공백문자( ` ` , `탭` )를 포함하는 문자열 선택
   >> **`Regex` 예시**
->> 。`[A-Z]\w+` : 대문자 영문자로 시작하는 단어를 선택
+      。`[A-Z]\w+` : 대문자 영문자로 시작하는 단어를 선택
    
       
 
@@ -90,53 +91,53 @@ Python
       
       
 > **`PyTorch`** : 
-> 。딥러닝 및 신경망 모형을 훈련 및 구현하는데 활용되는 `Python Machine Learning Library`.  
-> ▶ `GPU`를 통한 고속연산이 가능.
->
-> 。기존 `Tensor`에서 많이 개선되었으며, `Gradient`를 자동으로 계산하여 `ANN`의 구현이 간편.
+    。딥러닝 및 신경망 모형을 훈련 및 구현하는데 활용되는 `Python Machine Learning Library`.
+    ▶ `GPU`를 통한 고속연산이 가능.
+    <span>
+。기존 `Tensor`에서 많이 개선되었으며, `Gradient`를 자동으로 계산하여 `ANN`의 구현이 간편.
 
  > **`torch`** : `import torch as t`
   >- **`t.utils.data.DataLoader(데이터셋, batch_size=배치데이터수, shuffle=Boolean)`**
-> 。미니배치학습을 수행하기위한 데이터로더
+      。미니배치학습을 수행하기위한 데이터로더
       <br>
   >- **`t.optim.Adam(모형매개변수, lr=학습율)`** : 
       。`adam` 형식의 `optimizer`객체를 생성.
-
+      <span>
         **`optimizer객체.zero_grad()`**:
         。현재 `gradient` 초기화
         ▶ `배치 학습` 중 매 `iteration`마다 `gradient`를 초기화하여 누적하는 것을 방지
-
+        <span>
   >**`optimizer객체.step()`**
-> 。모형의 매개변수를 update.
+       。모형의 매개변수를 update.
         <br>
 >- **`t.argmax(tensor)`** :
         `tensor`에서 가장 큰 값의 index를 반환.
 
 
  > **`torchvision`** : `import torchvision`
-> 。이미지 데이터의 처리, 변환을 수행하는 모듈
+        。이미지 데이터의 처리, 변환을 수행하는 모듈
 <br>
         >- **`torchvision.datasets`** : `import torchvision.datasets as datasets`
-
+<span>
     **`datasets객체.MNIST(root=".data", train=훈련데이터여부, download= root경로에서 다운로드여부, transform=transform변수)`**
       。`MNIST` 데이터셋을 생성.
       <BR>
 >- **`torchvision.transforms`** : `import torchvision.transforms as transforms`
-> 。`이미지`를 `Tensor`로 변환 및 `정규화`를 수행하는 역할을 수행.
+      。`이미지`를 `Tensor`로 변환 및 `정규화`를 수행하는 역할을 수행.
         ex)
-        ![](/assets/images/velog/e9c4014f47f4ff46f731adfe87d88a73d6e0be6e5f4f06a7e96f03dbc37fb8bd.png)
+        ![](../images/e9c4014f47f4ff46f731adfe87d88a73d6e0be6e5f4f06a7e96f03dbc37fb8bd.png)
 ▶ `0.5, 0.5` 를 평균으로 갖는 값으로 `정규화` 후 변환.
 <br>
->- **`torch.nn`** 
-> 。`Neural Network` 모형을 구현하는 모듈
+>- ** `torch.nn`** 
+        。`Neural Network` 모형을 구현하는 모듈
         `import torch.nn as nn`
         >>>- **`nn.Module`** : 
         。`Pytorch`의 모든 신경망의 기본 Class.
         ▶ 신경망 모형 생성 시 해당 Class를 상속하여 활용.
-
+        <span>
           。신경망 모형 내부에 여러 Layer ( `nn.Linear`, `nn.Conv2d` )를 정의.
           ▶ 이후 순전파연산 `forward` 구현
-
+          <span>
          。`모형객체.train()` : 모형 학습수행
           <br>
         >>>- **`nn.ReLU()`**
@@ -154,7 +155,7 @@ Python
             <br>
             >>>- **`nn.Conv2d(Input 채널수, Output 채널수 , Kernel size , Stride Size , Padding size )`**
     。`Convolution Layer`를 구현하는 `pytorch` module
-
+            <span>
     。**`input 채널수`** : `Input Feature Map`의 `depth`
     ex) RGB의 `Image`의 경우 3
   。**`output 채널수`** : `Output Feature Map`의 `depth`
@@ -167,7 +168,7 @@ Python
               <br>
     >>>- **`nn.MaxPool2d(kernel_size,stride,padding)`**
        。`Max Pooling Layer`를 구현하는 `pytorch` module
-
+              <span>
       。`stride` : 기본값 = `kernel_size`
       。`padding` : 기본값 = 0
                 <br>
@@ -175,14 +176,14 @@ Python
     。**`Fully-Connected Layer`**를 구현하는 `pytorch` module
          ▶ `Fully-Connected Layer`를 활용하기 전에, `input tensor`를 1차원 Vector로 `flattening`
           ex) `CNN`에서 $x$의 size가 ( $N$,$C$,$H$,$W$ )의 `tensor`일때, **`x=x.view(-1,H*W*C)`**로 1차원 벡터로 Flattening.
-
+                <span>
     。뉴런의 `PreActivation`으로 $y=b+\sum wx$와 동일.
         。`Network` 모형의 `__init__()`에서 class 기본속성을 설정 시 정의.
         ▶ 해당 기능은 `forward()`에서 활용. 
                   <br>
  >>>- **`torch.nn.RNN(input_size, hidden_size, num_layers, nonlinearity,batch_first,Bidirectional)`**
->>> 。`RNN` Layer를 구현하는 `pytorch` module
- ![](/assets/images/velog/bf19c0607d01f2a2fc2840c9329eccb600bc6982201b87931bf3c9393e7072e1.png)  
+   。`RNN` Layer를 구현하는 `pytorch` module
+ ![](../images/bf19c0607d01f2a2fc2840c9329eccb600bc6982201b87931bf3c9393e7072e1.png)  
   **`torch.nn.RNN`의 입력 / 출력 차원**    
  **`input`** : [ `input` 데이터 , $h_0$ ]
  。`input` 데이터
@@ -190,15 +191,15 @@ Python
                   $N$ : batch size
                   $L$ : sequence Length
                   $H_{in}$ : input size
-
+      <span>
  。$h_0$ : 최초 `hidden state`
  ▶ `tensor shape` : $($ Numlayers , $N$ , $H_{out}$ $)$
-
+        <span>
 **`output`** : [ `output` 데이터 , $h_n$ ]
 `output` 데이터
     ▶ `tensor shape` : $(N,L,H_{out})$ 
  $H_{out}$ : hidden size
-
+       <span>
  。$h_n$ : 마지막 `hidden state`
     ▶ `tensor shape` : $($numlayer , $N$ , $H_{out}$$)$
  >>>>- **`input_size`** : 
@@ -228,7 +229,7 @@ Python
            <br>
    >>>- **`torch.nn.LSTM(input_size, hidden_size,num_layers,batch_first,Bidirectional)`**
   。`LSTM` 을 구현하는 `pytorch` module
-![](/assets/images/velog/49fc5a37848241360c2600ecfc1c57d952781008d12e852b5dc88b46cec9d9e5.png)
+![](../images/49fc5a37848241360c2600ecfc1c57d952781008d12e852b5dc88b46cec9d9e5.png)
 **`torch.nn.LSTM`의 입력 / 출력 차원**    
   **`input`** : [ `input` 데이터 , [ $h_0$ , $c_0$ ] ]
   。 `input` 데이터 
@@ -275,7 +276,7 @@ Python
 >- **`torch.tensor( [ [리스트1], [리스트2], [리스트3], ... ] )`**
    。 `다차원 정방행렬`의 `Tensor` 생성.
     ▶ `정방행렬`이므로, 각 리스트의 `요소의 수`와 `리스트 수`가 동일해야한다.
-![](/assets/images/velog/b970e6b9aa4b1dad6e7970b6b39a4843cf6e023c21b4e9f55057fde0e92748ae.png)
+![](../images/b970e6b9aa4b1dad6e7970b6b39a4843cf6e023c21b4e9f55057fde0e92748ae.png)
  <br>
  >- **`torch.rand( (행수,열수) )`**
       。랜덤값으로 구성된 `Tensor` 생성
@@ -296,7 +297,7 @@ Python
       <br>
  >- **`torch.form_numpy(npArray배열)`**
       。`Numpy 배열`에서 `Tensor`로 형변환.
-     ![](/assets/images/velog/cbfab909807598c63282cfdd8a9b9addfbbb8b001f2e36e97ce97d523fdc9928.png)
+     ![](../images/cbfab909807598c63282cfdd8a9b9addfbbb8b001f2e36e97ce97d523fdc9928.png)
       <br>
 > **`Tensor` 관련 함수**
 <br>
@@ -338,7 +339,7 @@ tokens = word_tokenize("This is a sample sentence.")
       ▶ **`RegexpTokenizer("정규표현식패턴").tokenize(문장)`** 을 통해 `tokenize`를 수행
       <span>
      ex) 
-    ![](/assets/images/velog/fd915293a6cbaa68839dc03036ba29dd9938d0d544ebbd8fa174ad85acfd6133.png)
+    ![](../images/fd915293a6cbaa68839dc03036ba29dd9938d0d544ebbd8fa174ad85acfd6133.png)
   >>-    <br>
       <br>
 >>- **`from nltk.stem import WordNetLemmatizer`**
@@ -349,26 +350,26 @@ tokens = word_tokenize("This is a sample sentence.")
         ex ) 	`better → good`
   >>>- **`WordNetLemmatizer객체.lemmatize("단어")`**
         。입력된 단어를 원형으로 return.
-> > > ```python
-> > > WordNetLemmatizer().lemmatize("running")   # 출력: 'running' (기본은 명사로 인식)
-> > > WordNetLemmatizer().lemmatize("running", pos='v')  # 출력: 'run'
-> > > ```
+>>>```python
+WordNetLemmatizer().lemmatize("running")   # 출력: 'running' (기본은 명사로 인식)
+WordNetLemmatizer().lemmatize("running", pos='v')  # 출력: 'run'
+>>>```
       >>- <br>
         <br>
    >>- **`from nltk.stem.porter import PorterStemmer`**
     。`Stemmer`로서 단어의 접미사를 잘라서 단어의 어간( `stem` )을 추출
         <span>
 。`Lemmatizer`와 동일하게 단어를 원형화하는 도구지만, 의미를 고려하지않고 단순하게 어간을 추출하기위해 단어를 자르는 방식으로서 정확도가 낮음
-> > ```python
-> >  from nltk.stem import WordNetLemmatizer
-> > from nltk.stem.porter import PorterStemmer
-> > lemmatizer = WordNetLemmatizer()
-> > stemmer = PorterStemmer()
-> > print(stemmer.stem("studies"))        # 결과: "studi" (잘림)
-> > print(lemmatizer.lemmatize("studies"))# 결과: "study" (문법적 처리)
-> > print(stemmer.stem("better"))         # 결과: "better" (변화 없음)
-> > print(lemmatizer.lemmatize("better", pos="a"))  # 결과: "good" (형용사로 처리)
-> > ```
+>>```python
+ from nltk.stem import WordNetLemmatizer
+from nltk.stem.porter import PorterStemmer
+lemmatizer = WordNetLemmatizer()
+stemmer = PorterStemmer()
+print(stemmer.stem("studies"))        # 결과: "studi" (잘림)
+print(lemmatizer.lemmatize("studies"))# 결과: "study" (문법적 처리)
+print(stemmer.stem("better"))         # 결과: "better" (변화 없음)
+print(lemmatizer.lemmatize("better", pos="a"))  # 결과: "good" (형용사로 처리)
+>>```
     >>>- **`PorterStemmer().stem("단어")`**
      。단어의 단순 규칙 기반 접미어 제거
         
@@ -390,12 +391,12 @@ print(soup.find('h1').text)   # 출력: Hello
    .
 >>>- **`BeautifulSoup객체.get_text()`** : 
             。`BeautifulSoup` 객체에서 모든 태그가 제거된 순수한 텍스트 내용을 추출하여 하나의 문자열로 반환
-> > > ```python
-> > > def remove_html(text):
-> > >   soup = BeautifulSoup(text,'lxml')
-> > >   return soup.get_text()
-> > > html = "<html><body><h1>안녕하세요</h1><p>여기는 <b>ChatGPT</b>입니다.</p></body></html>"
-> > > print(remove_html(html))
-> > >   # 출력 : 안녕하세요여기는 ChatGPT입니다.
-> > > ```
+>>>```python
+def remove_html(text):
+  soup = BeautifulSoup(text,'lxml')
+  return soup.get_text()
+html = "<html><body><h1>안녕하세요</h1><p>여기는 <b>ChatGPT</b>입니다.</p></body></html>"
+print(remove_html(html))
+  # 출력 : 안녕하세요여기는 ChatGPT입니다.
+>>>```
             

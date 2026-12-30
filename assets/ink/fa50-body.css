@@ -44,3 +44,14 @@
 }
 .prose a[href]:is(:hover,:focus-visible),.prose a[href]:is(:hover,:focus-visible) code:not(pre *, .katex *, mjx-container *){color:var(--fa-link-hover);text-decoration-thickness:2px}
 .prose a[href]:focus-visible{outline:2px solid var(--fa-link);outline-offset:3px;border-radius:3px}
+
+.prose .fa50-v11{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.prose .fa50-v11>:first-child{margin-top:0}
+.prose .fa50-v11 :is(blockquote,pre,table,ul,ol,li,figure,div,p){min-width:0;max-width:100%;box-sizing:border-box}
+.prose .fa50-v11 :is(blockquote,li,ol,ul){overflow-wrap:anywhere}
+.prose .fa50-v11 blockquote blockquote{padding-left:12px;padding-right:6px}
+.prose .fa50-v11 :is(eq,.katex-display){display:inline-block;max-width:100%;overflow-x:auto;vertical-align:middle;overflow-y:hidden}
+.prose .fa50-v11 .katex-display{display:block}
+.prose .fa50-v11 :not(pre)>code{display:inline-block;vertical-align:baseline;max-width:100%;box-sizing:border-box;white-space:normal;overflow-wrap:anywhere}
+.prose .fa50-v11 .fa11-lost{font-size:.9em;opacity:.8}
+.prose .fa50-v11 :is(pre,table,eqn){overflow-x:auto}

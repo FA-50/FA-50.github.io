@@ -9,14 +9,14 @@ math: true
 render_with_liquid: false
 velog_id: dadbf1a2-97c2-421c-9610-9561cf059a20
 last_modified_at: 2026-11-09 05:01:23 +0900
+fa50_velog: true
 ---
-
 >**Jarkata Contexts and Dependency Injection ( `CDI` )** [Jarkata EE 설명](https://velog.io/@wjdtn747/Java-%EC%A0%95%EB%A6%AC)
 -  Spring Framework에서 지원하는 `Jarkata EE`에 속한 규격(= `Interface` ).
 。`CDI`는 규격(=Interface)이므로 구현이 없고 , Spring framework는 `CDI`를 상속.
 。 Java의 `Annotation` 그룹을 정의한 규격.
 ▶ 의존성 주입 수행 시 해당 Annotation을 활용 가능.
-
+  <span>
 。`CDI`를 사용하기전에 Spring boot의 xml 파일 (pom.xml)에서 dependency를 추가해서 사용.
 ```xml
 <dependency>
