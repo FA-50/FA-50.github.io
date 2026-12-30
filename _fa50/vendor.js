@@ -612,3 +612,83 @@ dompurify/dist/purify.es.mjs:
   return box.innerHTML
  }
 })()
+
+// FA-50: only transform the rendering copy of explicitly imported Velog articles.
+;(()=>{
+ const normal=window.preview
+ function prepare(source){
+  const lines=source.replace(/\r\n?/g,'\n').split('\n'),out=[]
+  let depth=0,mathEnd='',rawTag='',inList=false
+  for(let i=0;i<lines.length;i++){
+   const s=lines[i], m=s.match(/^[ \t]*((?:>[ \t]*)+)(.*)$/)
+   const d=m?(m[1].match(/>/g)||[]).length:0
+   let t=m?m[2]:s
+   if(rawTag){out.push(s);if(rawTag.test(s))rawTag='';continue}
+   if(mathEnd){out.push(s);if(s.trimEnd().endsWith(mathEnd))mathEnd='';continue}
+   if(!s.trim()){depth=0;inList=false;out.push(s);continue}
+   if(/^<(pre|script|style|textarea|code)\b/i.test(t.trimStart())){
+    const close=new RegExp('</'+RegExp.$1+'>','i')
+    if(!close.test(s))rawTag=close
+    out.push(s);continue
+   }
+   if(/^(?:\$\$|\\\[)/.test(t.trimStart())){
+    const end=t.trimStart().startsWith('$$')?'$$':'\\]'
+    if(!t.trim().slice(2).includes(end))mathEnd=end
+    out.push(s);continue
+   }
+   const fence=t.match(/^ {0,3}(`{3,}|~{3,})(.*)$/)
+   if(fence){
+    const end=new RegExp('^ {0,3}'+fence[1][0]+'{'+fence[1].length+',}[ \\t]*$')
+    let j=i+1
+    for(;j<lines.length;j++){
+     const z=lines[j].match(/^[ \t]*((?:>[ \t]*)+)(.*)$/)
+     if(d?(z&&z[1].split('>').length===d+1&&end.test(z[2])):end.test(lines[j]))break
+    }
+    if(j===lines.length){out.push(...lines.slice(i));break}
+    if(!d){out.push(...lines.slice(i,j+1));i=j;depth=0;inList=false;continue}
+    const q='> '.repeat(d)
+    const marker=new RegExp('^[ \\t]*(?:>[ \\t]?){'+d+'}')
+    out.push(q+t)
+    for(let k=i+1;k<j;k++)out.push(q+lines[k].replace(marker,''))
+    out.push(q+fence[1]);i=j;depth=d;inList=false;continue
+   }
+   if(d){depth=d;inList=/^[-+*]\s+/.test(t)}
+   if(!depth||(!d&&/^(?:#{1,6}\s|[-+*]\s|\d+\.\s|---\s*$)/.test(s))){
+    depth=0;inList=false;out.push(s);continue
+   }
+   if(!d)t=t.trimStart()
+   const q='> '.repeat(depth)
+   if(/^(?:[-*]\s+)?<(?:br\s*\/?|span)>\s*$/i.test(t)){
+    out.push(q+(inList?'  ':'')+'&nbsp;');continue
+   }
+   // Avoid closing emphasis failures next to Korean particles, without touching TeX or code.
+   if(t.startsWith('。**['))t=t.replace(/^。\*\*(\[[^\]]+\]\([^)]+\))\*\*/,'。<strong>$1</strong>')
+   if(!t.includes('$')&&!t.includes('\\')&&!t.includes('<')){
+    const atoms=[]
+    t=t.replace(/(`+)(.+?)\1/g,a=>'\u0001'+(atoms.push(a)-1)+'\u0002')
+       .replace(/(?<!\*)\*\*([^*\n]+?)\*\*(?!\*)/g,(a,b)=>b.trim()?'<strong>'+b.trim()+'</strong>':a)
+       .replace(/\u0001(\d+)\u0002/g,(_,n)=>atoms[+n])
+   }
+   out.push(q+(!d&&inList?'  ':'')+t)
+  }
+  return out.join('\n')
+ }
+ window.preview=(source,math,meta)=>{
+  if(!meta?.fa50_velog||!meta.velog_id)return normal(source,math)
+  const box=document.createElement('div')
+  box.innerHTML=normal(prepare(source),math)
+  for(const img of box.querySelectorAll('img[src]')){
+   const src=img.getAttribute('src')
+   if(/^\.\.\/images\/[a-zA-Z0-9_.%-]+$/.test(src))img.setAttribute('src','/assets/images/velog/'+src.slice(10))
+  }
+  for(const a of box.querySelectorAll('a[href]')){
+   const raw=a.getAttribute('href')
+   if(!/^https?:\/\/velog\.io\/@wjdtn747\//i.test(raw))continue
+   try{
+    const u=new URL(raw),key=decodeURIComponent(u.pathname.split('/').pop()),to=meta.fa50_links?.[key]
+    if(typeof to==='string'&&/^\/posts\/[^/]+\/$/.test(to))a.setAttribute('href',to+u.hash)
+   }catch{}
+  }
+  return box.innerHTML
+ }
+})()

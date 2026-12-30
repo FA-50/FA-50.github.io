@@ -23,7 +23,7 @@ function render(files, scratch){
     if(!m)continue
     try{
       const body=raw.slice(m[0].length)
-      const html=w.preview(body,!!w.yaml(m[1]).math)
+      const meta=w.yaml(m[1]);const html=w.preview(body,!!meta.math,meta)
       if(body.trim()&&!html.trim())throw Error('Empty render')
       result[path.relative(root,file).split(path.sep).join('/')]=html
     }catch(e){throw Error(file+' '+e.message)}
