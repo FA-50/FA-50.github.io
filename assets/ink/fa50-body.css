@@ -55,3 +55,20 @@
 .prose .fa50-v11 :not(pre)>code{display:inline-block;vertical-align:baseline;max-width:100%;box-sizing:border-box;white-space:normal;overflow-wrap:anywhere}
 .prose .fa50-v11 .fa11-lost{font-size:.9em;opacity:.8}
 .prose .fa50-v11 :is(pre,table,eqn){overflow-x:auto}
+
+/* v11.1 | Preserve a visible gutter between consecutive nested quote rails. */
+.prose .fa50-v11{container-type:inline-size}
+.prose .fa50-v11 blockquote{margin-block:1.5em;padding:1em .7em 1em 1.5em}
+.prose .fa50-v11 blockquote blockquote{margin-block:1.25em;padding:1em .5em 1em 1.4em}
+.prose .fa50-v11 blockquote+blockquote{margin-top:1.65em}
+.prose .fa50-v11 blockquote>:first-child{margin-top:0}
+.prose .fa50-v11 blockquote>:last-child{margin-bottom:0}
+.prose .fa50-v11 blockquote li+li{margin-top:.45em}
+.prose .fa50-v11 blockquote :is(ul,ol){padding-inline-start:1.45em}
+.prose .fa50-v11 eq{box-sizing:border-box;padding-inline: .12em;max-width:100%;overflow-x:auto;scrollbar-width:thin}
+.prose .fa50-v11 eq>.katex{display:inline-block;max-width:none;padding-inline:.12em}
+@container (max-width: 540px){
+ .prose .fa50-v11 blockquote,.prose .fa50-v11 blockquote blockquote{padding:.85em .25em .85em .78em}
+ .prose .fa50-v11 blockquote :is(ul,ol){padding-inline-start:1.2em}
+ .prose .fa50-v11 blockquote blockquote blockquote blockquote{padding-inline:.55em .1em}
+}

@@ -653,6 +653,21 @@ dompurify/dist/purify.es.mjs:
     do{out.push(lines[i]);if(end.test(lines[i]))break}while(++i<lines.length)
     continue
    }
+
+   // A quoted, empty list break followed by a plain break ends one section.
+   // Keep ancestors open. Never consume the first line of the following quote.
+   if(d && /^[-*+]\s*<br\s*\/?>\s*$/i.test(t)){
+    let j=i+1, seen=false
+    while(j<lines.length&&(!lines[j].trim()||/^\s*<br\s*\/?>\s*$/i.test(lines[j]))){
+     if(lines[j].trim())seen=true
+     j++
+    }
+    const [next,rest]=split(lines[j]||'')
+    if(seen&&next===d&&rest.trim()){
+     out.push(q(d-1).trimEnd())
+     depth=d-1;list=false;i=j-1;continue
+    }
+   }
    if(d){depth=d;list=/^[-+*]\s+/.test(t)}
    else if(/^(?:#{1,6}\s|[-+*]\s|\d+\.\s|---\s*$)/.test(s)){depth=0;list=false}
    if(!d&&depth)t=t.trimStart()
