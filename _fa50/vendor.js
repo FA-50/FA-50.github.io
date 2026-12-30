@@ -617,7 +617,7 @@ dompurify/dist/purify.es.mjs:
 ;(()=>{
  const normal=window.preview
  const legacyRepairs=new Set(["aadabeee-be39-4e0b-af02-1a62ac128229", "93db5bfe-18d0-44f8-9ac1-da6b0b9eb08e", "dadbf1a2-97c2-421c-9610-9561cf059a20", "771ffd64-887f-4a80-b492-77ce32c0b943", "91c27999-7a0c-405c-996f-09f9ab9430f8", "79fc1aa6-4e76-4d59-8d8a-62dbdd83f6cd", "dde3b830-474f-4ac3-aaf5-94c717771e77", "8ee23dce-c844-459a-af42-0fb11240be03", "9b776a9c-2eba-41b9-b744-8aae7f73b25e", "c03e506d-d34b-4324-a91b-7fce9d7dfa23", "b565340e-3594-4913-aac7-7901bffe959f", "936899c3-8ae6-458d-a290-93d1d0502673", "7895e0e8-eb0f-4e9f-893d-122ce64a0a98", "49bc452a-2f47-4f54-8e31-3c7d59e2dc9f", "b233c3a3-c5f9-4e28-812c-9c7d664d4b21", "0039cac9-e362-41d2-9c83-f7c2cd9d58e3", "14815b5d-80f4-4acd-ada2-0b4f39d7dc9d", "6ec5bd61-5f5e-44ed-90bb-7d9f6910c5ef", "a8d2ac32-bd78-4d90-81b3-994a2de34e9e", "98ccd8ff-5229-41d4-bb55-7f0ad6aaf4c6", "d95dbd24-2a31-47fa-9b1e-d133ba2a0710", "7688b76e-ada2-4dff-8115-67ea8b4a1b06", "435d1206-170c-40a9-b0b3-48cf7e59946e", "ce1f7f82-56ae-46a3-8200-75b908c9b501", "25b8880a-3991-4a5d-8cdd-ac366820f560", "c4e7ff70-4622-48eb-9b92-360942f9d8c3", "439a11ae-8960-417c-971c-905b922f3e8a", "70636753-5cd1-47e3-a2d1-bcb417eaacf0", "9d22ce5d-5c2a-45e6-ada1-da8a7154e0bf", "91244b5a-85d3-4736-829b-cb69597cac2c", "b0df61a6-2831-43b2-8b7c-5b7509936b6e", "bf3919b6-9872-4e2e-a2a2-e6ae9eeeb48f", "bd33f9d3-0582-4b59-8fad-f847a3c86c23", "75cb0e04-132c-4708-ae7e-3a1d8074d3be", "47d1e7dc-bbb3-455c-8170-9f389f79383f", "6c9aa5b4-336e-4bde-98f3-84270593c66a", "0ec456ee-acd2-4718-83df-efe99bec6d8e", "b55024a5-6c81-4ef0-8d5a-a5b96a20bba0", "effc14c9-5f2e-4cb8-9cdc-747656e67d64", "50723cd4-1386-48d6-b1ad-b9beb2912333", "2815932c-6fde-4e68-b0a9-c818913eb810", "9cbe0998-f841-4704-b3f0-4d6eaf2ef21d", "cdf756a3-3263-4c1b-b322-dfd36c6630ea", "dbb9661d-01de-4fc8-945f-e7ff82c694df", "d31d57a4-fb3b-4354-8672-880e5769d37c", "f0f431d9-029a-4e1d-906e-2f7ceacb50a1", "6cfdaa24-69d7-4f67-ab33-2afc9c04e5f8", "9bac778a-5d13-4d6a-bef9-c22deca1b542", "6cd7f78e-02a5-4213-9c39-d691e720b70d", "fb35e897-9d2a-4cf6-b4f1-e1d04ecae08e", "f1e6bc58-8d73-4c84-8b43-a9b4e627f523", "e893055b-3075-47ac-bbd5-568d10361e31", "c45a15a8-1ec4-4d5a-b4a7-daa25eb071ee", "a4f6c130-5cd6-4772-a7b2-1b1c3ac9112f", "1c4a760c-4a9f-4896-8d8b-073c9818883d", "660ed3db-546d-4781-aeec-3810b0aacb85", "113f40f6-22c9-4187-907b-4a2059322667", "30b8ffd4-0a2c-496d-be8b-1236955ef687", "39e44dd6-1413-4284-934f-465daaf32320", "2f9702ca-9449-4932-9aec-63c7817a7acd", "225ffe15-eb75-42db-a2b0-13d1bab7c36d", "fe28113e-24a8-4a14-aae5-17fe1d787351", "1a158349-d86e-4953-b028-204d79bd427a", "b0e9beef-4c2f-4534-aadd-871a60f4ce5b", "59a67936-56e9-422f-97fe-1370da390210"])
- function prepare11(source, math, legacy){
+ function prepare11(source, math, legacy, imported){
   const lines=source.replace(/\r\n?/g,'\n').split('\n'),out=[]
   const split=s=>{
    const m=s.match(/^[ \t]*((?:>[ \t]*)+)(.*)$/)
@@ -637,6 +637,17 @@ dompurify/dist/purify.es.mjs:
      const [k,u]=split(lines[j])
      if((k===d||!k)&&end.test(u))break
      if(legacy&&d&&k===d&&!u&&/^jsx\s*$/i.test(f[2])&&split(lines[j+1]||'')[0]>d&&/\*\*/.test(lines[j+1]))break
+    }
+    // Imported full JSP/HTML examples sometimes end with only an empty
+    // quote marker. Only infer an end when no explicit fence exists.
+    if(imported && j===lines.length && d && /^(?:jsp|html)$/i.test(f[2].trim())){
+     for(let k=i+2;k+3<lines.length;k++){
+      const [level,tail]=split(lines[k])
+      if(level===d && !tail.trim() && /^<\/html>$/i.test(split(lines[k-1])[1].trim())
+          && !lines[k+1].trim() && lines[k+2].trim() && /^\s*[-=]+\s*$/.test(lines[k+3])){
+       j=k;break
+      }
+     }
     }
     if(j<lines.length){
      const mark=new RegExp('^[ \\t]*(?:>[ \\t]?){'+d+'}')
@@ -704,7 +715,7 @@ dompurify/dist/purify.es.mjs:
  }
  window.preview=(source,math,meta)=>{
   const imported=!!(meta?.fa50_velog&&meta.velog_id)
-  const html=normal(prepare11(source,math,imported&&legacyRepairs.has(meta.velog_id)),math)
+  const html=normal(prepare11(source,math,imported&&legacyRepairs.has(meta.velog_id),imported),math)
   if(!html.trim())return ''
   const box=document.createElement('div')
   box.innerHTML=html
