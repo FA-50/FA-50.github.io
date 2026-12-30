@@ -616,8 +616,8 @@ dompurify/dist/purify.es.mjs:
 // FA-50: only transform the rendering copy of explicitly imported Velog articles.
 ;(()=>{
  const normal=window.preview
- const targets11=new Set(["aadabeee-be39-4e0b-af02-1a62ac128229", "93db5bfe-18d0-44f8-9ac1-da6b0b9eb08e", "dadbf1a2-97c2-421c-9610-9561cf059a20", "771ffd64-887f-4a80-b492-77ce32c0b943", "91c27999-7a0c-405c-996f-09f9ab9430f8", "79fc1aa6-4e76-4d59-8d8a-62dbdd83f6cd", "dde3b830-474f-4ac3-aaf5-94c717771e77", "8ee23dce-c844-459a-af42-0fb11240be03", "9b776a9c-2eba-41b9-b744-8aae7f73b25e", "c03e506d-d34b-4324-a91b-7fce9d7dfa23", "b565340e-3594-4913-aac7-7901bffe959f", "936899c3-8ae6-458d-a290-93d1d0502673", "7895e0e8-eb0f-4e9f-893d-122ce64a0a98", "49bc452a-2f47-4f54-8e31-3c7d59e2dc9f", "b233c3a3-c5f9-4e28-812c-9c7d664d4b21", "0039cac9-e362-41d2-9c83-f7c2cd9d58e3", "14815b5d-80f4-4acd-ada2-0b4f39d7dc9d", "6ec5bd61-5f5e-44ed-90bb-7d9f6910c5ef", "a8d2ac32-bd78-4d90-81b3-994a2de34e9e", "98ccd8ff-5229-41d4-bb55-7f0ad6aaf4c6", "d95dbd24-2a31-47fa-9b1e-d133ba2a0710", "7688b76e-ada2-4dff-8115-67ea8b4a1b06", "435d1206-170c-40a9-b0b3-48cf7e59946e", "ce1f7f82-56ae-46a3-8200-75b908c9b501", "25b8880a-3991-4a5d-8cdd-ac366820f560", "c4e7ff70-4622-48eb-9b92-360942f9d8c3", "439a11ae-8960-417c-971c-905b922f3e8a", "70636753-5cd1-47e3-a2d1-bcb417eaacf0", "9d22ce5d-5c2a-45e6-ada1-da8a7154e0bf", "91244b5a-85d3-4736-829b-cb69597cac2c", "b0df61a6-2831-43b2-8b7c-5b7509936b6e", "bf3919b6-9872-4e2e-a2a2-e6ae9eeeb48f", "bd33f9d3-0582-4b59-8fad-f847a3c86c23", "75cb0e04-132c-4708-ae7e-3a1d8074d3be", "47d1e7dc-bbb3-455c-8170-9f389f79383f", "6c9aa5b4-336e-4bde-98f3-84270593c66a", "0ec456ee-acd2-4718-83df-efe99bec6d8e", "b55024a5-6c81-4ef0-8d5a-a5b96a20bba0", "effc14c9-5f2e-4cb8-9cdc-747656e67d64", "50723cd4-1386-48d6-b1ad-b9beb2912333", "2815932c-6fde-4e68-b0a9-c818913eb810", "9cbe0998-f841-4704-b3f0-4d6eaf2ef21d", "cdf756a3-3263-4c1b-b322-dfd36c6630ea", "dbb9661d-01de-4fc8-945f-e7ff82c694df", "d31d57a4-fb3b-4354-8672-880e5769d37c", "f0f431d9-029a-4e1d-906e-2f7ceacb50a1", "6cfdaa24-69d7-4f67-ab33-2afc9c04e5f8", "9bac778a-5d13-4d6a-bef9-c22deca1b542", "6cd7f78e-02a5-4213-9c39-d691e720b70d", "fb35e897-9d2a-4cf6-b4f1-e1d04ecae08e", "f1e6bc58-8d73-4c84-8b43-a9b4e627f523", "e893055b-3075-47ac-bbd5-568d10361e31", "c45a15a8-1ec4-4d5a-b4a7-daa25eb071ee", "a4f6c130-5cd6-4772-a7b2-1b1c3ac9112f", "1c4a760c-4a9f-4896-8d8b-073c9818883d", "660ed3db-546d-4781-aeec-3810b0aacb85", "113f40f6-22c9-4187-907b-4a2059322667", "30b8ffd4-0a2c-496d-be8b-1236955ef687", "39e44dd6-1413-4284-934f-465daaf32320", "2f9702ca-9449-4932-9aec-63c7817a7acd", "225ffe15-eb75-42db-a2b0-13d1bab7c36d", "fe28113e-24a8-4a14-aae5-17fe1d787351", "1a158349-d86e-4953-b028-204d79bd427a", "b0e9beef-4c2f-4534-aadd-871a60f4ce5b", "59a67936-56e9-422f-97fe-1370da390210"])
- function prepare11(source, math){
+ const legacyRepairs=new Set(["aadabeee-be39-4e0b-af02-1a62ac128229", "93db5bfe-18d0-44f8-9ac1-da6b0b9eb08e", "dadbf1a2-97c2-421c-9610-9561cf059a20", "771ffd64-887f-4a80-b492-77ce32c0b943", "91c27999-7a0c-405c-996f-09f9ab9430f8", "79fc1aa6-4e76-4d59-8d8a-62dbdd83f6cd", "dde3b830-474f-4ac3-aaf5-94c717771e77", "8ee23dce-c844-459a-af42-0fb11240be03", "9b776a9c-2eba-41b9-b744-8aae7f73b25e", "c03e506d-d34b-4324-a91b-7fce9d7dfa23", "b565340e-3594-4913-aac7-7901bffe959f", "936899c3-8ae6-458d-a290-93d1d0502673", "7895e0e8-eb0f-4e9f-893d-122ce64a0a98", "49bc452a-2f47-4f54-8e31-3c7d59e2dc9f", "b233c3a3-c5f9-4e28-812c-9c7d664d4b21", "0039cac9-e362-41d2-9c83-f7c2cd9d58e3", "14815b5d-80f4-4acd-ada2-0b4f39d7dc9d", "6ec5bd61-5f5e-44ed-90bb-7d9f6910c5ef", "a8d2ac32-bd78-4d90-81b3-994a2de34e9e", "98ccd8ff-5229-41d4-bb55-7f0ad6aaf4c6", "d95dbd24-2a31-47fa-9b1e-d133ba2a0710", "7688b76e-ada2-4dff-8115-67ea8b4a1b06", "435d1206-170c-40a9-b0b3-48cf7e59946e", "ce1f7f82-56ae-46a3-8200-75b908c9b501", "25b8880a-3991-4a5d-8cdd-ac366820f560", "c4e7ff70-4622-48eb-9b92-360942f9d8c3", "439a11ae-8960-417c-971c-905b922f3e8a", "70636753-5cd1-47e3-a2d1-bcb417eaacf0", "9d22ce5d-5c2a-45e6-ada1-da8a7154e0bf", "91244b5a-85d3-4736-829b-cb69597cac2c", "b0df61a6-2831-43b2-8b7c-5b7509936b6e", "bf3919b6-9872-4e2e-a2a2-e6ae9eeeb48f", "bd33f9d3-0582-4b59-8fad-f847a3c86c23", "75cb0e04-132c-4708-ae7e-3a1d8074d3be", "47d1e7dc-bbb3-455c-8170-9f389f79383f", "6c9aa5b4-336e-4bde-98f3-84270593c66a", "0ec456ee-acd2-4718-83df-efe99bec6d8e", "b55024a5-6c81-4ef0-8d5a-a5b96a20bba0", "effc14c9-5f2e-4cb8-9cdc-747656e67d64", "50723cd4-1386-48d6-b1ad-b9beb2912333", "2815932c-6fde-4e68-b0a9-c818913eb810", "9cbe0998-f841-4704-b3f0-4d6eaf2ef21d", "cdf756a3-3263-4c1b-b322-dfd36c6630ea", "dbb9661d-01de-4fc8-945f-e7ff82c694df", "d31d57a4-fb3b-4354-8672-880e5769d37c", "f0f431d9-029a-4e1d-906e-2f7ceacb50a1", "6cfdaa24-69d7-4f67-ab33-2afc9c04e5f8", "9bac778a-5d13-4d6a-bef9-c22deca1b542", "6cd7f78e-02a5-4213-9c39-d691e720b70d", "fb35e897-9d2a-4cf6-b4f1-e1d04ecae08e", "f1e6bc58-8d73-4c84-8b43-a9b4e627f523", "e893055b-3075-47ac-bbd5-568d10361e31", "c45a15a8-1ec4-4d5a-b4a7-daa25eb071ee", "a4f6c130-5cd6-4772-a7b2-1b1c3ac9112f", "1c4a760c-4a9f-4896-8d8b-073c9818883d", "660ed3db-546d-4781-aeec-3810b0aacb85", "113f40f6-22c9-4187-907b-4a2059322667", "30b8ffd4-0a2c-496d-be8b-1236955ef687", "39e44dd6-1413-4284-934f-465daaf32320", "2f9702ca-9449-4932-9aec-63c7817a7acd", "225ffe15-eb75-42db-a2b0-13d1bab7c36d", "fe28113e-24a8-4a14-aae5-17fe1d787351", "1a158349-d86e-4953-b028-204d79bd427a", "b0e9beef-4c2f-4534-aadd-871a60f4ce5b", "59a67936-56e9-422f-97fe-1370da390210"])
+ function prepare11(source, math, legacy){
   const lines=source.replace(/\r\n?/g,'\n').split('\n'),out=[]
   const split=s=>{
    const m=s.match(/^[ \t]*((?:>[ \t]*)+)(.*)$/)
@@ -625,7 +625,7 @@ dompurify/dist/purify.es.mjs:
   }
   let depth=0,list=false
   const q=n=>'> '.repeat(n)
-  const nat=source.match(/\[NAT\]\((https:\/\/velog\.io\/@wjdtn747\/[^\s()]+)\)/)
+  const nat=legacy&&source.match(/\[NAT\]\((https:\/\/velog\.io\/@wjdtn747\/[^\s()]+)\)/)
   for(let i=0;i<lines.length;i++){
    const s=lines[i]
    let [d,t]=split(s)
@@ -636,17 +636,18 @@ dompurify/dist/purify.es.mjs:
     for(;j<lines.length;j++){
      const [k,u]=split(lines[j])
      if((k===d||!k)&&end.test(u))break
-     if(d&&k===d&&!u&&/^jsx\s*$/i.test(f[2])&&split(lines[j+1]||'')[0]>d&&/\*\*/.test(lines[j+1]))break
+     if(legacy&&d&&k===d&&!u&&/^jsx\s*$/i.test(f[2])&&split(lines[j+1]||'')[0]>d&&/\*\*/.test(lines[j+1]))break
     }
     if(j<lines.length){
      const mark=new RegExp('^[ \\t]*(?:>[ \\t]?){'+d+'}')
-     const expr=f[2].trim()==='exp(0)'
+     const expr=legacy&&f[2].trim()==='exp(0)'
      out.push(q(d)+f[1]+(expr?'R':f[2]))
      if(expr)out.push(q(d)+f[2])
      for(let k=i+1;k<j;k++)out.push(q(d)+(d?lines[k].replace(mark,''):lines[k]))
      out.push(q(d)+f[1]);depth=d;list=false;i=j;continue
     }
    }
+   if(f){out.push(...lines.slice(i));break}
    if(!s.trim()){out.push('');depth=0;list=false;continue}
    if(/^\s*<(pre|script|style|textarea|code)\b/i.test(t)){
     const end=new RegExp('</'+RegExp.$1+'>','i')
@@ -671,7 +672,7 @@ dompurify/dist/purify.es.mjs:
    if(d){depth=d;list=/^[-+*]\s+/.test(t)}
    else if(/^(?:#{1,6}\s|[-+*]\s|\d+\.\s|---\s*$)/.test(s)){depth=0;list=false}
    if(!d&&depth)t=t.trimStart()
-   if(!depth&&t.trim()==='설정'&&/^ {4}/.test(t))t=t.trimStart()
+   if(legacy&&!depth&&t.trim()==='설정'&&/^ {4}/.test(t))t=t.trimStart()
    if(math&&(t.match(/(?<!\\)\$/g)||[]).length%2&&(/\$\s*$/.test(t)||t.slice(t.lastIndexOf('$')).includes('\\'))){
     let z=t
     for(let j=i+1;j<Math.min(lines.length,i+12);j++){
@@ -688,9 +689,9 @@ dompurify/dist/purify.es.mjs:
     out.push(q(depth)+(list?'  ':'')+'&nbsp;');continue
    }
    if(nat)t=t.replace(/\[NAT\]\(https:\s*$/,()=>nat[0])
-   t=t.replace(/!\[업로드중\.\.\]\(blob:https:\/\/velog\.io\/[\w-]+\)/g,'<span class="fa11-lost">[백업에 이미지가 없습니다]</span>')
-   t=t.replace(/```([^`\n]+)`(?=\s*\/\s*`)/g,'`$1`')
-   t=t.replace(/^(\s*)\*\*([^*]+)\*{4}\s*$/,'$1**$2**').replace(/^([-*]\s+)\*{3}(`[^`]+`\s*)\*\*\s*$/,'$1**$2**')
+   if(legacy)t=t.replace(/!\[업로드중\.\.\]\(blob:https:\/\/velog\.io\/[\w-]+\)/g,'<span class="fa11-lost">[백업에 이미지가 없습니다]</span>')
+   if(legacy)t=t.replace(/```([^`\n]+)`(?=\s*\/\s*`)/g,'`$1`')
+   if(legacy)t=t.replace(/^(\s*)\*\*([^*]+)\*{4}\s*$/,'$1**$2**').replace(/^([-*]\s+)\*{3}(`[^`]+`\s*)\*\*\s*$/,'$1**$2**')
    const atoms=[]
    const stash=x=>'\u0001'+(atoms.push(x)-1)+'\u0002'
    t=t.replace(/(`+)(.+?)\1|\$\$[^$]+\$\$|\$[^$\n]+\$|<[^>]*>|\]\([^\n)]*\)/g,stash)
@@ -701,67 +702,13 @@ dompurify/dist/purify.es.mjs:
   }
   return out.join('\n')
  }
- function prepare(source){
-  const lines=source.replace(/\r\n?/g,'\n').split('\n'),out=[]
-  let depth=0,mathEnd='',rawTag='',inList=false
-  for(let i=0;i<lines.length;i++){
-   const s=lines[i], m=s.match(/^[ \t]*((?:>[ \t]*)+)(.*)$/)
-   const d=m?(m[1].match(/>/g)||[]).length:0
-   let t=m?m[2]:s
-   if(rawTag){out.push(s);if(rawTag.test(s))rawTag='';continue}
-   if(mathEnd){out.push(s);if(s.trimEnd().endsWith(mathEnd))mathEnd='';continue}
-   if(!s.trim()){depth=0;inList=false;out.push(s);continue}
-   if(/^<(pre|script|style|textarea|code)\b/i.test(t.trimStart())){
-    const close=new RegExp('</'+RegExp.$1+'>','i')
-    if(!close.test(s))rawTag=close
-    out.push(s);continue
-   }
-   if(/^(?:\$\$|\\\[)/.test(t.trimStart())){
-    const end=t.trimStart().startsWith('$$')?'$$':'\\]'
-    if(!t.trim().slice(2).includes(end))mathEnd=end
-    out.push(s);continue
-   }
-   const fence=t.match(/^ {0,3}(`{3,}|~{3,})(.*)$/)
-   if(fence){
-    const end=new RegExp('^ {0,3}'+fence[1][0]+'{'+fence[1].length+',}[ \\t]*$')
-    let j=i+1
-    for(;j<lines.length;j++){
-     const z=lines[j].match(/^[ \t]*((?:>[ \t]*)+)(.*)$/)
-     if(d?(z&&z[1].split('>').length===d+1&&end.test(z[2])):end.test(lines[j]))break
-    }
-    if(j===lines.length){out.push(...lines.slice(i));break}
-    if(!d){out.push(...lines.slice(i,j+1));i=j;depth=0;inList=false;continue}
-    const q='> '.repeat(d)
-    const marker=new RegExp('^[ \\t]*(?:>[ \\t]?){'+d+'}')
-    out.push(q+t)
-    for(let k=i+1;k<j;k++)out.push(q+lines[k].replace(marker,''))
-    out.push(q+fence[1]);i=j;depth=d;inList=false;continue
-   }
-   if(d){depth=d;inList=/^[-+*]\s+/.test(t)}
-   if(!depth||(!d&&/^(?:#{1,6}\s|[-+*]\s|\d+\.\s|---\s*$)/.test(s))){
-    depth=0;inList=false;out.push(s);continue
-   }
-   if(!d)t=t.trimStart()
-   const q='> '.repeat(depth)
-   if(/^(?:[-*]\s+)?<(?:br\s*\/?|span)>\s*$/i.test(t)){
-    out.push(q+(inList?'  ':'')+'&nbsp;');continue
-   }
-   // Avoid closing emphasis failures next to Korean particles, without touching TeX or code.
-   if(t.startsWith('。**['))t=t.replace(/^。\*\*(\[[^\]]+\]\([^)]+\))\*\*/,'。<strong>$1</strong>')
-   if(!t.includes('$')&&!t.includes('\\')&&!t.includes('<')){
-    const atoms=[]
-    t=t.replace(/(`+)(.+?)\1/g,a=>'\u0001'+(atoms.push(a)-1)+'\u0002')
-       .replace(/(?<!\*)\*\*([^*\n]+?)\*\*(?!\*)/g,(a,b)=>b.trim()?'<strong>'+b.trim()+'</strong>':a)
-       .replace(/\u0001(\d+)\u0002/g,(_,n)=>atoms[+n])
-   }
-   out.push(q+(!d&&inList?'  ':'')+t)
-  }
-  return out.join('\n')
- }
  window.preview=(source,math,meta)=>{
-  if(!meta?.fa50_velog||!meta.velog_id)return normal(source,math)
+  const imported=!!(meta?.fa50_velog&&meta.velog_id)
+  const html=normal(prepare11(source,math,imported&&legacyRepairs.has(meta.velog_id)),math)
+  if(!html.trim())return ''
   const box=document.createElement('div')
-  box.innerHTML=normal(targets11.has(meta.velog_id)?prepare11(source,math):prepare(source),math)
+  box.innerHTML=html
+  if(imported){
   for(const img of box.querySelectorAll('img[src]')){
    const src=img.getAttribute('src')
    if(/^\.\.\/images\/[a-zA-Z0-9_.%-]+$/.test(src))img.setAttribute('src','/assets/images/velog/'+src.slice(10))
@@ -774,7 +721,7 @@ dompurify/dist/purify.es.mjs:
     if(typeof to==='string'&&/^\/posts\/[^/]+\/$/.test(to))a.setAttribute('href',to+u.hash)
    }catch{}
   }
-  if(targets11.has(meta.velog_id))return '<div class="fa50-v11">'+box.innerHTML+'</div>'
-  return box.innerHTML
+  }
+  return '<div class="fa50-v11">'+box.innerHTML+'</div>'
  }
 })()

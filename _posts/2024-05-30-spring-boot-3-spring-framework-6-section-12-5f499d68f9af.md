@@ -11,9 +11,11 @@ velog_id: a9ac5e1e-c8df-4664-9793-600e8668b1e5
 last_modified_at: 2026-09-10 05:07:40 +0900
 image:
   path: /assets/images/velog/a3f3ee204636d97500a4dd91191d9c98443209f7a9778586fe8e86ad0bbf9a78.png
+fa50_velog: true
 ---
 
->![](/assets/images/velog/a3f3ee204636d97500a4dd91191d9c98443209f7a9778586fe8e86ad0bbf9a78.png)
+
+>![](../images/a3f3ee204636d97500a4dd91191d9c98443209f7a9778586fe8e86ad0bbf9a78.png)
 
 Spring FrameWork 개념
 -
@@ -192,7 +194,7 @@ public class SuperContraGame implements GamingConsole {
     }
 }
 ```
-![](/assets/images/velog/36bc073ab9ce5db78fbbb17f89dac08e8eb6e5c0077a45901229b5bd20d3252b.png)
+![](../images/36bc073ab9ce5db78fbbb17f89dac08e8eb6e5c0077a45901229b5bd20d3252b.png)
 
 - 각 class 간에는 interface를 활용해서 약한결합으로 연결되어있다.
 - 강한결합에서 약한결합 변환하는 과정이 필요!
@@ -424,7 +426,7 @@ person3Parameters 의 매개변수에 각 Bean들의 type과 명칭을 적고 �
 
 >@Component 와 @Configuration의 차이점?
 -
-- **@Component** : 
+- ** @Component** : 
 。개발자가 직접 작성한 class를 Bean으로 등록할 때 사용
 。@Controller , @Service , @Repository :  @Component에서 구체화 된 형태.
 - **@Configuration** : 

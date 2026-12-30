@@ -10,8 +10,8 @@ math: true
 render_with_liquid: false
 velog_id: 88299f9e-79ef-47e5-bd4a-589c71759ae3
 last_modified_at: 2025-06-21 20:29:57 +0900
+fa50_velog: true
 ---
-
 ADO.NET의 One-To-Many
 -
 - ADO.NET의 Disconnected 방식을 이용해서 DB로부터 여러 Table을 호출하고 이들 테이블 간의 관계 설정 시 **DataRelation 객체** 이용.
