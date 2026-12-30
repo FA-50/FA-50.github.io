@@ -8,7 +8,7 @@ permalink: /posts/encoding-hashing-encryption---aes---rsa-8d293588b763/
 math: true
 render_with_liquid: false
 velog_id: 5f86eaae-0bcc-4ac3-9f0e-8d1056519e84
-last_modified_at: 2026-12-05 10:14:46 +0900
+last_modified_at: 2026-12-30 22:18:37 +0900
 image:
   path: /assets/images/velog/2e29c11266f1585f8b43ce761ec6dfa7db4675100766d0eedbe452115bbda83f.png
 fa50_velog: true
@@ -16,24 +16,39 @@ fa50_links: {"HTTPS": "/posts/https-504f334f3406/", "해시법-Hashing": "/posts
 ---
  > **`암호화`**       
  。수학적인 과정으로 어떤 정보를 읽을 수 없는 `데이터`로 변환하는 행위
- <br>
-> **`암호화` 기술에 따른 종류**
->- **`저장된 데이터 보호` ( Encryption At Rest )**
+
+
+> **`암호화` 기술에 따른 `암호화 종류`**
+。`서버 데이터 암호화` / `전송 중 암호화` 방식으로 분류
+<br>
+>- **`서버 측 저장된 데이터 보호` ( Server-Side Encryption At Rest )**
 ![](../images/2e29c11266f1585f8b43ce761ec6dfa7db4675100766d0eedbe452115bbda83f.png)
-。`DB`에 저장된 `데이터`를 보호하는 방식
-▶ `데이터` 저장 시 `암호화` 및 `데이터`를 가져올 때 `복호화`하여 가져오는 방식
+![image.png](/assets/images/ink/31ab4ab55d43b41d0c213844db31ac321404b447dd677cd6c14cecce1970a19c.png)
+。`서버`에서 수신된 `데이터`를 `암호화`한 후 `서버 DB`에 저장하여 보호하는 방식
+▶ `암호화`와 `복호화`가 모두 `서버측`에서 수행됨
+ex ) `Amazon S3`
 <SPAN>
  。주로 물리적인 기기의 저장공간에 보안을 적용하기 위해 사용
   ▶ `HDD 탈취` 시 `데이터 보호`
   <SPAN>
  。주로 `키 파일` / `암호`를 사용하여 `암호화 / 복호화`
+<BR>
+>- **`Client-Side Encryption`**
+![image.png](/assets/images/ink/08194e10391c3c479af30c8512d1882786a8061e648e938ac24e861c92ad8259.png)
+。`클라이언트`에서 `데이터`를 `암호화`한 후 `서버 DB`에 전송하여 저장하고 해당 `암호화 데이터`를 수신 시 `복호화`하는 방식
+▶ `암호화`와 `복호화`가 모두 `클라이언트 측`에서 수행되며 `서버`는 `복호화`가 불가능.
+<span>
+。신뢰성이 없는 `서버`에 `데이터 저장` 시 활용하는 방식
 <br>
 >- **`전송 중 데이터 보호`( Encryption At Transit ) **
-    ![](../images/cfb2850b7208d3c4e889deb29606ee748ace255287b3ecb82da00a58c1159782.png)
-。`데이터 송수신` 과정에 `암호화`를 적용하여 송수신 중 `외부`에서 `데이터`가 탈취되지 않도록 보호
-    ▶ 주로 여러 `시스템 / 기기` 간 보안을 적용하기 위해 사용
-    ex ) `SSH / TLS` , `HTTPS` 등
- <br>
+![image.png](/assets/images/ink/ece0776bcbdad3f9e3f5eeafabf01fb5e740e5e6c910ed79fb9df388bed54d17.png)
+。`데이터 송수신` 과정에 `In-Flight 상태`의 `데이터`에 `암호화`를 적용하여 송수신 중 `외부`에서 `데이터`가 탈취되지 않도록 보호하는 방식
+▶ `송신측`에서 `암호화`를 수행하고 `수신측`에서 `복호화`하는 방식
+▶ `중간자 공격` ( `MITM` : man in the middle attack )을 방지
+    ex ) [`SSL / TLS`](http://127.0.0.1:47831/?post=2025-10-25-https-504f334f3406.md) , `HTTPS` 등
+
+
+
  > **`암호화` 방법에 따른 종류**
     <BR>
  >- **`단방향 암호화`**
