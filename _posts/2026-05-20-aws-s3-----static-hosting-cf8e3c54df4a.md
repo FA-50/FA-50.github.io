@@ -8,7 +8,7 @@ permalink: /posts/aws-s3-----static-hosting-cf8e3c54df4a/
 math: true
 render_with_liquid: false
 velog_id: 0cea4633-b135-4cb2-86ca-6941f1d969b6
-last_modified_at: 2026-12-11 16:32:19 +0900
+last_modified_at: 2026-12-31 15:16:28 +0900
 image:
   path: /assets/images/velog/faea6802f0e40fde92c7c57dec4ccbca9d567d2adf61cb3985ec47aec5ac9c48.png
 fa50_velog: true
@@ -33,7 +33,7 @@ fa50_links: {"웹-관련-기초-정의": "/posts/velog-be6100587bf0/"}
 。`웹 정적 호스팅` 시 `DNS` 설정을 위한 `Route53 Record`와 연결 시 `버킷명`과 `도메인주소명`이 동일해야한다.
 <br>
 > **`S3 정적 호스팅` 특징**
-- **`고가용성 / 장애 내구성` 확보**
+>- **`고가용성 / 장애 내구성` 확보**
 。`S3 서비스` 자체는 이미 `고가용성 / 장애 내구성`이 확보됨
 <BR>
 >- **`Serverless`**
